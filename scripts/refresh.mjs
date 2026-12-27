@@ -1,0 +1,190 @@
+import fs from "node:fs";
+import path from "node:path";
+import http from "node:http";
+import https from "node:https";
+
+const root = path.resolve(import.meta.dirname, "..");
+const projectsPath = path.join(root, "data", "projects.json");
+const checksPath = path.join(root, "data", "checks.json");
+const dryRun = process.argv.includes("--dry-run");
+const today = new Date().toISOString().slice(0, 10);
+const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
+
+const categories = new Set(["Browsers", "Agents", "Games", "Tools", "Sites"]);
+
+function readJson(file, fallback) {
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch {
+    return fallback;
+  }
+}
+
+async function fetchGitHub(repo) {
+  const headers = {
+    Accept: "application/vnd.github+json",
+    "User-Agent": "abandoned-refresh",
+    "X-GitHub-Api-Version": "2022-11-28",
+  };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${repo}`, { headers });
+      if (res.status === 404) return { error: "repo not found" };
+      if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        if (attempt === 0) continue;
+        return { error: `github ${res.status}${text ? `: ${text.slice(0, 120)}` : ""}` };
+      }
+      const data = await res.json();
+      return {
+        lastPush: data.pushed_at ?? null,
+        archived: Boolean(data.archived),
+        stars: typeof data.stargazers_count === "number" ? data.stargazers_count : null,
+      };
+    } catch (err) {
+      if (attempt === 0) continue;
+      return { error: err.message };
+    }
+  }
+  return { error: "unreachable" };
+}
+
+function requestStatus(url, redirectsLeft = 5) {
+  return new Promise((resolve) => {
+    let parsed;
+    try {
+      parsed = new URL(url);
+    } catch {
+      resolve({ status: null, ok: false, error: "invalid url", tlsExpiresAt: null });
+      return;
+    }
+    const lib = parsed.protocol === "https:" ? https : http;
+    const req = lib.get(
+      parsed,
+      { timeout: 10000, headers: { "User-Agent": "abandoned-check/1.0", Accept: "*/*" } },
+      (res) => {
+        let tlsExpiresAt = null;
+        try {
+          const cert = res.socket?.getPeerCertificate?.();
+          if (cert?.valid_to) tlsExpiresAt = new Date(cert.valid_to).toISOString();
+        } catch {}
+        const location = res.headers.location;
+        const isRedirect = [301, 302, 303, 307, 308].includes(res.statusCode) && location;
+        res.resume();
+        if (isRedirect && redirectsLeft > 0) {
+          const next = new URL(location, parsed).toString();
+          requestStatus(next, redirectsLeft - 1).then(resolve);
+          return;
+        }
+        resolve({
+          status: res.statusCode,
+          ok: res.statusCode >= 200 && res.statusCode < 400,
+          tlsExpiresAt,
+        });
+      },
+    );
+    req.on("timeout", () => req.destroy(new Error("timeout")));
+    req.on("error", (err) =>
+      resolve({ status: null, ok: false, error: err.code || err.message, tlsExpiresAt: null }),
+    );
+  });
+}
+
+async function checkLive(url) {
+  const checkedAt = new Date().toISOString();
+  if (!url) return null;
+  const res = await requestStatus(url);
+  return {
+    url,
+    ok: res.ok,
+    status: res.status,
+    error: res.ok ? undefined : res.error,
+    tlsExpiresAt: res.tlsExpiresAt ?? null,
+    checkedAt,
+  };
+}
+
+const projectsFile = readJson(projectsPath, null);
+if (!projectsFile || !Array.isArray(projectsFile.projects)) {
+  console.error("data/projects.json missing or has no projects array");
+  process.exit(1);
+}
+
+const seen = new Set();
+for (const p of projectsFile.projects) {
+  if (!p.repo || !p.name || !categories.has(p.category)) {
+    console.error(`invalid project entry: ${JSON.stringify(p)}`);
+    process.exit(1);
+  }
+  if (seen.has(p.repo.toLowerCase())) {
+    console.error(`duplicate repo: ${p.repo}`);
+    process.exit(1);
+  }
+  seen.add(p.repo.toLowerCase());
+}
+
+const previous = readJson(checksPath, { generatedAt: null, projects: {}, history: [] });
+const nextProjects = {};
+const todaySnapshot = {};
+
+for (const project of projectsFile.projects) {
+  const prev = previous.projects?.[project.repo] ?? {};
+  const gh = await fetchGitHub(project.repo);
+  if (gh.error) {
+    console.warn(`[warn] ${project.repo}: github lookup failed (${gh.error}), keeping previous evidence`);
+    if (previous.projects?.[project.repo]) nextProjects[project.repo] = previous.projects[project.repo];
+    continue;
+  }
+
+  const live = await checkLive(project.url);
+  const prevLive = prev.live ?? null;
+  if (live) {
+    const lastAlive = live.ok ? today : (prevLive?.lastAlive ?? null);
+    const alive = { ...live, lastAlive };
+    nextProjects[project.repo] = {
+      lastPush: gh.lastPush,
+      archived: gh.archived,
+      stars: gh.stars,
+      live: alive,
+    };
+    todaySnapshot[project.repo] = {
+      lastPush: gh.lastPush,
+      archived: gh.archived,
+      stars: gh.stars,
+      urlOk: alive.ok,
+      urlStatus: alive.status,
+    };
+  } else {
+    nextProjects[project.repo] = {
+      lastPush: gh.lastPush,
+      archived: gh.archived,
+      stars: gh.stars,
+      live: null,
+    };
+    todaySnapshot[project.repo] = {
+      lastPush: gh.lastPush,
+      archived: gh.archived,
+      stars: gh.stars,
+      urlOk: null,
+      urlStatus: null,
+    };
+  }
+}
+
+const history = [...(previous.history ?? [])].filter((h) => h.date !== today);
+history.push({ date: today, projects: todaySnapshot });
+history.sort((a, b) => a.date.localeCompare(b.date));
+
+const next = {
+  generatedAt: new Date().toISOString(),
+  projects: nextProjects,
+  history,
+};
+
+console.log(JSON.stringify({ dryRun, date: today, projects: nextProjects, snapshot: todaySnapshot }, null, 2));
+
+if (!dryRun) {
+  fs.writeFileSync(checksPath, JSON.stringify(next, null, 2) + "\n");
+  console.log(`wrote ${path.relative(root, checksPath)}`);
+}

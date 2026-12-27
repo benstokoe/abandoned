@@ -1,0 +1,200 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "A museum of vibe-coded things their owners stopped pushing." } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <style is:global>
+      :root {
+        --paper: #f4f1e9;
+        --paper-raised: #fbf9f4;
+        --ink: #1d1c18;
+        --ink-soft: #4c483f;
+        --ink-faint: #7b7568;
+        --rule: #d8d2c4;
+        --accent: #7a2e2e;
+        --accent-soft: #9a4a44;
+        --moss: #3f5a3a;
+        --amber: #8a5a1c;
+        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background:
+          radial-gradient(1200px 500px at 50% -10%, rgba(255, 255, 255, 0.6), transparent 70%),
+          var(--paper);
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        width: min(1080px, 100% - 3rem);
+        margin-inline: auto;
+      }
+      @media (max-width: 640px) {
+        .wrap {
+          width: min(1080px, 100% - 2rem);
+        }
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+      }
+      .site-header {
+        border-bottom: 1px solid var(--rule);
+        padding: 1.25rem 0;
+      }
+      .site-header .wrap {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .wordmark {
+        font-family: var(--serif);
+        font-size: 1.35rem;
+        letter-spacing: 0.01em;
+        text-decoration: none;
+        font-style: italic;
+      }
+      .site-header nav {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        display: flex;
+        gap: 1.25rem;
+      }
+      .site-header nav a {
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        padding-bottom: 1px;
+      }
+      .site-header nav a:hover {
+        color: var(--ink);
+        border-bottom-color: var(--ink-faint);
+      }
+      main {
+        flex: 1;
+      }
+      .site-footer {
+        border-top: 1px solid var(--rule);
+        margin-top: 4rem;
+        padding: 1.75rem 0 2.5rem;
+        color: var(--ink-faint);
+        font-size: 0.82rem;
+        line-height: 1.6;
+      }
+      .site-footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.75rem 2rem;
+      }
+      .site-footer p {
+        margin: 0;
+        max-width: 34rem;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.28rem 0.55rem;
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+        color: var(--ink-soft);
+        background: var(--paper-raised);
+        white-space: nowrap;
+      }
+      .badge::before {
+        content: "";
+        width: 0.42rem;
+        height: 0.42rem;
+        border-radius: 50%;
+        background: var(--ink-faint);
+      }
+      .badge--abandoned {
+        color: var(--accent);
+        border-color: color-mix(in srgb, var(--accent) 35%, var(--rule));
+      }
+      .badge--abandoned::before {
+        background: var(--accent);
+      }
+      .badge--pushing {
+        color: var(--moss);
+        border-color: color-mix(in srgb, var(--moss) 35%, var(--rule));
+      }
+      .badge--pushing::before {
+        background: var(--moss);
+      }
+      .badge--unobserved {
+        color: var(--amber);
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href={base}>Abandoned</a>
+        <nav aria-label="Primary">
+          <a href={base}>The collection</a>
+          <a href={`${base}#method`}>Method</a>
+          <a href="https://github.com/benstokoe/abandoned/issues/new?template=submit-project.yml" rel="noopener">Submit a thing</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer" id="method">
+      <div class="wrap">
+        <p>
+          Abandoned is derived from evidence, never a verdict: a repository archived, no push in six months, or a live
+          URL that stopped answering. A thing still pushing is not listed as abandoned; a thing nobody checked yet is
+          listed as unobserved. Every entry carries its last check.
+        </p>
+        <p class="eyebrow">Collected by hand. Refreshed daily by a bot.</p>
+      </div>
+    </footer>
+  </body>
+</html>

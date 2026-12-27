@@ -1,0 +1,63 @@
+name: Submit a project
+description: Propose a vibe-coded thing its owner stopped pushing for the collection.
+title: "[Submission] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for digging something up. A submission is a pitch, not an entry: the curator checks the evidence and adds it to the collection by hand.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: What the thing is called.
+      placeholder: e.g. GodMode
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub repository
+      description: The repository the project lives in (owner/name).
+      placeholder: owner/name
+      pattern: "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Live URL
+      description: The deployed site, if one is still standing. Leave blank if there is none.
+      placeholder: https://example.com
+    validations:
+      required: false
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: One category per project.
+      options:
+        - Browsers
+        - Agents
+        - Games
+        - Tools
+        - Sites
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: What is it, and what makes it vibe-coded?
+      description: One or two sentences for the plaque. Point at the markers if you can (prompt-built, weekend scaffold, no tests, etc.).
+      placeholder: A browser workspace for web agents. Prompt-built in a weekend; the changelog stops in the same month it started.
+    validations:
+      required: true
+  - type: checkboxes
+    id: evidence
+    attributes:
+      label: Evidence check
+      description: This is not a verdict, just a quick look before the curator re-checks.
+      options:
+        - label: The repository is archived, has not been pushed in six months or more, or the live URL is down.
+          required: false

@@ -1,0 +1,20 @@
+{
+  "projects": [
+    {
+      "name": "GodMode",
+      "repo": "smol-ai/GodMode",
+      "url": "https://godmode.space",
+      "category": "Browsers",
+      "added": "2026-12-27",
+      "note": "Placeholder entry. Browser workspace for web agents; opens several model sidebars over the same page."
+    },
+    {
+      "name": "draw-a-ui",
+      "repo": "SawyerHood/draw-a-ui",
+      "url": "https://draw-a-ui-one.vercel.app",
+      "category": "Tools",
+      "added": "2026-12-27",
+      "note": "Placeholder entry. Draw a wireframe on a canvas, get a generated HTML page back."
+    }
+  ]
+}
