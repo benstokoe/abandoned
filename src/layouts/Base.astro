@@ -13,6 +13,13 @@ const base = import.meta.env.BASE_URL;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Abandoned" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#f4f1e9" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <title>{title}</title>
     <style is:global>
       :root {
@@ -20,7 +27,7 @@ const base = import.meta.env.BASE_URL;
         --paper-raised: #fbf9f4;
         --ink: #1d1c18;
         --ink-soft: #4c483f;
-        --ink-faint: #7b7568;
+        --ink-faint: #6b6558;
         --rule: #d8d2c4;
         --accent: #7a2e2e;
         --accent-soft: #9a4a44;
@@ -48,8 +55,16 @@ const base = import.meta.env.BASE_URL;
           radial-gradient(1200px 500px at 50% -10%, rgba(255, 255, 255, 0.6), transparent 70%),
           var(--paper);
       }
+      ::selection {
+        background: color-mix(in srgb, var(--accent) 22%, transparent);
+      }
       a {
         color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 2px;
       }
       .wrap {
         width: min(1080px, 100% - 3rem);
@@ -60,10 +75,29 @@ const base = import.meta.env.BASE_URL;
           width: min(1080px, 100% - 2rem);
         }
       }
+      .skip-link {
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 100;
+        padding: 0.65rem 1rem;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: 3px;
+        transform: translateY(-200%);
+      }
+      .skip-link:focus {
+        transform: none;
+      }
       .eyebrow {
         font-family: var(--mono);
-        font-size: 0.72rem;
-        letter-spacing: 0.16em;
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--ink-faint);
       }
@@ -97,13 +131,51 @@ const base = import.meta.env.BASE_URL;
         text-decoration: none;
         border-bottom: 1px solid transparent;
         padding-bottom: 1px;
+        white-space: nowrap;
       }
       .site-header nav a:hover {
         color: var(--ink);
         border-bottom-color: var(--ink-faint);
       }
+      .nav-submit .short {
+        display: none;
+      }
+      @media (max-width: 640px) {
+        .site-header {
+          padding: 0.55rem 0 0.15rem;
+        }
+        .site-header .wrap {
+          flex-wrap: wrap;
+          row-gap: 0;
+        }
+        .wordmark {
+          flex-basis: 100%;
+          min-height: 32px;
+          display: inline-flex;
+          align-items: center;
+        }
+        .site-header nav {
+          width: 100%;
+          justify-content: space-between;
+          gap: 0.75rem;
+        }
+        .site-header nav a {
+          display: inline-flex;
+          align-items: center;
+          min-height: 44px;
+        }
+        .nav-submit .long {
+          display: none;
+        }
+        .nav-submit .short {
+          display: inline;
+        }
+      }
       main {
         flex: 1;
+      }
+      main:focus {
+        outline: none;
       }
       .site-footer {
         border-top: 1px solid var(--rule);
@@ -122,16 +194,25 @@ const base = import.meta.env.BASE_URL;
       .site-footer p {
         margin: 0;
         max-width: 34rem;
+        text-wrap: pretty;
+      }
+      .site-footer a {
+        color: var(--ink-soft);
+        text-decoration-color: var(--rule);
+        text-underline-offset: 3px;
+      }
+      .site-footer a:hover {
+        color: var(--ink);
       }
       .badge {
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
         font-family: var(--mono);
-        font-size: 0.68rem;
-        letter-spacing: 0.1em;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        padding: 0.28rem 0.55rem;
+        padding: 0.25rem 0.55rem;
         border: 1px solid var(--rule);
         border-radius: 999px;
         color: var(--ink-soft);
@@ -173,25 +254,33 @@ const base = import.meta.env.BASE_URL;
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
         <a class="wordmark" href={base}>Abandoned</a>
         <nav aria-label="Primary">
           <a href={base}>The collection</a>
           <a href={`${base}#method`}>Method</a>
-          <a href="https://github.com/benstokoe/abandoned/issues/new?template=submit-project.yml" rel="noopener">Submit a thing</a>
+          <a
+            class="nav-submit"
+            href="https://github.com/benstokoe/abandoned/issues/new?template=submit-project.yml"
+            rel="noopener"
+            aria-label="Submit a thing"
+          >
+            <span class="long">Submit a thing</span>
+            <span class="short" aria-hidden="true">Submit</span>
+          </a>
         </nav>
       </div>
     </header>
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer" id="method">
+    <footer class="site-footer">
       <div class="wrap">
         <p>
-          Abandoned is derived from evidence, never a verdict: a repository archived, no push in six months, or a live
-          URL that stopped answering. A thing still pushing is not listed as abandoned; a thing nobody checked yet is
-          listed as unobserved. Every entry carries its last check.
+          Abandoned is derived from evidence, never a verdict. The three signals and every field are set out in the
+          <a href={`${base}#method`}>method</a>.
         </p>
         <p class="eyebrow">Collected by hand. Refreshed daily by a bot.</p>
       </div>
