@@ -1,370 +1,3256 @@
 {
-  "generatedAt": "2026-12-28T07:04:29.000Z",
+  "generatedAt": "2026-12-28T08:10:37.435Z",
   "projects": {
+    "crabrowser/cra": {
+      "lastPush": "2026-12-28T07:55:47Z",
+      "archived": false,
+      "stars": 1974,
+      "live": {
+        "url": "https://crabrowser.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-25T17:59:31.000Z",
+        "checkedAt": "2026-12-28T08:09:20.721Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "jmaorr/Browsa": {
+      "lastPush": "2026-12-26T10:43:07Z",
+      "archived": false,
+      "stars": 20,
+      "live": {
+        "url": "https://browsa.app",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-01T23:44:56.000Z",
+        "checkedAt": "2026-12-28T08:09:21.154Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Compass-Browser/Compass": {
+      "lastPush": "2026-12-28T05:47:40Z",
+      "archived": false,
+      "stars": 51,
+      "live": {
+        "url": "https://compassbrowser.org/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-18T16:57:41.000Z",
+        "checkedAt": "2026-12-28T08:09:21.758Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
     "faro": {
       "lastPush": null,
       "lastUpdate": "2026-12-18",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://intrapixel.com/faro/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-27T08:07:17.000Z",
+        "checkedAt": "2026-12-28T08:09:22.186Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "luma": {
       "lastPush": null,
       "lastUpdate": "2026-12-19",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://lumabrowser.dev/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-23T21:50:44.000Z",
+        "checkedAt": "2026-12-28T08:09:22.310Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "razegrowth/Quo": {
+      "lastPush": "2026-12-27T15:04:32Z",
+      "archived": false,
+      "stars": 23,
+      "live": {
+        "url": "https://quobrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-19T01:04:49.000Z",
+        "checkedAt": "2026-12-28T08:09:22.985Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "driceroland/Search": {
+      "lastPush": "2026-12-27T14:26:46Z",
+      "archived": false,
+      "stars": 4939,
+      "live": {
+        "url": "https://searchbrowser.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-02T13:20:24.000Z",
+        "checkedAt": "2026-12-28T08:09:23.345Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "krishkalaria12/bay": {
+      "lastPush": "2026-12-28T05:43:53Z",
+      "archived": false,
+      "stars": 68,
+      "live": {
+        "url": "https://baybrowser.in/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-18T14:27:46.000Z",
+        "checkedAt": "2026-12-28T08:09:23.714Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "halo": {
       "lastPush": null,
       "lastUpdate": "2026-12-22",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://halo.oxyism.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-08T10:55:28.000Z",
+        "checkedAt": "2026-12-28T08:09:23.783Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "orbit": {
       "lastPush": null,
       "lastUpdate": "2026-12-17",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://orbitbrowser.net/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-04T18:26:05.000Z",
+        "checkedAt": "2026-12-28T08:09:23.864Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "ZigaoWang/zigzag": {
+      "lastPush": "2026-12-28T07:41:14Z",
+      "archived": false,
+      "stars": 474,
+      "live": {
+        "url": "https://zigzagbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-01-23T07:23:35.000Z",
+        "checkedAt": "2026-12-28T08:09:24.260Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "nova": {
       "lastPush": null,
       "lastUpdate": "2026-12-18",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://browser.novaai.surf/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-28T03:07:28.000Z",
+        "checkedAt": "2026-12-28T08:09:24.512Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "levochkaa/OpenArc": {
+      "lastPush": "2026-12-27T15:39:22Z",
+      "archived": false,
+      "stars": 37,
+      "live": {
+        "url": "https://openarcbrowser.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-20T07:40:34.000Z",
+        "checkedAt": "2026-12-28T08:09:25.131Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "ardia-browser/ardia": {
+      "lastPush": "2026-12-28T07:55:53Z",
+      "archived": false,
+      "stars": 6242,
+      "live": {
+        "url": "https://ardia.dev/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-11T11:37:30.000Z",
+        "checkedAt": "2026-12-28T08:09:25.885Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "velo": {
       "lastPush": null,
       "lastUpdate": "2026-12-14",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://browsevelo.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-09T14:42:26.000Z",
+        "checkedAt": "2026-12-28T08:09:26.040Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "emerald": {
       "lastPush": null,
       "lastUpdate": "2026-12-23",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://emerald-browser.notion.site/mainpage",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-12T18:18:23.000Z",
+        "checkedAt": "2026-12-28T08:09:26.133Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "phibrowser/phibrowser-mac": {
+      "lastPush": "2026-12-28T07:42:40Z",
+      "archived": false,
+      "stars": 488,
+      "live": {
+        "url": "https://phibrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T03:30:01.000Z",
+        "checkedAt": "2026-12-28T08:09:26.432Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "yetanotherbrowser/yab": {
+      "lastPush": "2026-12-27T07:41:28Z",
+      "archived": false,
+      "stars": 1032,
+      "live": {
+        "url": "https://yetanotherbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-25T12:13:31.000Z",
+        "checkedAt": "2026-12-28T08:09:26.780Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "bitbonsai/myarc": {
+      "lastPush": "2026-12-28T07:58:00Z",
+      "archived": false,
+      "stars": 12,
+      "live": {
+        "url": "https://myarc.dev/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-24T21:58:48.000Z",
+        "checkedAt": "2026-12-28T08:09:27.236Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "swissyai/odebrowser": {
+      "lastPush": "2026-12-08T22:04:15Z",
+      "archived": false,
+      "stars": 0,
+      "live": {
+        "url": "https://odebrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-12T15:55:36.000Z",
+        "checkedAt": "2026-12-28T08:09:35.024Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "quiddance/aven": {
+      "lastPush": "2026-12-28T06:06:22Z",
+      "archived": false,
+      "stars": 2,
+      "live": {
+        "url": "https://aven.space/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-06-27T17:52:02.000Z",
+        "checkedAt": "2026-12-28T08:09:35.417Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "dia": {
       "lastPush": null,
       "lastUpdate": "2026-12-18",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://www.diabrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-16T14:25:02.000Z",
+        "checkedAt": "2026-12-28T08:09:36.327Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "contrail": {
       "lastPush": null,
       "lastUpdate": "2026-12-14",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://contrailbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-03T00:01:58.000Z",
+        "checkedAt": "2026-12-28T08:09:36.425Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "artemisbrowser/artemis": {
+      "lastPush": "2026-12-27T17:20:56Z",
+      "archived": false,
+      "stars": 15,
+      "live": {
+        "url": "https://artemisbrowser.app",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-21T12:04:57.000Z",
+        "checkedAt": "2026-12-28T08:09:36.851Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "kalos": {
       "lastPush": null,
       "lastUpdate": "2026-12-17",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://kalosbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-07T07:24:30.000Z",
+        "checkedAt": "2026-12-28T08:09:36.949Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "odybrowser/ody": {
+      "lastPush": "2026-12-28T07:58:14Z",
+      "archived": false,
+      "stars": 2,
+      "live": {
+        "url": "https://odybrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-05T16:12:24.000Z",
+        "checkedAt": "2026-12-28T08:09:37.322Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "perpetus/Krypton": {
+      "lastPush": "2026-12-28T07:44:28Z",
+      "archived": false,
+      "stars": 6,
+      "live": {
+        "url": "https://krypton.run/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-10T06:18:13.000Z",
+        "checkedAt": "2026-12-28T08:09:37.681Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "roee-hersh/arcla": {
+      "lastPush": "2026-12-27T11:06:05Z",
+      "archived": false,
+      "stars": 3,
+      "live": {
+        "url": "https://github.com/roee-hersh/arcla",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
+        "checkedAt": "2026-12-28T08:09:38.070Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "ortix": {
       "lastPush": null,
       "lastUpdate": "2026-12-04",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://systembionic.com/ortix",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-11T11:58:08.000Z",
+        "checkedAt": "2026-12-28T08:09:38.562Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "redclayai/millie": {
+      "lastPush": "2026-12-23T06:41:55Z",
+      "archived": false,
+      "stars": 2,
+      "live": {
+        "url": "https://github.com/redclayai/millie",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
+        "checkedAt": "2026-12-28T08:09:39.230Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "skonester/Shiira": {
+      "lastPush": "2026-12-28T04:16:04Z",
+      "archived": false,
+      "stars": 0,
+      "live": {
+        "url": "https://github.com/skonester/Shiira",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
+        "checkedAt": "2026-12-28T08:09:40.052Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "April-June-August/Crack-Browser": {
+      "lastPush": "2026-12-14T01:34:06Z",
+      "archived": false,
+      "stars": 2,
+      "live": {
+        "url": "https://github.com/April-June-August/Crack-Browser",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
+        "checkedAt": "2026-12-28T08:09:40.774Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "callisto": {
       "lastPush": null,
       "lastUpdate": "2026-12-21",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://callisto.dozy.site/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-07T02:58:21.000Z",
+        "checkedAt": "2026-12-28T08:09:41.315Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "astraia": {
       "lastPush": null,
       "lastUpdate": "2026-12-26",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://astraia-browser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-23T06:01:17.000Z",
+        "checkedAt": "2026-12-28T08:09:41.643Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "bnfy/blanc": {
+      "lastPush": "2026-12-28T05:57:30Z",
+      "archived": false,
+      "stars": 188,
+      "live": {
+        "url": "https://blanc.day/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-08T22:47:43.000Z",
+        "checkedAt": "2026-12-28T08:09:42.097Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "kudium/web-browser": {
+      "lastPush": "2026-12-27T21:31:39Z",
+      "archived": false,
+      "stars": 5,
+      "live": {
+        "url": "https://browser.kudium.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-22T14:31:08.000Z",
+        "checkedAt": "2026-12-28T08:09:42.619Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "nook-browser/Nook": {
+      "lastPush": "2026-12-14T18:24:38Z",
+      "archived": false,
+      "stars": 2102,
+      "live": {
+        "url": "https://browsewithnook.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-27T02:01:27.000Z",
+        "checkedAt": "2026-12-28T08:09:43.246Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "satori": {
       "lastPush": null,
       "lastUpdate": "2026-12-17",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://satoribrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-16T05:31:09.000Z",
+        "checkedAt": "2026-12-28T08:09:43.688Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "firn": {
       "lastPush": null,
       "lastUpdate": "2026-12-21",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://firnbrowser.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-04T22:10:43.000Z",
+        "checkedAt": "2026-12-28T08:09:43.836Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "tapeo/pola-browser-app": {
+      "lastPush": "2026-12-27T19:26:46Z",
+      "archived": false,
+      "stars": 1,
+      "live": {
+        "url": "https://polabrowser.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-14T20:06:56.000Z",
+        "checkedAt": "2026-12-28T08:09:44.221Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "zephium-browser/Zephium": {
+      "lastPush": "2026-12-28T06:59:06Z",
+      "archived": false,
+      "stars": 1438,
+      "live": {
+        "url": "https://zephium.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-09T16:16:20.000Z",
+        "checkedAt": "2026-12-28T08:09:44.686Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "1zero": {
       "lastPush": null,
       "lastUpdate": "2026-12-16",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://www.1zero.app/browser",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-04T21:53:58.000Z",
+        "checkedAt": "2026-12-28T08:09:45.126Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "aside": {
       "lastPush": null,
       "lastUpdate": "2026-12-10",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://aside.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-23T22:09:03.000Z",
+        "checkedAt": "2026-12-28T08:09:45.342Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "AfterColour/lyra-browser": {
+      "lastPush": "2026-12-27T19:24:02Z",
+      "archived": false,
+      "stars": 6,
+      "live": {
+        "url": "https://aftercolour.github.io/lyra-browser/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-28T08:09:45.811Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "3SENN/atelier": {
+      "lastPush": "2026-12-23T06:35:02Z",
+      "archived": false,
+      "stars": 2,
+      "live": {
+        "url": "https://atelierbrowser.eu",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-15T17:08:50.000Z",
+        "checkedAt": "2026-12-28T08:09:46.138Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "use": {
       "lastPush": null,
       "lastUpdate": "2026-12-10",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://arzyevv.github.io/use/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-28T08:09:46.209Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "stoic": {
       "lastPush": null,
       "lastUpdate": "2026-12-12",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://stoicbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-16T07:52:07.000Z",
+        "checkedAt": "2026-12-28T08:09:46.269Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "haaardikkk/drift-macos": {
+      "lastPush": "2026-12-08T05:57:39Z",
+      "archived": false,
+      "stars": 1,
+      "live": {
+        "url": "https://driftbrowser.github.io/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-28T08:09:47.278Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "UndefinedWork/Nous-Browser": {
+      "lastPush": "2026-12-17T14:22:19Z",
+      "archived": false,
+      "stars": 1,
+      "live": {
+        "url": "https://www.mindnous.me/browser",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-21T14:51:14.000Z",
+        "checkedAt": "2026-12-28T08:09:47.617Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "notnaki/vane": {
+      "lastPush": "2026-12-28T06:11:11Z",
+      "archived": false,
+      "stars": 58,
+      "live": {
+        "url": "https://vane.so/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-10T08:29:16.000Z",
+        "checkedAt": "2026-12-28T08:09:48.293Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "muna": {
       "lastPush": null,
       "lastUpdate": "2026-12-27",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://muna.byfluid.studio/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-10T12:04:51.000Z",
+        "checkedAt": "2026-12-28T08:09:48.355Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "YSamed/yalqen": {
+      "lastPush": "2026-12-28T00:28:16Z",
+      "archived": false,
+      "stars": 153,
+      "live": {
+        "url": "https://yalqen.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-05T18:41:54.000Z",
+        "checkedAt": "2026-12-28T08:09:48.835Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "pulse": {
       "lastPush": null,
       "lastUpdate": "2026-12-19",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://community.rescuetime.com/t/introducing-the-pulse-browser/1744",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-07T00:01:36.000Z",
+        "checkedAt": "2026-12-28T08:09:49.401Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "tielemans-dev/woven": {
+      "lastPush": "2026-12-25T21:57:31Z",
+      "archived": false,
+      "stars": 86,
+      "live": {
+        "url": "https://wovenbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-28T15:27:37.000Z",
+        "checkedAt": "2026-12-28T08:09:49.839Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "petterblaasmo/lun": {
+      "lastPush": "2026-12-28T00:48:02Z",
+      "archived": false,
+      "stars": 9,
+      "live": {
+        "url": "https://lunbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T19:23:24.000Z",
+        "checkedAt": "2026-12-28T08:09:50.173Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "lako": {
       "lastPush": null,
       "lastUpdate": "2026-12-04",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://getlako.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-14T19:04:32.000Z",
+        "checkedAt": "2026-12-28T08:09:50.243Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "sol-browser/sol": {
+      "lastPush": "2026-12-27T09:13:55Z",
+      "archived": false,
+      "stars": 20,
+      "live": {
+        "url": "https://sol-browser.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-03T14:18:07.000Z",
+        "checkedAt": "2026-12-28T08:09:50.623Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "CaptureContext/arx-browser": {
+      "lastPush": "2026-12-23T23:14:18Z",
+      "archived": false,
+      "stars": 6,
+      "live": {
+        "url": "https://arxbrowser.net",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-16T12:56:00.000Z",
+        "checkedAt": "2026-12-28T08:09:51.531Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "art": {
       "lastPush": null,
       "lastUpdate": "2026-12-18",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://thetool.company/products/art",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-01-23T11:15:44.000Z",
+        "checkedAt": "2026-12-28T08:09:51.728Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Quavon-dev/tarn-browser": {
+      "lastPush": "2026-12-27T15:53:23Z",
+      "archived": false,
+      "stars": 117,
+      "live": {
+        "url": "https://tarnbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-13T19:57:50.000Z",
+        "checkedAt": "2026-12-28T08:09:52.369Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "sval": {
       "lastPush": null,
       "lastUpdate": "2026-12-23",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://sval.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-04T06:46:33.000Z",
+        "checkedAt": "2026-12-28T08:09:52.858Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "red545/airc": {
+      "lastPush": "2026-12-27T11:27:17Z",
+      "archived": false,
+      "stars": 3,
+      "live": {
+        "url": "https://aircbrowser.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-04T11:06:51.000Z",
+        "checkedAt": "2026-12-28T08:09:53.296Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "ysalitrynskyi/stedding-browser": {
+      "lastPush": "2026-12-28T07:57:50Z",
+      "archived": false,
+      "stars": 282,
+      "live": {
+        "url": "https://stedding.dev",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-10T13:16:32.000Z",
+        "checkedAt": "2026-12-28T08:09:53.672Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "yenebeb/yarc": {
+      "lastPush": "2026-12-28T07:47:02Z",
+      "archived": false,
+      "stars": 22,
+      "live": {
+        "url": "https://yarc.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-22T18:59:52.000Z",
+        "checkedAt": "2026-12-28T08:09:54.087Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "zen-browser/desktop": {
+      "lastPush": "2026-12-27T23:48:22Z",
+      "archived": false,
+      "stars": 46646,
+      "live": {
+        "url": "https://zen-browser.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-25T23:02:48.000Z",
+        "checkedAt": "2026-12-28T08:09:54.463Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "gloss": {
       "lastPush": null,
       "lastUpdate": "2026-12-25",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://glossbrowser.net/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-24T07:27:15.000Z",
+        "checkedAt": "2026-12-28T08:09:54.585Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "aux": {
       "lastPush": null,
       "lastUpdate": "2026-12-16",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://withaux.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-01T01:27:50.000Z",
+        "checkedAt": "2026-12-28T08:09:54.671Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "judioo/darni": {
+      "lastPush": "2026-12-27T21:49:54Z",
+      "archived": false,
+      "stars": 7,
+      "live": {
+        "url": "https://darni.imara.ae/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-17T16:55:50.000Z",
+        "checkedAt": "2026-12-28T08:09:55.227Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "dpfaffenbauer/OpenArch": {
+      "lastPush": "2026-12-22T07:43:30Z",
+      "archived": false,
+      "stars": 20,
+      "live": {
+        "url": "https://openarch.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-06T08:26:21.000Z",
+        "checkedAt": "2026-12-28T08:09:55.875Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "reun": {
       "lastPush": null,
       "lastUpdate": "2026-12-21",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://reun.dev/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-13T16:25:55.000Z",
+        "checkedAt": "2026-12-28T08:09:55.982Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Rektoooooo/bow": {
+      "lastPush": "2026-12-23T11:28:59Z",
+      "archived": false,
+      "stars": 2,
+      "live": {
+        "url": "https://github.com/Rektoooooo/bow",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:09:56.423Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "SailfishBrowser/macOS": {
+      "lastPush": "2026-12-03T13:07:37Z",
+      "archived": false,
+      "stars": 57,
+      "live": {
+        "url": "https://www.sail.fish/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-26T11:32:44.000Z",
+        "checkedAt": "2026-12-28T08:09:57.500Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "computer-agent-labs/dew": {
+      "lastPush": "2026-12-28T03:15:38Z",
+      "archived": false,
+      "stars": 169,
+      "live": {
+        "url": "https://dewbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-01T20:40:09.000Z",
+        "checkedAt": "2026-12-28T08:09:58.147Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "steeven-th/flux": {
+      "lastPush": "2026-12-02T10:12:45Z",
+      "archived": false,
+      "stars": 2,
+      "live": {
+        "url": "https://flux-browser.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-10T13:07:24.000Z",
+        "checkedAt": "2026-12-28T08:09:58.655Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "holsu": {
       "lastPush": null,
       "lastUpdate": "2026-12-22",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://holsu.net/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-17T12:12:54.000Z",
+        "checkedAt": "2026-12-28T08:09:59.076Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "imdewan/zepper-browser": {
+      "lastPush": "2026-12-22T19:58:52Z",
+      "archived": false,
+      "stars": 5,
+      "live": {
+        "url": "https://mrdsa.dev/zepper",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-27T23:06:38.000Z",
+        "checkedAt": "2026-12-28T08:09:59.402Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "ybouane/melon": {
+      "lastPush": "2026-12-27T23:50:24Z",
+      "archived": false,
+      "stars": 232,
+      "live": {
+        "url": "https://melon.surf",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-05T15:37:25.000Z",
+        "checkedAt": "2026-12-28T08:09:59.997Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Undermove/meridian-browser": {
+      "lastPush": "2026-12-28T06:12:24Z",
+      "archived": false,
+      "stars": 68,
+      "live": {
+        "url": "https://meridianbrowser.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-18T10:34:56.000Z",
+        "checkedAt": "2026-12-28T08:10:00.494Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Donnadieu/notarc": {
+      "lastPush": "2026-12-18T15:24:40Z",
+      "archived": false,
+      "stars": 8,
+      "live": {
+        "url": "https://donnadieu.github.io/notarc/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-28T08:10:01.051Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "pharos": {
       "lastPush": null,
       "lastUpdate": "2026-12-11",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://pharosbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-08T01:41:46.000Z",
+        "checkedAt": "2026-12-28T08:10:01.188Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "narwhal": {
       "lastPush": null,
       "lastUpdate": "2026-12-17",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://narwhalbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-06-06T01:44:05.000Z",
+        "checkedAt": "2026-12-28T08:10:01.299Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "doctorspider42/zitter": {
+      "lastPush": "2026-12-24T23:40:44Z",
+      "archived": false,
+      "stars": 2,
+      "live": {
+        "url": "https://github.com/doctorspider42/zitter",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:01.826Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "eimyr": {
       "lastPush": null,
       "lastUpdate": "2026-12-02",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://eimyr.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-02T14:19:39.000Z",
+        "checkedAt": "2026-12-28T08:10:02.210Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "ivy": {
       "lastPush": null,
       "lastUpdate": "2026-12-23",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://ivybrowser.app",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-25T18:12:58.000Z",
+        "checkedAt": "2026-12-28T08:10:03.170Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Alexays/Lilo": {
+      "lastPush": "2026-12-26T08:44:26Z",
+      "archived": false,
+      "stars": 68,
+      "live": {
+        "url": "https://getlilo.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-19T08:18:24.000Z",
+        "checkedAt": "2026-12-28T08:10:03.896Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "tienshiao/detour": {
+      "lastPush": "2026-12-25T08:38:25Z",
+      "archived": false,
+      "stars": 1,
+      "live": {
+        "url": "https://detourbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-17T02:20:42.000Z",
+        "checkedAt": "2026-12-28T08:10:04.375Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "little-browser/little-browser": {
+      "lastPush": "2026-12-27T03:24:55Z",
+      "archived": false,
+      "stars": 1,
+      "live": {
+        "url": "https://littlebrowser.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-06-05T06:04:28.000Z",
+        "checkedAt": "2026-12-28T08:10:04.754Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "JoSanson/velair": {
+      "lastPush": "2026-12-28T03:44:06Z",
+      "archived": false,
+      "stars": 11,
+      "live": {
+        "url": "https://velair.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-15T06:19:59.000Z",
+        "checkedAt": "2026-12-28T08:10:05.849Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Acira-dev/AciraBrowser": {
+      "lastPush": "2026-12-26T12:57:10Z",
+      "archived": false,
+      "stars": 27,
+      "live": {
+        "url": "https://acirabrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-22T10:35:37.000Z",
+        "checkedAt": "2026-12-28T08:10:06.221Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "journey": {
       "lastPush": null,
       "lastUpdate": "2026-12-18",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://journey.pulse-it.kr/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-23T13:23:59.000Z",
+        "checkedAt": "2026-12-28T08:10:06.261Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "radium": {
       "lastPush": null,
       "lastUpdate": "2026-12-16",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://www.getradium.io/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-23T16:39:32.000Z",
+        "checkedAt": "2026-12-28T08:10:07.936Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "kageroumado/refrax-browser": {
+      "lastPush": "2026-12-27T06:40:07Z",
+      "archived": false,
+      "stars": 55,
+      "live": {
+        "url": "https://kagerou.glass/refrax/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-21T03:00:35.000Z",
+        "checkedAt": "2026-12-28T08:10:08.405Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "AFK-surf/zan": {
+      "lastPush": "2026-12-28T08:07:26Z",
+      "archived": false,
+      "stars": 10,
+      "live": {
+        "url": "https://zan.bz/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-15T05:58:35.000Z",
+        "checkedAt": "2026-12-28T08:10:09.086Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "carpaaaaa/oriel": {
+      "lastPush": "2026-12-23T15:53:25Z",
+      "archived": false,
+      "stars": 20,
+      "live": {
+        "url": "https://oriel.charstudio.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-22T13:37:33.000Z",
+        "checkedAt": "2026-12-28T08:10:09.787Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "MultiboxLabs/wren-browser": {
+      "lastPush": "2026-12-28T00:38:59Z",
+      "archived": false,
+      "stars": 38,
+      "live": {
+        "url": "https://wrenbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-01-28T22:30:26.000Z",
+        "checkedAt": "2026-12-28T08:10:10.186Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "liangmiQwQ/Afterglow": {
+      "lastPush": "2026-12-27T21:54:09Z",
+      "archived": false,
+      "stars": 4,
+      "live": {
+        "url": "https://github.com/liangmiQwQ/Afterglow",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:10.553Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "holoholo": {
       "lastPush": null,
       "lastUpdate": "2026-12-14",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://holoholo.dev",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-19T16:24:25.000Z",
+        "checkedAt": "2026-12-28T08:10:11.021Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "satel-lite": {
       "lastPush": null,
       "lastUpdate": "2026-12-23",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://satellite.jinjiang.dev/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-02T23:53:12.000Z",
+        "checkedAt": "2026-12-28T08:10:11.114Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "tiff75009/arcreborn": {
+      "lastPush": "2026-12-20T20:40:51Z",
+      "archived": false,
+      "stars": 10,
+      "live": {
+        "url": "https://www.arc-reborn.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-01T20:21:05.000Z",
+        "checkedAt": "2026-12-28T08:10:11.481Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "surf": {
       "lastPush": null,
       "lastUpdate": "2026-12-14",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://use.surf/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-07T19:13:02.000Z",
+        "checkedAt": "2026-12-28T08:10:11.996Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "aster": {
       "lastPush": null,
       "lastUpdate": "2026-12-12",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://aster.aryan.am",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-16T22:47:09.000Z",
+        "checkedAt": "2026-12-28T08:10:12.273Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "park": {
       "lastPush": null,
       "lastUpdate": "2026-12-17",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://parkweb.co/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-01-27T16:03:50.000Z",
+        "checkedAt": "2026-12-28T08:10:12.604Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "the-browser": {
       "lastPush": null,
       "lastUpdate": "2026-12-11",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://thebrowser.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-04T08:26:42.000Z",
+        "checkedAt": "2026-12-28T08:10:12.662Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "kodolaHQ/Ressac": {
+      "lastPush": "2026-12-27T13:33:38Z",
+      "archived": false,
+      "stars": 7,
+      "live": {
+        "url": "https://getressac.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-12T23:26:06.000Z",
+        "checkedAt": "2026-12-28T08:10:13.073Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "yuvrajangadsingh/camber": {
+      "lastPush": "2026-12-16T08:29:39Z",
+      "archived": false,
+      "stars": 29,
+      "live": {
+        "url": "https://www.yuvrajangadsingh.com/camber",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-01-30T06:07:22.000Z",
+        "checkedAt": "2026-12-28T08:10:13.550Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "ego-lite": {
       "lastPush": null,
       "lastUpdate": "2026-12-18",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://lite.ego.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-05-14T13:56:48.000Z",
+        "checkedAt": "2026-12-28T08:10:13.626Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "cam-browser/cam-browser": {
+      "lastPush": "2026-12-25T13:41:54Z",
+      "archived": false,
+      "stars": 9,
+      "live": {
+        "url": "https://cam-browser.github.io/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-28T08:10:14.056Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "flight": {
       "lastPush": null,
       "lastUpdate": "2026-12-17",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://getflightbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-08T14:51:11.000Z",
+        "checkedAt": "2026-12-28T08:10:14.105Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "baculinivan-web/Point": {
+      "lastPush": "2026-12-24T09:32:45Z",
+      "archived": false,
+      "stars": 18,
+      "live": {
+        "url": "https://baculinivan-web.github.io/point-browser-landing/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-28T08:10:15.037Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "MorganDavid/describe-browser": {
+      "lastPush": "2026-12-26T19:12:46Z",
+      "archived": false,
+      "stars": 15,
+      "live": {
+        "url": "https://describebrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-19T08:36:50.000Z",
+        "checkedAt": "2026-12-28T08:10:15.423Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "crest-browser/Crest": {
+      "lastPush": "2026-12-28T07:27:04Z",
+      "archived": false,
+      "stars": 1639,
+      "live": {
+        "url": "https://crestbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-14T13:13:19.000Z",
+        "checkedAt": "2026-12-28T08:10:15.766Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "creamy": {
       "lastPush": null,
       "lastUpdate": "2026-12-24",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://creamybrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-27T13:30:27.000Z",
+        "checkedAt": "2026-12-28T08:10:15.857Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Crescent-Browser/crescent-browser": {
+      "lastPush": "2026-12-28T03:41:50Z",
+      "archived": false,
+      "stars": 0,
+      "live": {
+        "url": "https://crescentbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-11T12:20:59.000Z",
+        "checkedAt": "2026-12-28T08:10:16.300Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "brow-app/brow": {
+      "lastPush": "2026-12-27T21:04:29Z",
+      "archived": false,
+      "stars": 4,
+      "live": {
+        "url": "https://brow-app.github.io/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-28T08:10:16.739Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "lucianodiisouza/flecha-browser": {
+      "lastPush": "2026-12-21T15:05:15Z",
+      "archived": false,
+      "stars": 165,
+      "live": {
+        "url": "https://flecha.dev/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-23T23:49:26.000Z",
+        "checkedAt": "2026-12-28T08:10:17.079Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "MayankJha0333/Kite": {
+      "lastPush": "2026-12-28T08:03:28Z",
+      "archived": false,
+      "stars": 4,
+      "live": {
+        "url": "https://kite-browser.vercel.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-01-29T11:46:09.000Z",
+        "checkedAt": "2026-12-28T08:10:17.493Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "amsultan2010/radian-browser": {
+      "lastPush": "2026-11-29T07:05:33Z",
+      "archived": false,
+      "stars": 21,
+      "live": {
+        "url": "https://github.com/amsultan2010/radian-browser",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:17.952Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "d4mr/tangent": {
+      "lastPush": "2026-12-28T03:33:44Z",
+      "archived": false,
+      "stars": 8,
+      "live": {
+        "url": "https://tangent.place/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-21T00:42:55.000Z",
+        "checkedAt": "2026-12-28T08:10:18.613Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "rudder": {
       "lastPush": null,
       "lastUpdate": "2026-12-18",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://cascade.rest/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-14T09:49:21.000Z",
+        "checkedAt": "2026-12-28T08:10:18.976Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "magnetite-browser/magnetite": {
+      "lastPush": "2026-12-27T13:02:25Z",
+      "archived": false,
+      "stars": 108,
+      "live": {
+        "url": "https://magnetitebrowser.org/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-08T22:07:40.000Z",
+        "checkedAt": "2026-12-28T08:10:19.340Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "VastSea0/hilal-browser": {
+      "lastPush": "2026-12-27T11:50:20Z",
+      "archived": false,
+      "stars": 42,
+      "live": {
+        "url": "https://hilal-browser.vercel.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-01-29T11:46:09.000Z",
+        "checkedAt": "2026-12-28T08:10:20.093Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "insacc/keystone": {
+      "lastPush": "2026-12-28T08:00:09Z",
+      "archived": false,
+      "stars": 0,
+      "live": {
+        "url": "https://github.com/insacc/keystone",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:20.528Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "the-ora/browser": {
+      "lastPush": "2026-12-27T15:54:16Z",
+      "archived": false,
+      "stars": 2235,
+      "live": {
+        "url": "https://www.orabrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-22T01:41:27.000Z",
+        "checkedAt": "2026-12-28T08:10:21.240Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "lens": {
       "lastPush": null,
       "lastUpdate": "2026-12-18",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://lens.maximos.work/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-24T16:53:02.000Z",
+        "checkedAt": "2026-12-28T08:10:21.269Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "tweed": {
       "lastPush": null,
       "lastUpdate": "2026-12-16",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://tweedbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-14T22:28:33.000Z",
+        "checkedAt": "2026-12-28T08:10:21.353Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Kjell6/Tara-Browser": {
+      "lastPush": "2026-12-28T03:38:25Z",
+      "archived": false,
+      "stars": 156,
+      "live": {
+        "url": "https://z-sync.kjell.cc/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-18T21:32:01.000Z",
+        "checkedAt": "2026-12-28T08:10:21.974Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "by-architect/Dejavu": {
+      "lastPush": "2026-12-28T01:07:54Z",
+      "archived": false,
+      "stars": 237,
+      "live": {
+        "url": "https://dejavubrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-15T02:00:13.000Z",
+        "checkedAt": "2026-12-28T08:10:22.409Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Dweep4269/sideraven": {
+      "lastPush": "2026-12-20T10:47:08Z",
+      "archived": false,
+      "stars": 218,
+      "live": {
+        "url": "https://github.com/Dweep4269/sideraven",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:23.292Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "visiuun/ark-browser": {
+      "lastPush": "2026-12-26T17:10:58Z",
+      "archived": false,
+      "stars": 56,
+      "live": {
+        "url": "https://github.com/visiuun/ark-browser",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:23.901Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "amar3ndar/nook-android": {
+      "lastPush": "2026-12-27T14:22:14Z",
+      "archived": false,
+      "stars": 3,
+      "live": {
+        "url": "https://github.com/amar3ndar/nook-android",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:24.541Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "sleepyturtler/Haven-Browser": {
+      "lastPush": "2026-12-27T13:44:14Z",
+      "archived": false,
+      "stars": 1,
+      "live": {
+        "url": "https://github.com/sleepyturtler/Haven-Browser",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:25.257Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Nerzouille/Koan": {
+      "lastPush": "2026-12-25T04:49:23Z",
+      "archived": false,
+      "stars": 24,
+      "live": {
+        "url": "https://github.com/Nerzouille/Koan",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:25.864Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Kuret/Mellow": {
+      "lastPush": "2026-12-24T05:34:35Z",
+      "archived": false,
+      "stars": 6,
+      "live": {
+        "url": "https://github.com/Kuret/Mellow",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:26.668Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "facet": {
       "lastPush": null,
       "lastUpdate": "2026-11-21",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://facet.surf/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-05T06:49:28.000Z",
+        "checkedAt": "2026-12-28T08:10:27.185Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "beam": {
       "lastPush": null,
       "lastUpdate": "2026-11-01",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://www.beambrowser.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-24T04:21:24.000Z",
+        "checkedAt": "2026-12-28T08:10:27.226Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "tern": {
       "lastPush": null,
       "lastUpdate": "2026-11-16",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://www.ternbrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-26T14:27:53.000Z",
+        "checkedAt": "2026-12-28T08:10:27.408Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "scadavide55/Tacet": {
+      "lastPush": "2026-11-11T12:32:05Z",
+      "archived": false,
+      "stars": 13,
+      "live": {
+        "url": "https://scadavide55.github.io/Tacet/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-28T08:10:27.830Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "surfpad": {
       "lastPush": null,
       "lastUpdate": "2026-07-07",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://surfpad.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-27T19:21:08.000Z",
+        "checkedAt": "2026-12-28T08:10:27.897Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "unitybtw/nova-browser": {
+      "lastPush": "2026-11-20T19:51:47Z",
+      "archived": false,
+      "stars": 12,
+      "live": {
+        "url": "https://nova-browser.vercel.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-01-29T11:46:09.000Z",
+        "checkedAt": "2026-12-28T08:10:28.342Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "amadoubaui/orbe": {
+      "lastPush": "2026-10-15T00:46:50Z",
+      "archived": false,
+      "stars": 3,
+      "live": {
+        "url": "https://github.com/amadoubaui/orbe",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:28.679Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "debdeepsen2004/arcky": {
+      "lastPush": "2026-10-22T20:45:55Z",
+      "archived": false,
+      "stars": 0,
+      "live": {
+        "url": "https://debdeepsen2004.github.io/arcky/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-28T08:10:29.450Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "aamancio/talos-browser": {
+      "lastPush": "2026-09-25T15:36:30Z",
+      "archived": false,
+      "stars": 3,
+      "live": {
+        "url": "https://talos-browser.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-21T20:45:48.000Z",
+        "checkedAt": "2026-12-28T08:10:29.811Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "marvinvr/my-browser": {
+      "lastPush": "2026-10-23T17:26:36Z",
+      "archived": false,
+      "stars": 2,
+      "live": {
+        "url": "https://github.com/marvinvr/my-browser",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:30.202Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "earlybrowser/early-browser": {
+      "lastPush": "2026-11-24T01:09:13Z",
+      "archived": false,
+      "stars": 5,
+      "live": {
+        "url": "https://earlybrowser.github.io/web",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": null,
+        "checkedAt": "2026-12-28T08:10:30.981Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "viola": {
       "lastPush": null,
       "lastUpdate": "2026-08-31",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://violabrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-22T18:21:14.000Z",
+        "checkedAt": "2026-12-28T08:10:31.121Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Oblada-Browser/oblada": {
+      "lastPush": "2026-11-10T15:46:36Z",
+      "archived": false,
+      "stars": 12,
+      "live": {
+        "url": "https://oblada-browser.github.io/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-28T08:10:31.475Z",
+        "lastAlive": "2026-12-28"
+      }
     },
     "mine": {
       "lastPush": null,
       "lastUpdate": "2026-11-04",
       "archived": false,
       "stars": null,
-      "live": null
+      "live": {
+        "url": "https://www.minebrowser.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-01-29T15:19:05.000Z",
+        "checkedAt": "2026-12-28T08:10:31.597Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "dr-baker/Arcium-macOS": {
+      "lastPush": "2026-11-03T07:37:51Z",
+      "archived": false,
+      "stars": 33,
+      "live": {
+        "url": "https://github.com/dr-baker/Arcium-macOS",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:31.897Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "joinprototype/kaizu": {
+      "lastPush": "2026-11-20T19:14:10Z",
+      "archived": false,
+      "stars": 0,
+      "live": {
+        "url": "https://kaizu.joinprototype.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-01-28T21:20:40.000Z",
+        "checkedAt": "2026-12-28T08:10:32.691Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Bambeek/solamar": {
+      "lastPush": "2026-12-04T14:44:37Z",
+      "archived": false,
+      "stars": 8,
+      "live": {
+        "url": "https://solamar.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-24T09:06:47.000Z",
+        "checkedAt": "2026-12-28T08:10:33.093Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Nesbesss/Feather": {
+      "lastPush": "2026-10-28T18:34:12Z",
+      "archived": false,
+      "stars": 0,
+      "live": {
+        "url": "https://github.com/Nesbesss/Feather",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:33.808Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "flashrod/orb": {
+      "lastPush": "2026-10-29T10:05:06Z",
+      "archived": false,
+      "stars": 1,
+      "live": {
+        "url": "https://browserorb.vercel.app/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-01-29T11:46:09.000Z",
+        "checkedAt": "2026-12-28T08:10:34.715Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "davidjbeveridge/tangent": {
+      "lastPush": "2026-12-21T09:26:45Z",
+      "archived": false,
+      "stars": 0,
+      "live": {
+        "url": "https://github.com/davidjbeveridge/tangent",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-28T08:10:35.182Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "ivantacca/swell": {
+      "lastPush": "2026-11-03T14:17:38Z",
+      "archived": false,
+      "stars": 34,
+      "live": {
+        "url": "https://ivantacca.github.io/swell/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-28T08:10:36.002Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "Tequila-sunset671/somnia": {
+      "lastPush": "2026-07-09T12:09:37Z",
+      "archived": false,
+      "stars": 3,
+      "live": {
+        "url": "https://tequila-sunset671.github.io/somnia/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-28T08:10:36.342Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "okafrancois/circa": {
+      "lastPush": "2026-12-17T21:47:02Z",
+      "archived": false,
+      "stars": 2,
+      "live": {
+        "url": "https://circabrowser.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-01-29T22:38:37.000Z",
+        "checkedAt": "2026-12-28T08:10:36.697Z",
+        "lastAlive": "2026-12-28"
+      }
+    },
+    "amenophis/arbalete": {
+      "lastPush": "2026-12-18T14:02:34Z",
+      "archived": true,
+      "stars": 25,
+      "live": {
+        "url": "https://arbalete.co",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-04T14:44:50.000Z",
+        "checkedAt": "2026-12-28T08:10:37.228Z",
+        "lastAlive": "2026-12-28"
+      }
     }
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-28",
+      "projects": {
+        "crabrowser/cra": {
+          "lastPush": "2026-12-28T07:55:47Z",
+          "archived": false,
+          "stars": 1974,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "jmaorr/Browsa": {
+          "lastPush": "2026-12-26T10:43:07Z",
+          "archived": false,
+          "stars": 20,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Compass-Browser/Compass": {
+          "lastPush": "2026-12-28T05:47:40Z",
+          "archived": false,
+          "stars": 51,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "faro": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "luma": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-19",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "razegrowth/Quo": {
+          "lastPush": "2026-12-27T15:04:32Z",
+          "archived": false,
+          "stars": 23,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "driceroland/Search": {
+          "lastPush": "2026-12-27T14:26:46Z",
+          "archived": false,
+          "stars": 4939,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "krishkalaria12/bay": {
+          "lastPush": "2026-12-28T05:43:53Z",
+          "archived": false,
+          "stars": 68,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "halo": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-22",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "orbit": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-17",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ZigaoWang/zigzag": {
+          "lastPush": "2026-12-28T07:41:14Z",
+          "archived": false,
+          "stars": 474,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "nova": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "levochkaa/OpenArc": {
+          "lastPush": "2026-12-27T15:39:22Z",
+          "archived": false,
+          "stars": 37,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ardia-browser/ardia": {
+          "lastPush": "2026-12-28T07:55:53Z",
+          "archived": false,
+          "stars": 6242,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "velo": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-14",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "emerald": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-23",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "phibrowser/phibrowser-mac": {
+          "lastPush": "2026-12-28T07:42:40Z",
+          "archived": false,
+          "stars": 488,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "yetanotherbrowser/yab": {
+          "lastPush": "2026-12-27T07:41:28Z",
+          "archived": false,
+          "stars": 1032,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "bitbonsai/myarc": {
+          "lastPush": "2026-12-28T07:58:00Z",
+          "archived": false,
+          "stars": 12,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "swissyai/odebrowser": {
+          "lastPush": "2026-12-08T22:04:15Z",
+          "archived": false,
+          "stars": 0,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "quiddance/aven": {
+          "lastPush": "2026-12-28T06:06:22Z",
+          "archived": false,
+          "stars": 2,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "dia": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "contrail": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-14",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "artemisbrowser/artemis": {
+          "lastPush": "2026-12-27T17:20:56Z",
+          "archived": false,
+          "stars": 15,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "kalos": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-17",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "odybrowser/ody": {
+          "lastPush": "2026-12-28T07:58:14Z",
+          "archived": false,
+          "stars": 2,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "perpetus/Krypton": {
+          "lastPush": "2026-12-28T07:44:28Z",
+          "archived": false,
+          "stars": 6,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "roee-hersh/arcla": {
+          "lastPush": "2026-12-27T11:06:05Z",
+          "archived": false,
+          "stars": 3,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ortix": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-04",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "redclayai/millie": {
+          "lastPush": "2026-12-23T06:41:55Z",
+          "archived": false,
+          "stars": 2,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "skonester/Shiira": {
+          "lastPush": "2026-12-28T04:16:04Z",
+          "archived": false,
+          "stars": 0,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "April-June-August/Crack-Browser": {
+          "lastPush": "2026-12-14T01:34:06Z",
+          "archived": false,
+          "stars": 2,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "callisto": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-21",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "astraia": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-26",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "bnfy/blanc": {
+          "lastPush": "2026-12-28T05:57:30Z",
+          "archived": false,
+          "stars": 188,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "kudium/web-browser": {
+          "lastPush": "2026-12-27T21:31:39Z",
+          "archived": false,
+          "stars": 5,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "nook-browser/Nook": {
+          "lastPush": "2026-12-14T18:24:38Z",
+          "archived": false,
+          "stars": 2102,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "satori": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-17",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "firn": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-21",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "tapeo/pola-browser-app": {
+          "lastPush": "2026-12-27T19:26:46Z",
+          "archived": false,
+          "stars": 1,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "zephium-browser/Zephium": {
+          "lastPush": "2026-12-28T06:59:06Z",
+          "archived": false,
+          "stars": 1438,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "1zero": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-16",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "aside": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-10",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "AfterColour/lyra-browser": {
+          "lastPush": "2026-12-27T19:24:02Z",
+          "archived": false,
+          "stars": 6,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "3SENN/atelier": {
+          "lastPush": "2026-12-23T06:35:02Z",
+          "archived": false,
+          "stars": 2,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "use": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-10",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "stoic": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-12",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "haaardikkk/drift-macos": {
+          "lastPush": "2026-12-08T05:57:39Z",
+          "archived": false,
+          "stars": 1,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "UndefinedWork/Nous-Browser": {
+          "lastPush": "2026-12-17T14:22:19Z",
+          "archived": false,
+          "stars": 1,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "notnaki/vane": {
+          "lastPush": "2026-12-28T06:11:11Z",
+          "archived": false,
+          "stars": 58,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "muna": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-27",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "YSamed/yalqen": {
+          "lastPush": "2026-12-28T00:28:16Z",
+          "archived": false,
+          "stars": 153,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "pulse": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-19",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "tielemans-dev/woven": {
+          "lastPush": "2026-12-25T21:57:31Z",
+          "archived": false,
+          "stars": 86,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "petterblaasmo/lun": {
+          "lastPush": "2026-12-28T00:48:02Z",
+          "archived": false,
+          "stars": 9,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "lako": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-04",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "sol-browser/sol": {
+          "lastPush": "2026-12-27T09:13:55Z",
+          "archived": false,
+          "stars": 20,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "CaptureContext/arx-browser": {
+          "lastPush": "2026-12-23T23:14:18Z",
+          "archived": false,
+          "stars": 6,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "art": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Quavon-dev/tarn-browser": {
+          "lastPush": "2026-12-27T15:53:23Z",
+          "archived": false,
+          "stars": 117,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "sval": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-23",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "red545/airc": {
+          "lastPush": "2026-12-27T11:27:17Z",
+          "archived": false,
+          "stars": 3,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ysalitrynskyi/stedding-browser": {
+          "lastPush": "2026-12-28T07:57:50Z",
+          "archived": false,
+          "stars": 282,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "yenebeb/yarc": {
+          "lastPush": "2026-12-28T07:47:02Z",
+          "archived": false,
+          "stars": 22,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "zen-browser/desktop": {
+          "lastPush": "2026-12-27T23:48:22Z",
+          "archived": false,
+          "stars": 46646,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "gloss": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-25",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "aux": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-16",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "judioo/darni": {
+          "lastPush": "2026-12-27T21:49:54Z",
+          "archived": false,
+          "stars": 7,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "dpfaffenbauer/OpenArch": {
+          "lastPush": "2026-12-22T07:43:30Z",
+          "archived": false,
+          "stars": 20,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "reun": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-21",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Rektoooooo/bow": {
+          "lastPush": "2026-12-23T11:28:59Z",
+          "archived": false,
+          "stars": 2,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "SailfishBrowser/macOS": {
+          "lastPush": "2026-12-03T13:07:37Z",
+          "archived": false,
+          "stars": 57,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "computer-agent-labs/dew": {
+          "lastPush": "2026-12-28T03:15:38Z",
+          "archived": false,
+          "stars": 169,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "steeven-th/flux": {
+          "lastPush": "2026-12-02T10:12:45Z",
+          "archived": false,
+          "stars": 2,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "holsu": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-22",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "imdewan/zepper-browser": {
+          "lastPush": "2026-12-22T19:58:52Z",
+          "archived": false,
+          "stars": 5,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ybouane/melon": {
+          "lastPush": "2026-12-27T23:50:24Z",
+          "archived": false,
+          "stars": 232,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Undermove/meridian-browser": {
+          "lastPush": "2026-12-28T06:12:24Z",
+          "archived": false,
+          "stars": 68,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Donnadieu/notarc": {
+          "lastPush": "2026-12-18T15:24:40Z",
+          "archived": false,
+          "stars": 8,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "pharos": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-11",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "narwhal": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-17",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "doctorspider42/zitter": {
+          "lastPush": "2026-12-24T23:40:44Z",
+          "archived": false,
+          "stars": 2,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "eimyr": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-02",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ivy": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-23",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Alexays/Lilo": {
+          "lastPush": "2026-12-26T08:44:26Z",
+          "archived": false,
+          "stars": 68,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "tienshiao/detour": {
+          "lastPush": "2026-12-25T08:38:25Z",
+          "archived": false,
+          "stars": 1,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "little-browser/little-browser": {
+          "lastPush": "2026-12-27T03:24:55Z",
+          "archived": false,
+          "stars": 1,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "JoSanson/velair": {
+          "lastPush": "2026-12-28T03:44:06Z",
+          "archived": false,
+          "stars": 11,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Acira-dev/AciraBrowser": {
+          "lastPush": "2026-12-26T12:57:10Z",
+          "archived": false,
+          "stars": 27,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "journey": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "radium": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-16",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "kageroumado/refrax-browser": {
+          "lastPush": "2026-12-27T06:40:07Z",
+          "archived": false,
+          "stars": 55,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "AFK-surf/zan": {
+          "lastPush": "2026-12-28T08:07:26Z",
+          "archived": false,
+          "stars": 10,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "carpaaaaa/oriel": {
+          "lastPush": "2026-12-23T15:53:25Z",
+          "archived": false,
+          "stars": 20,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "MultiboxLabs/wren-browser": {
+          "lastPush": "2026-12-28T00:38:59Z",
+          "archived": false,
+          "stars": 38,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "liangmiQwQ/Afterglow": {
+          "lastPush": "2026-12-27T21:54:09Z",
+          "archived": false,
+          "stars": 4,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "holoholo": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-14",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "satel-lite": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-23",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "tiff75009/arcreborn": {
+          "lastPush": "2026-12-20T20:40:51Z",
+          "archived": false,
+          "stars": 10,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "surf": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-14",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "aster": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-12",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "park": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-17",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "the-browser": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-11",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "kodolaHQ/Ressac": {
+          "lastPush": "2026-12-27T13:33:38Z",
+          "archived": false,
+          "stars": 7,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "yuvrajangadsingh/camber": {
+          "lastPush": "2026-12-16T08:29:39Z",
+          "archived": false,
+          "stars": 29,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ego-lite": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "cam-browser/cam-browser": {
+          "lastPush": "2026-12-25T13:41:54Z",
+          "archived": false,
+          "stars": 9,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "flight": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-17",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "baculinivan-web/Point": {
+          "lastPush": "2026-12-24T09:32:45Z",
+          "archived": false,
+          "stars": 18,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "MorganDavid/describe-browser": {
+          "lastPush": "2026-12-26T19:12:46Z",
+          "archived": false,
+          "stars": 15,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "crest-browser/Crest": {
+          "lastPush": "2026-12-28T07:27:04Z",
+          "archived": false,
+          "stars": 1639,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "creamy": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-24",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Crescent-Browser/crescent-browser": {
+          "lastPush": "2026-12-28T03:41:50Z",
+          "archived": false,
+          "stars": 0,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "brow-app/brow": {
+          "lastPush": "2026-12-27T21:04:29Z",
+          "archived": false,
+          "stars": 4,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "lucianodiisouza/flecha-browser": {
+          "lastPush": "2026-12-21T15:05:15Z",
+          "archived": false,
+          "stars": 165,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "MayankJha0333/Kite": {
+          "lastPush": "2026-12-28T08:03:28Z",
+          "archived": false,
+          "stars": 4,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "amsultan2010/radian-browser": {
+          "lastPush": "2026-11-29T07:05:33Z",
+          "archived": false,
+          "stars": 21,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "d4mr/tangent": {
+          "lastPush": "2026-12-28T03:33:44Z",
+          "archived": false,
+          "stars": 8,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "rudder": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "magnetite-browser/magnetite": {
+          "lastPush": "2026-12-27T13:02:25Z",
+          "archived": false,
+          "stars": 108,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "VastSea0/hilal-browser": {
+          "lastPush": "2026-12-27T11:50:20Z",
+          "archived": false,
+          "stars": 42,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "insacc/keystone": {
+          "lastPush": "2026-12-28T08:00:09Z",
+          "archived": false,
+          "stars": 0,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "the-ora/browser": {
+          "lastPush": "2026-12-27T15:54:16Z",
+          "archived": false,
+          "stars": 2235,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "lens": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "tweed": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-16",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Kjell6/Tara-Browser": {
+          "lastPush": "2026-12-28T03:38:25Z",
+          "archived": false,
+          "stars": 156,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "by-architect/Dejavu": {
+          "lastPush": "2026-12-28T01:07:54Z",
+          "archived": false,
+          "stars": 237,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Dweep4269/sideraven": {
+          "lastPush": "2026-12-20T10:47:08Z",
+          "archived": false,
+          "stars": 218,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "visiuun/ark-browser": {
+          "lastPush": "2026-12-26T17:10:58Z",
+          "archived": false,
+          "stars": 56,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "amar3ndar/nook-android": {
+          "lastPush": "2026-12-27T14:22:14Z",
+          "archived": false,
+          "stars": 3,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "sleepyturtler/Haven-Browser": {
+          "lastPush": "2026-12-27T13:44:14Z",
+          "archived": false,
+          "stars": 1,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Nerzouille/Koan": {
+          "lastPush": "2026-12-25T04:49:23Z",
+          "archived": false,
+          "stars": 24,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Kuret/Mellow": {
+          "lastPush": "2026-12-24T05:34:35Z",
+          "archived": false,
+          "stars": 6,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "facet": {
+          "lastPush": null,
+          "lastUpdate": "2026-11-21",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "beam": {
+          "lastPush": null,
+          "lastUpdate": "2026-11-01",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "tern": {
+          "lastPush": null,
+          "lastUpdate": "2026-11-16",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "scadavide55/Tacet": {
+          "lastPush": "2026-11-11T12:32:05Z",
+          "archived": false,
+          "stars": 13,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "surfpad": {
+          "lastPush": null,
+          "lastUpdate": "2026-07-07",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "unitybtw/nova-browser": {
+          "lastPush": "2026-11-20T19:51:47Z",
+          "archived": false,
+          "stars": 12,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "amadoubaui/orbe": {
+          "lastPush": "2026-10-15T00:46:50Z",
+          "archived": false,
+          "stars": 3,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "debdeepsen2004/arcky": {
+          "lastPush": "2026-10-22T20:45:55Z",
+          "archived": false,
+          "stars": 0,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "aamancio/talos-browser": {
+          "lastPush": "2026-09-25T15:36:30Z",
+          "archived": false,
+          "stars": 3,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "marvinvr/my-browser": {
+          "lastPush": "2026-10-23T17:26:36Z",
+          "archived": false,
+          "stars": 2,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "earlybrowser/early-browser": {
+          "lastPush": "2026-11-24T01:09:13Z",
+          "archived": false,
+          "stars": 5,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "viola": {
+          "lastPush": null,
+          "lastUpdate": "2026-08-31",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Oblada-Browser/oblada": {
+          "lastPush": "2026-11-10T15:46:36Z",
+          "archived": false,
+          "stars": 12,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "mine": {
+          "lastPush": null,
+          "lastUpdate": "2026-11-04",
+          "archived": false,
+          "stars": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "dr-baker/Arcium-macOS": {
+          "lastPush": "2026-11-03T07:37:51Z",
+          "archived": false,
+          "stars": 33,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "joinprototype/kaizu": {
+          "lastPush": "2026-11-20T19:14:10Z",
+          "archived": false,
+          "stars": 0,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Bambeek/solamar": {
+          "lastPush": "2026-12-04T14:44:37Z",
+          "archived": false,
+          "stars": 8,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Nesbesss/Feather": {
+          "lastPush": "2026-10-28T18:34:12Z",
+          "archived": false,
+          "stars": 0,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "flashrod/orb": {
+          "lastPush": "2026-10-29T10:05:06Z",
+          "archived": false,
+          "stars": 1,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "davidjbeveridge/tangent": {
+          "lastPush": "2026-12-21T09:26:45Z",
+          "archived": false,
+          "stars": 0,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ivantacca/swell": {
+          "lastPush": "2026-11-03T14:17:38Z",
+          "archived": false,
+          "stars": 34,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Tequila-sunset671/somnia": {
+          "lastPush": "2026-07-09T12:09:37Z",
+          "archived": false,
+          "stars": 3,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "okafrancois/circa": {
+          "lastPush": "2026-12-17T21:47:02Z",
+          "archived": false,
+          "stars": 2,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "amenophis/arbalete": {
+          "lastPush": "2026-12-18T14:02:34Z",
+          "archived": true,
+          "stars": 25,
+          "urlOk": true,
+          "urlStatus": 200
+        }
+      }
+    }
+  ]
 }
