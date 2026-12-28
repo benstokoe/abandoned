@@ -155,3 +155,22 @@ export function formatDate(iso: string | null | undefined): string {
   if (Number.isNaN(d.getTime())) return "—";
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
+
+export function lastActivityFor(project: Project, evidence: ProjectEvidence | undefined): string | null {
+  return evidence?.lastPush ?? evidence?.lastUpdate ?? project.updated ?? null;
+}
+
+export function formatAge(iso: string | null | undefined, now = new Date()): string {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "—";
+  const days = Math.floor((now.getTime() - d.getTime()) / 86_400_000);
+  if (days < 0) return "—";
+  if (days === 0) return "today";
+  if (days < 30) return `${days} day${days === 1 ? "" : "s"}`;
+  const months = Math.floor(days / 30.44);
+  if (months < 12) return `${months} month${months === 1 ? "" : "s"}`;
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+  return rest ? `${years}y ${rest}mo` : `${years} year${years === 1 ? "" : "s"}`;
+}
