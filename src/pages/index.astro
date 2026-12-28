@@ -23,6 +23,7 @@ const projects = loadProjects();
 const checks = loadChecks();
 
 type StatusKey = "abandoned" | "pushing" | "unobserved";
+const STATUS_RANK: Record<StatusKey, number> = { abandoned: 0, unobserved: 1, pushing: 2 };
 
 const entries = projects
   .map((project) => {
@@ -46,9 +47,12 @@ const entries = projects
       released: firstVersionFor(project, evidence),
       version: evidence?.latestVersion ?? null,
       slug: slugFor(key),
+      search: `${project.name} ${project.note ?? ""}`.toLowerCase(),
     };
   })
   .sort((a, b) => {
+    const rank = STATUS_RANK[a.status] - STATUS_RANK[b.status];
+    if (rank !== 0) return rank;
     if (a.activityMs !== null && b.activityMs !== null && a.activityMs !== b.activityMs) {
       return b.activityMs - a.activityMs;
     }
@@ -68,29 +72,37 @@ const counts = {
 const byCategory = CATEGORIES.map((c) => ({
   category: c,
   count: entries.filter((e) => e.project.category === c).length,
-}));
+})).filter((c) => c.count > 0);
 
 const byStatus: { key: StatusKey; label: string; count: number }[] = [
   { key: "abandoned", label: "Abandoned", count: counts.abandoned },
   { key: "pushing", label: "Still pushing", count: counts.pushing },
   { key: "unobserved", label: "Unobserved", count: counts.unobserved },
-];
+].filter((s) => s.count > 0);
 ---
 
 <Base title="Abandoned — a museum of stopped things">
   <section class="hero wrap">
-    <p class="eyebrow">The collection · {formatDate(checks.generatedAt)}</p>
     <h1>Things their owners stopped pushing.</h1>
     <p class="lede">
       A museum of vibe-coded projects left standing. Nothing here is called dead by opinion: the evidence is shown
       beside it, and every entry is re-checked daily.
     </p>
     <dl class="tally">
-      <div><dt>Catalogued</dt><dd>{counts.total}</dd></div>
-      <div><dt>Abandoned</dt><dd>{counts.abandoned}</dd></div>
-      <div><dt>Still pushing</dt><dd>{counts.pushing}</dd></div>
-      <div><dt>Unobserved</dt><dd>{counts.unobserved}</dd></div>
+      <div class="tally-lead">
+        <dt>Abandoned</dt>
+        <dd>{counts.abandoned}</dd>
+      </div>
+      <div>
+        <dt>Still pushing</dt>
+        <dd>{counts.pushing}</dd>
+      </div>
+      <div>
+        <dt>Catalogued</dt>
+        <dd>{counts.total}</dd>
+      </div>
     </dl>
+    <p class="tally-note">On the evidence · refreshed {formatDate(checks.generatedAt)}</p>
   </section>
 
   <section class="collection wrap" aria-label="Projects">
@@ -99,27 +111,36 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     ) : (
       <>
         <div class="controls">
-          <div class="control-row">
-            <span class="control-label">Category</span>
-            <div class="filters" role="group" aria-label="Filter by category">
-              <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">
-                All <span>{entries.length}</span>
-              </button>
-              {
-                byCategory.map(({ category, count }) => (
-                  <button
-                    type="button"
-                    class="filter"
-                    data-filter={category}
-                    aria-pressed="false"
-                    disabled={count === 0}
-                  >
-                    {category} <span>{count}</span>
-                  </button>
-                ))
-              }
+          <div class="control-row control-row--search">
+            <label class="control-label" for="search">Search</label>
+            <div class="search">
+              <input
+                id="search"
+                type="search"
+                placeholder="Name or note…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button type="button" class="search-clear" data-clear-search hidden>Clear</button>
             </div>
           </div>
+          {
+            byCategory.length > 1 && (
+              <div class="control-row">
+                <span class="control-label">Category</span>
+                <div class="filters" role="group" aria-label="Filter by category">
+                  <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">
+                    All <span>{entries.length}</span>
+                  </button>
+                  {byCategory.map(({ category, count }) => (
+                    <button type="button" class="filter" data-filter={category} aria-pressed="false">
+                      {category} <span>{count}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )
+          }
           <div class="control-row">
             <span class="control-label">Status</span>
             <div class="filters" role="group" aria-label="Filter by status">
@@ -128,13 +149,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
               </button>
               {
                 byStatus.map(({ key, label, count }) => (
-                  <button
-                    type="button"
-                    class="filter"
-                    data-status-filter={key}
-                    aria-pressed="false"
-                    disabled={count === 0}
-                  >
+                  <button type="button" class="filter" data-status-filter={key} aria-pressed="false">
                     {label} <span>{count}</span>
                   </button>
                 ))
@@ -144,23 +159,28 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
           <div class="control-row">
             <span class="control-label">Sort</span>
             <div class="filters" role="group" aria-label="Sort projects">
-              <button type="button" class="filter is-active" data-sort="newest" aria-pressed="true">
-                Freshest first
+              <button type="button" class="filter is-active" data-sort="abandoned" aria-pressed="true">
+                Abandoned first
               </button>
-              <button type="button" class="filter" data-sort="oldest" aria-pressed="false">
-                Oldest first
-              </button>
+              <button type="button" class="filter" data-sort="newest" aria-pressed="false">Freshest first</button>
+              <button type="button" class="filter" data-sort="oldest" aria-pressed="false">Oldest first</button>
             </div>
           </div>
         </div>
 
+        <p class="result-count" role="status" aria-live="polite" data-count>
+          Showing {entries.length} of {entries.length} entries
+        </p>
+
         <div class="list">
-          {entries.map(({ project, evidence, abandonment, activityMs, status, contributors, released, version, slug }, index) => (
+          {entries.map(({ project, evidence, abandonment, activityMs, status, released, version, slug, search }, index) => (
             <article
               class="card"
               data-category={project.category}
               data-status={status}
               data-activity={activityMs ?? ""}
+              data-name={project.name}
+              data-search={search}
               style={`--i:${index}`}
             >
               <div class="card-head">
@@ -186,59 +206,112 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
               {project.note && <p class="card-note">{project.note}</p>}
               <ul class="evidence-strip" aria-label="Evidence">
                 <li>
-                  <span class="k">{project.repo ? "Last push" : "Last update"}</span>
+                  <span class="k" title="Date of the latest push, or the source list's last update">
+                    {project.repo ? "Last push" : "Last update"}
+                  </span>
                   <span class="v">{formatDate(evidence?.lastPush ?? evidence?.lastUpdate)}</span>
                 </li>
                 <li>
-                  <span class="k">Last version</span>
+                  <span class="k" title="Latest release or tag recorded at the last check">Last version</span>
                   <span class="v">{version ?? "—"}</span>
                 </li>
                 <li>
-                  <span class="k">Out for</span>
+                  <span class="k" title="Age since the repository was created or the project first released">Out for</span>
                   <span class="v">{formatAge(released, now)}</span>
                 </li>
                 <li>
-                  <span class="k">Stars</span>
+                  <span class="k" title="GitHub stars at the last check">Stars</span>
                   <span class="v">{evidence?.stars != null ? evidence.stars.toLocaleString("en-GB") : "—"}</span>
-                </li>
-                <li>
-                  <span class="k">Contributors</span>
-                  <span class="v">{contributors != null ? contributors.toLocaleString("en-GB") : "—"}</span>
-                </li>
-                <li>
-                  <span class="k">Archived</span>
-                  <span class="v">{evidence ? (evidence.archived ? "yes" : "no") : "—"}</span>
-                </li>
-                <li>
-                  <span class="k">Live URL</span>
-                  <span class="v">
-                    {
-                      evidence?.live
-                        ? evidence.live.ok
-                          ? `answering (${evidence.live.status})`
-                          : `down${evidence.live.status ? ` (${evidence.live.status})` : ""}`
-                        : "none"
-                    }
-                  </span>
-                </li>
-                <li>
-                  <span class="k">Last alive</span>
-                  <span class="v">{formatDate(evidence?.live?.lastAlive)}</span>
                 </li>
               </ul>
               {abandonment.signals.length > 0 && (
-                <p class="signals">
-                  {abandonment.signals.map((s) => signalLabel(s)).join(" · ")}
-                </p>
+                <p class="signals">{abandonment.signals.map((s) => signalLabel(s)).join(" · ")}</p>
               )}
-              <a class="inspect" href={`${base}projects/${slug}/`} aria-label={`Inspect ${project.name}`}>
-                Inspect evidence →
-              </a>
+              <span class="inspect" aria-hidden="true">Inspect evidence →</span>
             </article>
           ))}
         </div>
+
+        <div class="no-matches" hidden>
+          <p>
+            No matches. Nothing in the collection fits “<span data-query></span>”.
+          </p>
+          <button type="button" class="filter" data-clear-all>Clear search</button>
+        </div>
       </>
     )}
+  </section>
+
+  <section class="method" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <h2 id="method-title">Method</h2>
+      <p class="method-intro">
+        Abandoned is derived from evidence, never a verdict. Every project is re-checked daily, and its status is read
+        from three signals.
+      </p>
+      <ol class="method-signals">
+        <li>
+          <h3>Repository archived</h3>
+          <p>The owner archived the repository on GitHub.</p>
+        </li>
+        <li>
+          <h3>No push in six months</h3>
+          <p>The last push, or the source list's last update when there is no repository, is six months old or more.</p>
+        </li>
+        <li>
+          <h3>Live site down</h3>
+          <p>The project's live URL did not answer on the latest check.</p>
+        </li>
+      </ol>
+      <div class="method-grid">
+        <div>
+          <h3>What the evidence fields mean</h3>
+          <dl class="method-terms">
+            <div>
+              <dt>Last push</dt>
+              <dd>Date of the latest push to the repository, or the source list's last update when there is no repository.</dd>
+            </div>
+            <div>
+              <dt>Out for</dt>
+              <dd>Age since the repository was created, or the project first released.</dd>
+            </div>
+            <div>
+              <dt>Last version</dt>
+              <dd>Latest release or tag recorded at the last check.</dd>
+            </div>
+            <div>
+              <dt>Live URL · Last alive</dt>
+              <dd>Whether the project's site answered on the last check, and the date it last answered.</dd>
+            </div>
+            <div>
+              <dt>History</dt>
+              <dd>One row per daily check, kept so a status can be traced over time.</dd>
+            </div>
+          </dl>
+        </div>
+        <div>
+          <h3>What the statuses mean</h3>
+          <dl class="method-terms">
+            <div>
+              <dt>Abandoned</dt>
+              <dd>At least one of the three signals is present.</dd>
+            </div>
+            <div>
+              <dt>Still pushing</dt>
+              <dd>Evidence exists and none of the signals are present. Not a judgment about the work.</dd>
+            </div>
+            <div>
+              <dt>Unobserved</dt>
+              <dd>No evidence recorded yet, so no status is derived.</dd>
+            </div>
+            <div>
+              <dt>Vibe-coded</dt>
+              <dd>A curator's call on whether a project was vibe-coded — never an automated verdict.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
   </section>
 
   <script is:inline>
@@ -250,71 +323,152 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
       const cards = Array.from(document.querySelectorAll(".card"));
       if (!list || cards.length === 0) return;
 
-      const state = { category: "all", status: "all", sort: "newest" };
+      const countEl = document.querySelector("[data-count]");
+      const noMatches = document.querySelector(".no-matches");
+      const noMatchesQuery = document.querySelector("[data-query]");
+      const searchInput = document.querySelector("#search");
+      const clearSearch = document.querySelector("[data-clear-search]");
+      const clearAll = document.querySelector("[data-clear-all]");
 
-      const activate = (buttons, chosen) => {
+      const state = { category: "all", status: "all", sort: "abandoned", query: "" };
+      const rank = { abandoned: 0, unobserved: 1, pushing: 2 };
+      const values = (buttons, attr) => buttons.map((b) => b.dataset[attr]);
+      const pick = (list, value, fallback) => (list.includes(value) ? value : fallback);
+
+      const params = new URLSearchParams(location.search);
+      state.category = pick(values(categoryButtons, "filter"), params.get("category"), "all");
+      state.status = pick(values(statusButtons, "statusFilter"), params.get("status"), "all");
+      state.sort = pick(values(sortButtons, "sort"), params.get("sort"), "abandoned");
+      state.query = params.get("q") ?? "";
+      if (searchInput) searchInput.value = state.query;
+
+      const activate = (buttons, attr, value) => {
         for (const b of buttons) {
-          const active = b === chosen;
+          const active = b.dataset[attr] === value;
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-pressed", String(active));
         }
       };
 
-      const applyVisibility = () => {
-        for (const card of cards) {
-          const categoryMismatch = state.category !== "all" && card.dataset.category !== state.category;
-          const statusMismatch = state.status !== "all" && card.dataset.status !== state.status;
-          card.hidden = categoryMismatch || statusMismatch;
-        }
+      const syncUrl = () => {
+        const url = new URL(location.href);
+        const set = (key, value, fallback) => {
+          if (value && value !== fallback) url.searchParams.set(key, value);
+          else url.searchParams.delete(key);
+        };
+        set("q", state.query.trim(), "");
+        set("category", state.category, "all");
+        set("status", state.status, "all");
+        set("sort", state.sort, "abandoned");
+        history.replaceState(null, "", url);
       };
 
       const applyOrder = () => {
-        const direction = state.sort === "oldest" ? 1 : -1;
         const ordered = [...cards].sort((a, b) => {
+          if (state.sort === "abandoned") {
+            const diff = (rank[a.dataset.status] ?? 9) - (rank[b.dataset.status] ?? 9);
+            if (diff !== 0) return diff;
+          }
           const aTime = a.dataset.activity ? Number(a.dataset.activity) : null;
           const bTime = b.dataset.activity ? Number(b.dataset.activity) : null;
-          if (aTime === null && bTime === null) return 0;
-          if (aTime === null) return 1;
-          if (bTime === null) return -1;
-          return (aTime - bTime) * direction;
+          if (aTime !== null && bTime !== null && aTime !== bTime) {
+            return (aTime - bTime) * (state.sort === "oldest" ? 1 : -1);
+          }
+          if (aTime === null && bTime !== null) return 1;
+          if (aTime !== null && bTime === null) return -1;
+          return (a.dataset.name || "").localeCompare(b.dataset.name || "");
         });
-        for (const card of ordered) list.appendChild(card);
-        ordered.forEach((card, i) => {
-          const num = card.querySelector(".card-num");
-          if (num) num.textContent = String(i + 1).padStart(2, "0");
-        });
+        const fragment = document.createDocumentFragment();
+        for (const card of ordered) fragment.appendChild(card);
+        list.appendChild(fragment);
+      };
+
+      const apply = () => {
+        const query = state.query.trim().toLowerCase();
+        let visible = 0;
+        for (const card of cards) {
+          const matchCategory = state.category === "all" || card.dataset.category === state.category;
+          const matchStatus = state.status === "all" || card.dataset.status === state.status;
+          const matchQuery = !query || (card.dataset.search || "").includes(query);
+          const show = matchCategory && matchStatus && matchQuery;
+          card.hidden = !show;
+          if (show) {
+            visible += 1;
+            const num = card.querySelector(".card-num");
+            if (num) num.textContent = String(visible).padStart(2, "0");
+          }
+        }
+        if (countEl) countEl.textContent = `Showing ${visible} of ${cards.length} entries`;
+        if (noMatches) noMatches.hidden = visible !== 0;
+        if (noMatchesQuery) noMatchesQuery.textContent = state.query.trim();
+        if (clearSearch) clearSearch.hidden = state.query.trim().length === 0;
+      };
+
+      const update = (resetOrder) => {
+        if (resetOrder) applyOrder();
+        apply();
+        syncUrl();
       };
 
       for (const b of categoryButtons) {
         b.addEventListener("click", () => {
           state.category = b.dataset.filter;
-          activate(categoryButtons, b);
-          applyVisibility();
+          activate(categoryButtons, "filter", state.category);
+          update(false);
         });
       }
       for (const b of statusButtons) {
         b.addEventListener("click", () => {
           state.status = b.dataset.statusFilter;
-          activate(statusButtons, b);
-          applyVisibility();
+          activate(statusButtons, "statusFilter", state.status);
+          update(false);
         });
       }
       for (const b of sortButtons) {
         b.addEventListener("click", () => {
           state.sort = b.dataset.sort;
-          activate(sortButtons, b);
-          applyOrder();
+          activate(sortButtons, "sort", state.sort);
+          update(true);
+        });
+      }
+      if (searchInput) {
+        searchInput.addEventListener("input", () => {
+          state.query = searchInput.value;
+          update(false);
+        });
+      }
+      if (clearSearch) {
+        clearSearch.addEventListener("click", () => {
+          state.query = "";
+          if (searchInput) {
+            searchInput.value = "";
+            searchInput.focus();
+          }
+          update(false);
+        });
+      }
+      if (clearAll) {
+        clearAll.addEventListener("click", () => {
+          state.query = "";
+          if (searchInput) {
+            searchInput.value = "";
+            searchInput.focus();
+          }
+          update(false);
         });
       }
 
-      applyOrder();
+      activate(categoryButtons, "filter", state.category);
+      activate(statusButtons, "statusFilter", state.status);
+      activate(sortButtons, "sort", state.sort);
+      update(state.sort !== "abandoned");
     })();
   </script>
 </Base>
 
 <style>
   .hero {
-    padding: 3.5rem 0 2.75rem;
+    padding: 3.75rem 0 2.5rem;
     border-bottom: 1px solid var(--rule);
   }
   .hero h1 {
@@ -323,20 +477,23 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     font-size: clamp(2.1rem, 5vw, 3.3rem);
     line-height: 1.05;
     letter-spacing: -0.015em;
-    margin: 0.9rem 0 1rem;
+    margin: 0 0 1rem;
     max-width: 16ch;
+    text-wrap: balance;
   }
   .lede {
     font-size: 1.05rem;
     line-height: 1.65;
     color: var(--ink-soft);
-    max-width: 44rem;
+    max-width: 38rem;
     margin: 0;
+    text-wrap: pretty;
   }
   .tally {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem 2.5rem;
+    align-items: flex-end;
+    gap: 0.75rem 2.75rem;
     margin: 2rem 0 0;
   }
   .tally div {
@@ -345,8 +502,8 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
   }
   .tally dt {
     font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-faint);
   }
@@ -356,13 +513,28 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     font-size: 1.9rem;
     line-height: 1.1;
   }
+  .tally-lead dd {
+    font-size: 2.7rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .tally-lead dt {
+    color: var(--accent);
+  }
+  .tally-note {
+    margin: 0.9rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+  }
   .collection {
     padding-top: 1.75rem;
   }
   .controls {
     display: grid;
-    gap: 0.6rem;
-    margin-bottom: 1.75rem;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
   }
   .control-row {
     display: flex;
@@ -373,10 +545,58 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
   .control-label {
     flex: 0 0 4.75rem;
     font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-faint);
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1 1 16rem;
+    max-width: 26rem;
+  }
+  .search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+  .search input::placeholder {
+    color: var(--ink-faint);
+    opacity: 1;
+  }
+  .search input:hover {
+    border-color: var(--ink-faint);
+  }
+  .search input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+  .search-clear {
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .search-clear:hover {
+    color: var(--ink);
+    border-color: var(--ink-faint);
   }
   .filters {
     display: flex;
@@ -385,8 +605,8 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
   }
   .filter {
     font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     background: transparent;
     border: 1px solid var(--rule);
@@ -400,7 +620,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     color: var(--ink-faint);
     margin-left: 0.3rem;
   }
-  .filter:hover:not(:disabled) {
+  .filter:hover:not(:disabled):not(.is-active) {
     border-color: var(--ink-faint);
     color: var(--ink);
   }
@@ -410,11 +630,18 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     color: var(--paper);
   }
   .filter.is-active span {
-    color: color-mix(in srgb, var(--paper) 65%, transparent);
+    color: color-mix(in srgb, var(--paper) 70%, transparent);
   }
   .filter:disabled {
     opacity: 0.4;
     cursor: default;
+  }
+  .result-count {
+    margin: 0 0 1rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
   }
   .list {
     display: grid;
@@ -425,13 +652,17 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     background: var(--paper-raised);
     border: 1px solid var(--rule);
     border-radius: 4px;
-    padding: 1.35rem 1.5rem 1.5rem;
+    padding: 1.35rem 1.5rem 1.4rem;
     transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
   }
   .card:hover {
     border-color: color-mix(in srgb, var(--ink-faint) 70%, var(--rule));
     transform: translateY(-1px);
     box-shadow: 0 6px 20px -14px rgba(29, 28, 24, 0.45);
+  }
+  .card:has(.card-title a:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   .card[hidden] {
     display: none;
@@ -452,11 +683,20 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     font-weight: 400;
     font-size: 1.55rem;
     line-height: 1.15;
+    text-wrap: balance;
   }
   .card-title a {
     text-decoration: none;
   }
-  .card-title a:hover {
+  .card-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .card-title a:focus-visible {
+    outline: none;
+  }
+  .card:hover .card-title a {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
@@ -466,11 +706,12 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     color: var(--ink-soft);
     line-height: 1.55;
     max-width: 60ch;
+    text-wrap: pretty;
   }
   .evidence-strip {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.65rem 1.25rem;
     padding: 0.9rem 0 0;
     margin: 1rem 0 0;
@@ -484,32 +725,32 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
   }
   .evidence-strip .k {
     font-family: var(--mono);
-    font-size: 0.64rem;
-    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-faint);
   }
   .evidence-strip .v {
     font-family: var(--mono);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: var(--ink);
+    font-variant-numeric: tabular-nums;
   }
   .signals {
     margin: 0.8rem 0 0;
-    font-size: 0.82rem;
+    font-size: 0.85rem;
     color: var(--accent);
   }
   .inspect {
     display: inline-block;
     margin-top: 0.9rem;
     font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink-faint);
-    text-decoration: none;
   }
-  .inspect:hover {
+  .card:hover .inspect {
     color: var(--ink);
   }
   .empty {
@@ -517,5 +758,182 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     font-style: italic;
     color: var(--ink-faint);
     padding: 2rem 0;
+  }
+  .no-matches {
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 1.5rem;
+    color: var(--ink-soft);
+  }
+  .no-matches p {
+    margin: 0 0 0.9rem;
+    text-wrap: pretty;
+  }
+  .no-matches[hidden] {
+    display: none;
+  }
+  .method {
+    border-top: 1px solid var(--rule);
+    margin-top: 3.5rem;
+    padding: 2.5rem 0 0;
+  }
+  .method h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.8rem;
+    line-height: 1.1;
+    margin: 0 0 0.6rem;
+  }
+  .method-intro {
+    margin: 0;
+    max-width: 38rem;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .method-signals {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    margin: 1.5rem 0 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .method-signals h3,
+  .method-grid h3 {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0 0 0.45rem;
+  }
+  .method-signals p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 3rem;
+    padding-top: 1.5rem;
+  }
+  .method-terms {
+    margin: 0;
+  }
+  .method-terms div {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .method-terms div:last-child {
+    border-bottom: 0;
+  }
+  .method-terms dt {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+  .method-terms dd {
+    margin: 0.15rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  @media (max-width: 720px) {
+    .method-signals {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .method-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero {
+      padding: 1.75rem 0 1.4rem;
+    }
+    .lede {
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .tally {
+      flex-wrap: nowrap;
+      gap: 0.5rem 1.1rem;
+      margin-top: 1.25rem;
+    }
+    .tally dt {
+      letter-spacing: 0.02em;
+    }
+    .tally-lead dd {
+      font-size: 1.9rem;
+    }
+    .tally dd {
+      font-size: 1.4rem;
+    }
+    .tally-note {
+      margin-top: 0.5rem;
+    }
+    .collection {
+      padding-top: 1.25rem;
+    }
+    .controls {
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .result-count {
+      margin-bottom: 0.75rem;
+    }
+    .control-row {
+      gap: 0.35rem 0.6rem;
+    }
+    .control-label {
+      flex-basis: 100%;
+    }
+    .control-row--search {
+      align-items: flex-start;
+    }
+    .search {
+      flex-basis: 100%;
+      max-width: none;
+    }
+    .search input {
+      height: 2.75rem;
+      font-size: 1rem;
+    }
+    .search-clear {
+      height: 2.75rem;
+      padding-inline: 0.9rem;
+    }
+    .filters {
+      gap: 0.4rem;
+    }
+    .filter {
+      min-height: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.85rem;
+    }
+    .card {
+      padding: 1.15rem 1.15rem 1.2rem;
+    }
+    .evidence-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 1rem;
+    }
+    .inspect {
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
   }
 </style>

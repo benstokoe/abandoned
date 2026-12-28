@@ -161,6 +161,21 @@ export function formatDate(iso: string | null | undefined): string {
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
+export function formatArchived(value: boolean | null | undefined): string {
+  if (value == null) return "—";
+  return value ? "Yes" : "No";
+}
+
+export function formatLiveState(
+  state: { ok: boolean | null; status: number | null; error?: string } | null,
+  hasUrl: boolean,
+): string {
+  if (!state) return hasUrl ? "Not checked yet" : "No live URL on record";
+  if (state.ok === null) return "—";
+  if (state.ok) return `Answering (HTTP ${state.status ?? "—"})`;
+  return state.status ? `Down (HTTP ${state.status})` : `Down (${state.error ?? "no response"})`;
+}
+
 export function lastActivityFor(project: Project, evidence: ProjectEvidence | undefined): string | null {
   return evidence?.lastPush ?? evidence?.lastUpdate ?? project.updated ?? null;
 }

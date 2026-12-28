@@ -6,7 +6,9 @@ import {
   evidenceFor,
   firstVersionFor,
   formatAge,
+  formatArchived,
   formatDate,
+  formatLiveState,
   loadChecks,
   loadProjects,
   projectKey,
@@ -49,7 +51,7 @@ const statusClass = abandonment.abandoned
   description={project.note ?? `Evidence for ${project.name} (${key}).`}
 >
   <article class="detail wrap">
-    <a class="back" href={base}>← The collection</a>
+    <a class="back" href={base} data-back>← The collection</a>
 
     <header class="head">
       <p class="eyebrow">{project.category} · Added {formatDate(project.added)}</p>
@@ -94,7 +96,7 @@ const statusClass = abandonment.abandoned
       }
       <p class="fine">
         Abandoned means any of: repository archived, latest push six months ago or older, or live URL not answering. It
-        is a reading of the evidence, not a judgment about the work.
+        is a reading of the evidence, not a judgment about the work. <a href={`${base}#method`}>Read the method</a>.
       </p>
     </section>
 
@@ -102,7 +104,9 @@ const statusClass = abandonment.abandoned
       <h2 id="evidence">Evidence</h2>
       <dl class="facts">
         <div>
-          <dt>{project.repo ? "Last push" : "Last update"}</dt>
+          <dt title="Date of the latest push, or the source list's last update">
+            {project.repo ? "Last push" : "Last update"}
+          </dt>
           <dd>
             {formatDate(evidence?.lastPush ?? evidence?.lastUpdate)}
             {
@@ -116,7 +120,7 @@ const statusClass = abandonment.abandoned
         </div>
         <div>
           <dt>Repository archived</dt>
-          <dd>{project.repo ? (evidence ? (evidence.archived ? "Yes" : "No") : "—") : "No repository on record"}</dd>
+          <dd>{project.repo ? formatArchived(evidence?.archived) : "No repository on record"}</dd>
         </div>
         <div>
           <dt>Stars</dt>
@@ -131,7 +135,7 @@ const statusClass = abandonment.abandoned
           </dd>
         </div>
         <div>
-          <dt>Out for</dt>
+          <dt title="Age since the repository was created, or the project first released">Out for</dt>
           <dd>
             {formatAge(firstVersionFor(project, evidence), now)}
             {firstVersionFor(project, evidence) && (
@@ -154,13 +158,11 @@ const statusClass = abandonment.abandoned
             {
               live ? (
                 <>
-                  {live.ok ? `Answering (HTTP ${live.status})` : live.status ? `Down (HTTP ${live.status})` : `Down (${live.error ?? "no response"})`}
+                  {formatLiveState(live, !!project.url)}
                   <span class="sub">checked {formatDate(live.checkedAt)}</span>
                 </>
-              ) : project.url ? (
-                "Not checked yet"
               ) : (
-                "No live URL on record"
+                formatLiveState(null, !!project.url)
               )
             }
           </dd>
@@ -170,7 +172,7 @@ const statusClass = abandonment.abandoned
           <dd>{formatDate(live?.tlsExpiresAt)}</dd>
         </div>
         <div>
-          <dt>Last alive</dt>
+          <dt title="The date the project's site last answered">Last alive</dt>
           <dd>
             {formatDate(live?.lastAlive)}
             {live?.lastAlive && <span class="sub">last time the URL answered</span>}
@@ -197,16 +199,14 @@ const statusClass = abandonment.abandoned
               <tbody>
                 {history.map((row) => (
                   <tr>
-                    <td>{row.date}</td>
-                    <td>{(row.lastPush ?? row.lastUpdate)?.slice(0, 10) ?? "—"}</td>
-                    <td>{row.archived ? "yes" : "no"}</td>
-                    <td>{row.stars != null ? row.stars.toLocaleString("en-GB") : "—"}</td>
-                    <td>
-                      {row.urlOk === null
-                        ? "—"
-                        : row.urlOk
-                          ? `up (${row.urlStatus})`
-                          : `down${row.urlStatus ? ` (${row.urlStatus})` : ""}`}
+                    <td data-label="Date">{formatDate(row.date)}</td>
+                    <td data-label={project.repo ? "Last push" : "Last update"}>
+                      {formatDate(row.lastPush ?? row.lastUpdate)}
+                    </td>
+                    <td data-label="Archived">{formatArchived(row.archived)}</td>
+                    <td data-label="Stars">{row.stars != null ? row.stars.toLocaleString("en-GB") : "—"}</td>
+                    <td data-label="Live URL">
+                      {formatLiveState({ ok: row.urlOk, status: row.urlStatus }, !!project.url)}
                     </td>
                   </tr>
                 ))}
@@ -217,6 +217,24 @@ const statusClass = abandonment.abandoned
       )
     }
   </article>
+
+  <script is:inline>
+    (() => {
+      const back = document.querySelector("[data-back]");
+      if (!back) return;
+      let fromList = false;
+      try {
+        const ref = new URL(document.referrer);
+        fromList = ref.origin === location.origin && ref.pathname === new URL(back.href).pathname;
+      } catch {}
+      if (!fromList || history.length < 2) return;
+      back.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        history.back();
+      });
+    })();
+  </script>
 </Base>
 
 <style>
@@ -224,15 +242,19 @@ const statusClass = abandonment.abandoned
     padding: 2.25rem 0 0;
   }
   .back {
+    display: inline-flex;
+    align-items: center;
     font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     text-decoration: none;
     color: var(--ink-faint);
   }
   .back:hover {
     color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .head {
     padding: 2rem 0 2.25rem;
@@ -255,6 +277,7 @@ const statusClass = abandonment.abandoned
     line-height: 1.05;
     letter-spacing: -0.015em;
     margin: 0;
+    text-wrap: balance;
   }
   .note {
     margin: 0.9rem 0 0;
@@ -262,6 +285,7 @@ const statusClass = abandonment.abandoned
     font-size: 1.02rem;
     line-height: 1.6;
     max-width: 56ch;
+    text-wrap: pretty;
   }
   .links {
     display: flex;
@@ -269,7 +293,7 @@ const statusClass = abandonment.abandoned
     gap: 0.5rem 1.5rem;
     margin: 1.25rem 0 0;
     font-family: var(--mono);
-    font-size: 0.78rem;
+    font-size: 0.82rem;
   }
   .links a {
     color: var(--ink-soft);
@@ -286,8 +310,8 @@ const statusClass = abandonment.abandoned
   .block h2 {
     font-family: var(--mono);
     font-weight: 400;
-    font-size: 0.7rem;
-    letter-spacing: 0.16em;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-faint);
     margin: 0 0 0.9rem;
@@ -318,10 +342,16 @@ const statusClass = abandonment.abandoned
   }
   .fine {
     margin: 1rem 0 0;
-    font-size: 0.82rem;
+    font-size: 0.85rem;
     line-height: 1.6;
-    color: var(--ink-faint);
+    color: var(--ink-soft);
     max-width: 52ch;
+    text-wrap: pretty;
+  }
+  .fine a {
+    color: var(--ink);
+    text-decoration-color: var(--ink-faint);
+    text-underline-offset: 3px;
   }
   .facts {
     display: grid;
@@ -336,8 +366,8 @@ const statusClass = abandonment.abandoned
   }
   .facts dt {
     font-family: var(--mono);
-    font-size: 0.64rem;
-    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-faint);
   }
@@ -346,11 +376,12 @@ const statusClass = abandonment.abandoned
     font-family: var(--mono);
     font-size: 0.88rem;
     line-height: 1.45;
+    font-variant-numeric: tabular-nums;
   }
   .facts .sub {
     display: block;
     font-family: var(--sans);
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     color: var(--ink-faint);
     margin-top: 0.15rem;
   }
@@ -364,7 +395,8 @@ const statusClass = abandonment.abandoned
     border-collapse: collapse;
     width: 100%;
     font-family: var(--mono);
-    font-size: 0.78rem;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
   }
   th,
   td {
@@ -375,13 +407,88 @@ const statusClass = abandonment.abandoned
   }
   th {
     font-weight: 400;
-    font-size: 0.64rem;
-    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-faint);
     background: var(--paper);
   }
   tbody tr:last-child td {
     border-bottom: 0;
+  }
+  @media (max-width: 640px) {
+    .detail {
+      padding-top: 1.5rem;
+    }
+    .back {
+      min-height: 44px;
+    }
+    .head {
+      padding: 1.25rem 0 1.75rem;
+    }
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .facts > div {
+      padding-right: 0.75rem;
+    }
+  }
+  @media (max-width: 639px) {
+    .table-wrap {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      overflow: visible;
+    }
+    table,
+    tbody,
+    tr,
+    td {
+      display: block;
+      width: 100%;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    tr {
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--paper-raised);
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 0.65rem;
+    }
+    tbody tr:last-child {
+      margin-bottom: 0;
+    }
+    td {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      border: 0;
+      padding: 0.3rem 0;
+      white-space: normal;
+      text-align: right;
+    }
+    td::before {
+      content: attr(data-label);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      text-align: left;
+      flex: 0 0 auto;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
   }
 </style>
