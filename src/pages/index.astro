@@ -81,7 +81,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
 ].filter((s) => s.count > 0);
 ---
 
-<Base title="Abandoned — a museum of stopped things">
+<Base title="Abandoned — a museum of stopped things" current="collection">
   <section class="hero wrap">
     <h1>Things their owners stopped pushing.</h1>
     <p class="lede">
@@ -568,6 +568,13 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     background: var(--paper-raised);
     border: 1px solid var(--rule);
     border-radius: 3px;
+  }
+  .search input::-webkit-search-cancel-button,
+  .search input::-webkit-search-decoration,
+  .search input::-ms-clear {
+    display: none;
+    -webkit-appearance: none;
+    appearance: none;
   }
   .search input::placeholder {
     color: var(--ink-faint);
