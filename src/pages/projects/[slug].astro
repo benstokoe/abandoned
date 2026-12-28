@@ -1,0 +1,352 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+  deriveAbandonment,
+  evidenceFor,
+  formatDate,
+  loadChecks,
+  loadProjects,
+  signalLabel,
+  slugFor,
+  statusLabel,
+} from "../../lib/model";
+
+const base = import.meta.env.BASE_URL;
+const now = new Date();
+const projects = loadProjects();
+const checks = loadChecks();
+
+export function getStaticPaths() {
+  return loadProjects().map((project) => ({
+    params: { slug: slugFor(project.repo) },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const evidence = evidenceFor(checks, project.repo);
+const abandonment = deriveAbandonment(evidence, now);
+const live = evidence?.live ?? null;
+const history = (checks.history ?? [])
+  .filter((h) => h.projects?.[project.repo])
+  .map((h) => ({ date: h.date, ...h.projects[project.repo] }))
+  .reverse();
+
+const statusClass = abandonment.abandoned
+  ? "badge--abandoned"
+  : abandonment.observed
+    ? "badge--pushing"
+    : "badge--unobserved";
+---
+
+<Base
+  title={`${project.name} — Abandoned`}
+  description={project.note ?? `Evidence for ${project.name} (${project.repo}).`}
+>
+  <article class="detail wrap">
+    <a class="back" href={base}>← The collection</a>
+
+    <header class="head">
+      <p class="eyebrow">{project.category} · Added {formatDate(project.added)}</p>
+      <div class="title-row">
+        <h1>{project.name}</h1>
+        <span class:list={["badge", statusClass]}>{statusLabel(abandonment)}</span>
+      </div>
+      {project.note && <p class="note">{project.note}</p>}
+      <p class="links">
+        <a href={`https://github.com/${project.repo}`} rel="noopener">github.com/{project.repo} ↗</a>
+        {
+          project.url && (
+            <a href={project.url} rel="noopener">
+              {project.url.replace(/^https?:\/\//, "")} ↗
+            </a>
+          )
+        }
+      </p>
+    </header>
+
+    <section class="block" aria-labelledby="verdict">
+      <h2 id="verdict">Derived status</h2>
+      {
+        !abandonment.observed ? (
+          <p class="verdict verdict--unobserved">Not checked yet. The next refresh will record evidence for this entry.</p>
+        ) : abandonment.abandoned ? (
+          <div class="verdict verdict--abandoned">
+            <p class="verdict-line">Abandoned, on the evidence:</p>
+            <ul>
+              {abandonment.signals.map((s) => (
+                <li>{signalLabel(s)}</li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <p class="verdict verdict--pushing">Still pushing: none of the abandonment signals are present.</p>
+        )
+      }
+      <p class="fine">
+        Abandoned means any of: repository archived, latest push six months ago or older, or live URL not answering. It
+        is a reading of the evidence, not a judgment about the work.
+      </p>
+    </section>
+
+    <section class="block" aria-labelledby="evidence">
+      <h2 id="evidence">Evidence</h2>
+      <dl class="facts">
+        <div>
+          <dt>Last push</dt>
+          <dd>
+            {formatDate(evidence?.lastPush)}
+            {
+              abandonment.daysSincePush !== null && (
+                <span class="sub">
+                  {abandonment.daysSincePush === 0 ? "today" : `${abandonment.daysSincePush.toLocaleString("en-GB")} days ago`}
+                </span>
+              )
+            }
+          </dd>
+        </div>
+        <div>
+          <dt>Repository archived</dt>
+          <dd>{evidence ? (evidence.archived ? "Yes" : "No") : "—"}</dd>
+        </div>
+        <div>
+          <dt>Stars</dt>
+          <dd>{evidence?.stars != null ? evidence.stars.toLocaleString("en-GB") : "—"}</dd>
+        </div>
+        <div>
+          <dt>Live URL</dt>
+          <dd>
+            {
+              live ? (
+                <>
+                  {live.ok ? `Answering (HTTP ${live.status})` : live.status ? `Down (HTTP ${live.status})` : `Down (${live.error ?? "no response"})`}
+                  <span class="sub">checked {formatDate(live.checkedAt)}</span>
+                </>
+              ) : project.url ? (
+                "Not checked yet"
+              ) : (
+                "No live URL on record"
+              )
+            }
+          </dd>
+        </div>
+        <div>
+          <dt>TLS certificate expires</dt>
+          <dd>{formatDate(live?.tlsExpiresAt)}</dd>
+        </div>
+        <div>
+          <dt>Last alive</dt>
+          <dd>
+            {formatDate(live?.lastAlive)}
+            {live?.lastAlive && <span class="sub">last time the URL answered</span>}
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    {
+      history.length > 0 && (
+        <section class="block" aria-labelledby="history">
+          <h2 id="history">History</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Last push</th>
+                  <th scope="col">Archived</th>
+                  <th scope="col">Stars</th>
+                  <th scope="col">Live URL</th>
+                </tr>
+              </thead>
+              <tbody>
+                {history.map((row) => (
+                  <tr>
+                    <td>{row.date}</td>
+                    <td>{row.lastPush ? row.lastPush.slice(0, 10) : "—"}</td>
+                    <td>{row.archived ? "yes" : "no"}</td>
+                    <td>{row.stars != null ? row.stars.toLocaleString("en-GB") : "—"}</td>
+                    <td>
+                      {row.urlOk === null
+                        ? "—"
+                        : row.urlOk
+                          ? `up (${row.urlStatus})`
+                          : `down${row.urlStatus ? ` (${row.urlStatus})` : ""}`}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .detail {
+    padding: 2.25rem 0 0;
+  }
+  .back {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-faint);
+  }
+  .back:hover {
+    color: var(--ink);
+  }
+  .head {
+    padding: 2rem 0 2.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .head .eyebrow {
+    margin: 0;
+  }
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin: 0.75rem 0 0;
+  }
+  .head h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .note {
+    margin: 0.9rem 0 0;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    line-height: 1.6;
+    max-width: 56ch;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 1.25rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+  }
+  .links a {
+    color: var(--ink-soft);
+    text-decoration-color: var(--rule);
+    text-underline-offset: 3px;
+  }
+  .links a:hover {
+    color: var(--ink);
+    text-decoration-color: var(--ink-faint);
+  }
+  .block {
+    padding: 2rem 0 0;
+  }
+  .block h2 {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 0.9rem;
+  }
+  .verdict {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.5;
+  }
+  .verdict--abandoned {
+    color: var(--accent);
+  }
+  .verdict--abandoned .verdict-line {
+    margin: 0;
+  }
+  .verdict--abandoned ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.15rem;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+  }
+  .verdict--pushing {
+    color: var(--moss);
+  }
+  .verdict--unobserved {
+    color: var(--amber);
+  }
+  .fine {
+    margin: 1rem 0 0;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--ink-faint);
+    max-width: 52ch;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .facts > div {
+    padding: 0.9rem 1rem 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .facts dt {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .facts dd {
+    margin: 0.3rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+  .facts .sub {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    margin-top: 0.15rem;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper-raised);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  th {
+    font-weight: 400;
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    background: var(--paper);
+  }
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+</style>

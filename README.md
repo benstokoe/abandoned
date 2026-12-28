@@ -1,0 +1,37 @@
+# Abandoned
+
+A museum of vibe-coded things their owners stopped pushing. Static Astro site reading committed JSON; evidence refreshed daily by GitHub Actions; deployed to GitHub Pages.
+
+## Local preview
+
+```bash
+npm install
+npm run dev      # http://localhost:4321/abandoned/
+npm run build
+npm run preview
+```
+
+## Data
+
+- `data/projects.json` — the curated list. One entry per GitHub repository: `name`, `repo`, `url` (optional), `category` (`Browsers`, `Agents`, `Games`, `Tools`, `Sites`), `added`, `note`.
+- `data/checks.json` — evidence snapshots written by the refresh job: last push, archived flag, stars, live URL status + TLS expiry, last alive date, and daily history.
+
+Abandoned is derived from evidence at build time (archived OR no push in six months OR live URL down). It is never a human verdict.
+
+## Refresh evidence
+
+```bash
+npm run refresh:dry   # fetch and print, write nothing
+npm run refresh       # fetch and update data/checks.json
+```
+
+Set `GITHUB_TOKEN` to lift the GitHub API rate limit (the workflow uses the built-in token).
+
+## GitHub setup
+
+1. Settings → Pages → Source: **GitHub Actions**.
+2. Settings → Actions → General → Workflow permissions: **Read and write permissions** (the refresh job commits snapshots with the built-in token).
+3. Optional: schedule the refresh yourself with **Actions → Refresh evidence → Run workflow**.
+4. The site defaults to `https://benstokoe.github.io/abandoned/`. Set repository variables `SITE_URL` and `BASE_PATH` (or edit `astro.config.mjs`) when a custom domain lands.
+
+Submissions arrive through the issue form in `.github/ISSUE_TEMPLATE/submit-project.yml`; the curator admits them into `data/projects.json` by hand.

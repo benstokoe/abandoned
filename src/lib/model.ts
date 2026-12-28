@@ -1,0 +1,137 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+export const CATEGORIES = ["Browsers", "Agents", "Games", "Tools", "Sites"] as const;
+export type Category = (typeof CATEGORIES)[number];
+
+export interface Project {
+  name: string;
+  repo: string;
+  url?: string | null;
+  category: Category;
+  added: string;
+  note?: string;
+}
+
+export interface LiveEvidence {
+  url: string;
+  ok: boolean;
+  status: number | null;
+  error?: string;
+  tlsExpiresAt: string | null;
+  checkedAt: string;
+  lastAlive: string | null;
+}
+
+export interface ProjectEvidence {
+  lastPush: string | null;
+  archived: boolean;
+  stars: number | null;
+  live: LiveEvidence | null;
+}
+
+export interface SnapshotEntry {
+  lastPush: string | null;
+  archived: boolean;
+  stars: number | null;
+  urlOk: boolean | null;
+  urlStatus: number | null;
+}
+
+export interface HistoryEntry {
+  date: string;
+  projects: Record<string, SnapshotEntry>;
+}
+
+export interface ChecksFile {
+  generatedAt: string | null;
+  projects: Record<string, ProjectEvidence>;
+  history: HistoryEntry[];
+}
+
+export type AbandonSignal = "archived" | "stale" | "url-down";
+
+export interface Abandonment {
+  abandoned: boolean;
+  observed: boolean;
+  signals: AbandonSignal[];
+  daysSincePush: number | null;
+}
+
+const STALE_MONTHS = 6;
+const dataRoot = path.resolve(process.cwd(), "data");
+
+function readData<T>(file: string, fallback: T): T {
+  try {
+    return JSON.parse(readFileSync(path.join(dataRoot, file), "utf8")) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+export function slugFor(repo: string): string {
+  return repo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+export function loadProjects(): Project[] {
+  const data = readData<{ projects: Project[] }>("projects.json", { projects: [] });
+  return data.projects ?? [];
+}
+
+export function loadChecks(): ChecksFile {
+  return readData<ChecksFile>("checks.json", { generatedAt: null, projects: {}, history: [] });
+}
+
+export function evidenceFor(checks: ChecksFile, repo: string): ProjectEvidence | undefined {
+  return checks.projects[repo];
+}
+
+export function staleCutoff(now: Date): Date {
+  const d = new Date(now);
+  d.setMonth(d.getMonth() - STALE_MONTHS);
+  return d;
+}
+
+export function deriveAbandonment(evidence: ProjectEvidence | undefined, now = new Date()): Abandonment {
+  if (!evidence) {
+    return { abandoned: false, observed: false, signals: [], daysSincePush: null };
+  }
+  const signals: AbandonSignal[] = [];
+  let daysSincePush: number | null = null;
+  if (evidence.lastPush) {
+    const pushed = new Date(evidence.lastPush);
+    daysSincePush = Math.floor((now.getTime() - pushed.getTime()) / 86_400_000);
+    if (pushed < staleCutoff(now)) signals.push("stale");
+  }
+  if (evidence.archived) signals.push("archived");
+  if (evidence.live && evidence.live.ok === false) signals.push("url-down");
+  return {
+    abandoned: signals.length > 0,
+    observed: true,
+    signals,
+    daysSincePush,
+  };
+}
+
+export function signalLabel(signal: AbandonSignal): string {
+  switch (signal) {
+    case "archived":
+      return "Repository archived";
+    case "stale":
+      return "No push in six months";
+    case "url-down":
+      return "Live URL is down";
+  }
+}
+
+export function statusLabel(a: Abandonment): string {
+  if (!a.observed) return "Unobserved";
+  return a.abandoned ? "Abandoned" : "Still pushing";
+}
+
+export function formatDate(iso: string | null | undefined): string {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "—";
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}

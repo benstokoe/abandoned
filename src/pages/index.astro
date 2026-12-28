@@ -1,0 +1,358 @@
+---
+import Base from "../layouts/Base.astro";
+import {
+  CATEGORIES,
+  deriveAbandonment,
+  evidenceFor,
+  formatDate,
+  loadChecks,
+  loadProjects,
+  signalLabel,
+  slugFor,
+  statusLabel,
+} from "../lib/model";
+
+const base = import.meta.env.BASE_URL;
+const now = new Date();
+const projects = loadProjects();
+const checks = loadChecks();
+
+const entries = projects
+  .map((project) => {
+    const evidence = evidenceFor(checks, project.repo);
+    const abandonment = deriveAbandonment(evidence, now);
+    return { project, evidence, abandonment, slug: slugFor(project.repo) };
+  })
+  .sort((a, b) => {
+    const cat = CATEGORIES.indexOf(a.project.category) - CATEGORIES.indexOf(b.project.category);
+    return cat !== 0 ? cat : a.project.name.localeCompare(b.project.name);
+  });
+
+const counts = {
+  total: entries.length,
+  abandoned: entries.filter((e) => e.abandonment.abandoned).length,
+  pushing: entries.filter((e) => e.abandonment.observed && !e.abandonment.abandoned).length,
+  unobserved: entries.filter((e) => !e.abandonment.observed).length,
+};
+
+const byCategory = CATEGORIES.map((c) => ({
+  category: c,
+  count: entries.filter((e) => e.project.category === c).length,
+}));
+---
+
+<Base title="Abandoned — a museum of stopped things">
+  <section class="hero wrap">
+    <p class="eyebrow">The collection · {formatDate(checks.generatedAt)}</p>
+    <h1>Things their owners stopped pushing.</h1>
+    <p class="lede">
+      A museum of vibe-coded projects left standing. Nothing here is called dead by opinion: the evidence is shown
+      beside it, and every entry is re-checked daily.
+    </p>
+    <dl class="tally">
+      <div><dt>Catalogued</dt><dd>{counts.total}</dd></div>
+      <div><dt>Abandoned</dt><dd>{counts.abandoned}</dd></div>
+      <div><dt>Still pushing</dt><dd>{counts.pushing}</dd></div>
+      <div><dt>Unobserved</dt><dd>{counts.unobserved}</dd></div>
+    </dl>
+  </section>
+
+  <section class="collection wrap" aria-label="Projects">
+    {entries.length === 0 ? (
+      <p class="empty">The museum is waiting for its first acquisition.</p>
+    ) : (
+      <>
+        <div class="filters" role="group" aria-label="Filter by category">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">
+            All <span>{entries.length}</span>
+          </button>
+          {
+            byCategory.map(({ category, count }) => (
+              <button
+                type="button"
+                class="filter"
+                data-filter={category}
+                aria-pressed="false"
+                disabled={count === 0}
+              >
+                {category} <span>{count}</span>
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="list">
+          {entries.map(({ project, evidence, abandonment, slug }, index) => (
+            <article class="card" data-category={project.category} style={`--i:${index}`}>
+              <div class="card-head">
+                <p class="eyebrow">
+                  {String(index + 1).padStart(2, "0")} · {project.category}
+                </p>
+                <span
+                  class:list={[
+                    "badge",
+                    abandonment.abandoned
+                      ? "badge--abandoned"
+                      : abandonment.observed
+                        ? "badge--pushing"
+                        : "badge--unobserved",
+                  ]}
+                >
+                  {statusLabel(abandonment)}
+                </span>
+              </div>
+              <h2 class="card-title">
+                <a href={`${base}projects/${slug}/`}>{project.name}</a>
+              </h2>
+              {project.note && <p class="card-note">{project.note}</p>}
+              <ul class="evidence-strip" aria-label="Evidence">
+                <li>
+                  <span class="k">Last push</span>
+                  <span class="v">{formatDate(evidence?.lastPush)}</span>
+                </li>
+                <li>
+                  <span class="k">Archived</span>
+                  <span class="v">{evidence ? (evidence.archived ? "yes" : "no") : "—"}</span>
+                </li>
+                <li>
+                  <span class="k">Live URL</span>
+                  <span class="v">
+                    {
+                      evidence?.live
+                        ? evidence.live.ok
+                          ? `answering (${evidence.live.status})`
+                          : `down${evidence.live.status ? ` (${evidence.live.status})` : ""}`
+                        : "none"
+                    }
+                  </span>
+                </li>
+                <li>
+                  <span class="k">Last alive</span>
+                  <span class="v">{formatDate(evidence?.live?.lastAlive)}</span>
+                </li>
+              </ul>
+              {abandonment.signals.length > 0 && (
+                <p class="signals">
+                  {abandonment.signals.map((s) => signalLabel(s)).join(" · ")}
+                </p>
+              )}
+              <a class="inspect" href={`${base}projects/${slug}/`} aria-label={`Inspect ${project.name}`}>
+                Inspect evidence →
+              </a>
+            </article>
+          ))}
+        </div>
+      </>
+    )}
+  </section>
+
+  <script is:inline>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll(".filter"));
+      const cards = Array.from(document.querySelectorAll(".card"));
+      for (const btn of buttons) {
+        btn.addEventListener("click", () => {
+          const value = btn.dataset.filter;
+          for (const b of buttons) {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          }
+          for (const card of cards) {
+            card.hidden = value !== "all" && card.dataset.category !== value;
+          }
+        });
+      }
+    })();
+  </script>
+</Base>
+
+<style>
+  .hero {
+    padding: 3.5rem 0 2.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 5vw, 3.3rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0.9rem 0 1rem;
+    max-width: 16ch;
+  }
+  .lede {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 44rem;
+    margin: 0;
+  }
+  .tally {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    margin: 2rem 0 0;
+  }
+  .tally div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .tally dt {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .tally dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    line-height: 1.1;
+  }
+  .collection {
+    padding-top: 1.75rem;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .filter {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.42rem 0.85rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  .filter span {
+    color: var(--ink-faint);
+    margin-left: 0.3rem;
+  }
+  .filter:hover:not(:disabled) {
+    border-color: var(--ink-faint);
+    color: var(--ink);
+  }
+  .filter.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .filter.is-active span {
+    color: color-mix(in srgb, var(--paper) 65%, transparent);
+  }
+  .filter:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .list {
+    display: grid;
+    gap: 1rem;
+  }
+  .card {
+    position: relative;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.35rem 1.5rem 1.5rem;
+    transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+  }
+  .card:hover {
+    border-color: color-mix(in srgb, var(--ink-faint) 70%, var(--rule));
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px -14px rgba(29, 28, 24, 0.45);
+  }
+  .card[hidden] {
+    display: none;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.55rem;
+  }
+  .card-head .eyebrow {
+    margin: 0;
+  }
+  .card-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.55rem;
+    line-height: 1.15;
+  }
+  .card-title a {
+    text-decoration: none;
+  }
+  .card-title a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .card-note {
+    margin: 0.45rem 0 0;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    max-width: 60ch;
+  }
+  .evidence-strip {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.65rem 1.25rem;
+    padding: 0.9rem 0 0;
+    margin: 1rem 0 0;
+    border-top: 1px dashed var(--rule);
+  }
+  .evidence-strip li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .evidence-strip .k {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .evidence-strip .v {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--ink);
+  }
+  .signals {
+    margin: 0.8rem 0 0;
+    font-size: 0.82rem;
+    color: var(--accent);
+  }
+  .inspect {
+    display: inline-block;
+    margin-top: 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-decoration: none;
+  }
+  .inspect:hover {
+    color: var(--ink);
+  }
+  .empty {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink-faint);
+    padding: 2rem 0;
+  }
+</style>
