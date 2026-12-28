@@ -6,11 +6,24 @@ export type Category = (typeof CATEGORIES)[number];
 
 export interface Project {
   name: string;
-  repo: string;
+  repo?: string;
   url?: string | null;
   category: Category;
   added: string;
   note?: string;
+  maker?: string;
+  contributors?: number | null;
+  engine?: string;
+  languages?: string;
+  platforms?: string;
+  status?: string;
+  arcLike?: number | null;
+  released?: string | null;
+  updated?: string | null;
+  openSource?: string;
+  ai?: string;
+  bloat?: string;
+  bloatItems?: string[];
 }
 
 export interface LiveEvidence {
@@ -25,6 +38,7 @@ export interface LiveEvidence {
 
 export interface ProjectEvidence {
   lastPush: string | null;
+  lastUpdate?: string | null;
   archived: boolean;
   stars: number | null;
   live: LiveEvidence | null;
@@ -32,6 +46,7 @@ export interface ProjectEvidence {
 
 export interface SnapshotEntry {
   lastPush: string | null;
+  lastUpdate?: string | null;
   archived: boolean;
   stars: number | null;
   urlOk: boolean | null;
@@ -69,8 +84,12 @@ function readData<T>(file: string, fallback: T): T {
   }
 }
 
-export function slugFor(repo: string): string {
-  return repo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+export function slugFor(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+export function projectKey(project: Project): string {
+  return project.repo ?? slugFor(project.name);
 }
 
 export function loadProjects(): Project[] {
@@ -82,8 +101,8 @@ export function loadChecks(): ChecksFile {
   return readData<ChecksFile>("checks.json", { generatedAt: null, projects: {}, history: [] });
 }
 
-export function evidenceFor(checks: ChecksFile, repo: string): ProjectEvidence | undefined {
-  return checks.projects[repo];
+export function evidenceFor(checks: ChecksFile, key: string): ProjectEvidence | undefined {
+  return checks.projects[key];
 }
 
 export function staleCutoff(now: Date): Date {
@@ -98,8 +117,9 @@ export function deriveAbandonment(evidence: ProjectEvidence | undefined, now = n
   }
   const signals: AbandonSignal[] = [];
   let daysSincePush: number | null = null;
-  if (evidence.lastPush) {
-    const pushed = new Date(evidence.lastPush);
+  const lastActivity = evidence.lastPush ?? evidence.lastUpdate ?? null;
+  if (lastActivity) {
+    const pushed = new Date(lastActivity);
     daysSincePush = Math.floor((now.getTime() - pushed.getTime()) / 86_400_000);
     if (pushed < staleCutoff(now)) signals.push("stale");
   }
@@ -118,7 +138,7 @@ export function signalLabel(signal: AbandonSignal): string {
     case "archived":
       return "Repository archived";
     case "stale":
-      return "No push in six months";
+      return "No update in six months";
     case "url-down":
       return "Live URL is down";
   }
