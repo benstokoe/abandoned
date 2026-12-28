@@ -2,9 +2,13 @@
 import Base from "../layouts/Base.astro";
 import {
   CATEGORIES,
+  contributorsFor,
   deriveAbandonment,
   evidenceFor,
+  firstVersionFor,
+  formatAge,
   formatDate,
+  lastActivityFor,
   loadChecks,
   loadProjects,
   projectKey,
@@ -18,29 +22,59 @@ const now = new Date();
 const projects = loadProjects();
 const checks = loadChecks();
 
+type StatusKey = "abandoned" | "pushing" | "unobserved";
+
 const entries = projects
   .map((project) => {
     const key = projectKey(project);
     const evidence = evidenceFor(checks, key);
     const abandonment = deriveAbandonment(evidence, now);
-    return { project, evidence, abandonment, slug: slugFor(key) };
+    const activity = lastActivityFor(project, evidence);
+    const status: StatusKey = !abandonment.observed
+      ? "unobserved"
+      : abandonment.abandoned
+        ? "abandoned"
+        : "pushing";
+    return {
+      project,
+      evidence,
+      abandonment,
+      activity,
+      activityMs: activity && !Number.isNaN(new Date(activity).getTime()) ? new Date(activity).getTime() : null,
+      status,
+      contributors: contributorsFor(project, evidence),
+      released: firstVersionFor(project, evidence),
+      version: evidence?.latestVersion ?? null,
+      slug: slugFor(key),
+    };
   })
   .sort((a, b) => {
+    if (a.activityMs !== null && b.activityMs !== null && a.activityMs !== b.activityMs) {
+      return b.activityMs - a.activityMs;
+    }
+    if (a.activityMs === null && b.activityMs !== null) return 1;
+    if (a.activityMs !== null && b.activityMs === null) return -1;
     const cat = CATEGORIES.indexOf(a.project.category) - CATEGORIES.indexOf(b.project.category);
     return cat !== 0 ? cat : a.project.name.localeCompare(b.project.name);
   });
 
 const counts = {
   total: entries.length,
-  abandoned: entries.filter((e) => e.abandonment.abandoned).length,
-  pushing: entries.filter((e) => e.abandonment.observed && !e.abandonment.abandoned).length,
-  unobserved: entries.filter((e) => !e.abandonment.observed).length,
+  abandoned: entries.filter((e) => e.status === "abandoned").length,
+  pushing: entries.filter((e) => e.status === "pushing").length,
+  unobserved: entries.filter((e) => e.status === "unobserved").length,
 };
 
 const byCategory = CATEGORIES.map((c) => ({
   category: c,
   count: entries.filter((e) => e.project.category === c).length,
 }));
+
+const byStatus: { key: StatusKey; label: string; count: number }[] = [
+  { key: "abandoned", label: "Abandoned", count: counts.abandoned },
+  { key: "pushing", label: "Still pushing", count: counts.pushing },
+  { key: "unobserved", label: "Unobserved", count: counts.unobserved },
+];
 ---
 
 <Base title="Abandoned — a museum of stopped things">
@@ -64,31 +98,74 @@ const byCategory = CATEGORIES.map((c) => ({
       <p class="empty">The museum is waiting for its first acquisition.</p>
     ) : (
       <>
-        <div class="filters" role="group" aria-label="Filter by category">
-          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">
-            All <span>{entries.length}</span>
-          </button>
-          {
-            byCategory.map(({ category, count }) => (
-              <button
-                type="button"
-                class="filter"
-                data-filter={category}
-                aria-pressed="false"
-                disabled={count === 0}
-              >
-                {category} <span>{count}</span>
+        <div class="controls">
+          <div class="control-row">
+            <span class="control-label">Category</span>
+            <div class="filters" role="group" aria-label="Filter by category">
+              <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">
+                All <span>{entries.length}</span>
               </button>
-            ))
-          }
+              {
+                byCategory.map(({ category, count }) => (
+                  <button
+                    type="button"
+                    class="filter"
+                    data-filter={category}
+                    aria-pressed="false"
+                    disabled={count === 0}
+                  >
+                    {category} <span>{count}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+          <div class="control-row">
+            <span class="control-label">Status</span>
+            <div class="filters" role="group" aria-label="Filter by status">
+              <button type="button" class="filter is-active" data-status-filter="all" aria-pressed="true">
+                All <span>{entries.length}</span>
+              </button>
+              {
+                byStatus.map(({ key, label, count }) => (
+                  <button
+                    type="button"
+                    class="filter"
+                    data-status-filter={key}
+                    aria-pressed="false"
+                    disabled={count === 0}
+                  >
+                    {label} <span>{count}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+          <div class="control-row">
+            <span class="control-label">Sort</span>
+            <div class="filters" role="group" aria-label="Sort projects">
+              <button type="button" class="filter is-active" data-sort="newest" aria-pressed="true">
+                Freshest first
+              </button>
+              <button type="button" class="filter" data-sort="oldest" aria-pressed="false">
+                Oldest first
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="list">
-          {entries.map(({ project, evidence, abandonment, slug }, index) => (
-            <article class="card" data-category={project.category} style={`--i:${index}`}>
+          {entries.map(({ project, evidence, abandonment, activityMs, status, contributors, released, version, slug }, index) => (
+            <article
+              class="card"
+              data-category={project.category}
+              data-status={status}
+              data-activity={activityMs ?? ""}
+              style={`--i:${index}`}
+            >
               <div class="card-head">
                 <p class="eyebrow">
-                  {String(index + 1).padStart(2, "0")} · {project.category}
+                  <span class="card-num">{String(index + 1).padStart(2, "0")}</span> · {project.category}
                 </p>
                 <span
                   class:list={[
@@ -111,6 +188,22 @@ const byCategory = CATEGORIES.map((c) => ({
                 <li>
                   <span class="k">{project.repo ? "Last push" : "Last update"}</span>
                   <span class="v">{formatDate(evidence?.lastPush ?? evidence?.lastUpdate)}</span>
+                </li>
+                <li>
+                  <span class="k">Last version</span>
+                  <span class="v">{version ?? "—"}</span>
+                </li>
+                <li>
+                  <span class="k">Out for</span>
+                  <span class="v">{formatAge(released, now)}</span>
+                </li>
+                <li>
+                  <span class="k">Stars</span>
+                  <span class="v">{evidence?.stars != null ? evidence.stars.toLocaleString("en-GB") : "—"}</span>
+                </li>
+                <li>
+                  <span class="k">Contributors</span>
+                  <span class="v">{contributors != null ? contributors.toLocaleString("en-GB") : "—"}</span>
                 </li>
                 <li>
                   <span class="k">Archived</span>
@@ -150,21 +243,71 @@ const byCategory = CATEGORIES.map((c) => ({
 
   <script is:inline>
     (() => {
-      const buttons = Array.from(document.querySelectorAll(".filter"));
+      const categoryButtons = Array.from(document.querySelectorAll("[data-filter]"));
+      const statusButtons = Array.from(document.querySelectorAll("[data-status-filter]"));
+      const sortButtons = Array.from(document.querySelectorAll("[data-sort]"));
+      const list = document.querySelector(".list");
       const cards = Array.from(document.querySelectorAll(".card"));
-      for (const btn of buttons) {
-        btn.addEventListener("click", () => {
-          const value = btn.dataset.filter;
-          for (const b of buttons) {
-            const active = b === btn;
-            b.classList.toggle("is-active", active);
-            b.setAttribute("aria-pressed", String(active));
-          }
-          for (const card of cards) {
-            card.hidden = value !== "all" && card.dataset.category !== value;
-          }
+      if (!list || cards.length === 0) return;
+
+      const state = { category: "all", status: "all", sort: "newest" };
+
+      const activate = (buttons, chosen) => {
+        for (const b of buttons) {
+          const active = b === chosen;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        }
+      };
+
+      const applyVisibility = () => {
+        for (const card of cards) {
+          const categoryMismatch = state.category !== "all" && card.dataset.category !== state.category;
+          const statusMismatch = state.status !== "all" && card.dataset.status !== state.status;
+          card.hidden = categoryMismatch || statusMismatch;
+        }
+      };
+
+      const applyOrder = () => {
+        const direction = state.sort === "oldest" ? 1 : -1;
+        const ordered = [...cards].sort((a, b) => {
+          const aTime = a.dataset.activity ? Number(a.dataset.activity) : null;
+          const bTime = b.dataset.activity ? Number(b.dataset.activity) : null;
+          if (aTime === null && bTime === null) return 0;
+          if (aTime === null) return 1;
+          if (bTime === null) return -1;
+          return (aTime - bTime) * direction;
+        });
+        for (const card of ordered) list.appendChild(card);
+        ordered.forEach((card, i) => {
+          const num = card.querySelector(".card-num");
+          if (num) num.textContent = String(i + 1).padStart(2, "0");
+        });
+      };
+
+      for (const b of categoryButtons) {
+        b.addEventListener("click", () => {
+          state.category = b.dataset.filter;
+          activate(categoryButtons, b);
+          applyVisibility();
         });
       }
+      for (const b of statusButtons) {
+        b.addEventListener("click", () => {
+          state.status = b.dataset.statusFilter;
+          activate(statusButtons, b);
+          applyVisibility();
+        });
+      }
+      for (const b of sortButtons) {
+        b.addEventListener("click", () => {
+          state.sort = b.dataset.sort;
+          activate(sortButtons, b);
+          applyOrder();
+        });
+      }
+
+      applyOrder();
     })();
   </script>
 </Base>
@@ -216,11 +359,29 @@ const byCategory = CATEGORIES.map((c) => ({
   .collection {
     padding-top: 1.75rem;
   }
+  .controls {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1.75rem;
+  }
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.85rem;
+  }
+  .control-label {
+    flex: 0 0 4.75rem;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
   .filters {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-bottom: 1.75rem;
   }
   .filter {
     font-family: var(--mono);

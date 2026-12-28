@@ -30,13 +30,48 @@ function readJson(file, fallback) {
   }
 }
 
-async function fetchGitHub(repo) {
+function githubHeaders() {
   const headers = {
     Accept: "application/vnd.github+json",
     "User-Agent": "abandoned-refresh",
     "X-GitHub-Api-Version": "2022-11-28",
   };
   if (token) headers.Authorization = `Bearer ${token}`;
+  return headers;
+}
+
+async function fetchContributors(repo, headers) {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}/contributors?per_page=1&anon=1`, { headers });
+    if (!res.ok) return null;
+    const link = res.headers.get("link") ?? "";
+    const last = link.match(/[?&]page=(\d+)>;\s*rel="last"/);
+    if (last) return Number(last[1]);
+    const data = await res.json().catch(() => null);
+    return Array.isArray(data) ? data.length : null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchLatestVersion(repo, headers) {
+  try {
+    const release = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers });
+    if (release.ok) {
+      const data = await release.json().catch(() => null);
+      if (data?.tag_name) return data.tag_name;
+    }
+    const tags = await fetch(`https://api.github.com/repos/${repo}/tags?per_page=1`, { headers });
+    if (tags.ok) {
+      const data = await tags.json().catch(() => null);
+      if (Array.isArray(data) && data[0]?.name) return data[0].name;
+    }
+  } catch {}
+  return null;
+}
+
+async function fetchGitHub(repo) {
+  const headers = githubHeaders();
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const res = await fetch(`https://api.github.com/repos/${repo}`, { headers });
@@ -47,10 +82,15 @@ async function fetchGitHub(repo) {
         return { error: `github ${res.status}${text ? `: ${text.slice(0, 120)}` : ""}` };
       }
       const data = await res.json();
+      const contributors = await fetchContributors(repo, headers);
+      const latestVersion = await fetchLatestVersion(repo, headers);
       return {
         lastPush: data.pushed_at ?? null,
         archived: Boolean(data.archived),
         stars: typeof data.stargazers_count === "number" ? data.stargazers_count : null,
+        contributors,
+        latestVersion,
+        createdAt: data.created_at ?? null,
       };
     } catch (err) {
       if (attempt === 0) continue;
@@ -166,14 +206,26 @@ for (const project of targets) {
       continue;
     }
   } else {
-    gh = { lastPush: null, archived: false, stars: null };
+    gh = {
+      lastPush: null,
+      archived: false,
+      stars: null,
+      contributors: project.contributors ?? prev.contributors ?? null,
+      latestVersion: prev.latestVersion ?? null,
+      createdAt: project.released ?? null,
+    };
   }
 
   const live = await checkLive(project.url);
   const prevLive = prev.live ?? null;
+  const metadata = {
+    contributors: gh.contributors ?? prev.contributors ?? null,
+    latestVersion: gh.latestVersion ?? prev.latestVersion ?? null,
+    createdAt: gh.createdAt ?? prev.createdAt ?? null,
+  };
   const githubFields = project.repo
-    ? { lastPush: gh.lastPush, archived: gh.archived, stars: gh.stars }
-    : { lastPush: null, lastUpdate, archived: false, stars: null };
+    ? { lastPush: gh.lastPush, archived: gh.archived, stars: gh.stars, ...metadata }
+    : { lastPush: null, lastUpdate, archived: false, stars: null, ...metadata };
   if (live) {
     const lastAlive = live.ok ? today : (prevLive?.lastAlive ?? null);
     const alive = { ...live, lastAlive };

@@ -2,7 +2,10 @@
 import Base from "../../layouts/Base.astro";
 import {
   deriveAbandonment,
+  contributorsFor,
   evidenceFor,
+  firstVersionFor,
+  formatAge,
   formatDate,
   loadChecks,
   loadProjects,
@@ -118,6 +121,32 @@ const statusClass = abandonment.abandoned
         <div>
           <dt>Stars</dt>
           <dd>{project.repo ? (evidence?.stars != null ? evidence.stars.toLocaleString("en-GB") : "—") : "—"}</dd>
+        </div>
+        <div>
+          <dt>Contributors</dt>
+          <dd>
+            {contributorsFor(project, evidence) != null
+              ? contributorsFor(project, evidence).toLocaleString("en-GB")
+              : "—"}
+          </dd>
+        </div>
+        <div>
+          <dt>Out for</dt>
+          <dd>
+            {formatAge(firstVersionFor(project, evidence), now)}
+            {firstVersionFor(project, evidence) && (
+              <span class="sub">
+                {project.repo ? "repo created" : "first released"} {formatDate(firstVersionFor(project, evidence))}
+              </span>
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>Last version</dt>
+          <dd>
+            {evidence?.latestVersion ?? "—"}
+            {evidence?.latestVersion && <span class="sub">latest release or tag</span>}
+          </dd>
         </div>
         <div>
           <dt>Live URL</dt>
