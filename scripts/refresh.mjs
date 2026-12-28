@@ -6,8 +6,11 @@ import https from "node:https";
 const root = path.resolve(import.meta.dirname, "..");
 const projectsPath = path.join(root, "data", "projects.json");
 const checksPath = path.join(root, "data", "checks.json");
+const activityPath = path.join(root, "data", "activity.json");
 const dryRun = process.argv.includes("--dry-run");
+const activityOnly = process.argv.includes("--activity-only");
 const today = new Date().toISOString().slice(0, 10);
+const WINDOW_DAYS = { day: 1, week: 7, month: 30, year: 365 };
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
 const sampleArg = process.argv.find((a) => a.startsWith("--sample="));
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));
@@ -68,6 +71,40 @@ async function fetchLatestVersion(repo, headers) {
     }
   } catch {}
   return null;
+}
+
+async function fetchCommitCount(repo, since, until, headers) {
+  try {
+    const url = `https://api.github.com/repos/${repo}/commits?since=${encodeURIComponent(since)}&until=${encodeURIComponent(until)}&per_page=1`;
+    const res = await fetch(url, { headers });
+    if (!res.ok) return null;
+    const link = res.headers.get("link") ?? "";
+    const last = link.match(/[?&]page=(\d+)>;\s*rel="last"/);
+    if (last) return Number(last[1]);
+    const data = await res.json().catch(() => null);
+    return Array.isArray(data) ? data.length : null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchActivity(repo, headers, now) {
+  const until = now.toISOString();
+  const counts = await Promise.all(
+    Object.entries(WINDOW_DAYS).map(([windowName, days]) => {
+      const since = new Date(now.getTime() - days * 86_400_000).toISOString();
+      return fetchCommitCount(repo, since, until, headers).then((count) => [windowName, count]);
+    }),
+  );
+  return Object.fromEntries(counts);
+}
+
+function mergeActivity(nextActivity, previousActivity, key, entry) {
+  if (entry && Object.values(entry).some((value) => value != null)) {
+    nextActivity[key] = entry;
+  } else if (previousActivity.projects?.[key]) {
+    nextActivity[key] = previousActivity.projects[key];
+  }
 }
 
 async function fetchGitHub(repo) {
@@ -189,6 +226,31 @@ if (onlyArg) {
   targets = targets.filter((p) => wanted.has(projectKey(p)));
 }
 
+const previousActivity = readJson(activityPath, { generatedAt: null, projects: {} });
+const allKeys = new Set(projectsFile.projects.map((p) => projectKey(p)));
+const nextActivity = {};
+for (const [key, entry] of Object.entries(previousActivity.projects ?? {})) {
+  if (allKeys.has(key)) nextActivity[key] = entry;
+}
+const activityNow = new Date();
+const activityHeaders = githubHeaders();
+
+if (activityOnly) {
+  for (const project of targets) {
+    if (!project.repo) continue;
+    const key = projectKey(project);
+    const entry = await fetchActivity(project.repo, activityHeaders, activityNow);
+    mergeActivity(nextActivity, previousActivity, key, entry);
+    console.log(`activity ${key}: ${JSON.stringify(entry)}`);
+  }
+  const activityOut = { generatedAt: new Date().toISOString(), projects: nextActivity };
+  if (!dryRun) {
+    fs.writeFileSync(activityPath, JSON.stringify(activityOut, null, 2) + "\n");
+    console.log(`wrote ${path.relative(root, activityPath)}`);
+  }
+  process.exit(0);
+}
+
 const previous = readJson(checksPath, { generatedAt: null, projects: {}, history: [] });
 const nextProjects = {};
 const todaySnapshot = {};
@@ -205,6 +267,8 @@ for (const project of targets) {
       if (previous.projects?.[key]) nextProjects[key] = previous.projects[key];
       continue;
     }
+    const activity = await fetchActivity(project.repo, activityHeaders, activityNow);
+    mergeActivity(nextActivity, previousActivity, key, activity);
   } else {
     gh = {
       lastPush: null,
@@ -261,9 +325,13 @@ const next = {
   history,
 };
 
+const activityOut = { generatedAt: new Date().toISOString(), projects: nextActivity };
+
 console.log(JSON.stringify({ dryRun, date: today, projects: nextProjects, snapshot: todaySnapshot }, null, 2));
 
 if (!dryRun) {
   fs.writeFileSync(checksPath, JSON.stringify(next, null, 2) + "\n");
   console.log(`wrote ${path.relative(root, checksPath)}`);
+  fs.writeFileSync(activityPath, JSON.stringify(activityOut, null, 2) + "\n");
+  console.log(`wrote ${path.relative(root, activityPath)}`);
 }

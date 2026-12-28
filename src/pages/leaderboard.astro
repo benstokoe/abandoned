@@ -1,0 +1,541 @@
+---
+import Base from "../layouts/Base.astro";
+import {
+  LEADERBOARD_WINDOWS,
+  activityFor,
+  contributorsFor,
+  deriveFreshness,
+  evidenceFor,
+  formatDate,
+  freshnessBadgeClass,
+  freshnessHint,
+  freshnessLabel,
+  loadActivity,
+  loadChecks,
+  loadProjects,
+  projectKey,
+  slugFor,
+  type LeaderboardWindow,
+} from "../lib/model";
+
+const base = import.meta.env.BASE_URL;
+const now = new Date();
+const projects = loadProjects();
+const checks = loadChecks();
+const activity = loadActivity();
+
+const WINDOW_PHRASES: Record<LeaderboardWindow, string> = {
+  day: "in the last 24 hours",
+  week: "in the last 7 days",
+  month: "in the last 30 days",
+  year: "in the last 365 days",
+};
+
+const rows = projects
+  .flatMap((project) => {
+    if (!project.repo) return [];
+    const key = projectKey(project);
+    const evidence = evidenceFor(checks, key);
+    const entry = activityFor(activity, key);
+    if (!entry) return [];
+    const freshness = deriveFreshness(evidence, now);
+    return [
+      {
+        project,
+        key,
+        entry,
+        freshness,
+        contributors: contributorsFor(project, evidence),
+        stars: evidence?.stars ?? null,
+        lastPush: evidence?.lastPush ?? evidence?.lastUpdate ?? null,
+        slug: slugFor(key),
+      },
+    ];
+  })
+  .filter((row) => LEADERBOARD_WINDOWS.some((w) => (row.entry[w] ?? 0) > 0))
+  .sort((a, b) => {
+    const commits = (b.entry.week ?? -1) - (a.entry.week ?? -1);
+    if (commits !== 0) return commits;
+    const stars = (b.stars ?? -1) - (a.stars ?? -1);
+    if (stars !== 0) return stars;
+    return a.project.name.localeCompare(b.project.name);
+  });
+
+const visibleByDefault = rows.filter((row) => (row.entry.week ?? 0) > 0).length;
+---
+
+<Base
+  title="Leaderboard — Abandoned"
+  description="Projects ranked by commits in a rolling day, week, month or year window."
+  current="leaderboard"
+>
+  <section class="hero wrap">
+    <p class="eyebrow">Leaderboard · Refreshed {formatDate(activity.generatedAt ?? checks.generatedAt)}</p>
+    <h1>Who's still pushing.</h1>
+    <p class="lede">
+      Projects ranked by commits on their default branch in a rolling window, with contributors, stars and freshness
+      alongside. Repo-less entries are left off: there is no commit history to count.
+    </p>
+  </section>
+
+  <section class="board wrap" aria-label="Leaderboard table">
+    {
+      rows.length === 0 ? (
+        <p class="empty">No commit activity recorded yet. The next refresh will fill the board.</p>
+      ) : (
+        <>
+          <div class="controls">
+            <span class="control-label">Window</span>
+            <div class="filters" role="group" aria-label="Choose timeframe">
+              {LEADERBOARD_WINDOWS.map((w) => (
+                <button
+                  type="button"
+                  class:list={["filter", { "is-active": w === "week" }]}
+                  data-window={w}
+                  aria-pressed={w === "week" ? "true" : "false"}
+                >
+                  {w.charAt(0).toUpperCase() + w.slice(1)}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <p class="result-count" role="status" aria-live="polite" data-count>
+            Showing {visibleByDefault} projects with commits {WINDOW_PHRASES.week}
+          </p>
+
+          <div class="table-wrap">
+            <table class="board-table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Project</th>
+                  <th scope="col" class="num">Commits</th>
+                  <th scope="col">Freshness</th>
+                  <th scope="col" class="num">Contributors</th>
+                  <th scope="col" class="num">Stars</th>
+                  <th scope="col">Last push</th>
+                </tr>
+              </thead>
+              <tbody data-rows>
+                {rows.map((row, index) => (
+                  <tr
+                    data-row
+                    data-day={row.entry.day ?? ""}
+                    data-week={row.entry.week ?? ""}
+                    data-month={row.entry.month ?? ""}
+                    data-year={row.entry.year ?? ""}
+                    data-name={row.project.name}
+                    data-stars={row.stars ?? ""}
+                    hidden={(row.entry.week ?? 0) <= 0}
+                  >
+                    <td class="rank" data-label="Rank">
+                      <span data-rank>{String(index + 1).padStart(2, "0")}</span>
+                    </td>
+                    <td class="project" data-label="Project">
+                      <a href={`${base}projects/${row.slug}/`}>{row.project.name}</a>
+                      <span class="cat">{row.project.category}</span>
+                    </td>
+                    <td class="num commits" data-label="Commits" data-commits>
+                      {(row.entry.week ?? 0).toLocaleString("en-GB")}
+                    </td>
+                    <td data-label="Freshness">
+                      <span
+                        class:list={["badge", freshnessBadgeClass(row.freshness.band)]}
+                        title={freshnessHint(row.freshness.band)}
+                      >
+                        {freshnessLabel(row.freshness.band)}
+                      </span>
+                    </td>
+                    <td class="num" data-label="Contributors">
+                      {row.contributors != null ? row.contributors.toLocaleString("en-GB") : "—"}
+                    </td>
+                    <td class="num" data-label="Stars">
+                      {row.stars != null ? row.stars.toLocaleString("en-GB") : "—"}
+                    </td>
+                    <td data-label="Last push">{formatDate(row.lastPush)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="no-commits" hidden>
+            <p>No commits landed in this window. Try a longer one.</p>
+            <button type="button" class="filter" data-window-jump="week">Show the week</button>
+          </div>
+
+          <p class="board-note">
+            Commits are counted on each repository's default branch in a rolling window: day is the last 24 hours, week
+            7 days, month 30 days, year 365 days. A project with no commits in the chosen window is not shown.
+          </p>
+        </>
+      )
+    }
+  </section>
+
+  <script is:inline>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll("[data-window]"));
+      const rows = Array.from(document.querySelectorAll("[data-row]"));
+      const tbody = document.querySelector("[data-rows]");
+      const countEl = document.querySelector("[data-count]");
+      const emptyEl = document.querySelector(".no-commits");
+      const jump = document.querySelector("[data-window-jump]");
+      if (!tbody || rows.length === 0) return;
+
+      const windows = ["day", "week", "month", "year"];
+      const phrases = {
+        day: "in the last 24 hours",
+        week: "in the last 7 days",
+        month: "in the last 30 days",
+        year: "in the last 365 days",
+      };
+      const state = { window: "week" };
+
+      const params = new URLSearchParams(location.search);
+      const requested = params.get("window");
+      if (windows.includes(requested)) state.window = requested;
+
+      const activate = () => {
+        for (const b of buttons) {
+          const active = b.dataset.window === state.window;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        }
+      };
+
+      const countFor = (row) => {
+        const raw = row.dataset[state.window];
+        const value = raw === undefined || raw === "" ? 0 : Number(raw);
+        return Number.isFinite(value) ? value : 0;
+      };
+
+      const apply = () => {
+        const ordered = [...rows].sort((a, b) => {
+          const diff = countFor(b) - countFor(a);
+          if (diff !== 0) return diff;
+          const stars = Number(b.dataset.stars || 0) - Number(a.dataset.stars || 0);
+          if (stars !== 0) return stars;
+          return (a.dataset.name || "").localeCompare(b.dataset.name || "");
+        });
+        let visible = 0;
+        const fragment = document.createDocumentFragment();
+        for (const row of ordered) {
+          const count = countFor(row);
+          row.hidden = count <= 0;
+          const rank = row.querySelector("[data-rank]");
+          const commits = row.querySelector("[data-commits]");
+          if (count > 0) {
+            visible += 1;
+            if (rank) rank.textContent = String(visible).padStart(2, "0");
+            if (commits) commits.textContent = count.toLocaleString("en-GB");
+          }
+          fragment.appendChild(row);
+        }
+        tbody.appendChild(fragment);
+        if (countEl) countEl.textContent = `Showing ${visible} projects with commits ${phrases[state.window]}`;
+        if (emptyEl) emptyEl.hidden = visible !== 0;
+      };
+
+      const syncUrl = () => {
+        const url = new URL(location.href);
+        if (state.window === "week") url.searchParams.delete("window");
+        else url.searchParams.set("window", state.window);
+        history.replaceState(null, "", url);
+      };
+
+      const setWindow = (value) => {
+        if (!windows.includes(value)) return;
+        state.window = value;
+        activate();
+        apply();
+        syncUrl();
+      };
+
+      for (const b of buttons) {
+        b.addEventListener("click", () => setWindow(b.dataset.window));
+      }
+      if (jump) jump.addEventListener("click", () => setWindow("week"));
+
+      activate();
+      apply();
+    })();
+  </script>
+</Base>
+
+<style>
+  .hero {
+    padding: 3.75rem 0 2.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero .eyebrow {
+    margin: 0 0 0.75rem;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 5vw, 3.3rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0 0 1rem;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  .lede {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 42rem;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .board {
+    padding-top: 1.75rem;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.85rem;
+    margin-bottom: 1rem;
+  }
+  .control-label {
+    flex: 0 0 5.5rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .filter {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.42rem 0.85rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  .filter:hover:not(.is-active) {
+    border-color: var(--ink-faint);
+    color: var(--ink);
+  }
+  .filter.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .result-count {
+    margin: 0 0 1rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper-raised);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  th {
+    font-weight: 400;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    background: var(--paper);
+  }
+  th.num,
+  td.num {
+    text-align: right;
+  }
+  tbody tr {
+    transition: background 120ms ease;
+  }
+  tbody tr:hover {
+    background: color-mix(in srgb, var(--ink) 3%, var(--paper-raised));
+  }
+  tbody tr[hidden] {
+    display: none;
+  }
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  td.rank {
+    color: var(--ink-faint);
+    width: 3rem;
+  }
+  td.project a {
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    text-decoration: none;
+  }
+  td.project a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  td.project .cat {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  td.commits {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .no-commits {
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1rem;
+    color: var(--ink-soft);
+  }
+  .no-commits p {
+    margin: 0 0 0.75rem;
+  }
+  .no-commits[hidden] {
+    display: none;
+  }
+  .board-note {
+    margin: 1rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    text-wrap: pretty;
+  }
+  .empty {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink-faint);
+    padding: 2rem 0;
+  }
+  @media (max-width: 640px) {
+    .hero {
+      padding: 1.75rem 0 1.4rem;
+    }
+    .lede {
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .board {
+      padding-top: 1.25rem;
+    }
+    .control-label {
+      flex-basis: 100%;
+    }
+    .filters {
+      gap: 0.4rem;
+    }
+    .filter {
+      min-height: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.85rem;
+    }
+  }
+  @media (max-width: 720px) {
+    .table-wrap {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      overflow: visible;
+    }
+    table,
+    tbody,
+    tr,
+    td {
+      display: block;
+      width: 100%;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    tbody tr {
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--paper-raised);
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 0.65rem;
+    }
+    tbody tr:hover {
+      background: var(--paper-raised);
+    }
+    tbody tr:last-child {
+      margin-bottom: 0;
+    }
+    td {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      border: 0;
+      padding: 0.3rem 0;
+      white-space: normal;
+      text-align: right;
+    }
+    td.num {
+      text-align: right;
+    }
+    td::before {
+      content: attr(data-label);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      text-align: left;
+      flex: 0 0 auto;
+    }
+    td.project {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.25rem 1rem;
+      padding-top: 0.1rem;
+    }
+    td.project::before {
+      flex-basis: 100%;
+    }
+    td.project .cat {
+      margin: 0;
+    }
+    td.rank {
+      width: auto;
+    }
+  }
+</style>

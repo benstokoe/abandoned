@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import {
   deriveAbandonment,
+  deriveFreshness,
   contributorsFor,
   evidenceFor,
   firstVersionFor,
@@ -9,6 +10,9 @@ import {
   formatArchived,
   formatDate,
   formatLiveState,
+  freshnessBadgeClass,
+  freshnessHint,
+  freshnessLabel,
   loadChecks,
   loadProjects,
   projectKey,
@@ -33,6 +37,7 @@ const { project } = Astro.props;
 const key = projectKey(project);
 const evidence = evidenceFor(checks, key);
 const abandonment = deriveAbandonment(evidence, now);
+const freshness = deriveFreshness(evidence, now);
 const live = evidence?.live ?? null;
 const history = (checks.history ?? [])
   .filter((h) => h.projects?.[key])
@@ -57,7 +62,15 @@ const statusClass = abandonment.abandoned
       <p class="eyebrow">{project.category} · Added {formatDate(project.added)}</p>
       <div class="title-row">
         <h1>{project.name}</h1>
-        <span class:list={["badge", statusClass]}>{statusLabel(abandonment)}</span>
+        <span class="title-badges">
+          <span class:list={["badge", statusClass]}>{statusLabel(abandonment)}</span>
+          <span
+            class:list={["badge", freshnessBadgeClass(freshness.band)]}
+            title={freshnessHint(freshness.band)}
+          >
+            {freshnessLabel(freshness.band)}
+          </span>
+        </span>
       </div>
       {project.note && <p class="note">{project.note}</p>}
       <p class="links">
@@ -95,14 +108,35 @@ const statusClass = abandonment.abandoned
         )
       }
       <p class="fine">
-        Abandoned means any of: repository archived, latest push six months ago or older, or live URL not answering. It
-        is a reading of the evidence, not a judgment about the work. <a href={`${base}#method`}>Read the method</a>.
+        Abandoned means any of: repository archived, latest push six months (180 days) ago or older, or live URL not
+        answering. It is a reading of the evidence, not a judgment about the work.
+        <a href={`${base}#method`}>Read the method</a>.
       </p>
     </section>
 
     <section class="block" aria-labelledby="evidence">
       <h2 id="evidence">Evidence</h2>
       <dl class="facts">
+        <div>
+          <dt>Freshness</dt>
+          <dd>
+            <span
+              class:list={["badge", freshnessBadgeClass(freshness.band)]}
+              title={freshnessHint(freshness.band)}
+            >
+              {freshnessLabel(freshness.band)}
+            </span>
+            {
+              freshness.daysSinceActivity !== null && (
+                <span class="sub">
+                  {freshness.daysSinceActivity === 0
+                    ? "last active today"
+                    : `last active ${freshness.daysSinceActivity.toLocaleString("en-GB")} days ago`}
+                </span>
+              )
+            }
+          </dd>
+        </div>
         <div>
           <dt title="Date of the latest push, or the source list's last update">
             {project.repo ? "Last push" : "Last update"}
@@ -269,6 +303,11 @@ const statusClass = abandonment.abandoned
     align-items: center;
     gap: 0.75rem 1.25rem;
     margin: 0.75rem 0 0;
+  }
+  .title-badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
   }
   .head h1 {
     font-family: var(--serif);

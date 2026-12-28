@@ -2,7 +2,7 @@
 interface Props {
   title: string;
   description?: string;
-  current?: "collection" | "method";
+  current?: "collection" | "method" | "leaderboard";
 }
 const { title, description = "A museum of vibe-coded things their owners stopped pushing.", current } = Astro.props;
 const base = import.meta.env.BASE_URL;
@@ -250,6 +250,45 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github
       .badge--unobserved {
         color: var(--amber);
       }
+      .badge--very-fresh,
+      .badge--fresh {
+        color: var(--moss);
+        border-color: color-mix(in srgb, var(--moss) 35%, var(--rule));
+      }
+      .badge--very-fresh {
+        background: color-mix(in srgb, var(--moss) 8%, var(--paper-raised));
+      }
+      .badge--very-fresh::before,
+      .badge--fresh::before {
+        background: var(--moss);
+      }
+      .badge--getting-on {
+        color: var(--ink-soft);
+        border-color: color-mix(in srgb, var(--ink-soft) 35%, var(--rule));
+      }
+      .badge--getting-on::before {
+        background: var(--ink-soft);
+      }
+      .badge--cooling {
+        color: var(--amber);
+        border-color: color-mix(in srgb, var(--amber) 35%, var(--rule));
+      }
+      .badge--cooling::before {
+        background: var(--amber);
+      }
+      .badge--stale {
+        color: var(--accent);
+        border-color: color-mix(in srgb, var(--accent) 35%, var(--rule));
+      }
+      .badge--stale::before {
+        background: var(--accent);
+      }
+      .badge--no-evidence {
+        color: var(--ink-faint);
+      }
+      .badge--no-evidence::before {
+        background: var(--ink-faint);
+      }
       .visually-hidden {
         position: absolute;
         width: 1px;
@@ -267,6 +306,9 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github
         <a class="wordmark" href={base}>Abandoned</a>
         <nav aria-label="Primary">
           <a href={base} aria-current={current === "collection" ? "page" : undefined}>The collection</a>
+          <a href={`${base}leaderboard/`} aria-current={current === "leaderboard" ? "page" : undefined}>
+            Leaderboard
+          </a>
           <a href={`${base}#method`} aria-current={current === "method" ? "page" : undefined}>Method</a>
           <a
             class="nav-submit"
