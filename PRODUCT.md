@@ -14,5 +14,5 @@ Abandoned is a museum of vibe-coded things whose owners stopped pushing. It is e
 - Static Astro site reading committed JSON (`data/projects.json`, `data/checks.json`). No backend, no new data sources.
 - Categories: Browsers, Agents, Games, Tools, Sites. Status: Abandoned / Still pushing / Unobserved. Sort: Abandoned first / Freshest first / Oldest first.
 - **Abandoned** is derived at build time: a repository archived, no push (or last update) in six months, or a live URL that stopped answering. **Unobserved** means no evidence has been recorded yet.
-- The default view leads with abandoned projects first; the Collection links and filters live in the URL query (`q`, `category`, `status`, `sort`).
+- The default view leads with the freshest projects first (most recently active); the Collection links and filters live in the URL query (`q`, `category`, `status`, `sort`).
 - Vocabulary is fixed in `GLOSSARY.md`; decisions in `docs/adr/`.

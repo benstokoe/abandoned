@@ -23,7 +23,6 @@ const projects = loadProjects();
 const checks = loadChecks();
 
 type StatusKey = "abandoned" | "pushing" | "unobserved";
-const STATUS_RANK: Record<StatusKey, number> = { abandoned: 0, unobserved: 1, pushing: 2 };
 
 const entries = projects
   .map((project) => {
@@ -51,15 +50,12 @@ const entries = projects
     };
   })
   .sort((a, b) => {
-    const rank = STATUS_RANK[a.status] - STATUS_RANK[b.status];
-    if (rank !== 0) return rank;
     if (a.activityMs !== null && b.activityMs !== null && a.activityMs !== b.activityMs) {
       return b.activityMs - a.activityMs;
     }
     if (a.activityMs === null && b.activityMs !== null) return 1;
     if (a.activityMs !== null && b.activityMs === null) return -1;
-    const cat = CATEGORIES.indexOf(a.project.category) - CATEGORIES.indexOf(b.project.category);
-    return cat !== 0 ? cat : a.project.name.localeCompare(b.project.name);
+    return a.project.name.localeCompare(b.project.name);
   });
 
 const counts = {
@@ -159,10 +155,10 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
           <div class="control-row">
             <span class="control-label">Sort</span>
             <div class="filters" role="group" aria-label="Sort projects">
-              <button type="button" class="filter is-active" data-sort="abandoned" aria-pressed="true">
+              <button type="button" class="filter" data-sort="abandoned" aria-pressed="false">
                 Abandoned first
               </button>
-              <button type="button" class="filter" data-sort="newest" aria-pressed="false">Freshest first</button>
+              <button type="button" class="filter is-active" data-sort="newest" aria-pressed="true">Freshest first</button>
               <button type="button" class="filter" data-sort="oldest" aria-pressed="false">Oldest first</button>
             </div>
           </div>
@@ -330,7 +326,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
       const clearSearch = document.querySelector("[data-clear-search]");
       const clearAll = document.querySelector("[data-clear-all]");
 
-      const state = { category: "all", status: "all", sort: "abandoned", query: "" };
+      const state = { category: "all", status: "all", sort: "newest", query: "" };
       const rank = { abandoned: 0, unobserved: 1, pushing: 2 };
       const values = (buttons, attr) => buttons.map((b) => b.dataset[attr]);
       const pick = (list, value, fallback) => (list.includes(value) ? value : fallback);
@@ -338,7 +334,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
       const params = new URLSearchParams(location.search);
       state.category = pick(values(categoryButtons, "filter"), params.get("category"), "all");
       state.status = pick(values(statusButtons, "statusFilter"), params.get("status"), "all");
-      state.sort = pick(values(sortButtons, "sort"), params.get("sort"), "abandoned");
+      state.sort = pick(values(sortButtons, "sort"), params.get("sort"), "newest");
       state.query = params.get("q") ?? "";
       if (searchInput) searchInput.value = state.query;
 
@@ -359,7 +355,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
         set("q", state.query.trim(), "");
         set("category", state.category, "all");
         set("status", state.status, "all");
-        set("sort", state.sort, "abandoned");
+        set("sort", state.sort, "newest");
         history.replaceState(null, "", url);
       };
 
@@ -461,7 +457,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
       activate(categoryButtons, "filter", state.category);
       activate(statusButtons, "statusFilter", state.status);
       activate(sortButtons, "sort", state.sort);
-      update(state.sort !== "abandoned");
+      update(state.sort !== "newest");
     })();
   </script>
 </Base>
