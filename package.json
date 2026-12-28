@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "refresh": "node scripts/refresh.mjs",
-    "refresh:dry": "node scripts/refresh.mjs --dry-run"
+    "refresh:dry": "node scripts/refresh.mjs --dry-run",
+    "refresh:activity": "node scripts/refresh.mjs --activity-only"
   },
   "dependencies": {
     "astro": "^5.16.0"

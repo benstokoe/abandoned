@@ -2,12 +2,17 @@
 import Base from "../layouts/Base.astro";
 import {
   CATEGORIES,
+  FRESH_BANDS,
   contributorsFor,
   deriveAbandonment,
+  deriveFreshness,
   evidenceFor,
   firstVersionFor,
   formatAge,
   formatDate,
+  freshnessBadgeClass,
+  freshnessHint,
+  freshnessLabel,
   lastActivityFor,
   loadChecks,
   loadProjects,
@@ -29,6 +34,7 @@ const entries = projects
     const key = projectKey(project);
     const evidence = evidenceFor(checks, key);
     const abandonment = deriveAbandonment(evidence, now);
+    const freshness = deriveFreshness(evidence, now);
     const activity = lastActivityFor(project, evidence);
     const status: StatusKey = !abandonment.observed
       ? "unobserved"
@@ -39,6 +45,7 @@ const entries = projects
       project,
       evidence,
       abandonment,
+      freshness,
       activity,
       activityMs: activity && !Number.isNaN(new Date(activity).getTime()) ? new Date(activity).getTime() : null,
       status,
@@ -75,6 +82,15 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
   { key: "pushing", label: "Still pushing", count: counts.pushing },
   { key: "unobserved", label: "Unobserved", count: counts.unobserved },
 ].filter((s) => s.count > 0);
+
+const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
+const byFreshness = freshOrder
+  .map((band) => ({
+    key: band,
+    label: freshnessLabel(band),
+    count: entries.filter((e) => e.freshness.band === band).length,
+  }))
+  .filter((f) => f.count > 0);
 ---
 
 <Base title="Abandoned — a museum of stopped things" current="collection">
@@ -153,6 +169,21 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
             </div>
           </div>
           <div class="control-row">
+            <span class="control-label">Freshness</span>
+            <div class="filters" role="group" aria-label="Filter by freshness">
+              <button type="button" class="filter is-active" data-freshness-filter="all" aria-pressed="true">
+                All <span>{entries.length}</span>
+              </button>
+              {
+                byFreshness.map(({ key, label, count }) => (
+                  <button type="button" class="filter" data-freshness-filter={key} aria-pressed="false">
+                    {label} <span>{count}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+          <div class="control-row">
             <span class="control-label">Sort</span>
             <div class="filters" role="group" aria-label="Sort projects">
               <button type="button" class="filter" data-sort="abandoned" aria-pressed="false">
@@ -169,11 +200,12 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
         </p>
 
         <div class="list">
-          {entries.map(({ project, evidence, abandonment, activityMs, status, released, version, slug, search }, index) => (
+          {entries.map(({ project, evidence, abandonment, freshness, activityMs, status, released, version, slug, search }, index) => (
             <article
               class="card"
               data-category={project.category}
               data-status={status}
+              data-freshness={freshness.band}
               data-activity={activityMs ?? ""}
               data-name={project.name}
               data-search={search}
@@ -183,18 +215,26 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
                 <p class="eyebrow">
                   <span class="card-num">{String(index + 1).padStart(2, "0")}</span> · {project.category}
                 </p>
-                <span
-                  class:list={[
-                    "badge",
-                    abandonment.abandoned
-                      ? "badge--abandoned"
-                      : abandonment.observed
-                        ? "badge--pushing"
-                        : "badge--unobserved",
-                  ]}
-                >
-                  {statusLabel(abandonment)}
-                </span>
+                <p class="badges" aria-label="Status and freshness">
+                  <span
+                    class:list={[
+                      "badge",
+                      abandonment.abandoned
+                        ? "badge--abandoned"
+                        : abandonment.observed
+                          ? "badge--pushing"
+                          : "badge--unobserved",
+                    ]}
+                  >
+                    {statusLabel(abandonment)}
+                  </span>
+                  <span
+                    class:list={["badge", freshnessBadgeClass(freshness.band)]}
+                    title={freshnessHint(freshness.band)}
+                  >
+                    {freshnessLabel(freshness.band)}
+                  </span>
+                </p>
               </div>
               <h2 class="card-title">
                 <a href={`${base}projects/${slug}/`}>{project.name}</a>
@@ -252,7 +292,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
         </li>
         <li>
           <h3>No push in six months</h3>
-          <p>The last push, or the source list's last update when there is no repository, is six months old or more.</p>
+          <p>The last push, or the source list's last update when there is no repository, is 180 days old or more.</p>
         </li>
         <li>
           <h3>Live site down</h3>
@@ -307,6 +347,26 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
           </dl>
         </div>
       </div>
+      <div class="method-fresh">
+        <h3>What the freshness bands mean</h3>
+        <dl class="method-terms method-terms--fresh">
+          {
+            freshOrder.map((band) => (
+              <div>
+                <dt>
+                  <span class:list={["badge", freshnessBadgeClass(band)]}>{freshnessLabel(band)}</span>
+                </dt>
+                <dd>{freshnessHint(band)}.</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="fresh-note">
+          Freshness is read from the last activity date: the latest push, or the source list's last update when there is
+          no repository. Stale is where the six-month abandonment signal begins; a project can also be abandoned while
+          fresher, if its repository is archived or its live URL is down.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -314,6 +374,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     (() => {
       const categoryButtons = Array.from(document.querySelectorAll("[data-filter]"));
       const statusButtons = Array.from(document.querySelectorAll("[data-status-filter]"));
+      const freshnessButtons = Array.from(document.querySelectorAll("[data-freshness-filter]"));
       const sortButtons = Array.from(document.querySelectorAll("[data-sort]"));
       const list = document.querySelector(".list");
       const cards = Array.from(document.querySelectorAll(".card"));
@@ -326,7 +387,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
       const clearSearch = document.querySelector("[data-clear-search]");
       const clearAll = document.querySelector("[data-clear-all]");
 
-      const state = { category: "all", status: "all", sort: "newest", query: "" };
+      const state = { category: "all", status: "all", freshness: "all", sort: "newest", query: "" };
       const rank = { abandoned: 0, unobserved: 1, pushing: 2 };
       const values = (buttons, attr) => buttons.map((b) => b.dataset[attr]);
       const pick = (list, value, fallback) => (list.includes(value) ? value : fallback);
@@ -334,6 +395,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
       const params = new URLSearchParams(location.search);
       state.category = pick(values(categoryButtons, "filter"), params.get("category"), "all");
       state.status = pick(values(statusButtons, "statusFilter"), params.get("status"), "all");
+      state.freshness = pick(values(freshnessButtons, "freshnessFilter"), params.get("freshness"), "all");
       state.sort = pick(values(sortButtons, "sort"), params.get("sort"), "newest");
       state.query = params.get("q") ?? "";
       if (searchInput) searchInput.value = state.query;
@@ -355,6 +417,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
         set("q", state.query.trim(), "");
         set("category", state.category, "all");
         set("status", state.status, "all");
+        set("freshness", state.freshness, "all");
         set("sort", state.sort, "newest");
         history.replaceState(null, "", url);
       };
@@ -385,8 +448,9 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
         for (const card of cards) {
           const matchCategory = state.category === "all" || card.dataset.category === state.category;
           const matchStatus = state.status === "all" || card.dataset.status === state.status;
+          const matchFreshness = state.freshness === "all" || card.dataset.freshness === state.freshness;
           const matchQuery = !query || (card.dataset.search || "").includes(query);
-          const show = matchCategory && matchStatus && matchQuery;
+          const show = matchCategory && matchStatus && matchFreshness && matchQuery;
           card.hidden = !show;
           if (show) {
             visible += 1;
@@ -417,6 +481,13 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
         b.addEventListener("click", () => {
           state.status = b.dataset.statusFilter;
           activate(statusButtons, "statusFilter", state.status);
+          update(false);
+        });
+      }
+      for (const b of freshnessButtons) {
+        b.addEventListener("click", () => {
+          state.freshness = b.dataset.freshnessFilter;
+          activate(freshnessButtons, "freshnessFilter", state.freshness);
           update(false);
         });
       }
@@ -456,6 +527,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
 
       activate(categoryButtons, "filter", state.category);
       activate(statusButtons, "statusFilter", state.status);
+      activate(freshnessButtons, "freshnessFilter", state.freshness);
       activate(sortButtons, "sort", state.sort);
       update(state.sort !== "newest");
     })();
@@ -539,7 +611,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     gap: 0.5rem 0.85rem;
   }
   .control-label {
-    flex: 0 0 4.75rem;
+    flex: 0 0 5.5rem;
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.1em;
@@ -684,6 +756,13 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     margin-bottom: 0.55rem;
   }
   .card-head .eyebrow {
+    margin: 0;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.4rem;
     margin: 0;
   }
   .card-title {
@@ -834,6 +913,36 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     gap: 1.5rem 3rem;
     padding-top: 1.5rem;
   }
+  .method-fresh {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .method-fresh h3 {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0 0 0.45rem;
+  }
+  .method-terms--fresh {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2rem;
+  }
+  .method-terms--fresh dt {
+    display: flex;
+  }
+  .fresh-note {
+    margin: 0.9rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 56ch;
+    text-wrap: pretty;
+  }
   .method-terms {
     margin: 0;
   }
@@ -864,6 +973,9 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
     .method-grid {
       grid-template-columns: 1fr;
       gap: 1.25rem;
+    }
+    .method-terms--fresh {
+      grid-template-columns: 1fr;
     }
   }
   @media (max-width: 640px) {

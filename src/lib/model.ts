@@ -78,7 +78,31 @@ export interface Abandonment {
   daysSincePush: number | null;
 }
 
-const STALE_MONTHS = 6;
+export const FRESH_BANDS = ["very-fresh", "fresh", "getting-on", "cooling", "stale"] as const;
+export type FreshnessBand = (typeof FRESH_BANDS)[number] | "unobserved";
+
+export interface Freshness {
+  band: FreshnessBand;
+  observed: boolean;
+  daysSinceActivity: number | null;
+}
+
+export const LEADERBOARD_WINDOWS = ["day", "week", "month", "year"] as const;
+export type LeaderboardWindow = (typeof LEADERBOARD_WINDOWS)[number];
+
+export interface ActivityEntry {
+  day: number | null;
+  week: number | null;
+  month: number | null;
+  year: number | null;
+}
+
+export interface ActivityFile {
+  generatedAt: string | null;
+  projects: Record<string, ActivityEntry>;
+}
+
+const STALE_DAYS = 180;
 const dataRoot = path.resolve(process.cwd(), "data");
 
 function readData<T>(file: string, fallback: T): T {
@@ -106,14 +130,79 @@ export function loadChecks(): ChecksFile {
   return readData<ChecksFile>("checks.json", { generatedAt: null, projects: {}, history: [] });
 }
 
+export function loadActivity(): ActivityFile {
+  return readData<ActivityFile>("activity.json", { generatedAt: null, projects: {} });
+}
+
 export function evidenceFor(checks: ChecksFile, key: string): ProjectEvidence | undefined {
   return checks.projects[key];
 }
 
+export function activityFor(activity: ActivityFile, key: string): ActivityEntry | undefined {
+  return activity.projects[key];
+}
+
 export function staleCutoff(now: Date): Date {
-  const d = new Date(now);
-  d.setMonth(d.getMonth() - STALE_MONTHS);
-  return d;
+  return new Date(now.getTime() - STALE_DAYS * 86_400_000);
+}
+
+export function freshnessBandForDays(days: number): Exclude<FreshnessBand, "unobserved"> {
+  if (days <= 7) return "very-fresh";
+  if (days <= 30) return "fresh";
+  if (days <= 90) return "getting-on";
+  if (days <= 180) return "cooling";
+  return "stale";
+}
+
+export function deriveFreshness(evidence: ProjectEvidence | undefined, now = new Date()): Freshness {
+  const lastActivity = evidence?.lastPush ?? evidence?.lastUpdate ?? null;
+  if (!evidence || !lastActivity) {
+    return { band: "unobserved", observed: false, daysSinceActivity: null };
+  }
+  const at = new Date(lastActivity);
+  if (Number.isNaN(at.getTime())) {
+    return { band: "unobserved", observed: false, daysSinceActivity: null };
+  }
+  const days = Math.max(0, Math.floor((now.getTime() - at.getTime()) / 86_400_000));
+  return { band: freshnessBandForDays(days), observed: true, daysSinceActivity: days };
+}
+
+export function freshnessLabel(band: FreshnessBand): string {
+  switch (band) {
+    case "very-fresh":
+      return "Very fresh";
+    case "fresh":
+      return "Fresh";
+    case "getting-on":
+      return "Getting on";
+    case "cooling":
+      return "Cooling";
+    case "stale":
+      return "Stale";
+    case "unobserved":
+      return "Unobserved";
+  }
+}
+
+export function freshnessBadgeClass(band: FreshnessBand): string {
+  return band === "unobserved" ? "badge--no-evidence" : `badge--${band}`;
+}
+
+export function freshnessHint(band: FreshnessBand): string {
+  switch (band) {
+    case "very-fresh":
+      return "Last activity 7 days ago or less";
+    case "fresh":
+      return "Last activity 8–30 days ago";
+    case "getting-on":
+      return "Last activity 31–90 days ago";
+    case "cooling":
+      return "Last activity 91–180 days ago";
+    case "stale":
+      return "Last activity more than 180 days ago";
+    case "unobserved":
+      return "No evidence recorded yet";
+  }
 }
 
 export function deriveAbandonment(evidence: ProjectEvidence | undefined, now = new Date()): Abandonment {
@@ -121,20 +210,15 @@ export function deriveAbandonment(evidence: ProjectEvidence | undefined, now = n
     return { abandoned: false, observed: false, signals: [], daysSincePush: null };
   }
   const signals: AbandonSignal[] = [];
-  let daysSincePush: number | null = null;
-  const lastActivity = evidence.lastPush ?? evidence.lastUpdate ?? null;
-  if (lastActivity) {
-    const pushed = new Date(lastActivity);
-    daysSincePush = Math.floor((now.getTime() - pushed.getTime()) / 86_400_000);
-    if (pushed < staleCutoff(now)) signals.push("stale");
-  }
+  const freshness = deriveFreshness(evidence, now);
+  if (freshness.band === "stale") signals.push("stale");
   if (evidence.archived) signals.push("archived");
   if (evidence.live && evidence.live.ok === false) signals.push("url-down");
   return {
     abandoned: signals.length > 0,
     observed: true,
     signals,
-    daysSincePush,
+    daysSincePush: freshness.daysSinceActivity,
   };
 }
 

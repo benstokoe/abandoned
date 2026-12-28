@@ -13,12 +13,52 @@ A **Project**'s live URL, not the **Project** record itself. A **Project** can l
 _Avoid_: Link, homepage, deployment
 
 **Evidence**:
-Observed facts used to derive a **Project**'s status: last push date, archived flag, star count, live **Site** check (including TLS), and **Last alive** date. Recorded as observed, never interpreted.
+Observed facts used to derive a **Project**'s status and **Freshness**: last push date, last update date, archived flag, star count, contributor count, commits in the last day, week, month and year, live **Site** check (including TLS), and **Last alive** date. Recorded as observed, never interpreted.
 _Avoid_: Signal, metric, heuristic
 
+**Last activity**:
+The most recent of a **Project**'s last push and last update. **Freshness** is read from this date; when there is none, the project is **Unobserved**.
+_Avoid_: Last commit, last seen
+
+**Freshness**:
+The derived band of a **Project** from its **Last activity**: **Very fresh**, **Fresh**, **Getting on**, **Cooling**, **Stale**, or **Unobserved**. Separate from **Abandoned**: a fresh project can still be abandoned by an archived repo or a down site.
+_Avoid_: Health, score, activity level
+
+**Very fresh**:
+**Freshness** band: **Last activity** 7 days ago or less.
+_Avoid_: New, hot
+
+**Fresh**:
+**Freshness** band: **Last activity** 8 to 30 days ago.
+_Avoid_: Recent, active
+
+**Getting on**:
+**Freshness** band: **Last activity** 31 to 90 days ago.
+_Avoid_: Aging, slowing
+
+**Cooling**:
+**Freshness** band: **Last activity** 91 to 180 days ago.
+_Avoid_: Quiet, cooling off
+
+**Stale**:
+**Freshness** band: **Last activity** more than 180 days ago. This is where the six-month abandonment signal begins; **Abandoned** is still also true if the repo is archived or the **Site** is down.
+_Avoid_: Dead, abandoned, inactive
+
+**Unobserved**:
+No **Evidence** recorded yet, so no **Abandoned** status and no **Freshness** band are derived.
+_Avoid_: Unknown, unchecked
+
 **Abandoned**:
-The derived status of a **Project**: its repo is archived, or no push for 6 months or more, or its **Site** is down. Computed from **Evidence**, never a human verdict.
-_Avoid_: Dead, inactive, stale
+The derived status of a **Project**: its repo is archived, or no activity for 180 days or more, or its **Site** is down. Computed from **Evidence**, never a human verdict.
+_Avoid_: Dead, inactive
+
+**Window**:
+A rolling period used by the **Leaderboard**: day (24 hours), week (7 days), month (30 days), or year (365 days).
+_Avoid_: Period, timescale, timeframe
+
+**Commits**:
+The count of commits on a **Project** repository's default branch within a **Window**. Repo-less projects have no commits and are not ranked.
+_Avoid_: Pushes, changes
 
 **Last alive**:
 The date a **Project**'s **Site** last responded successfully.

@@ -6,13 +6,16 @@ Abandoned is a museum of vibe-coded things whose owners stopped pushing. It is e
 
 ## Surfaces
 
-- **The collection** (`/`) — hero with the abandoned count, search, category and status filters, sort, and the list of projects. A Method section below the list defines the signals, the evidence fields, and the statuses.
-- **Project detail** (`/projects/<slug>/`) — derived status and its signals, evidence grid, and the daily check history.
+- **The collection** (`/`) — hero with the abandoned count, search, category, status and freshness filters, sort, and the list of projects. A Method section below the list defines the signals, the evidence fields, the statuses and the freshness bands.
+- **Project detail** (`/projects/<slug>/`) — derived status and its signals, freshness band, evidence grid, and the daily check history.
+- **Leaderboard** (`/leaderboard/`) — projects ranked by commits in a rolling day, week, month or year window (default week), with contributors, stars, last push and freshness alongside. Repo-less projects are excluded from commit stats and shown unranked as not measured.
 
 ## Truths that do not change
 
-- Static Astro site reading committed JSON (`data/projects.json`, `data/checks.json`). No backend, no new data sources.
+- Static Astro site reading committed JSON (`data/projects.json`, `data/checks.json`, `data/activity.json`). No backend, no new data sources.
 - Categories: Browsers, Agents, Games, Tools, Sites. Status: Abandoned / Still pushing / Unobserved. Sort: Abandoned first / Freshest first / Oldest first.
-- **Abandoned** is derived at build time: a repository archived, no push (or last update) in six months, or a live URL that stopped answering. **Unobserved** means no evidence has been recorded yet.
-- The default view leads with the freshest projects first (most recently active); the Collection links and filters live in the URL query (`q`, `category`, `status`, `sort`).
+- **Abandoned** is derived at build time: a repository archived, no activity in 180 days, or a live URL that stopped answering. **Unobserved** means no evidence has been recorded yet.
+- **Freshness** is derived at build time from last activity (last push, or last update): Very fresh ≤ 7 days, Fresh ≤ 30 days, Getting on ≤ 90 days, Cooling ≤ 180 days, Stale > 180 days, Unobserved = no evidence. Stale is where the 180-day abandonment signal begins; Abandoned can also hold while fresher, if archived or the live URL is down.
+- The Status filter and the Freshness filter are independent, combinable single-select facets (category × status × freshness × search); each has its own URL query key (`status`, `freshness`). They are separate rows rather than one merged list because the two readings answer different questions and users combine them.
+- The default view leads with the freshest projects first (most recently active); the Collection links and filters live in the URL query (`q`, `category`, `status`, `freshness`, `sort`); the leaderboard's window lives in `window` (default `week`, omitted from the URL).
 - Vocabulary is fixed in `GLOSSARY.md`; decisions in `docs/adr/`.
