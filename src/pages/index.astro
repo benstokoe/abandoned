@@ -2,8 +2,10 @@
 import Base from "../layouts/Base.astro";
 import {
   CATEGORIES,
+  contributorsFor,
   deriveAbandonment,
   evidenceFor,
+  firstVersionFor,
   formatAge,
   formatDate,
   lastActivityFor,
@@ -33,9 +35,6 @@ const entries = projects
       : abandonment.abandoned
         ? "abandoned"
         : "pushing";
-    const showVersion =
-      Boolean(project.updated) &&
-      (Boolean(project.repo) || formatDate(project.updated) !== formatDate(evidence?.lastUpdate));
     return {
       project,
       evidence,
@@ -43,7 +42,9 @@ const entries = projects
       activity,
       activityMs: activity && !Number.isNaN(new Date(activity).getTime()) ? new Date(activity).getTime() : null,
       status,
-      showVersion,
+      contributors: contributorsFor(project, evidence),
+      released: firstVersionFor(project, evidence),
+      version: evidence?.latestVersion ?? null,
       slug: slugFor(key),
     };
   })
@@ -154,7 +155,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
         </div>
 
         <div class="list">
-          {entries.map(({ project, evidence, abandonment, activityMs, status, showVersion, slug }, index) => (
+          {entries.map(({ project, evidence, abandonment, activityMs, status, contributors, released, version, slug }, index) => (
             <article
               class="card"
               data-category={project.category}
@@ -190,11 +191,11 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
                 </li>
                 <li>
                   <span class="k">Last version</span>
-                  <span class="v">{showVersion ? formatDate(project.updated) : "—"}</span>
+                  <span class="v">{version ?? "—"}</span>
                 </li>
                 <li>
-                  <span class="k">Age</span>
-                  <span class="v">{formatAge(project.released, now)}</span>
+                  <span class="k">Out for</span>
+                  <span class="v">{formatAge(released, now)}</span>
                 </li>
                 <li>
                   <span class="k">Stars</span>
@@ -202,7 +203,7 @@ const byStatus: { key: StatusKey; label: string; count: number }[] = [
                 </li>
                 <li>
                   <span class="k">Contributors</span>
-                  <span class="v">{project.contributors != null ? project.contributors.toLocaleString("en-GB") : "—"}</span>
+                  <span class="v">{contributors != null ? contributors.toLocaleString("en-GB") : "—"}</span>
                 </li>
                 <li>
                   <span class="k">Archived</span>

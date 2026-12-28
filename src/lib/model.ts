@@ -41,6 +41,9 @@ export interface ProjectEvidence {
   lastUpdate?: string | null;
   archived: boolean;
   stars: number | null;
+  contributors?: number | null;
+  latestVersion?: string | null;
+  createdAt?: string | null;
   live: LiveEvidence | null;
 }
 
@@ -49,6 +52,8 @@ export interface SnapshotEntry {
   lastUpdate?: string | null;
   archived: boolean;
   stars: number | null;
+  contributors?: number | null;
+  latestVersion?: string | null;
   urlOk: boolean | null;
   urlStatus: number | null;
 }
@@ -158,6 +163,14 @@ export function formatDate(iso: string | null | undefined): string {
 
 export function lastActivityFor(project: Project, evidence: ProjectEvidence | undefined): string | null {
   return evidence?.lastPush ?? evidence?.lastUpdate ?? project.updated ?? null;
+}
+
+export function firstVersionFor(project: Project, evidence: ProjectEvidence | undefined): string | null {
+  return evidence?.createdAt ?? project.released ?? null;
+}
+
+export function contributorsFor(project: Project, evidence: ProjectEvidence | undefined): number | null {
+  return evidence?.contributors ?? project.contributors ?? null;
 }
 
 export function formatAge(iso: string | null | undefined, now = new Date()): string {
