@@ -62,6 +62,21 @@ const rows = projects
   });
 
 const visibleByDefault = rows.filter((row) => (row.entry.week ?? 0) > 0).length;
+
+const unmeasured = projects
+  .filter((project) => !project.repo)
+  .map((project) => {
+    const key = projectKey(project);
+    const evidence = evidenceFor(checks, key);
+    return {
+      project,
+      slug: slugFor(key),
+      freshness: deriveFreshness(evidence, now),
+      contributors: contributorsFor(project, evidence),
+      lastUpdate: evidence?.lastUpdate ?? project.updated ?? null,
+    };
+  })
+  .sort((a, b) => a.project.name.localeCompare(b.project.name));
 ---
 
 <Base
@@ -74,7 +89,7 @@ const visibleByDefault = rows.filter((row) => (row.entry.week ?? 0) > 0).length;
     <h1>Who's still pushing.</h1>
     <p class="lede">
       Projects ranked by commits on their default branch in a rolling window, with contributors, stars and freshness
-      alongside. Repo-less entries are left off: there is no commit history to count.
+      alongside. Repo-less entries follow the table unranked as not measured: there is no commit history to count.
     </p>
   </section>
 
@@ -101,7 +116,8 @@ const visibleByDefault = rows.filter((row) => (row.entry.week ?? 0) > 0).length;
           </div>
 
           <p class="result-count" role="status" aria-live="polite" data-count>
-            Showing {visibleByDefault} projects with commits {WINDOW_PHRASES.week}
+            Showing {visibleByDefault} projects with commits {WINDOW_PHRASES.week}{unmeasured.length > 0 &&
+              ` · ${unmeasured.length} repo-less not measured`}
           </p>
 
           <div class="table-wrap">
@@ -157,6 +173,35 @@ const visibleByDefault = rows.filter((row) => (row.entry.week ?? 0) > 0).length;
                   </tr>
                 ))}
               </tbody>
+              {
+                unmeasured.length > 0 && (
+                  <tbody class="unmeasured" data-unmeasured>
+                    {unmeasured.map((row) => (
+                      <tr>
+                        <td class="rank" data-label="Rank">—</td>
+                        <td class="project" data-label="Project">
+                          <a href={`${base}projects/${row.slug}/`}>{row.project.name}</a>
+                          <span class="cat">{row.project.category} · no repository</span>
+                        </td>
+                        <td class="num commits" data-label="Commits">Not measured</td>
+                        <td data-label="Freshness">
+                          <span
+                            class:list={["badge", freshnessBadgeClass(row.freshness.band)]}
+                            title={freshnessHint(row.freshness.band)}
+                          >
+                            {freshnessLabel(row.freshness.band)}
+                          </span>
+                        </td>
+                        <td class="num" data-label="Contributors">
+                          {row.contributors != null ? row.contributors.toLocaleString("en-GB") : "—"}
+                        </td>
+                        <td class="num" data-label="Stars">—</td>
+                        <td data-label="Last update">{formatDate(row.lastUpdate)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                )
+              }
             </table>
           </div>
 
@@ -167,7 +212,8 @@ const visibleByDefault = rows.filter((row) => (row.entry.week ?? 0) > 0).length;
 
           <p class="board-note">
             Commits are counted on each repository's default branch in a rolling window: day is the last 24 hours, week
-            7 days, month 30 days, year 365 days. A project with no commits in the chosen window is not shown.
+            7 days, month 30 days, year 365 days. A project with no commits in the chosen window is not shown, and
+            repo-less entries stay at the bottom as not measured.
           </p>
         </>
       )
@@ -182,6 +228,7 @@ const visibleByDefault = rows.filter((row) => (row.entry.week ?? 0) > 0).length;
       const countEl = document.querySelector("[data-count]");
       const emptyEl = document.querySelector(".no-commits");
       const jump = document.querySelector("[data-window-jump]");
+      const unmeasuredCount = document.querySelectorAll("[data-unmeasured] tr").length;
       if (!tbody || rows.length === 0) return;
 
       const windows = ["day", "week", "month", "year"];
@@ -234,7 +281,11 @@ const visibleByDefault = rows.filter((row) => (row.entry.week ?? 0) > 0).length;
           fragment.appendChild(row);
         }
         tbody.appendChild(fragment);
-        if (countEl) countEl.textContent = `Showing ${visible} projects with commits ${phrases[state.window]}`;
+        if (countEl) {
+          countEl.textContent =
+            `Showing ${visible} projects with commits ${phrases[state.window]}` +
+            (unmeasuredCount > 0 ? ` · ${unmeasuredCount} repo-less not measured` : "");
+        }
         if (emptyEl) emptyEl.hidden = visible !== 0;
       };
 
@@ -410,6 +461,17 @@ const visibleByDefault = rows.filter((row) => (row.entry.week ?? 0) > 0).length;
   td.commits {
     font-weight: 600;
     font-size: 0.95rem;
+  }
+  tbody.unmeasured tr {
+    background: color-mix(in srgb, var(--ink) 2%, var(--paper-raised));
+  }
+  tbody.unmeasured tr:first-child td {
+    border-top: 1px solid var(--rule);
+  }
+  tbody.unmeasured td.commits {
+    font-weight: 400;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
   }
   .no-commits {
     border: 1px dashed var(--rule);

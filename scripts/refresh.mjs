@@ -327,7 +327,9 @@ const next = {
 
 const activityOut = { generatedAt: new Date().toISOString(), projects: nextActivity };
 
-console.log(JSON.stringify({ dryRun, date: today, projects: nextProjects, snapshot: todaySnapshot }, null, 2));
+console.log(
+  JSON.stringify({ dryRun, date: today, projects: nextProjects, snapshot: todaySnapshot, activity: nextActivity }, null, 2),
+);
 
 if (!dryRun) {
   fs.writeFileSync(checksPath, JSON.stringify(next, null, 2) + "\n");

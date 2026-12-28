@@ -8,7 +8,7 @@ Abandoned is a museum of vibe-coded things whose owners stopped pushing. It is e
 
 - **The collection** (`/`) — hero with the abandoned count, search, category, status and freshness filters, sort, and the list of projects. A Method section below the list defines the signals, the evidence fields, the statuses and the freshness bands.
 - **Project detail** (`/projects/<slug>/`) — derived status and its signals, freshness band, evidence grid, and the daily check history.
-- **Leaderboard** (`/leaderboard/`) — projects ranked by commits in a rolling day, week, month or year window (default week), with contributors, stars, last push and freshness alongside. Repo-less projects are excluded from commit stats.
+- **Leaderboard** (`/leaderboard/`) — projects ranked by commits in a rolling day, week, month or year window (default week), with contributors, stars, last push and freshness alongside. Repo-less projects are excluded from commit stats and shown unranked as not measured.
 
 ## Truths that do not change
 
