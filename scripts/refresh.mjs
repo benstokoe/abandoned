@@ -9,8 +9,18 @@ const checksPath = path.join(root, "data", "checks.json");
 const dryRun = process.argv.includes("--dry-run");
 const today = new Date().toISOString().slice(0, 10);
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
+const sampleArg = process.argv.find((a) => a.startsWith("--sample="));
+const onlyArg = process.argv.find((a) => a.startsWith("--only="));
 
 const categories = new Set(["Browsers", "Agents", "Games", "Tools", "Sites"]);
+
+function slugFor(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+function projectKey(project) {
+  return project.repo ?? slugFor(project.name);
+}
 
 function readJson(file, fallback) {
   try {
@@ -113,59 +123,76 @@ if (!projectsFile || !Array.isArray(projectsFile.projects)) {
 
 const seen = new Set();
 for (const p of projectsFile.projects) {
-  if (!p.repo || !p.name || !categories.has(p.category)) {
+  if (!p.name || !categories.has(p.category)) {
     console.error(`invalid project entry: ${JSON.stringify(p)}`);
     process.exit(1);
   }
-  if (seen.has(p.repo.toLowerCase())) {
-    console.error(`duplicate repo: ${p.repo}`);
+  const key = projectKey(p).toLowerCase();
+  if (seen.has(key)) {
+    console.error(`duplicate project key: ${key}`);
     process.exit(1);
   }
-  seen.add(p.repo.toLowerCase());
+  seen.add(key);
+}
+
+let targets = projectsFile.projects;
+if (sampleArg) {
+  const sample = Number(sampleArg.split("=")[1]);
+  if (!Number.isInteger(sample) || sample < 1) {
+    console.error(`invalid --sample value: ${sampleArg}`);
+    process.exit(1);
+  }
+  targets = targets.slice(0, sample);
+}
+if (onlyArg) {
+  const wanted = new Set(onlyArg.slice("--only=".length).split(",").filter(Boolean));
+  targets = targets.filter((p) => wanted.has(projectKey(p)));
 }
 
 const previous = readJson(checksPath, { generatedAt: null, projects: {}, history: [] });
 const nextProjects = {};
 const todaySnapshot = {};
 
-for (const project of projectsFile.projects) {
-  const prev = previous.projects?.[project.repo] ?? {};
-  const gh = await fetchGitHub(project.repo);
-  if (gh.error) {
-    console.warn(`[warn] ${project.repo}: github lookup failed (${gh.error}), keeping previous evidence`);
-    if (previous.projects?.[project.repo]) nextProjects[project.repo] = previous.projects[project.repo];
-    continue;
+for (const project of targets) {
+  const key = projectKey(project);
+  const prev = previous.projects?.[key] ?? {};
+  const lastUpdate = project.repo ? (prev.lastUpdate ?? null) : (project.updated ?? prev.lastUpdate ?? null);
+  let gh;
+  if (project.repo) {
+    gh = await fetchGitHub(project.repo);
+    if (gh.error) {
+      console.warn(`[warn] ${project.repo}: github lookup failed (${gh.error}), keeping previous evidence`);
+      if (previous.projects?.[key]) nextProjects[key] = previous.projects[key];
+      continue;
+    }
+  } else {
+    gh = { lastPush: null, archived: false, stars: null };
   }
 
   const live = await checkLive(project.url);
   const prevLive = prev.live ?? null;
+  const githubFields = project.repo
+    ? { lastPush: gh.lastPush, archived: gh.archived, stars: gh.stars }
+    : { lastPush: null, lastUpdate, archived: false, stars: null };
   if (live) {
     const lastAlive = live.ok ? today : (prevLive?.lastAlive ?? null);
     const alive = { ...live, lastAlive };
-    nextProjects[project.repo] = {
-      lastPush: gh.lastPush,
-      archived: gh.archived,
-      stars: gh.stars,
+    nextProjects[key] = {
+      ...githubFields,
       live: alive,
     };
-    todaySnapshot[project.repo] = {
-      lastPush: gh.lastPush,
-      archived: gh.archived,
-      stars: gh.stars,
+    todaySnapshot[key] = {
+      ...githubFields,
       urlOk: alive.ok,
       urlStatus: alive.status,
     };
   } else {
-    nextProjects[project.repo] = {
-      lastPush: gh.lastPush,
-      archived: gh.archived,
-      stars: gh.stars,
+    nextProjects[key] = {
+      ...githubFields,
       live: null,
     };
-    todaySnapshot[project.repo] = {
-      lastPush: gh.lastPush,
-      archived: gh.archived,
-      stars: gh.stars,
+    todaySnapshot[key] = {
+      ...githubFields,
       urlOk: null,
       urlStatus: null,
     };

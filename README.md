@@ -13,16 +13,18 @@ npm run preview
 
 ## Data
 
-- `data/projects.json` — the curated list. One entry per GitHub repository: `name`, `repo`, `url` (optional), `category` (`Browsers`, `Agents`, `Games`, `Tools`, `Sites`), `added`, `note`.
-- `data/checks.json` — evidence snapshots written by the refresh job: last push, archived flag, stars, live URL status + TLS expiry, last alive date, and daily history.
+- `data/projects.json` — the curated list: `name`, `repo` (optional; GitHub `owner/name`), `url` (optional), `category` (`Browsers`, `Agents`, `Games`, `Tools`, `Sites`), `added`, `note`, plus optional source metadata (`maker`, `contributors`, `engine`, `languages`, `platforms`, `status`, `arcLike`, `released`, `updated`, `openSource`, `ai`, `bloat`, `bloatItems`). Entries without a GitHub repo are keyed by the slug of their name.
+- `data/checks.json` — evidence snapshots written by the refresh job: last push (or the source list's last update for repo-less entries), archived flag, stars, live URL status + TLS expiry, last alive date, and daily history.
 
-Abandoned is derived from evidence at build time (archived OR no push in six months OR live URL down). It is never a human verdict.
+Abandoned is derived from evidence at build time (archived OR no push or update in six months OR live URL down). It is never a human verdict.
 
 ## Refresh evidence
 
 ```bash
 npm run refresh:dry   # fetch and print, write nothing
 npm run refresh       # fetch and update data/checks.json
+node scripts/refresh.mjs --dry-run --sample=3        # check a slice
+node scripts/refresh.mjs --dry-run --only=cra,luma   # check named project keys
 ```
 
 Set `GITHUB_TOKEN` to lift the GitHub API rate limit (the workflow uses the built-in token).

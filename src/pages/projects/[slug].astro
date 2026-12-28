@@ -6,6 +6,7 @@ import {
   formatDate,
   loadChecks,
   loadProjects,
+  projectKey,
   signalLabel,
   slugFor,
   statusLabel,
@@ -18,18 +19,19 @@ const checks = loadChecks();
 
 export function getStaticPaths() {
   return loadProjects().map((project) => ({
-    params: { slug: slugFor(project.repo) },
+    params: { slug: slugFor(projectKey(project)) },
     props: { project },
   }));
 }
 
 const { project } = Astro.props;
-const evidence = evidenceFor(checks, project.repo);
+const key = projectKey(project);
+const evidence = evidenceFor(checks, key);
 const abandonment = deriveAbandonment(evidence, now);
 const live = evidence?.live ?? null;
 const history = (checks.history ?? [])
-  .filter((h) => h.projects?.[project.repo])
-  .map((h) => ({ date: h.date, ...h.projects[project.repo] }))
+  .filter((h) => h.projects?.[key])
+  .map((h) => ({ date: h.date, ...h.projects[key] }))
   .reverse();
 
 const statusClass = abandonment.abandoned
@@ -41,7 +43,7 @@ const statusClass = abandonment.abandoned
 
 <Base
   title={`${project.name} — Abandoned`}
-  description={project.note ?? `Evidence for ${project.name} (${project.repo}).`}
+  description={project.note ?? `Evidence for ${project.name} (${key}).`}
 >
   <article class="detail wrap">
     <a class="back" href={base}>← The collection</a>
@@ -54,7 +56,11 @@ const statusClass = abandonment.abandoned
       </div>
       {project.note && <p class="note">{project.note}</p>}
       <p class="links">
-        <a href={`https://github.com/${project.repo}`} rel="noopener">github.com/{project.repo} ↗</a>
+        {
+          project.repo && (
+            <a href={`https://github.com/${project.repo}`} rel="noopener">github.com/{project.repo} ↗</a>
+          )
+        }
         {
           project.url && (
             <a href={project.url} rel="noopener">
@@ -93,9 +99,9 @@ const statusClass = abandonment.abandoned
       <h2 id="evidence">Evidence</h2>
       <dl class="facts">
         <div>
-          <dt>Last push</dt>
+          <dt>{project.repo ? "Last push" : "Last update"}</dt>
           <dd>
-            {formatDate(evidence?.lastPush)}
+            {formatDate(evidence?.lastPush ?? evidence?.lastUpdate)}
             {
               abandonment.daysSincePush !== null && (
                 <span class="sub">
@@ -107,11 +113,11 @@ const statusClass = abandonment.abandoned
         </div>
         <div>
           <dt>Repository archived</dt>
-          <dd>{evidence ? (evidence.archived ? "Yes" : "No") : "—"}</dd>
+          <dd>{project.repo ? (evidence ? (evidence.archived ? "Yes" : "No") : "—") : "No repository on record"}</dd>
         </div>
         <div>
           <dt>Stars</dt>
-          <dd>{evidence?.stars != null ? evidence.stars.toLocaleString("en-GB") : "—"}</dd>
+          <dd>{project.repo ? (evidence?.stars != null ? evidence.stars.toLocaleString("en-GB") : "—") : "—"}</dd>
         </div>
         <div>
           <dt>Live URL</dt>
@@ -153,7 +159,7 @@ const statusClass = abandonment.abandoned
               <thead>
                 <tr>
                   <th scope="col">Date</th>
-                  <th scope="col">Last push</th>
+                  <th scope="col">{project.repo ? "Last push" : "Last update"}</th>
                   <th scope="col">Archived</th>
                   <th scope="col">Stars</th>
                   <th scope="col">Live URL</th>
@@ -163,7 +169,7 @@ const statusClass = abandonment.abandoned
                 {history.map((row) => (
                   <tr>
                     <td>{row.date}</td>
-                    <td>{row.lastPush ? row.lastPush.slice(0, 10) : "—"}</td>
+                    <td>{(row.lastPush ?? row.lastUpdate)?.slice(0, 10) ?? "—"}</td>
                     <td>{row.archived ? "yes" : "no"}</td>
                     <td>{row.stars != null ? row.stars.toLocaleString("en-GB") : "—"}</td>
                     <td>
