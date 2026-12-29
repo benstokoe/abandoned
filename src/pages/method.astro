@@ -42,6 +42,10 @@ const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
             <dd>Date of the latest push to the repository, or the source list's last update when there is no repository.</dd>
           </div>
           <div>
+            <dt>Last commit</dt>
+            <dd>Date of the latest commit on the repository's default branch.</dd>
+          </div>
+          <div>
             <dt>Out for</dt>
             <dd>Age since the repository was created, or the project first released.</dd>
           </div>
@@ -52,6 +56,10 @@ const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
           <div>
             <dt>Live URL · Last alive</dt>
             <dd>Whether the project's site answered on the last check, and the date it last answered.</dd>
+          </div>
+          <div>
+            <dt>First seen alive · Last seen alive by Wayback</dt>
+            <dd>Earliest and latest Wayback Machine captures of the project's live URL.</dd>
           </div>
           <div>
             <dt>History</dt>
@@ -77,6 +85,10 @@ const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
           <div>
             <dt>Vibe-coded</dt>
             <dd>A curator's call on whether a project was vibe-coded — never an automated verdict.</dd>
+          </div>
+          <div>
+            <dt>Revived</dt>
+            <dd>A project that was Stale in an earlier check and later received a new push, dated to that push.</dd>
           </div>
         </dl>
       </div>

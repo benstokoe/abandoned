@@ -408,6 +408,14 @@ const base = import.meta.env.BASE_URL;
       .badge--pushing::before {
         background: var(--moss);
       }
+      .badge--revived {
+        color: var(--moss);
+        border-color: color-mix(in srgb, var(--moss) 35%, var(--rule));
+        background: color-mix(in srgb, var(--moss) 8%, var(--paper-raised));
+      }
+      .badge--revived::before {
+        background: var(--moss);
+      }
       .badge--unobserved {
         color: var(--amber);
       }

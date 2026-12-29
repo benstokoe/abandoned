@@ -1,9 +1,11 @@
 ---
 import Base from "../../layouts/Base.astro";
 import {
+  bloatItemsFor,
   deriveAbandonment,
   deriveFreshness,
   contributorsFor,
+  engineLabel,
   evidenceFor,
   firstVersionFor,
   formatAge,
@@ -13,14 +15,19 @@ import {
   freshnessBadgeClass,
   freshnessHint,
   freshnessLabel,
+  languagesLabel,
   loadChecks,
   loadProjects,
+  platformsLabel,
   projectKey,
+  revivalFor,
   siblingsFor,
   signalLabel,
   slugFor,
   statusLabel,
   successorsFor,
+  telemetryFlag,
+  timeAgo,
 } from "../../lib/model";
 
 const base = import.meta.env.BASE_URL;
@@ -47,6 +54,34 @@ const history = (checks.history ?? [])
   .filter((h) => h.projects?.[key])
   .map((h) => ({ date: h.date, ...h.projects[key] }))
   .reverse();
+const revival = revivalFor(evidence, checks.history, key);
+
+const build = {
+  maker: project.maker ?? null,
+  contributors: contributorsFor(project, evidence),
+  engine: engineLabel(project.engine),
+  languages: languagesLabel(project.languages),
+  platforms: platformsLabel(project.platforms),
+  released: project.released ?? null,
+  arcLike: project.arcLike ?? null,
+  openSource: project.openSource ?? null,
+  ai: project.ai ?? null,
+  telemetry: telemetryFlag(project),
+  bloat: project.bloat ?? null,
+  bloatItems: bloatItemsFor(project),
+};
+const hasBuild = [
+  build.maker,
+  build.engine,
+  build.languages,
+  build.platforms,
+  build.released,
+  build.arcLike,
+  build.openSource,
+  build.ai,
+  build.telemetry,
+  build.bloat,
+].some((value) => value !== null && value !== "");
 
 const statusClass = abandonment.abandoned
   ? "badge--abandoned"
@@ -82,6 +117,13 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
           >
             {freshnessLabel(freshness.band)}
           </span>
+          {
+            revival.revived && (
+              <span class="badge badge--revived" title={`A new push landed ${formatDate(revival.revivedAt)} after going stale`}>
+                Revived
+              </span>
+            )
+          }
         </span>
       </div>
       {project.note && <p class="note">{project.note}</p>}
@@ -120,6 +162,13 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     <section class="block" aria-labelledby="verdict">
       <h2 id="verdict">Derived status</h2>
       {
+        revival.revived && (
+          <p class="revived-note">
+            Revived: a new push landed {formatDate(revival.revivedAt)} after it had gone stale.
+          </p>
+        )
+      }
+      {
         !abandonment.observed ? (
           <p class="verdict verdict--unobserved">Not checked yet. The next refresh will record evidence for this entry.</p>
         ) : abandonment.abandoned ? (
@@ -141,6 +190,91 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
         <a href={`${base}method/`}>Read the method</a>.
       </p>
     </section>
+
+    {
+      hasBuild && (
+        <section class="block" aria-labelledby="build">
+          <h2 id="build">Maker &amp; build</h2>
+          <dl class="facts">
+            {build.maker && (
+              <div>
+                <dt>Maker</dt>
+                <dd>
+                  {build.maker}
+                  {build.contributors != null && (
+                    <span class="sub">{build.contributors.toLocaleString("en-GB")} contributors</span>
+                  )}
+                </dd>
+              </div>
+            )}
+            {build.engine && (
+              <div>
+                <dt>Engine</dt>
+                <dd>{build.engine}</dd>
+              </div>
+            )}
+            {build.languages && (
+              <div>
+                <dt>Language</dt>
+                <dd>{build.languages}</dd>
+              </div>
+            )}
+            {build.platforms && (
+              <div>
+                <dt>Platform</dt>
+                <dd>{build.platforms}</dd>
+              </div>
+            )}
+            {build.released && (
+              <div>
+                <dt>First release</dt>
+                <dd>
+                  {formatDate(build.released)}
+                  <span class="sub">{formatAge(build.released, now)} old</span>
+                </dd>
+              </div>
+            )}
+            {build.arcLike != null && (
+              <div>
+                <dt title="byearc's match score against Arc">Arc-like</dt>
+                <dd>
+                  {build.arcLike}%
+                  <span class="sub">match to Arc, per byearc</span>
+                </dd>
+              </div>
+            )}
+            {build.openSource && (
+              <div>
+                <dt>Open source</dt>
+                <dd>{build.openSource}</dd>
+              </div>
+            )}
+            {build.ai && (
+              <div>
+                <dt>AI</dt>
+                <dd>{build.ai}</dd>
+              </div>
+            )}
+            {build.telemetry && (
+              <div>
+                <dt>Telemetry</dt>
+                <dd>{build.telemetry}</dd>
+              </div>
+            )}
+            {build.bloat && (
+              <div>
+                <dt>Bloat</dt>
+                <dd>
+                  {build.bloat}
+                  {build.bloatItems.length > 0 && <span class="sub">{build.bloatItems.join(" · ")}</span>}
+                </dd>
+              </div>
+            )}
+          </dl>
+          <p class="fine">Maker, stack and flags from the byearc directory.</p>
+        </section>
+      )
+    }
 
     <section class="block" aria-labelledby="evidence">
       <h2 id="evidence">Evidence</h2>
@@ -172,14 +306,25 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
           <dd>
             {formatDate(evidence?.lastPush ?? evidence?.lastUpdate)}
             {
-              abandonment.daysSincePush !== null && (
-                <span class="sub">
-                  {abandonment.daysSincePush === 0 ? "today" : `${abandonment.daysSincePush.toLocaleString("en-GB")} days ago`}
+              (evidence?.lastPush ?? evidence?.lastUpdate) && (
+                <span class="sub sub--ago">
+                  {timeAgo(evidence?.lastPush ?? evidence?.lastUpdate, now)}
                 </span>
               )
             }
           </dd>
         </div>
+        {
+          evidence?.lastCommit && (
+            <div>
+              <dt title="Date of the latest commit on the default branch">Last commit</dt>
+              <dd>
+                {formatDate(evidence.lastCommit)}
+                <span class="sub sub--ago">{timeAgo(evidence.lastCommit, now)}</span>
+              </dd>
+            </div>
+          )
+        }
         <div>
           <dt>Repository archived</dt>
           <dd>{project.repo ? formatArchived(evidence?.archived) : "No repository on record"}</dd>
@@ -240,6 +385,28 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
             {live?.lastAlive && <span class="sub">last time the URL answered</span>}
           </dd>
         </div>
+        {
+          live?.firstArchived && (
+            <div>
+              <dt title="Earliest Wayback Machine capture of the live URL">First seen alive</dt>
+              <dd>
+                {formatDate(live.firstArchived)}
+                <span class="sub">Wayback Machine capture</span>
+              </dd>
+            </div>
+          )
+        }
+        {
+          live?.lastArchived && (
+            <div>
+              <dt title="Latest Wayback Machine capture of the live URL">Last seen alive by Wayback</dt>
+              <dd>
+                {formatDate(live.lastArchived)}
+                <span class="sub">Wayback Machine capture</span>
+              </dd>
+            </div>
+          )
+        }
       </dl>
     </section>
 
@@ -660,6 +827,17 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     .copy-btn {
       min-height: 44px;
     }
+  }
+  .facts .sub--ago {
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .revived-note {
+    margin: 0 0 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--moss);
   }
   .table-wrap {
     overflow-x: auto;

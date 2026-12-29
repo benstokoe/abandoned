@@ -11,6 +11,12 @@ const dryRun = process.argv.includes("--dry-run");
 const activityOnly = process.argv.includes("--activity-only");
 const today = new Date().toISOString().slice(0, 10);
 const WINDOW_DAYS = { day: 1, week: 7, month: 30, year: 365 };
+const STALE_DAYS = 180;
+const WAYBACK_RECHECK_DAYS = 7;
+const WAYBACK_DELAY_MS = 600;
+const WAYBACK_UA =
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36";
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
 const sampleArg = process.argv.find((a) => a.startsWith("--sample="));
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));
@@ -88,6 +94,18 @@ async function fetchCommitCount(repo, since, until, headers) {
   }
 }
 
+async function fetchLastCommit(repo, headers) {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}/commits?per_page=1`, { headers });
+    if (!res.ok) return null;
+    const data = await res.json().catch(() => null);
+    const commit = Array.isArray(data) ? data[0]?.commit : null;
+    return commit?.committer?.date ?? commit?.author?.date ?? null;
+  } catch {
+    return null;
+  }
+}
+
 async function fetchActivity(repo, headers, now) {
   const until = now.toISOString();
   const counts = await Promise.all(
@@ -119,10 +137,14 @@ async function fetchGitHub(repo) {
         return { error: `github ${res.status}${text ? `: ${text.slice(0, 120)}` : ""}` };
       }
       const data = await res.json();
-      const contributors = await fetchContributors(repo, headers);
-      const latestVersion = await fetchLatestVersion(repo, headers);
+      const [contributors, latestVersion, lastCommit] = await Promise.all([
+        fetchContributors(repo, headers),
+        fetchLatestVersion(repo, headers),
+        fetchLastCommit(repo, headers),
+      ]);
       return {
         lastPush: data.pushed_at ?? null,
+        lastCommit,
         archived: Boolean(data.archived),
         stars: typeof data.stargazers_count === "number" ? data.stargazers_count : null,
         contributors,
@@ -190,6 +212,77 @@ async function checkLive(url) {
     tlsExpiresAt: res.tlsExpiresAt ?? null,
     checkedAt,
   };
+}
+
+function waybackDate(timestamp) {
+  if (!timestamp || timestamp.length < 8) return null;
+  return `${timestamp.slice(0, 4)}-${timestamp.slice(4, 6)}-${timestamp.slice(6, 8)}`;
+}
+
+async function fetchWaybackTimestamp(url, last) {
+  const params = new URLSearchParams({
+    url,
+    output: "json",
+    limit: last ? "-1" : "1",
+    fl: "timestamp",
+    collapse: "timestamp:6",
+  });
+  const endpoint = `https://web.archive.org/cdx/search/cdx?${params.toString()}`;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(endpoint, {
+        headers: { "User-Agent": WAYBACK_UA, Accept: "application/json" },
+        signal: AbortSignal.timeout(20000),
+      });
+      if (res.status === 429) {
+        if (attempt === 0) {
+          await sleep(3000);
+          continue;
+        }
+        return null;
+      }
+      if (!res.ok) return null;
+      const data = await res.json().catch(() => null);
+      if (!Array.isArray(data) || data.length === 0) return null;
+      if (data[0]?.[0] === "timestamp") return data[1]?.[0] ?? null;
+      return data[0]?.[0] ?? null;
+    } catch {
+      if (attempt === 0) {
+        await sleep(1000);
+        continue;
+      }
+      return null;
+    }
+  }
+  return null;
+}
+
+async function fetchWayback(url) {
+  const first = await fetchWaybackTimestamp(url, false);
+  await sleep(Math.floor(WAYBACK_DELAY_MS / 2));
+  const last = await fetchWaybackTimestamp(url, true);
+  if (!first && !last) return null;
+  return { firstArchived: waybackDate(first), lastArchived: waybackDate(last) };
+}
+
+function revivalFromHistory(history, key) {
+  const rows = history
+    .filter((row) => row.projects?.[key]?.lastPush)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  let stalePush = null;
+  let revivedAt = null;
+  for (const row of rows) {
+    const push = row.projects[key].lastPush;
+    const pushMs = new Date(push).getTime();
+    const snapshotMs = new Date(row.date).getTime();
+    if (Number.isNaN(pushMs) || Number.isNaN(snapshotMs)) continue;
+    if (stalePush) {
+      const staleMs = new Date(stalePush).getTime();
+      if (!Number.isNaN(staleMs) && pushMs > staleMs) revivedAt = push;
+    }
+    if (snapshotMs - pushMs >= STALE_DAYS * 86_400_000) stalePush = push;
+  }
+  return { revived: revivedAt !== null, revivedAt };
 }
 
 const projectsFile = readJson(projectsPath, null);
@@ -272,6 +365,7 @@ for (const project of targets) {
   } else {
     gh = {
       lastPush: null,
+      lastCommit: null,
       archived: false,
       stars: null,
       contributors: project.contributors ?? prev.contributors ?? null,
@@ -283,6 +377,7 @@ for (const project of targets) {
   const live = await checkLive(project.url);
   const prevLive = prev.live ?? null;
   const metadata = {
+    lastCommit: gh.lastCommit ?? prev.lastCommit ?? null,
     contributors: gh.contributors ?? prev.contributors ?? null,
     latestVersion: gh.latestVersion ?? prev.latestVersion ?? null,
     createdAt: gh.createdAt ?? prev.createdAt ?? null,
@@ -292,7 +387,22 @@ for (const project of targets) {
     : { lastPush: null, lastUpdate, archived: false, stars: null, ...metadata };
   if (live) {
     const lastAlive = live.ok ? today : (prevLive?.lastAlive ?? null);
-    const alive = { ...live, lastAlive };
+    const sameUrl = prevLive && prevLive.url === project.url;
+    let firstArchived = sameUrl ? (prevLive?.firstArchived ?? null) : null;
+    let lastArchived = sameUrl ? (prevLive?.lastArchived ?? null) : null;
+    let waybackCheckedAt = sameUrl ? (prevLive?.waybackCheckedAt ?? null) : null;
+    const waybackFresh =
+      waybackCheckedAt && Date.now() - new Date(waybackCheckedAt).getTime() < WAYBACK_RECHECK_DAYS * 86_400_000;
+    if (!waybackFresh) {
+      await sleep(WAYBACK_DELAY_MS);
+      const wayback = await fetchWayback(project.url);
+      if (wayback) {
+        firstArchived = wayback.firstArchived ?? firstArchived;
+        lastArchived = wayback.lastArchived ?? lastArchived;
+        waybackCheckedAt = new Date().toISOString();
+      }
+    }
+    const alive = { ...live, lastAlive, firstArchived, lastArchived, waybackCheckedAt };
     nextProjects[key] = {
       ...githubFields,
       live: alive,
@@ -318,6 +428,12 @@ for (const project of targets) {
 const history = [...(previous.history ?? [])].filter((h) => h.date !== today);
 history.push({ date: today, projects: todaySnapshot });
 history.sort((a, b) => a.date.localeCompare(b.date));
+
+for (const key of Object.keys(nextProjects)) {
+  const derived = revivalFromHistory(history, key);
+  const revivedAt = derived.revivedAt ?? previous.projects?.[key]?.revivedAt ?? null;
+  nextProjects[key] = { ...nextProjects[key], revived: Boolean(revivedAt), revivedAt };
+}
 
 const next = {
   generatedAt: new Date().toISOString(),

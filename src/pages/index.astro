@@ -6,6 +6,7 @@ import {
   contributorsFor,
   deriveAbandonment,
   deriveFreshness,
+  engineLabel,
   evidenceFor,
   firstVersionFor,
   formatAge,
@@ -13,13 +14,16 @@ import {
   freshnessBadgeClass,
   freshnessHint,
   freshnessLabel,
+  languagesLabel,
   lastActivityFor,
   loadChecks,
   loadProjects,
+  platformsLabel,
   projectKey,
   signalLabel,
   slugFor,
   statusLabel,
+  timeAgo,
 } from "../lib/model";
 
 const base = import.meta.env.BASE_URL;
@@ -41,12 +45,23 @@ const entries = projects
       : abandonment.abandoned
         ? "abandoned"
         : "pushing";
+    const meta = [
+      project.maker,
+      engineLabel(project.engine),
+      languagesLabel(project.languages),
+      platformsLabel(project.platforms, 3),
+      project.arcLike != null ? `${project.arcLike}% Arc-like` : null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
     return {
       project,
       evidence,
       abandonment,
       freshness,
       activity,
+      ago: timeAgo(activity, now),
+      meta,
       activityMs: activity && !Number.isNaN(new Date(activity).getTime()) ? new Date(activity).getTime() : null,
       status,
       contributors: contributorsFor(project, evidence),
@@ -215,7 +230,7 @@ const stateChoices = [
         </p>
 
         <div class="list">
-          {entries.map(({ project, evidence, abandonment, freshness, activityMs, status, released, version, slug, search }, index) => (
+          {entries.map(({ project, evidence, abandonment, freshness, activity, ago, meta, activityMs, status, released, version, slug, search }, index) => (
             <article
               class="card"
               data-category={project.category}
@@ -261,12 +276,14 @@ const stateChoices = [
                   {project.successors.join(", ")}
                 </p>
               )}
+              {meta && <p class="card-meta">{meta}</p>}
               <ul class="evidence-strip" aria-label="Evidence">
                 <li>
-                  <span class="k" title="Date of the latest push, or the source list's last update">
+                  <span class="k" title="Time since the latest push, or the source list's last update">
                     {project.repo ? "Last push" : "Last update"}
                   </span>
-                  <span class="v">{formatDate(evidence?.lastPush ?? evidence?.lastUpdate)}</span>
+                  <span class="v v--ago">{ago}</span>
+                  <span class="v-sub">{formatDate(activity)}</span>
                 </li>
                 <li>
                   <span class="k" title="Latest release or tag recorded at the last check">Last version</span>
@@ -836,6 +853,15 @@ const stateChoices = [
     text-transform: uppercase;
     color: var(--ink-faint);
   }
+  .card-meta {
+    margin: 0.55rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    color: var(--ink-faint);
+    text-wrap: pretty;
+  }
   .evidence-strip {
     list-style: none;
     display: grid;
@@ -862,6 +888,16 @@ const stateChoices = [
     font-family: var(--mono);
     font-size: 0.82rem;
     color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .evidence-strip .v--ago {
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .evidence-strip .v-sub {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ink-faint);
     font-variant-numeric: tabular-nums;
   }
   .signals {
