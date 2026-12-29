@@ -3056,6 +3056,10 @@
       "category": "Browsers",
       "added": "2026-12-28",
       "note": "Free, open-source native Mac browser on Chromium with Spaces and Peek. Maintenance ended with 0.81.0.",
+      "successors": [
+        "Cra",
+        "Ardia"
+      ],
       "maker": "Okatech",
       "engine": "mixed",
       "languages": "swift",
@@ -3535,6 +3539,18 @@
       "category": "Tools",
       "added": "2026-12-29",
       "note": "Pre-indexed code knowledge graph auto-synced for coding agents."
+    },
+    {
+      "name": "Arc",
+      "url": "https://arc.net/",
+      "category": "Browsers",
+      "added": "2026-12-29",
+      "note": "The sidebar-and-Spaces browser that started the exodus. Shut down on 22 December 2026 in favour of Dia.",
+      "maker": "The Browser Company",
+      "status": "shutting-down",
+      "successors": [
+        "Dia"
+      ]
     }
   ]
 }

@@ -255,6 +255,12 @@ const stateChoices = [
                 <a href={`${base}projects/${slug}/`}>{project.name}</a>
               </h2>
               {project.note && <p class="card-note">{project.note}</p>}
+              {project.successors && project.successors.length > 0 && (
+                <p class="card-succession">
+                  <span class="k">Replaced by</span> <span aria-hidden="true">→</span>{" "}
+                  {project.successors.join(", ")}
+                </p>
+              )}
               <ul class="evidence-strip" aria-label="Evidence">
                 <li>
                   <span class="k" title="Date of the latest push, or the source list's last update">
@@ -816,6 +822,19 @@ const stateChoices = [
     line-height: 1.55;
     max-width: 60ch;
     text-wrap: pretty;
+  }
+  .card-succession {
+    margin: 0.6rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--accent);
+  }
+  .card-succession .k {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
   }
   .evidence-strip {
     list-style: none;
