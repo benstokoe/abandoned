@@ -6,9 +6,9 @@ Abandoned is a museum of vibe-coded things whose owners stopped pushing. It is e
 
 ## Surfaces
 
-- **The collection** (`/`) — hero with the abandoned count, search, category, status and freshness filters, sort, and the list of projects.
+- **The collection** (`/`) — hero with the abandoned count, search, category, status and freshness filters, sort, and the list of projects. Each card shows time since last push, last version, age and stars, plus a maker/engine/platform/Arc-like line when recorded.
 - **Method** (`/method/`) — the three abandonment signals, the evidence fields, the statuses and the freshness bands.
-- **Project detail** (`/projects/<slug>/`) — derived status and its signals, freshness band, evidence grid, and the daily check history.
+- **Project detail** (`/projects/<slug>/`) — derived status and its signals (including a Revived note), freshness band, maker and build facts from byearc where present, evidence grid (last commit, Wayback first/last captures, live checks), and the daily check history.
 - **Leaderboard** (`/leaderboard/`) — projects ranked by commits in a rolling day, week, month or year window (default week), with contributors, stars, last push and freshness alongside. Repo-less projects are excluded from commit stats and shown unranked as not measured.
 
 ## Truths that do not change

@@ -32,7 +32,8 @@ Serif (`--serif`) is for display and project names; sans (`--sans`) for prose; m
 
 - Functional text never drops below **12px** (`0.75rem`): badges, chips, eyebrows, `dt`/`th` labels, table headers. Tracked caps carry the mono-label voice, not small type.
 - Focus is always visible: a 2px `--accent` ring on `:focus-visible`; the skip link appears on focus.
-- Cards lead with four facts only — last push, last version, out for, stars — in a fixed four-column strip (two columns on phones). The rest of the evidence lives on the detail page.
+- Cards lead with four facts only — last push (time since push prominent, exact date beneath), last version, out for, stars — in a fixed four-column strip (two columns on phones). A quiet mono line under the note carries maker, engine, language, platform and Arc-like percentage when recorded. The rest of the evidence lives on the detail page.
+- The detail page has a **Maker & build** section for byearc extras (maker and contributors, engine, language, platform, first release age, Arc-like, open source, AI, telemetry, bloat); empty fields are hidden. Evidence adds last commit and Wayback first/last capture dates, and a Revived badge and note appear when history records a stale-then-pushed project.
 - Status and Freshness badges sit together on cards, detail headers and leaderboard rows; on phones the pair wraps before the title.
 - The leaderboard is a ledger table (rank, project, commits, freshness, contributors, stars, last push); on phones at ≤720px it stacks into key/value cards like the detail history.
 - Chips and links are at least 44px tall on phones; on the list, the project title link stretches over the whole card.

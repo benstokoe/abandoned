@@ -13,8 +13,24 @@ A **Project**'s live URL, not the **Project** record itself. A **Project** can l
 _Avoid_: Link, homepage, deployment
 
 **Evidence**:
-Observed facts used to derive a **Project**'s status and **Freshness**: last push date, last update date, archived flag, star count, contributor count, commits in the last day, week, month and year, live **Site** check (including TLS), and **Last alive** date. Recorded as observed, never interpreted.
+Observed facts used to derive a **Project**'s status and **Freshness**: last push date, **Last commit** date, last update date, archived flag, star count, contributor count, commits in the last day, week, month and year, live **Site** check (including TLS), **First seen alive** and **Last seen alive by Wayback** dates, and **Last alive** date. Recorded as observed, never interpreted.
 _Avoid_: Signal, metric, heuristic
+
+**Last commit**:
+The date of the most recent commit on a **Project** repository's default branch. Shown beside **Last push**.
+_Avoid_: Last change, commit time
+
+**First seen alive**:
+The earliest Wayback Machine capture of a **Project**'s **Site**.
+_Avoid_: First archive, birth date
+
+**Last seen alive by Wayback**:
+The latest Wayback Machine capture of a **Project**'s **Site**.
+_Avoid_: Last archive, archive date
+
+**Revived**:
+A **Project** that was previously **Stale** and later received a new push. Recorded with the date of that push.
+_Avoid_: Back from the dead, returned
 
 **Last activity**:
 The most recent of a **Project**'s last push and last update. **Freshness** is read from this date; when there is none, the project is **Unobserved**.

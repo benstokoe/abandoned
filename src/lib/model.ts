@@ -35,10 +35,14 @@ export interface LiveEvidence {
   tlsExpiresAt: string | null;
   checkedAt: string;
   lastAlive: string | null;
+  firstArchived?: string | null;
+  lastArchived?: string | null;
+  waybackCheckedAt?: string | null;
 }
 
 export interface ProjectEvidence {
   lastPush: string | null;
+  lastCommit?: string | null;
   lastUpdate?: string | null;
   archived: boolean;
   stars: number | null;
@@ -46,10 +50,13 @@ export interface ProjectEvidence {
   latestVersion?: string | null;
   createdAt?: string | null;
   live: LiveEvidence | null;
+  revived?: boolean;
+  revivedAt?: string | null;
 }
 
 export interface SnapshotEntry {
   lastPush: string | null;
+  lastCommit?: string | null;
   lastUpdate?: string | null;
   archived: boolean;
   stars: number | null;
@@ -342,4 +349,118 @@ export function formatAge(iso: string | null | undefined, now = new Date()): str
   const years = Math.floor(months / 12);
   const rest = months % 12;
   return rest ? `${years}y ${rest}mo` : `${years} year${years === 1 ? "" : "s"}`;
+}
+
+export function timeAgo(iso: string | null | undefined, now = new Date()): string {
+  const age = formatAge(iso, now);
+  if (age === "—") return "—";
+  return age === "today" ? "today" : `${age} ago`;
+}
+
+const ENGINE_LABELS: Record<string, string> = {
+  chromium: "Chromium",
+  webkit: "WebKit",
+  gecko: "Gecko",
+  mixed: "Mixed",
+};
+
+export function engineLabel(engine: string | null | undefined): string | null {
+  if (!engine) return null;
+  return ENGINE_LABELS[engine.toLowerCase()] ?? engine;
+}
+
+const LANGUAGE_LABELS: Record<string, string> = {
+  cpp: "C++",
+  objc: "Objective-C",
+  csharp: "C#",
+  javascript: "JavaScript",
+  typescript: "TypeScript",
+  swift: "Swift",
+  rust: "Rust",
+  kotlin: "Kotlin",
+  dart: "Dart",
+  zig: "Zig",
+  python: "Python",
+  java: "Java",
+  go: "Go",
+};
+
+export function languagesLabel(languages: string | null | undefined): string | null {
+  if (!languages) return null;
+  const labels = languages
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((token) => LANGUAGE_LABELS[token.toLowerCase()] ?? token);
+  return labels.length ? labels.join(", ") : null;
+}
+
+const PLATFORM_LABELS: Record<string, string> = {
+  mac: "macOS",
+  ios: "iOS",
+  ipados: "iPadOS",
+  "mac-intel": "Intel Mac",
+  windows: "Windows",
+  "windows-arm": "Windows on Arm",
+  linux: "Linux",
+  android: "Android",
+};
+
+export function platformsLabel(platforms: string | null | undefined, max?: number): string | null {
+  if (!platforms) return null;
+  const labels = platforms
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((token) => PLATFORM_LABELS[token.toLowerCase()] ?? token);
+  if (!labels.length) return null;
+  if (max && labels.length > max) {
+    return `${labels.slice(0, max).join(", ")} +${labels.length - max}`;
+  }
+  return labels.join(", ");
+}
+
+export function telemetryFlag(project: Project): string | null {
+  const items = Array.isArray(project.bloatItems) ? project.bloatItems : [];
+  const item = items.find((value) => /telemetry/i.test(value));
+  if (!item) return null;
+  const detail = item.replace(/^telemetry\s*/i, "").trim();
+  return detail ? detail.charAt(0).toUpperCase() + detail.slice(1) : "Yes";
+}
+
+export function bloatItemsFor(project: Project): string[] {
+  const items = Array.isArray(project.bloatItems) ? project.bloatItems : [];
+  return items.filter((value) => !/telemetry/i.test(value));
+}
+
+export interface Revival {
+  revived: boolean;
+  revivedAt: string | null;
+}
+
+export function revivalFromHistory(history: HistoryEntry[] | undefined, key: string): Revival {
+  const rows = (history ?? [])
+    .filter((h) => h.projects?.[key]?.lastPush)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  let stalePush: string | null = null;
+  let revivedAt: string | null = null;
+  for (const row of rows) {
+    const push = row.projects[key].lastPush as string;
+    const pushMs = new Date(push).getTime();
+    const snapshotMs = new Date(row.date).getTime();
+    if (Number.isNaN(pushMs) || Number.isNaN(snapshotMs)) continue;
+    if (stalePush) {
+      const staleMs = new Date(stalePush).getTime();
+      if (!Number.isNaN(staleMs) && pushMs > staleMs) revivedAt = push;
+    }
+    if (snapshotMs - pushMs >= STALE_DAYS * 86_400_000) stalePush = push;
+  }
+  return { revived: revivedAt !== null, revivedAt };
+}
+
+export function revivalFor(
+  evidence: ProjectEvidence | undefined,
+  history: HistoryEntry[] | undefined,
+  key: string,
+): Revival {
+  if (evidence?.revived && evidence.revivedAt) return { revived: true, revivedAt: evidence.revivedAt };
+  return revivalFromHistory(history, key);
 }
