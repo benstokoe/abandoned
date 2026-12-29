@@ -77,11 +77,12 @@ const byCategory = CATEGORIES.map((c) => ({
   count: entries.filter((e) => e.project.category === c).length,
 })).filter((c) => c.count > 0);
 
-const byStatus: { key: StatusKey; label: string; count: number }[] = [
+const statusChoices: { key: StatusKey; label: string; count: number }[] = [
   { key: "abandoned", label: "Abandoned", count: counts.abandoned },
   { key: "pushing", label: "Still pushing", count: counts.pushing },
   { key: "unobserved", label: "Unobserved", count: counts.unobserved },
 ].filter((s) => s.count > 0);
+const statusChoiceCount = statusChoices.length;
 
 const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
 const byFreshness = freshOrder
@@ -91,6 +92,14 @@ const byFreshness = freshOrder
     count: entries.filter((e) => e.freshness.band === band).length,
   }))
   .filter((f) => f.count > 0);
+
+const stateChoices = [
+  { key: "all", label: "All", count: entries.length },
+  ...statusChoices.map(({ key, label, count }) => ({ key: key as string, label, count })),
+  ...byFreshness
+    .filter((f) => f.key !== "unobserved")
+    .map(({ key, label, count }) => ({ key: key as string, label, count })),
+];
 ---
 
 <Base title="Abandoned — a museum of stopped things" current="collection">
@@ -135,62 +144,68 @@ const byFreshness = freshOrder
               />
               <button type="button" class="search-clear" data-clear-search hidden>Clear</button>
             </div>
+            <button
+              type="button"
+              class="more-toggle"
+              data-more-toggle
+              aria-expanded="false"
+              aria-controls="more-panel"
+            >
+              <span>Filters</span>
+              <span class="more-count" data-active-count hidden></span>
+              <svg class="more-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </button>
           </div>
-          {
-            byCategory.length > 1 && (
-              <div class="control-row">
-                <span class="control-label">Category</span>
-                <div class="filters" role="group" aria-label="Filter by category">
-                  <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">
-                    All <span>{entries.length}</span>
-                  </button>
-                  {byCategory.map(({ category, count }) => (
-                    <button type="button" class="filter" data-filter={category} aria-pressed="false">
-                      {category} <span>{count}</span>
+          <div class="more-panel" id="more-panel" data-more-panel hidden>
+            {
+              byCategory.length > 1 && (
+                <div class="control-row">
+                  <span class="control-label">Category</span>
+                  <div class="filters" role="group" aria-label="Filter by category">
+                    <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">
+                      All <span>{entries.length}</span>
                     </button>
-                  ))}
+                    {byCategory.map(({ category, count }) => (
+                      <button type="button" class="filter" data-filter={category} aria-pressed="false">
+                        {category} <span>{count}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
+              )
+            }
+            <div class="control-row">
+              <span class="control-label">Show</span>
+              <div class="filters" role="group" aria-label="Filter by status or freshness">
+                {stateChoices.map(({ key, label, count }, index) => (
+                  <button
+                    type="button"
+                    class:list={[
+                      "filter",
+                      {
+                        "is-active": key === "all",
+                        "filter--gap": index === statusChoiceCount,
+                      },
+                    ]}
+                    data-state-filter={key}
+                    aria-pressed={key === "all" ? "true" : "false"}
+                  >
+                    {label} <span>{count}</span>
+                  </button>
+                ))}
               </div>
-            )
-          }
-          <div class="control-row">
-            <span class="control-label">Status</span>
-            <div class="filters" role="group" aria-label="Filter by status">
-              <button type="button" class="filter is-active" data-status-filter="all" aria-pressed="true">
-                All <span>{entries.length}</span>
-              </button>
-              {
-                byStatus.map(({ key, label, count }) => (
-                  <button type="button" class="filter" data-status-filter={key} aria-pressed="false">
-                    {label} <span>{count}</span>
-                  </button>
-                ))
-              }
             </div>
-          </div>
-          <div class="control-row">
-            <span class="control-label">Freshness</span>
-            <div class="filters" role="group" aria-label="Filter by freshness">
-              <button type="button" class="filter is-active" data-freshness-filter="all" aria-pressed="true">
-                All <span>{entries.length}</span>
-              </button>
-              {
-                byFreshness.map(({ key, label, count }) => (
-                  <button type="button" class="filter" data-freshness-filter={key} aria-pressed="false">
-                    {label} <span>{count}</span>
-                  </button>
-                ))
-              }
-            </div>
-          </div>
-          <div class="control-row">
-            <span class="control-label">Sort</span>
-            <div class="filters" role="group" aria-label="Sort projects">
-              <button type="button" class="filter" data-sort="abandoned" aria-pressed="false">
-                Abandoned first
-              </button>
-              <button type="button" class="filter is-active" data-sort="newest" aria-pressed="true">Freshest first</button>
-              <button type="button" class="filter" data-sort="oldest" aria-pressed="false">Oldest first</button>
+            <div class="control-row">
+              <span class="control-label">Sort</span>
+              <div class="filters" role="group" aria-label="Sort projects">
+                <button type="button" class="filter" data-sort="abandoned" aria-pressed="false">
+                  Abandoned first
+                </button>
+                <button type="button" class="filter is-active" data-sort="newest" aria-pressed="true">Freshest first</button>
+                <button type="button" class="filter" data-sort="oldest" aria-pressed="false">Oldest first</button>
+              </div>
             </div>
           </div>
         </div>
@@ -373,8 +388,7 @@ const byFreshness = freshOrder
   <script is:inline>
     (() => {
       const categoryButtons = Array.from(document.querySelectorAll("[data-filter]"));
-      const statusButtons = Array.from(document.querySelectorAll("[data-status-filter]"));
-      const freshnessButtons = Array.from(document.querySelectorAll("[data-freshness-filter]"));
+      const stateButtons = Array.from(document.querySelectorAll("[data-state-filter]"));
       const sortButtons = Array.from(document.querySelectorAll("[data-sort]"));
       const list = document.querySelector(".list");
       const cards = Array.from(document.querySelectorAll(".card"));
@@ -386,16 +400,23 @@ const byFreshness = freshOrder
       const searchInput = document.querySelector("#search");
       const clearSearch = document.querySelector("[data-clear-search]");
       const clearAll = document.querySelector("[data-clear-all]");
+      const moreToggle = document.querySelector("[data-more-toggle]");
+      const morePanel = document.querySelector("[data-more-panel]");
+      const activeCount = document.querySelector("[data-active-count]");
 
-      const state = { category: "all", status: "all", freshness: "all", sort: "newest", query: "" };
+      const state = { category: "all", state: "all", sort: "newest", query: "" };
       const rank = { abandoned: 0, unobserved: 1, pushing: 2 };
+      const statusKeys = ["abandoned", "pushing", "unobserved"];
+      const stateKeys = stateButtons.map((b) => b.dataset.stateFilter);
+      const kindOf = (key) => (statusKeys.includes(key) ? "status" : "freshness");
       const values = (buttons, attr) => buttons.map((b) => b.dataset[attr]);
       const pick = (list, value, fallback) => (list.includes(value) ? value : fallback);
 
       const params = new URLSearchParams(location.search);
       state.category = pick(values(categoryButtons, "filter"), params.get("category"), "all");
-      state.status = pick(values(statusButtons, "statusFilter"), params.get("status"), "all");
-      state.freshness = pick(values(freshnessButtons, "freshnessFilter"), params.get("freshness"), "all");
+      const statusParam = pick(statusKeys, params.get("status"), "all");
+      const freshnessParam = pick(stateKeys, params.get("freshness"), "all");
+      state.state = statusParam !== "all" ? statusParam : freshnessParam;
       state.sort = pick(values(sortButtons, "sort"), params.get("sort"), "newest");
       state.query = params.get("q") ?? "";
       if (searchInput) searchInput.value = state.query;
@@ -416,8 +437,16 @@ const byFreshness = freshOrder
         };
         set("q", state.query.trim(), "");
         set("category", state.category, "all");
-        set("status", state.status, "all");
-        set("freshness", state.freshness, "all");
+        if (state.state === "all") {
+          url.searchParams.delete("status");
+          url.searchParams.delete("freshness");
+        } else if (kindOf(state.state) === "status") {
+          set("status", state.state, "all");
+          url.searchParams.delete("freshness");
+        } else {
+          set("freshness", state.state, "all");
+          url.searchParams.delete("status");
+        }
         set("sort", state.sort, "newest");
         history.replaceState(null, "", url);
       };
@@ -442,15 +471,33 @@ const byFreshness = freshOrder
         list.appendChild(fragment);
       };
 
+      const syncActive = () => {
+        const active = (state.state !== "all" ? 1 : 0) + (state.sort !== "newest" ? 1 : 0);
+        if (activeCount) {
+          activeCount.hidden = active === 0;
+          activeCount.textContent = String(active);
+        }
+        if (moreToggle) {
+          moreToggle.classList.toggle("has-active", active > 0);
+          moreToggle.setAttribute(
+            "aria-label",
+            active === 0 ? "Filters" : `Filters, ${active} active`,
+          );
+        }
+      };
+
       const apply = () => {
         const query = state.query.trim().toLowerCase();
         let visible = 0;
         for (const card of cards) {
           const matchCategory = state.category === "all" || card.dataset.category === state.category;
-          const matchStatus = state.status === "all" || card.dataset.status === state.status;
-          const matchFreshness = state.freshness === "all" || card.dataset.freshness === state.freshness;
+          const matchState =
+            state.state === "all" ||
+            (kindOf(state.state) === "status"
+              ? card.dataset.status === state.state
+              : card.dataset.freshness === state.state);
           const matchQuery = !query || (card.dataset.search || "").includes(query);
-          const show = matchCategory && matchStatus && matchFreshness && matchQuery;
+          const show = matchCategory && matchState && matchQuery;
           card.hidden = !show;
           if (show) {
             visible += 1;
@@ -468,6 +515,7 @@ const byFreshness = freshOrder
         if (resetOrder) applyOrder();
         apply();
         syncUrl();
+        syncActive();
       };
 
       for (const b of categoryButtons) {
@@ -477,17 +525,10 @@ const byFreshness = freshOrder
           update(false);
         });
       }
-      for (const b of statusButtons) {
+      for (const b of stateButtons) {
         b.addEventListener("click", () => {
-          state.status = b.dataset.statusFilter;
-          activate(statusButtons, "statusFilter", state.status);
-          update(false);
-        });
-      }
-      for (const b of freshnessButtons) {
-        b.addEventListener("click", () => {
-          state.freshness = b.dataset.freshnessFilter;
-          activate(freshnessButtons, "freshnessFilter", state.freshness);
+          state.state = b.dataset.stateFilter;
+          activate(stateButtons, "stateFilter", state.state);
           update(false);
         });
       }
@@ -496,6 +537,13 @@ const byFreshness = freshOrder
           state.sort = b.dataset.sort;
           activate(sortButtons, "sort", state.sort);
           update(true);
+        });
+      }
+      if (moreToggle && morePanel) {
+        moreToggle.addEventListener("click", () => {
+          const open = morePanel.hidden;
+          morePanel.hidden = !open;
+          moreToggle.setAttribute("aria-expanded", String(open));
         });
       }
       if (searchInput) {
@@ -526,8 +574,7 @@ const byFreshness = freshOrder
       }
 
       activate(categoryButtons, "filter", state.category);
-      activate(statusButtons, "statusFilter", state.status);
-      activate(freshnessButtons, "freshnessFilter", state.freshness);
+      activate(stateButtons, "stateFilter", state.state);
       activate(sortButtons, "sort", state.sort);
       update(state.sort !== "newest");
     })();
@@ -603,6 +650,69 @@ const byFreshness = freshOrder
     display: grid;
     gap: 0.65rem;
     margin-bottom: 1rem;
+  }
+  .more-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.25rem;
+    padding: 0 0.85rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  .more-toggle:hover {
+    border-color: var(--ink-faint);
+    color: var(--ink);
+  }
+  .more-toggle.has-active {
+    color: var(--ink);
+    border-color: var(--ink-faint);
+  }
+  .more-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .more-icon {
+    transition: transform 140ms ease;
+  }
+  .more-toggle[aria-expanded="true"] .more-icon {
+    transform: rotate(180deg);
+  }
+  .more-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.15rem;
+    height: 1.15rem;
+    padding: 0 0.25rem;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    color: var(--paper);
+    background: var(--ink);
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .more-count[hidden] {
+    display: none;
+  }
+  .more-panel {
+    display: grid;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  .more-panel[hidden] {
+    display: none;
   }
   .control-row {
     display: flex;
@@ -712,6 +822,9 @@ const byFreshness = freshOrder
   }
   .filter.is-active span {
     color: color-mix(in srgb, var(--paper) 70%, transparent);
+  }
+  .filter--gap {
+    margin-left: 0.5rem;
   }
   .filter:disabled {
     opacity: 0.4;
@@ -1033,6 +1146,15 @@ const byFreshness = freshOrder
     .search-clear {
       height: 2.75rem;
       padding-inline: 0.9rem;
+    }
+    .more-toggle {
+      min-height: 2.75rem;
+    }
+    .filter--gap {
+      margin-left: 0;
+    }
+    .more-panel {
+      padding: 0.7rem 0.75rem;
     }
     .filters {
       gap: 0.4rem;

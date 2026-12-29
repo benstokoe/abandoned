@@ -30,5 +30,6 @@ Serif (`--serif`) is for display and project names; sans (`--sans`) for prose; m
 - The leaderboard is a ledger table (rank, project, commits, freshness, contributors, stars, last push); on phones at ≤720px it stacks into key/value cards like the detail history.
 - Chips and links are at least 44px tall on phones; on the list, the project title link stretches over the whole card.
 - Controls name their action, active states use ink on paper (never inverted on hover), and the list reports `Showing N of M entries`.
+- The collection shows search and a quiet `Filters` disclosure (with an active-count badge) by default; status and freshness live in one mutually exclusive Show facet inside it, and every filter stays addressable through `?q`, `?category`, `?status`, `?freshness`, `?sort`.
 - Hover may lift a card 1px; motion is short (120–140ms) and there are no decorative animations.
 - On phones the header is two rows (wordmark, then nav), the detail history stacks as key/value rows, and the method section collapses to one column.
