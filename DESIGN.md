@@ -4,18 +4,25 @@ An archive ledger: warm paper stock, ink typography, and mono spec labels. The e
 
 ## Tokens (`src/layouts/Base.astro`)
 
-| Token | Value | Use |
-|---|---|---|
-| `--paper` | `#f4f1e9` | page ground |
-| `--paper-raised` | `#fbf9f4` | cards, inputs, table bodies |
-| `--ink` | `#1d1c18` | body, active chips, titles |
-| `--ink-soft` | `#4c483f` | secondary prose |
-| `--ink-faint` | `#6b6558` | labels, nav, footer — ≥4.5:1 on both papers |
-| `--rule` | `#d8d2c4` | hairlines and borders |
-| `--accent` | `#7a2e2e` | abandoned status, stale freshness, focus ring, links in prose |
-| `--moss` | `#3f5a3a` | still pushing status, very fresh and fresh bands |
-| `--amber` | `#8a5a1c` | unobserved status, cooling band |
-| `--ink-soft` | `#4c483f` | getting on band |
+Colours are declared once with `light-dark(light, dark)` and resolved by `color-scheme`, so the theme follows `prefers-color-scheme` by default with no flash. The toggle in the header (System / Light / Dark) sets `data-theme` on `<html>`, persists the choice in `localStorage` under `theme`, and is applied by an inline head script before first paint.
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--paper` | `#f4f1e9` | `#15130f` | page ground — warm near-black at night |
+| `--paper-raised` | `#fbf9f4` | `#1e1b16` | cards, inputs, table bodies |
+| `--ink` | `#1d1c18` | `#ece7db` | body, active chips, titles |
+| `--ink-soft` | `#4c483f` | `#c4bcab` | secondary prose |
+| `--ink-faint` | `#6b6558` | `#9c9484` | labels, nav, footer — ≥4.5:1 on both papers |
+| `--rule` | `#d8d2c4` | `#3a3429` | hairlines and borders |
+| `--accent` | `#7a2e2e` | `#e08e80` | abandoned status, stale freshness, focus ring, links in prose |
+| `--accent-soft` | `#9a4a44` | `#d98272` | reserved accent tint |
+| `--moss` | `#3f5a3a` | `#93b98a` | still pushing status, very fresh and fresh bands |
+| `--amber` | `#8a5a1c` | `#d9a35c` | unobserved status, cooling band |
+| `--ink-soft` | `#4c483f` | `#c4bcab` | getting on band |
+| `--glow` | white 60% | warm white 5% | top-of-page radial wash |
+| `--shadow` | ink 45% | black 75% | card hover lift |
+
+Dark contrast on both dark papers: ink 13.9:1+, ink-soft 9.1:1+, ink-faint 5.7:1+, accent 6.8:1+, moss 7.8:1+, amber 7.6:1+. `theme-color` swaps to `#15130f` in dark, the favicon follows `prefers-color-scheme`, and the header toggle is a labelled 44px-tall select on phones. Without JS the toggle is hidden and the system preference still applies.
 
 Freshness badges follow the status badge treatment (mono, tracked caps, pill, dot): `--moss` for Very fresh and Fresh (`--moss` at 8% tint behind Very fresh), `--ink-soft` for Getting on, `--amber` for Cooling, `--accent` for Stale, `--ink-faint` for Unobserved (`badge--no-evidence`).
 
