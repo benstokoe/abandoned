@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-29T09:17:59.349Z",
+  "generatedAt": "2026-12-29T15:03:27.012Z",
   "projects": {
     "crabrowser/cra": {
-      "lastPush": "2026-12-29T08:59:22Z",
+      "lastPush": "2026-12-29T13:18:34Z",
       "archived": false,
-      "stars": 2021,
+      "stars": 2033,
       "contributors": 130,
       "latestVersion": "v1.0.7",
       "createdAt": "2026-10-24T17:47:26Z",
@@ -13,15 +13,15 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-25T17:59:31.000Z",
-        "checkedAt": "2026-12-29T09:12:52.495Z",
+        "checkedAt": "2026-12-29T14:58:38.625Z",
         "lastAlive": "2026-12-29"
       }
     },
     "jmaorr/Browsa": {
-      "lastPush": "2026-12-29T02:38:38Z",
+      "lastPush": "2026-12-29T13:30:20Z",
       "archived": false,
       "stars": 21,
-      "contributors": 3,
+      "contributors": 5,
       "latestVersion": null,
       "createdAt": "2026-11-01T10:25:11Z",
       "live": {
@@ -29,12 +29,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-01T23:44:56.000Z",
-        "checkedAt": "2026-12-29T09:12:54.155Z",
+        "checkedAt": "2026-12-29T14:58:40.207Z",
         "lastAlive": "2026-12-29"
       }
     },
     "Compass-Browser/Compass": {
-      "lastPush": "2026-12-28T05:47:40Z",
+      "lastPush": "2026-12-29T10:10:52Z",
       "archived": false,
       "stars": 52,
       "contributors": 9,
@@ -45,7 +45,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-18T16:57:41.000Z",
-        "checkedAt": "2026-12-29T09:12:55.943Z",
+        "checkedAt": "2026-12-29T14:58:41.758Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -62,7 +62,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-27T08:07:17.000Z",
-        "checkedAt": "2026-12-29T09:12:56.129Z",
+        "checkedAt": "2026-12-29T14:58:42.364Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -79,14 +79,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-23T21:50:44.000Z",
-        "checkedAt": "2026-12-29T09:12:56.205Z",
+        "checkedAt": "2026-12-29T14:58:42.476Z",
         "lastAlive": "2026-12-29"
       }
     },
     "razegrowth/Quo": {
       "lastPush": "2026-12-27T15:04:32Z",
       "archived": false,
-      "stars": 23,
+      "stars": 24,
       "contributors": 136,
       "latestVersion": "v1.0.17",
       "createdAt": "2026-11-18T21:59:56Z",
@@ -95,14 +95,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-19T01:04:49.000Z",
-        "checkedAt": "2026-12-29T09:12:58.018Z",
+        "checkedAt": "2026-12-29T14:58:44.016Z",
         "lastAlive": "2026-12-29"
       }
     },
     "driceroland/Search": {
       "lastPush": "2026-12-28T19:39:05Z",
       "archived": false,
-      "stars": 4945,
+      "stars": 4947,
       "contributors": 241,
       "latestVersion": "v1.0.31",
       "createdAt": "2026-09-20T10:29:47Z",
@@ -111,12 +111,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-02T13:20:24.000Z",
-        "checkedAt": "2026-12-29T09:12:59.468Z",
+        "checkedAt": "2026-12-29T14:58:45.214Z",
         "lastAlive": "2026-12-29"
       }
     },
     "krishkalaria12/bay": {
-      "lastPush": "2026-12-29T08:22:18Z",
+      "lastPush": "2026-12-29T11:35:23Z",
       "archived": false,
       "stars": 68,
       "contributors": 4,
@@ -127,7 +127,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-18T14:27:46.000Z",
-        "checkedAt": "2026-12-29T09:13:01.023Z",
+        "checkedAt": "2026-12-29T14:58:46.473Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -144,7 +144,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-08T10:55:28.000Z",
-        "checkedAt": "2026-12-29T09:13:01.129Z",
+        "checkedAt": "2026-12-29T14:58:46.575Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -161,14 +161,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-04T18:26:05.000Z",
-        "checkedAt": "2026-12-29T09:13:01.251Z",
+        "checkedAt": "2026-12-29T14:58:46.707Z",
         "lastAlive": "2026-12-29"
       }
     },
     "ZigaoWang/zigzag": {
-      "lastPush": "2026-12-29T09:07:25Z",
+      "lastPush": "2026-12-29T14:07:36Z",
       "archived": false,
-      "stars": 477,
+      "stars": 478,
       "contributors": 20,
       "latestVersion": "v1.0.1",
       "createdAt": "2026-10-25T12:17:56Z",
@@ -177,7 +177,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-23T07:23:35.000Z",
-        "checkedAt": "2026-12-29T09:13:02.648Z",
+        "checkedAt": "2026-12-29T14:58:47.862Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -194,30 +194,30 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-28T03:07:28.000Z",
-        "checkedAt": "2026-12-29T09:13:03.114Z",
+        "checkedAt": "2026-12-29T14:58:48.008Z",
         "lastAlive": "2026-12-29"
       }
     },
     "levochkaa/OpenArc": {
-      "lastPush": "2026-12-29T09:08:32Z",
+      "lastPush": "2026-12-29T12:41:22Z",
       "archived": false,
-      "stars": 42,
+      "stars": 43,
       "contributors": 1,
-      "latestVersion": "v0.6.9-57",
+      "latestVersion": "v0.6.12-63",
       "createdAt": "2026-04-18T19:06:41Z",
       "live": {
         "url": "https://openarcbrowser.app/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-20T07:40:34.000Z",
-        "checkedAt": "2026-12-29T09:13:04.941Z",
+        "checkedAt": "2026-12-29T14:58:49.236Z",
         "lastAlive": "2026-12-29"
       }
     },
     "ardia-browser/ardia": {
-      "lastPush": "2026-12-29T09:10:17Z",
+      "lastPush": "2026-12-29T14:54:16Z",
       "archived": false,
-      "stars": 6282,
+      "stars": 6293,
       "contributors": 120,
       "latestVersion": "v0.2.53",
       "createdAt": "2026-06-19T19:56:08Z",
@@ -226,7 +226,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-11T11:37:30.000Z",
-        "checkedAt": "2026-12-29T09:13:06.771Z",
+        "checkedAt": "2026-12-29T14:58:51.318Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -243,7 +243,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-09T14:42:26.000Z",
-        "checkedAt": "2026-12-29T09:13:06.892Z",
+        "checkedAt": "2026-12-29T14:58:51.824Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -260,12 +260,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-12T18:18:23.000Z",
-        "checkedAt": "2026-12-29T09:13:07.151Z",
+        "checkedAt": "2026-12-29T14:58:51.950Z",
         "lastAlive": "2026-12-29"
       }
     },
     "phibrowser/phibrowser-mac": {
-      "lastPush": "2026-12-29T09:09:45Z",
+      "lastPush": "2026-12-29T14:27:35Z",
       "archived": false,
       "stars": 489,
       "contributors": 31,
@@ -276,14 +276,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T03:30:01.000Z",
-        "checkedAt": "2026-12-29T09:13:10.013Z",
+        "checkedAt": "2026-12-29T14:58:54.128Z",
         "lastAlive": "2026-12-29"
       }
     },
     "yetanotherbrowser/yab": {
       "lastPush": "2026-12-27T07:41:28Z",
       "archived": false,
-      "stars": 1033,
+      "stars": 1034,
       "contributors": 49,
       "latestVersion": null,
       "createdAt": "2026-11-14T23:56:32Z",
@@ -292,12 +292,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-25T12:13:31.000Z",
-        "checkedAt": "2026-12-29T09:13:11.872Z",
+        "checkedAt": "2026-12-29T14:58:55.813Z",
         "lastAlive": "2026-12-29"
       }
     },
     "bitbonsai/myarc": {
-      "lastPush": "2026-12-28T21:50:00Z",
+      "lastPush": "2026-12-29T14:40:08Z",
       "archived": false,
       "stars": 12,
       "contributors": 1,
@@ -308,7 +308,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-24T21:58:48.000Z",
-        "checkedAt": "2026-12-29T09:13:13.669Z",
+        "checkedAt": "2026-12-29T14:58:57.065Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -324,12 +324,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-12T15:55:36.000Z",
-        "checkedAt": "2026-12-29T09:13:15.079Z",
+        "checkedAt": "2026-12-29T14:58:58.275Z",
         "lastAlive": "2026-12-29"
       }
     },
     "quiddance/aven": {
-      "lastPush": "2026-12-29T09:08:12Z",
+      "lastPush": "2026-12-29T14:40:36Z",
       "archived": false,
       "stars": 2,
       "contributors": 2,
@@ -340,7 +340,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-06-27T17:52:02.000Z",
-        "checkedAt": "2026-12-29T09:13:16.807Z",
+        "checkedAt": "2026-12-29T14:58:59.343Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -357,7 +357,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-16T14:25:02.000Z",
-        "checkedAt": "2026-12-29T09:13:17.895Z",
+        "checkedAt": "2026-12-29T14:59:00.019Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -374,7 +374,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-03T00:01:58.000Z",
-        "checkedAt": "2026-12-29T09:13:17.969Z",
+        "checkedAt": "2026-12-29T14:59:00.161Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -390,7 +390,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-27T00:33:21.000Z",
-        "checkedAt": "2026-12-29T09:13:19.524Z",
+        "checkedAt": "2026-12-29T14:59:01.280Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -407,7 +407,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-07T07:24:30.000Z",
-        "checkedAt": "2026-12-29T09:13:19.615Z",
+        "checkedAt": "2026-12-29T14:59:01.402Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -423,12 +423,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-05T16:12:24.000Z",
-        "checkedAt": "2026-12-29T09:13:21.097Z",
+        "checkedAt": "2026-12-29T14:59:02.666Z",
         "lastAlive": "2026-12-29"
       }
     },
     "perpetus/Krypton": {
-      "lastPush": "2026-12-29T06:15:09Z",
+      "lastPush": "2026-12-29T12:52:16Z",
       "archived": false,
       "stars": 6,
       "contributors": 2,
@@ -439,7 +439,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-10T06:18:13.000Z",
-        "checkedAt": "2026-12-29T09:13:22.668Z",
+        "checkedAt": "2026-12-29T14:59:04.204Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -455,7 +455,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:13:24.226Z",
+        "checkedAt": "2026-12-29T14:59:05.589Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -472,7 +472,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-11T11:58:08.000Z",
-        "checkedAt": "2026-12-29T09:13:24.808Z",
+        "checkedAt": "2026-12-29T14:59:06.079Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -488,7 +488,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:13:26.344Z",
+        "checkedAt": "2026-12-29T14:59:07.690Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -504,7 +504,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:13:28.541Z",
+        "checkedAt": "2026-12-29T14:59:09.276Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -520,7 +520,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:13:30.561Z",
+        "checkedAt": "2026-12-29T14:59:10.937Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -537,7 +537,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-07T02:58:21.000Z",
-        "checkedAt": "2026-12-29T09:13:31.222Z",
+        "checkedAt": "2026-12-29T14:59:11.518Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -554,12 +554,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-23T06:01:17.000Z",
-        "checkedAt": "2026-12-29T09:13:32.002Z",
+        "checkedAt": "2026-12-29T14:59:11.987Z",
         "lastAlive": "2026-12-29"
       }
     },
     "bnfy/blanc": {
-      "lastPush": "2026-12-29T05:36:23Z",
+      "lastPush": "2026-12-29T14:07:24Z",
       "archived": false,
       "stars": 189,
       "contributors": 3,
@@ -570,7 +570,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-08T22:47:43.000Z",
-        "checkedAt": "2026-12-29T09:13:33.618Z",
+        "checkedAt": "2026-12-29T14:59:13.647Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -586,7 +586,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-22T14:31:08.000Z",
-        "checkedAt": "2026-12-29T09:13:35.288Z",
+        "checkedAt": "2026-12-29T14:59:14.935Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -602,7 +602,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-27T02:01:27.000Z",
-        "checkedAt": "2026-12-29T09:13:37.177Z",
+        "checkedAt": "2026-12-29T14:59:16.350Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -619,7 +619,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-16T05:31:09.000Z",
-        "checkedAt": "2026-12-29T09:13:37.770Z",
+        "checkedAt": "2026-12-29T14:59:16.859Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -636,12 +636,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-04T22:10:43.000Z",
-        "checkedAt": "2026-12-29T09:13:37.972Z",
+        "checkedAt": "2026-12-29T14:59:17.107Z",
         "lastAlive": "2026-12-29"
       }
     },
     "tapeo/pola-browser-app": {
-      "lastPush": "2026-12-28T19:16:15Z",
+      "lastPush": "2026-12-29T14:54:59Z",
       "archived": false,
       "stars": 1,
       "contributors": 1,
@@ -652,14 +652,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-14T20:06:56.000Z",
-        "checkedAt": "2026-12-29T09:13:39.390Z",
+        "checkedAt": "2026-12-29T14:59:18.217Z",
         "lastAlive": "2026-12-29"
       }
     },
     "zephium-browser/Zephium": {
-      "lastPush": "2026-12-29T08:13:12Z",
+      "lastPush": "2026-12-29T14:01:36Z",
       "archived": false,
-      "stars": 1443,
+      "stars": 1445,
       "contributors": 27,
       "latestVersion": "v1.0.5",
       "createdAt": "2026-06-15T19:55:15Z",
@@ -668,7 +668,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-09T16:16:20.000Z",
-        "checkedAt": "2026-12-29T09:13:41.216Z",
+        "checkedAt": "2026-12-29T14:59:19.399Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -685,7 +685,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-04T21:53:58.000Z",
-        "checkedAt": "2026-12-29T09:13:41.369Z",
+        "checkedAt": "2026-12-29T14:59:20.032Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -702,7 +702,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-23T22:09:03.000Z",
-        "checkedAt": "2026-12-29T09:13:41.704Z",
+        "checkedAt": "2026-12-29T14:59:20.359Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -718,14 +718,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:13:43.053Z",
+        "checkedAt": "2026-12-29T14:59:21.424Z",
         "lastAlive": "2026-12-29"
       }
     },
     "3SENN/atelier": {
       "lastPush": "2026-12-29T06:17:16Z",
       "archived": false,
-      "stars": 2,
+      "stars": 3,
       "contributors": 3,
       "latestVersion": "v1.11.0",
       "createdAt": "2026-11-17T09:29:22Z",
@@ -734,7 +734,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-15T17:08:50.000Z",
-        "checkedAt": "2026-12-29T09:13:44.551Z",
+        "checkedAt": "2026-12-29T14:59:22.680Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -751,7 +751,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:13:44.641Z",
+        "checkedAt": "2026-12-29T14:59:22.781Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -768,7 +768,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-16T07:52:07.000Z",
-        "checkedAt": "2026-12-29T09:13:44.791Z",
+        "checkedAt": "2026-12-29T14:59:22.928Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -784,7 +784,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:13:47.024Z",
+        "checkedAt": "2026-12-29T14:59:24.182Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -800,7 +800,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-21T14:51:14.000Z",
-        "checkedAt": "2026-12-29T09:13:48.631Z",
+        "checkedAt": "2026-12-29T14:59:25.449Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -816,7 +816,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-10T08:29:16.000Z",
-        "checkedAt": "2026-12-29T09:13:50.621Z",
+        "checkedAt": "2026-12-29T14:59:27.069Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -833,23 +833,23 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-10T12:04:51.000Z",
-        "checkedAt": "2026-12-29T09:13:51.337Z",
+        "checkedAt": "2026-12-29T14:59:27.229Z",
         "lastAlive": "2026-12-29"
       }
     },
     "YSamed/yalqen": {
-      "lastPush": "2026-12-29T09:08:05Z",
+      "lastPush": "2026-12-29T14:53:38Z",
       "archived": false,
       "stars": 152,
       "contributors": 16,
-      "latestVersion": "v0.5.34",
+      "latestVersion": "v0.5.35",
       "createdAt": "2026-09-25T13:01:23Z",
       "live": {
         "url": "https://yalqen.com/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-28T21:58:15.000Z",
-        "checkedAt": "2026-12-29T09:13:52.671Z",
+        "checkedAt": "2026-12-29T14:59:28.539Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -866,14 +866,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-07T00:01:36.000Z",
-        "checkedAt": "2026-12-29T09:13:52.773Z",
+        "checkedAt": "2026-12-29T14:59:28.635Z",
         "lastAlive": "2026-12-29"
       }
     },
     "tielemans-dev/woven": {
       "lastPush": "2026-12-25T21:57:31Z",
       "archived": false,
-      "stars": 87,
+      "stars": 88,
       "contributors": 4,
       "latestVersion": "ilo-v0.3.0",
       "createdAt": "2026-10-24T11:52:00Z",
@@ -882,12 +882,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-28T15:27:37.000Z",
-        "checkedAt": "2026-12-29T09:13:55.019Z",
+        "checkedAt": "2026-12-29T14:59:30.244Z",
         "lastAlive": "2026-12-29"
       }
     },
     "petterblaasmo/lun": {
-      "lastPush": "2026-12-29T09:09:06Z",
+      "lastPush": "2026-12-29T12:30:09Z",
       "archived": false,
       "stars": 9,
       "contributors": 15,
@@ -898,7 +898,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T19:23:24.000Z",
-        "checkedAt": "2026-12-29T09:13:56.432Z",
+        "checkedAt": "2026-12-29T14:59:31.341Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -915,7 +915,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-14T19:04:32.000Z",
-        "checkedAt": "2026-12-29T09:13:56.831Z",
+        "checkedAt": "2026-12-29T14:59:31.780Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -931,7 +931,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-03T14:18:07.000Z",
-        "checkedAt": "2026-12-29T09:13:58.594Z",
+        "checkedAt": "2026-12-29T14:59:33.024Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -947,7 +947,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-16T12:56:00.000Z",
-        "checkedAt": "2026-12-29T09:14:00.422Z",
+        "checkedAt": "2026-12-29T14:59:35.078Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -964,12 +964,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-23T11:15:44.000Z",
-        "checkedAt": "2026-12-29T09:14:00.495Z",
+        "checkedAt": "2026-12-29T14:59:35.432Z",
         "lastAlive": "2026-12-29"
       }
     },
     "Quavon-dev/tarn-browser": {
-      "lastPush": "2026-12-29T01:08:00Z",
+      "lastPush": "2026-12-29T12:22:14Z",
       "archived": false,
       "stars": 118,
       "contributors": 9,
@@ -980,7 +980,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-13T19:57:50.000Z",
-        "checkedAt": "2026-12-29T09:14:02.441Z",
+        "checkedAt": "2026-12-29T14:59:38.051Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -997,28 +997,28 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-04T06:46:33.000Z",
-        "checkedAt": "2026-12-29T09:14:02.608Z",
+        "checkedAt": "2026-12-29T14:59:39.339Z",
         "lastAlive": "2026-12-29"
       }
     },
     "red545/airc": {
-      "lastPush": "2026-12-29T00:26:32Z",
+      "lastPush": "2026-12-29T14:37:01Z",
       "archived": false,
       "stars": 3,
       "contributors": 1,
-      "latestVersion": "v0.1.101",
+      "latestVersion": "v0.1.102",
       "createdAt": "2026-11-06T17:43:09Z",
       "live": {
         "url": "https://aircbrowser.com",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-04T11:06:51.000Z",
-        "checkedAt": "2026-12-29T09:14:04.408Z",
+        "checkedAt": "2026-12-29T14:59:40.583Z",
         "lastAlive": "2026-12-29"
       }
     },
     "ysalitrynskyi/stedding-browser": {
-      "lastPush": "2026-12-29T01:44:33Z",
+      "lastPush": "2026-12-29T13:23:36Z",
       "archived": false,
       "stars": 283,
       "contributors": 2,
@@ -1029,30 +1029,30 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-10T13:16:32.000Z",
-        "checkedAt": "2026-12-29T09:14:06.309Z",
+        "checkedAt": "2026-12-29T14:59:41.910Z",
         "lastAlive": "2026-12-29"
       }
     },
     "yenebeb/yarc": {
-      "lastPush": "2026-12-29T08:17:55Z",
+      "lastPush": "2026-12-29T12:29:45Z",
       "archived": false,
       "stars": 22,
       "contributors": 6,
-      "latestVersion": "v0.5.4",
+      "latestVersion": "v0.5.5",
       "createdAt": "2026-11-01T15:30:08Z",
       "live": {
         "url": "https://yarc.app/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-22T18:59:52.000Z",
-        "checkedAt": "2026-12-29T09:14:07.893Z",
+        "checkedAt": "2026-12-29T14:59:43.211Z",
         "lastAlive": "2026-12-29"
       }
     },
     "zen-browser/desktop": {
       "lastPush": "2026-12-27T23:48:22Z",
       "archived": false,
-      "stars": 46652,
+      "stars": 46655,
       "contributors": 327,
       "latestVersion": "1.28b",
       "createdAt": "2024-03-28T00:05:55Z",
@@ -1061,7 +1061,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-25T23:02:48.000Z",
-        "checkedAt": "2026-12-29T09:14:09.688Z",
+        "checkedAt": "2026-12-29T14:59:44.594Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1078,7 +1078,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-24T07:27:15.000Z",
-        "checkedAt": "2026-12-29T09:14:09.801Z",
+        "checkedAt": "2026-12-29T14:59:44.753Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1095,7 +1095,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-01T01:27:50.000Z",
-        "checkedAt": "2026-12-29T09:14:09.925Z",
+        "checkedAt": "2026-12-29T14:59:44.940Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1111,7 +1111,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-17T16:55:50.000Z",
-        "checkedAt": "2026-12-29T09:14:11.782Z",
+        "checkedAt": "2026-12-29T14:59:46.695Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1127,7 +1127,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T16:01:58.000Z",
-        "checkedAt": "2026-12-29T09:14:13.862Z",
+        "checkedAt": "2026-12-29T14:59:48.460Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1144,7 +1144,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-13T16:25:55.000Z",
-        "checkedAt": "2026-12-29T09:14:13.984Z",
+        "checkedAt": "2026-12-29T14:59:48.584Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1160,7 +1160,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:14:15.638Z",
+        "checkedAt": "2026-12-29T14:59:50.065Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1176,7 +1176,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-26T11:32:44.000Z",
-        "checkedAt": "2026-12-29T09:14:18.144Z",
+        "checkedAt": "2026-12-29T14:59:51.745Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1192,7 +1192,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-01T20:40:09.000Z",
-        "checkedAt": "2026-12-29T09:14:20.015Z",
+        "checkedAt": "2026-12-29T14:59:54.683Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1208,7 +1208,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-10T13:07:24.000Z",
-        "checkedAt": "2026-12-29T09:14:21.446Z",
+        "checkedAt": "2026-12-29T14:59:55.969Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1225,7 +1225,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-17T12:12:54.000Z",
-        "checkedAt": "2026-12-29T09:14:21.576Z",
+        "checkedAt": "2026-12-29T14:59:56.646Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1241,7 +1241,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-27T23:06:38.000Z",
-        "checkedAt": "2026-12-29T09:14:22.964Z",
+        "checkedAt": "2026-12-29T14:59:57.706Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1257,14 +1257,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-05T15:37:25.000Z",
-        "checkedAt": "2026-12-29T09:14:24.819Z",
+        "checkedAt": "2026-12-29T14:59:59.130Z",
         "lastAlive": "2026-12-29"
       }
     },
     "Undermove/meridian-browser": {
-      "lastPush": "2026-12-29T09:08:41Z",
+      "lastPush": "2026-12-29T14:59:13Z",
       "archived": false,
-      "stars": 68,
+      "stars": 69,
       "contributors": 10,
       "latestVersion": "v1.15.1",
       "createdAt": "2026-10-23T06:56:02Z",
@@ -1273,7 +1273,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-18T10:34:56.000Z",
-        "checkedAt": "2026-12-29T09:14:26.483Z",
+        "checkedAt": "2026-12-29T15:00:00.799Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1289,7 +1289,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:14:28.177Z",
+        "checkedAt": "2026-12-29T15:00:02.313Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1306,7 +1306,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-08T01:41:46.000Z",
-        "checkedAt": "2026-12-29T09:14:28.343Z",
+        "checkedAt": "2026-12-29T15:00:02.464Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1323,7 +1323,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-06-06T01:44:05.000Z",
-        "checkedAt": "2026-12-29T09:14:28.430Z",
+        "checkedAt": "2026-12-29T15:00:02.567Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1339,7 +1339,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:14:30.244Z",
+        "checkedAt": "2026-12-29T15:00:04.246Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1356,7 +1356,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-02T14:19:39.000Z",
-        "checkedAt": "2026-12-29T09:14:30.900Z",
+        "checkedAt": "2026-12-29T15:00:04.671Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1373,12 +1373,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-25T18:12:58.000Z",
-        "checkedAt": "2026-12-29T09:14:31.367Z",
+        "checkedAt": "2026-12-29T15:00:09.092Z",
         "lastAlive": "2026-12-29"
       }
     },
     "Alexays/Lilo": {
-      "lastPush": "2026-12-26T08:44:26Z",
+      "lastPush": "2026-12-29T13:39:32Z",
       "archived": false,
       "stars": 68,
       "contributors": 11,
@@ -1389,7 +1389,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-19T08:18:24.000Z",
-        "checkedAt": "2026-12-29T09:14:32.749Z",
+        "checkedAt": "2026-12-29T15:00:11.130Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1405,7 +1405,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-17T02:20:42.000Z",
-        "checkedAt": "2026-12-29T09:14:34.638Z",
+        "checkedAt": "2026-12-29T15:00:12.889Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1421,23 +1421,23 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-06-05T06:04:28.000Z",
-        "checkedAt": "2026-12-29T09:14:36.246Z",
+        "checkedAt": "2026-12-29T15:00:14.321Z",
         "lastAlive": "2026-12-29"
       }
     },
     "JoSanson/velair": {
-      "lastPush": "2026-12-29T03:24:51Z",
+      "lastPush": "2026-12-29T11:48:14Z",
       "archived": false,
       "stars": 11,
       "contributors": 3,
-      "latestVersion": "v0.5.15",
+      "latestVersion": "v0.5.16",
       "createdAt": "2026-10-10T11:24:07Z",
       "live": {
         "url": "https://velair.app/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-15T06:19:59.000Z",
-        "checkedAt": "2026-12-29T09:14:38.530Z",
+        "checkedAt": "2026-12-29T15:00:16.115Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1453,7 +1453,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-22T10:35:37.000Z",
-        "checkedAt": "2026-12-29T09:14:40.342Z",
+        "checkedAt": "2026-12-29T15:00:17.642Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1470,7 +1470,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-23T13:23:59.000Z",
-        "checkedAt": "2026-12-29T09:14:40.561Z",
+        "checkedAt": "2026-12-29T15:00:17.753Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1487,7 +1487,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-23T16:39:32.000Z",
-        "checkedAt": "2026-12-29T09:14:42.325Z",
+        "checkedAt": "2026-12-29T15:00:18.982Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1503,12 +1503,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-21T03:00:35.000Z",
-        "checkedAt": "2026-12-29T09:14:44.261Z",
+        "checkedAt": "2026-12-29T15:00:20.450Z",
         "lastAlive": "2026-12-29"
       }
     },
     "AFK-surf/zan": {
-      "lastPush": "2026-12-29T09:13:50Z",
+      "lastPush": "2026-12-29T14:55:57Z",
       "archived": false,
       "stars": 10,
       "contributors": 9,
@@ -1519,7 +1519,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-15T05:58:35.000Z",
-        "checkedAt": "2026-12-29T09:14:45.685Z",
+        "checkedAt": "2026-12-29T15:00:22.074Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1535,14 +1535,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-22T13:37:33.000Z",
-        "checkedAt": "2026-12-29T09:14:47.305Z",
+        "checkedAt": "2026-12-29T15:00:23.608Z",
         "lastAlive": "2026-12-29"
       }
     },
     "MultiboxLabs/wren-browser": {
-      "lastPush": "2026-12-29T02:56:44Z",
+      "lastPush": "2026-12-29T14:34:43Z",
       "archived": false,
-      "stars": 38,
+      "stars": 39,
       "contributors": 2,
       "latestVersion": "v0.11.0",
       "createdAt": "2026-10-17T21:43:03Z",
@@ -1551,7 +1551,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T21:33:31.000Z",
-        "checkedAt": "2026-12-29T09:14:48.757Z",
+        "checkedAt": "2026-12-29T15:00:24.938Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1567,7 +1567,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:14:50.073Z",
+        "checkedAt": "2026-12-29T15:00:25.909Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1584,7 +1584,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-19T16:24:25.000Z",
-        "checkedAt": "2026-12-29T09:14:50.750Z",
+        "checkedAt": "2026-12-29T15:00:26.369Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1601,7 +1601,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-02T23:53:12.000Z",
-        "checkedAt": "2026-12-29T09:14:51.214Z",
+        "checkedAt": "2026-12-29T15:00:26.548Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1617,7 +1617,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-01T20:21:05.000Z",
-        "checkedAt": "2026-12-29T09:14:52.807Z",
+        "checkedAt": "2026-12-29T15:00:27.874Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1634,7 +1634,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-07T19:13:02.000Z",
-        "checkedAt": "2026-12-29T09:14:53.030Z",
+        "checkedAt": "2026-12-29T15:00:28.696Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1651,7 +1651,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-16T22:47:09.000Z",
-        "checkedAt": "2026-12-29T09:14:53.448Z",
+        "checkedAt": "2026-12-29T15:00:28.883Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1668,7 +1668,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-29T06:27:13.000Z",
-        "checkedAt": "2026-12-29T09:14:53.651Z",
+        "checkedAt": "2026-12-29T15:00:29.208Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1685,7 +1685,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-04T08:26:42.000Z",
-        "checkedAt": "2026-12-29T09:14:54.064Z",
+        "checkedAt": "2026-12-29T15:00:29.384Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1701,7 +1701,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-12T23:26:06.000Z",
-        "checkedAt": "2026-12-29T09:14:55.798Z",
+        "checkedAt": "2026-12-29T15:00:30.904Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1717,7 +1717,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-30T06:07:22.000Z",
-        "checkedAt": "2026-12-29T09:14:57.081Z",
+        "checkedAt": "2026-12-29T15:00:32.196Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1734,7 +1734,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-05-14T13:56:48.000Z",
-        "checkedAt": "2026-12-29T09:14:57.406Z",
+        "checkedAt": "2026-12-29T15:00:32.593Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1750,7 +1750,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:14:58.900Z",
+        "checkedAt": "2026-12-29T15:00:33.655Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1767,12 +1767,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-08T14:51:11.000Z",
-        "checkedAt": "2026-12-29T09:14:59.049Z",
+        "checkedAt": "2026-12-29T15:00:33.867Z",
         "lastAlive": "2026-12-29"
       }
     },
     "baculinivan-web/Point": {
-      "lastPush": "2026-12-24T09:32:45Z",
+      "lastPush": "2026-12-29T13:57:39Z",
       "archived": false,
       "stars": 18,
       "contributors": 3,
@@ -1783,14 +1783,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:15:00.635Z",
+        "checkedAt": "2026-12-29T15:00:35.899Z",
         "lastAlive": "2026-12-29"
       }
     },
     "MorganDavid/describe-browser": {
       "lastPush": "2026-12-26T19:12:46Z",
       "archived": false,
-      "stars": 20,
+      "stars": 21,
       "contributors": 1,
       "latestVersion": "v0.4.0",
       "createdAt": "2026-12-13T08:04:08Z",
@@ -1799,15 +1799,15 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-19T08:36:50.000Z",
-        "checkedAt": "2026-12-29T09:15:02.029Z",
+        "checkedAt": "2026-12-29T15:00:36.995Z",
         "lastAlive": "2026-12-29"
       }
     },
     "crest-browser/Crest": {
-      "lastPush": "2026-12-29T09:07:16Z",
+      "lastPush": "2026-12-29T14:49:29Z",
       "archived": false,
       "stars": 1639,
-      "contributors": 31,
+      "contributors": 32,
       "latestVersion": "v0.14.0",
       "createdAt": "2026-08-15T21:50:11Z",
       "live": {
@@ -1815,7 +1815,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-14T13:13:19.000Z",
-        "checkedAt": "2026-12-29T09:15:03.692Z",
+        "checkedAt": "2026-12-29T15:00:38.230Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1832,12 +1832,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-27T13:30:27.000Z",
-        "checkedAt": "2026-12-29T09:15:03.920Z",
+        "checkedAt": "2026-12-29T15:00:38.302Z",
         "lastAlive": "2026-12-29"
       }
     },
     "Crescent-Browser/crescent-browser": {
-      "lastPush": "2026-12-28T19:29:28Z",
+      "lastPush": "2026-12-29T14:24:40Z",
       "archived": false,
       "stars": 0,
       "contributors": 1,
@@ -1848,7 +1848,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-11T12:20:59.000Z",
-        "checkedAt": "2026-12-29T09:15:05.365Z",
+        "checkedAt": "2026-12-29T15:00:39.486Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1864,12 +1864,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:15:07.343Z",
+        "checkedAt": "2026-12-29T15:00:40.995Z",
         "lastAlive": "2026-12-29"
       }
     },
     "lucianodiisouza/flecha-browser": {
-      "lastPush": "2026-12-28T15:22:32Z",
+      "lastPush": "2026-12-29T13:57:31Z",
       "archived": false,
       "stars": 166,
       "contributors": 15,
@@ -1880,7 +1880,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-23T23:49:26.000Z",
-        "checkedAt": "2026-12-29T09:15:08.914Z",
+        "checkedAt": "2026-12-29T15:00:42.166Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1896,7 +1896,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-29T11:46:09.000Z",
-        "checkedAt": "2026-12-29T09:15:10.477Z",
+        "checkedAt": "2026-12-29T15:00:43.367Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1912,7 +1912,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:15:12.082Z",
+        "checkedAt": "2026-12-29T15:00:44.672Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1928,7 +1928,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-21T00:42:55.000Z",
-        "checkedAt": "2026-12-29T09:15:14.204Z",
+        "checkedAt": "2026-12-29T15:00:46.342Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1945,14 +1945,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-14T09:49:21.000Z",
-        "checkedAt": "2026-12-29T09:15:14.295Z",
+        "checkedAt": "2026-12-29T15:00:46.874Z",
         "lastAlive": "2026-12-29"
       }
     },
     "magnetite-browser/magnetite": {
-      "lastPush": "2026-12-28T10:54:09Z",
+      "lastPush": "2026-12-29T13:11:25Z",
       "archived": false,
-      "stars": 111,
+      "stars": 112,
       "contributors": 11,
       "latestVersion": "v0.0.38",
       "createdAt": "2026-11-07T00:55:34Z",
@@ -1961,7 +1961,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-08T22:07:40.000Z",
-        "checkedAt": "2026-12-29T09:15:15.776Z",
+        "checkedAt": "2026-12-29T15:00:48.189Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1977,7 +1977,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-29T11:46:09.000Z",
-        "checkedAt": "2026-12-29T09:15:18.102Z",
+        "checkedAt": "2026-12-29T15:00:49.841Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -1993,7 +1993,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:15:19.994Z",
+        "checkedAt": "2026-12-29T15:00:51.406Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2009,7 +2009,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-22T01:41:27.000Z",
-        "checkedAt": "2026-12-29T09:15:21.954Z",
+        "checkedAt": "2026-12-29T15:00:52.971Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2026,7 +2026,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-24T16:53:02.000Z",
-        "checkedAt": "2026-12-29T09:15:22.421Z",
+        "checkedAt": "2026-12-29T15:00:53.286Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2043,12 +2043,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-14T22:28:33.000Z",
-        "checkedAt": "2026-12-29T09:15:22.601Z",
+        "checkedAt": "2026-12-29T15:00:53.423Z",
         "lastAlive": "2026-12-29"
       }
     },
     "Kjell6/Tara-Browser": {
-      "lastPush": "2026-12-29T08:22:54Z",
+      "lastPush": "2026-12-29T14:34:29Z",
       "archived": false,
       "stars": 160,
       "contributors": 6,
@@ -2059,12 +2059,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-18T21:32:01.000Z",
-        "checkedAt": "2026-12-29T09:15:24.643Z",
+        "checkedAt": "2026-12-29T15:00:54.807Z",
         "lastAlive": "2026-12-29"
       }
     },
     "by-architect/Dejavu": {
-      "lastPush": "2026-12-29T02:25:17Z",
+      "lastPush": "2026-12-29T12:01:38Z",
       "archived": false,
       "stars": 238,
       "contributors": null,
@@ -2075,7 +2075,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-15T02:00:13.000Z",
-        "checkedAt": "2026-12-29T09:15:35.108Z",
+        "checkedAt": "2026-12-29T15:01:05.300Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2091,14 +2091,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:15:37.036Z",
+        "checkedAt": "2026-12-29T15:01:07.638Z",
         "lastAlive": "2026-12-29"
       }
     },
     "visiuun/ark-browser": {
       "lastPush": "2026-12-28T21:31:43Z",
       "archived": false,
-      "stars": 58,
+      "stars": 59,
       "contributors": 2,
       "latestVersion": "v1.22.0",
       "createdAt": "2026-11-14T16:43:36Z",
@@ -2107,7 +2107,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:15:38.817Z",
+        "checkedAt": "2026-12-29T15:01:10.695Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2123,7 +2123,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:15:40.718Z",
+        "checkedAt": "2026-12-29T15:01:12.184Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2139,7 +2139,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:15:42.845Z",
+        "checkedAt": "2026-12-29T15:01:13.951Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2155,7 +2155,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:15:44.777Z",
+        "checkedAt": "2026-12-29T15:01:15.864Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2171,7 +2171,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:15:46.997Z",
+        "checkedAt": "2026-12-29T15:01:17.501Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2188,7 +2188,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-05T06:49:28.000Z",
-        "checkedAt": "2026-12-29T09:15:47.641Z",
+        "checkedAt": "2026-12-29T15:01:17.951Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2205,7 +2205,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-24T04:21:24.000Z",
-        "checkedAt": "2026-12-29T09:15:47.710Z",
+        "checkedAt": "2026-12-29T15:01:18.248Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2222,7 +2222,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-26T14:27:53.000Z",
-        "checkedAt": "2026-12-29T09:15:47.801Z",
+        "checkedAt": "2026-12-29T15:01:18.419Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2238,7 +2238,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:15:49.451Z",
+        "checkedAt": "2026-12-29T15:01:19.874Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2255,7 +2255,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-27T04:34:05.000Z",
-        "checkedAt": "2026-12-29T09:15:49.638Z",
+        "checkedAt": "2026-12-29T15:01:20.048Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2271,7 +2271,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-29T11:46:09.000Z",
-        "checkedAt": "2026-12-29T09:15:50.979Z",
+        "checkedAt": "2026-12-29T15:01:21.193Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2287,7 +2287,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:15:52.441Z",
+        "checkedAt": "2026-12-29T15:01:22.327Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2303,7 +2303,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:15:54.295Z",
+        "checkedAt": "2026-12-29T15:01:23.880Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2319,7 +2319,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-21T20:45:48.000Z",
-        "checkedAt": "2026-12-29T09:15:55.757Z",
+        "checkedAt": "2026-12-29T15:01:25.107Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2335,7 +2335,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:15:57.086Z",
+        "checkedAt": "2026-12-29T15:01:26.348Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2351,7 +2351,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": null,
-        "checkedAt": "2026-12-29T09:15:59.231Z",
+        "checkedAt": "2026-12-29T15:01:27.970Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2368,7 +2368,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-22T18:21:14.000Z",
-        "checkedAt": "2026-12-29T09:15:59.502Z",
+        "checkedAt": "2026-12-29T15:01:28.235Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2384,7 +2384,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:16:01.085Z",
+        "checkedAt": "2026-12-29T15:01:29.957Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2401,7 +2401,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-29T15:19:05.000Z",
-        "checkedAt": "2026-12-29T09:16:01.306Z",
+        "checkedAt": "2026-12-29T15:01:30.394Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2417,7 +2417,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:16:03.049Z",
+        "checkedAt": "2026-12-29T15:01:31.674Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2433,7 +2433,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T20:19:14.000Z",
-        "checkedAt": "2026-12-29T09:16:04.911Z",
+        "checkedAt": "2026-12-29T15:01:32.957Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2449,7 +2449,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-24T09:06:47.000Z",
-        "checkedAt": "2026-12-29T09:16:06.333Z",
+        "checkedAt": "2026-12-29T15:01:34.156Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2465,7 +2465,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:16:08.133Z",
+        "checkedAt": "2026-12-29T15:01:36.061Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2481,7 +2481,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-29T11:46:09.000Z",
-        "checkedAt": "2026-12-29T09:16:10.272Z",
+        "checkedAt": "2026-12-29T15:01:37.801Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2497,7 +2497,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:16:11.848Z",
+        "checkedAt": "2026-12-29T15:01:39.421Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2513,7 +2513,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:16:14.050Z",
+        "checkedAt": "2026-12-29T15:01:41.210Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2529,7 +2529,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:16:15.402Z",
+        "checkedAt": "2026-12-29T15:01:42.331Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2545,7 +2545,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-29T22:38:37.000Z",
-        "checkedAt": "2026-12-29T09:16:17.125Z",
+        "checkedAt": "2026-12-29T15:01:43.744Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2561,15 +2561,15 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-04T14:44:50.000Z",
-        "checkedAt": "2026-12-29T09:16:18.840Z",
+        "checkedAt": "2026-12-29T15:01:45.458Z",
         "lastAlive": "2026-12-29"
       }
     },
     "pingdotgg/t3code": {
-      "lastPush": "2026-12-29T09:09:35Z",
+      "lastPush": "2026-12-29T15:00:52Z",
       "archived": false,
-      "stars": 116090,
-      "contributors": 2040,
+      "stars": 116514,
+      "contributors": 2046,
       "latestVersion": "v0.1.18",
       "createdAt": "2026-02-08T23:46:22Z",
       "live": {
@@ -2577,14 +2577,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-18T15:13:55.000Z",
-        "checkedAt": "2026-12-29T09:16:20.538Z",
+        "checkedAt": "2026-12-29T15:01:46.899Z",
         "lastAlive": "2026-12-29"
       }
     },
     "hardbeat920/monocode": {
       "lastPush": "2026-12-23T09:05:57Z",
       "archived": false,
-      "stars": 4573,
+      "stars": 4577,
       "contributors": 88,
       "latestVersion": "v0.16.0",
       "createdAt": "2026-08-20T09:16:02Z",
@@ -2593,14 +2593,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-22T00:29:16.000Z",
-        "checkedAt": "2026-12-29T09:16:21.811Z",
+        "checkedAt": "2026-12-29T15:01:48.293Z",
         "lastAlive": "2026-12-29"
       }
     },
     "usezoes/zoes": {
-      "lastPush": "2026-12-29T08:53:34Z",
+      "lastPush": "2026-12-29T14:56:42Z",
       "archived": false,
-      "stars": 336,
+      "stars": 365,
       "contributors": 12,
       "latestVersion": "v0.1.108",
       "createdAt": "2026-09-30T07:35:50Z",
@@ -2609,15 +2609,15 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-24T15:53:09.000Z",
-        "checkedAt": "2026-12-29T09:16:23.657Z",
+        "checkedAt": "2026-12-29T15:01:49.732Z",
         "lastAlive": "2026-12-29"
       }
     },
     "stablyai/orca": {
-      "lastPush": "2026-12-29T09:16:15Z",
+      "lastPush": "2026-12-29T15:01:45Z",
       "archived": false,
-      "stars": 221486,
-      "contributors": 1558,
+      "stars": 222332,
+      "contributors": 1571,
       "latestVersion": "v1.4.326",
       "createdAt": "2026-03-17T03:28:57Z",
       "live": {
@@ -2625,14 +2625,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T03:36:27.000Z",
-        "checkedAt": "2026-12-29T09:16:26.435Z",
+        "checkedAt": "2026-12-29T15:01:51.523Z",
         "lastAlive": "2026-12-29"
       }
     },
     "anomalyco/opencode": {
-      "lastPush": "2026-12-29T09:14:42Z",
+      "lastPush": "2026-12-29T15:00:06Z",
       "archived": false,
-      "stars": 237390,
+      "stars": 237490,
       "contributors": 1128,
       "latestVersion": "v2.7.0",
       "createdAt": "2025-04-30T20:08:00Z",
@@ -2641,14 +2641,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-27T03:44:33.000Z",
-        "checkedAt": "2026-12-29T09:16:27.970Z",
+        "checkedAt": "2026-12-29T15:01:53.023Z",
         "lastAlive": "2026-12-29"
       }
     },
     "earendil-works/pi": {
       "lastPush": "2026-12-28T02:37:20Z",
       "archived": false,
-      "stars": 130370,
+      "stars": 130447,
       "contributors": 325,
       "latestVersion": "v1.12.0",
       "createdAt": "2025-08-09T14:03:50Z",
@@ -2657,7 +2657,7 @@
     "OpenHands/openhands": {
       "lastPush": "2026-12-29T09:08:59Z",
       "archived": false,
-      "stars": 96641,
+      "stars": 96655,
       "contributors": 619,
       "latestVersion": "v1.60.0",
       "createdAt": "2024-03-13T03:33:31Z",
@@ -2666,7 +2666,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-21T16:49:57.000Z",
-        "checkedAt": "2026-12-29T09:16:30.944Z",
+        "checkedAt": "2026-12-29T15:01:55.160Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -2682,14 +2682,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-25T14:42:36.000Z",
-        "checkedAt": "2026-12-29T09:16:32.860Z",
+        "checkedAt": "2026-12-29T15:01:56.565Z",
         "lastAlive": "2026-12-29"
       }
     },
     "Kilo-Org/kilocode": {
-      "lastPush": "2026-12-29T08:18:50Z",
+      "lastPush": "2026-12-29T14:56:49Z",
       "archived": false,
-      "stars": 28438,
+      "stars": 28439,
       "contributors": 1279,
       "latestVersion": "jetbrains/v7.2.1",
       "createdAt": "2025-03-10T15:34:26Z",
@@ -2698,14 +2698,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-08T12:22:54.000Z",
-        "checkedAt": "2026-12-29T09:16:34.557Z",
+        "checkedAt": "2026-12-29T15:01:57.858Z",
         "lastAlive": "2026-12-29"
       }
     },
     "aaif-goose/goose": {
       "lastPush": "2026-12-29T00:26:35Z",
       "archived": false,
-      "stars": 58348,
+      "stars": 58358,
       "contributors": 741,
       "latestVersion": "v1.64.0",
       "createdAt": "2024-08-23T19:03:36Z",
@@ -2714,14 +2714,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-08T18:40:21.000Z",
-        "checkedAt": "2026-12-29T09:16:36.371Z",
+        "checkedAt": "2026-12-29T15:01:59.469Z",
         "lastAlive": "2026-12-29"
       }
     },
     "charmbracelet/crush": {
-      "lastPush": "2026-12-29T07:35:26Z",
+      "lastPush": "2026-12-29T13:42:49Z",
       "archived": false,
-      "stars": 29886,
+      "stars": 29888,
       "contributors": 180,
       "latestVersion": "v1.2.1",
       "createdAt": "2025-05-21T12:14:57Z",
@@ -2730,12 +2730,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-10T14:02:28.000Z",
-        "checkedAt": "2026-12-29T09:16:37.924Z",
+        "checkedAt": "2026-12-29T15:02:01.098Z",
         "lastAlive": "2026-12-29"
       }
     },
     "manaflow-ai/cmux": {
-      "lastPush": "2026-12-29T09:16:29Z",
+      "lastPush": "2026-12-29T15:01:52Z",
       "archived": false,
       "stars": 29338,
       "contributors": 273,
@@ -2746,14 +2746,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-18T11:27:36.000Z",
-        "checkedAt": "2026-12-29T09:16:39.380Z",
+        "checkedAt": "2026-12-29T15:02:02.628Z",
         "lastAlive": "2026-12-29"
       }
     },
     "getpaseo/paseo": {
-      "lastPush": "2026-12-29T08:57:18Z",
+      "lastPush": "2026-12-29T14:57:01Z",
       "archived": false,
-      "stars": 29159,
+      "stars": 29185,
       "contributors": 366,
       "latestVersion": "v0.23.0",
       "createdAt": "2025-10-13T12:27:02Z",
@@ -2762,14 +2762,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-01T18:43:21.000Z",
-        "checkedAt": "2026-12-29T09:16:40.815Z",
+        "checkedAt": "2026-12-29T15:02:04.174Z",
         "lastAlive": "2026-12-29"
       }
     },
     "BloopAI/vibe-kanban": {
       "lastPush": "2026-12-05T10:39:54Z",
       "archived": false,
-      "stars": 29101,
+      "stars": 29106,
       "contributors": 69,
       "latestVersion": "v0.1.48.1796459290",
       "createdAt": "2025-06-14T19:10:21Z",
@@ -2778,14 +2778,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-24T16:21:03.000Z",
-        "checkedAt": "2026-12-29T09:16:42.639Z",
+        "checkedAt": "2026-12-29T15:02:05.587Z",
         "lastAlive": "2026-12-29"
       }
     },
     "openchamber/openchamber": {
       "lastPush": "2026-12-29T02:48:09Z",
       "archived": false,
-      "stars": 14129,
+      "stars": 14133,
       "contributors": 526,
       "latestVersion": "v2.12.1",
       "createdAt": "2025-09-11T10:34:59Z",
@@ -2794,15 +2794,15 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-04T03:18:47.000Z",
-        "checkedAt": "2026-12-29T09:16:44.348Z",
+        "checkedAt": "2026-12-29T15:02:07.630Z",
         "lastAlive": "2026-12-29"
       }
     },
     "omnigent-ai/omnigent": {
-      "lastPush": "2026-12-29T09:16:40Z",
+      "lastPush": "2026-12-29T14:27:27Z",
       "archived": false,
-      "stars": 11972,
-      "contributors": 380,
+      "stars": 11974,
+      "contributors": 381,
       "latestVersion": "v0.27.0",
       "createdAt": "2026-06-11T12:18:13Z",
       "live": {
@@ -2810,14 +2810,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T15:07:37.000Z",
-        "checkedAt": "2026-12-29T09:16:45.877Z",
+        "checkedAt": "2026-12-29T15:02:08.843Z",
         "lastAlive": "2026-12-29"
       }
     },
     "OrchestratorInc/agent-orchestrator": {
-      "lastPush": "2026-12-29T09:16:24Z",
+      "lastPush": "2026-12-29T15:01:50Z",
       "archived": false,
-      "stars": 16288,
+      "stars": 16297,
       "contributors": 172,
       "latestVersion": "v0.16.3",
       "createdAt": "2026-02-13T09:52:36Z",
@@ -2826,14 +2826,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-20T07:44:32.000Z",
-        "checkedAt": "2026-12-29T09:16:47.233Z",
+        "checkedAt": "2026-12-29T15:02:10.070Z",
         "lastAlive": "2026-12-29"
       }
     },
     "generalaction/emdash": {
-      "lastPush": "2026-12-29T09:13:40Z",
+      "lastPush": "2026-12-29T13:44:01Z",
       "archived": false,
-      "stars": 6423,
+      "stars": 6424,
       "contributors": 180,
       "latestVersion": "v1.2.31",
       "createdAt": "2025-08-28T07:19:57Z",
@@ -2842,14 +2842,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-21T14:07:02.000Z",
-        "checkedAt": "2026-12-29T09:16:48.687Z",
+        "checkedAt": "2026-12-29T15:02:11.628Z",
         "lastAlive": "2026-12-29"
       }
     },
     "ParadevAI/Paradev": {
-      "lastPush": "2026-12-29T09:16:07Z",
+      "lastPush": "2026-12-29T14:42:57Z",
       "archived": false,
-      "stars": 17769,
+      "stars": 17771,
       "contributors": 186,
       "latestVersion": "desktop-v2.2.0",
       "createdAt": "2025-10-21T09:16:51Z",
@@ -2858,63 +2858,63 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-08T20:47:12.000Z",
-        "checkedAt": "2026-12-29T09:16:50.794Z",
+        "checkedAt": "2026-12-29T15:02:13.490Z",
         "lastAlive": "2026-12-29"
       }
     },
     "BytePioneer-AI/codex-host": {
-      "lastPush": "2026-12-29T09:14:54Z",
+      "lastPush": "2026-12-29T15:01:06Z",
       "archived": false,
-      "stars": 4623,
-      "contributors": 196,
-      "latestVersion": "v0.66.0",
+      "stars": 4638,
+      "contributors": 199,
+      "latestVersion": "v0.67.0",
       "createdAt": "2026-07-24T08:06:43Z",
       "live": {
         "url": "https://chost.dev",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-25T04:44:11.000Z",
-        "checkedAt": "2026-12-29T09:16:52.327Z",
+        "checkedAt": "2026-12-29T15:02:14.742Z",
         "lastAlive": "2026-12-29"
       }
     },
     "makecindy/cindy": {
-      "lastPush": "2026-12-29T09:15:35Z",
+      "lastPush": "2026-12-29T15:01:18Z",
       "archived": false,
-      "stars": 11756,
+      "stars": 11771,
       "contributors": 364,
-      "latestVersion": "v0.1.212",
+      "latestVersion": "v0.1.214",
       "createdAt": "2026-07-22T17:49:34Z",
       "live": {
         "url": "https://cindy.app",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-25T23:59:59.000Z",
-        "checkedAt": "2026-12-29T09:16:53.864Z",
+        "checkedAt": "2026-12-29T15:02:15.920Z",
         "lastAlive": "2026-12-29"
       }
     },
     "kirodotdev/KiroCrew": {
-      "lastPush": "2026-12-29T09:16:54Z",
+      "lastPush": "2026-12-29T15:01:12Z",
       "archived": false,
-      "stars": 5578,
-      "contributors": 492,
-      "latestVersion": "v0.17.0",
+      "stars": 5583,
+      "contributors": 493,
+      "latestVersion": "v0.17.1",
       "createdAt": "2026-07-16T21:21:54Z",
       "live": {
         "url": "https://kiro.dev/crew/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-05-04T00:11:33.000Z",
-        "checkedAt": "2026-12-29T09:16:56.892Z",
+        "checkedAt": "2026-12-29T15:02:18.384Z",
         "lastAlive": "2026-12-29"
       }
     },
     "agent-of-empires/agent-of-empires": {
-      "lastPush": "2026-12-29T09:13:24Z",
+      "lastPush": "2026-12-29T15:02:05Z",
       "archived": false,
-      "stars": 5516,
-      "contributors": 173,
+      "stars": 5515,
+      "contributors": 174,
       "latestVersion": "v1.31.0",
       "createdAt": "2026-01-09T17:23:31Z",
       "live": {
@@ -2922,14 +2922,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": null,
-        "checkedAt": "2026-12-29T09:16:58.413Z",
+        "checkedAt": "2026-12-29T15:02:19.753Z",
         "lastAlive": "2026-12-29"
       }
     },
     "crynta/terax-ai": {
       "lastPush": "2026-12-29T00:28:28Z",
       "archived": false,
-      "stars": 9540,
+      "stars": 9537,
       "contributors": 89,
       "latestVersion": "v1.0.2",
       "createdAt": "2026-04-21T18:33:12Z",
@@ -2938,12 +2938,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-01T12:26:27.000Z",
-        "checkedAt": "2026-12-29T09:16:59.859Z",
+        "checkedAt": "2026-12-29T15:02:21.013Z",
         "lastAlive": "2026-12-29"
       }
     },
     "tryatlas/atlas": {
-      "lastPush": "2026-12-28T12:41:48Z",
+      "lastPush": "2026-12-29T11:19:23Z",
       "archived": false,
       "stars": 9039,
       "contributors": 60,
@@ -2954,14 +2954,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-18T12:48:40.000Z",
-        "checkedAt": "2026-12-29T09:17:02.003Z",
+        "checkedAt": "2026-12-29T15:02:22.367Z",
         "lastAlive": "2026-12-29"
       }
     },
     "get-bb/bb": {
-      "lastPush": "2026-12-29T09:16:55Z",
+      "lastPush": "2026-12-29T14:59:06Z",
       "archived": false,
-      "stars": 7165,
+      "stars": 7177,
       "contributors": 137,
       "latestVersion": "desktop-v0.52.1",
       "createdAt": "2026-02-24T22:32:40Z",
@@ -2970,30 +2970,30 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-06T05:45:50.000Z",
-        "checkedAt": "2026-12-29T09:17:03.465Z",
+        "checkedAt": "2026-12-29T15:02:23.599Z",
         "lastAlive": "2026-12-29"
       }
     },
     "coleam00/Archon": {
-      "lastPush": "2026-12-29T09:10:47Z",
+      "lastPush": "2026-12-29T15:01:31Z",
       "archived": false,
-      "stars": 24232,
-      "contributors": 118,
-      "latestVersion": "v0.21.0",
+      "stars": 24233,
+      "contributors": 119,
+      "latestVersion": "v0.21.1",
       "createdAt": "2025-02-07T21:04:12Z",
       "live": {
         "url": "https://archon.diy",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-04T21:03:51.000Z",
-        "checkedAt": "2026-12-29T09:17:04.821Z",
+        "checkedAt": "2026-12-29T15:02:24.779Z",
         "lastAlive": "2026-12-29"
       }
     },
     "1jehuang/jcode": {
       "lastPush": "2026-12-29T04:55:56Z",
       "archived": false,
-      "stars": 24243,
+      "stars": 24253,
       "contributors": 65,
       "latestVersion": "v1.12.0",
       "createdAt": "2026-01-05T09:43:36Z",
@@ -3002,14 +3002,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-30T04:10:14.000Z",
-        "checkedAt": "2026-12-29T09:17:06.181Z",
+        "checkedAt": "2026-12-29T15:02:25.987Z",
         "lastAlive": "2026-12-29"
       }
     },
     "QwenLM/qwen-code": {
-      "lastPush": "2026-12-29T09:16:14Z",
+      "lastPush": "2026-12-29T15:02:12Z",
       "archived": false,
-      "stars": 31666,
+      "stars": 31674,
       "contributors": 712,
       "latestVersion": "sdk-typescript-v0.1.64",
       "createdAt": "2025-06-26T01:37:46Z",
@@ -3018,14 +3018,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": null,
-        "checkedAt": "2026-12-29T09:17:07.619Z",
+        "checkedAt": "2026-12-29T15:02:27.399Z",
         "lastAlive": "2026-12-29"
       }
     },
     "zed-industries/zed": {
       "lastPush": "2026-12-29T02:43:49Z",
       "archived": false,
-      "stars": 97800,
+      "stars": 97818,
       "contributors": 2503,
       "latestVersion": "v1.33.0",
       "createdAt": "2021-02-20T03:01:06Z",
@@ -3034,14 +3034,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-27T00:32:47.000Z",
-        "checkedAt": "2026-12-29T09:17:09.496Z",
+        "checkedAt": "2026-12-29T15:02:28.762Z",
         "lastAlive": "2026-12-29"
       }
     },
     "onlook-dev/onlook": {
       "lastPush": "2026-12-27T01:07:08Z",
       "archived": false,
-      "stars": 28791,
+      "stars": 28792,
       "contributors": 112,
       "latestVersion": "v2.0.2",
       "createdAt": "2024-06-25T19:16:02Z",
@@ -3050,15 +3050,15 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-11T03:45:44.000Z",
-        "checkedAt": "2026-12-29T09:17:11.041Z",
+        "checkedAt": "2026-12-29T15:02:29.942Z",
         "lastAlive": "2026-12-29"
       }
     },
     "can1357/oh-my-pi": {
-      "lastPush": "2026-12-29T09:16:16Z",
+      "lastPush": "2026-12-29T14:16:23Z",
       "archived": false,
-      "stars": 42166,
-      "contributors": 1347,
+      "stars": 42192,
+      "contributors": 1348,
       "latestVersion": "v19.8.16",
       "createdAt": "2025-12-31T14:01:28Z",
       "live": {
@@ -3066,14 +3066,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-06T06:45:10.000Z",
-        "checkedAt": "2026-12-29T09:17:12.659Z",
+        "checkedAt": "2026-12-29T15:02:31.242Z",
         "lastAlive": "2026-12-29"
       }
     },
     "Twigpine/openclaude": {
       "lastPush": "2026-12-29T03:33:36Z",
       "archived": false,
-      "stars": 34901,
+      "stars": 34902,
       "contributors": 184,
       "latestVersion": "v0.40.0",
       "createdAt": "2026-04-01T03:15:49Z",
@@ -3082,14 +3082,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-13T14:24:16.000Z",
-        "checkedAt": "2026-12-29T09:17:14.055Z",
+        "checkedAt": "2026-12-29T15:02:32.456Z",
         "lastAlive": "2026-12-29"
       }
     },
     "codewhale-hq/Codewhale": {
-      "lastPush": "2026-12-29T08:36:00Z",
+      "lastPush": "2026-12-29T12:18:48Z",
       "archived": false,
-      "stars": 41318,
+      "stars": 41316,
       "contributors": 296,
       "latestVersion": "v0.10.5",
       "createdAt": "2026-01-19T18:21:01Z",
@@ -3098,14 +3098,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": null,
-        "checkedAt": "2026-12-29T09:17:15.646Z",
+        "checkedAt": "2026-12-29T15:02:33.808Z",
         "lastAlive": "2026-12-29"
       }
     },
     "storytold/craft-anything": {
-      "lastPush": "2026-12-29T09:16:00Z",
+      "lastPush": "2026-12-29T14:54:09Z",
       "archived": false,
-      "stars": 56904,
+      "stars": 57022,
       "contributors": 158,
       "latestVersion": "v0.7.0",
       "createdAt": "2026-10-31T14:50:00Z",
@@ -3114,7 +3114,7 @@
     "herdrdev/herdr": {
       "lastPush": "2026-12-05T21:06:12Z",
       "archived": false,
-      "stars": 56804,
+      "stars": 56828,
       "contributors": 91,
       "latestVersion": "v0.9.5",
       "createdAt": "2026-03-27T17:54:33Z",
@@ -3123,14 +3123,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T19:49:29.000Z",
-        "checkedAt": "2026-12-29T09:17:20.301Z",
+        "checkedAt": "2026-12-29T15:02:38.575Z",
         "lastAlive": "2026-12-29"
       }
     },
     "langchain-ai/open-swe": {
-      "lastPush": "2026-12-29T08:22:31Z",
+      "lastPush": "2026-12-29T14:17:39Z",
       "archived": false,
-      "stars": 11373,
+      "stars": 11375,
       "contributors": 112,
       "latestVersion": "desktop-v0.3.31",
       "createdAt": "2025-05-21T21:44:24Z",
@@ -3139,7 +3139,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-25T05:31:32.000Z",
-        "checkedAt": "2026-12-29T09:17:21.965Z",
+        "checkedAt": "2026-12-29T15:02:39.740Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -3155,14 +3155,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-18T22:34:03.000Z",
-        "checkedAt": "2026-12-29T09:17:23.409Z",
+        "checkedAt": "2026-12-29T15:02:40.802Z",
         "lastAlive": "2026-12-29"
       }
     },
     "vastsa/PI-Desktop": {
-      "lastPush": "2026-12-29T08:54:51Z",
+      "lastPush": "2026-12-29T14:54:01Z",
       "archived": false,
-      "stars": 8801,
+      "stars": 8804,
       "contributors": 167,
       "latestVersion": "v0.25.2",
       "createdAt": "2023-03-22T14:23:39Z",
@@ -3171,46 +3171,46 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T20:40:15.000Z",
-        "checkedAt": "2026-12-29T09:17:24.719Z",
+        "checkedAt": "2026-12-29T15:02:42.930Z",
         "lastAlive": "2026-12-29"
       }
     },
     "code-yeongyu/oh-my-openagent": {
-      "lastPush": "2026-12-29T08:59:39Z",
+      "lastPush": "2026-12-29T13:59:10Z",
       "archived": false,
-      "stars": 71666,
+      "stars": 71671,
       "contributors": 435,
-      "latestVersion": "v5.1.202",
+      "latestVersion": "v5.1.203",
       "createdAt": "2025-12-03T01:40:05Z",
       "live": {
         "url": "https://omo.dev",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-27T01:03:19.000Z",
-        "checkedAt": "2026-12-29T09:17:26.683Z",
+        "checkedAt": "2026-12-29T15:02:44.277Z",
         "lastAlive": "2026-12-29"
       }
     },
     "ccusage/ccusage": {
-      "lastPush": "2026-12-29T05:26:11Z",
+      "lastPush": "2026-12-29T10:58:30Z",
       "archived": false,
-      "stars": 20086,
+      "stars": 20087,
       "contributors": 84,
-      "latestVersion": "v20.1.6",
+      "latestVersion": "v20.1.7",
       "createdAt": "2025-05-29T16:56:50Z",
       "live": {
         "url": "https://ccusage.com/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-20T19:31:49.000Z",
-        "checkedAt": "2026-12-29T09:17:35.227Z",
+        "checkedAt": "2026-12-29T15:02:55.871Z",
         "lastAlive": "2026-12-29"
       }
     },
     "musistudio/claude-code-router": {
       "lastPush": "2026-12-29T01:09:51Z",
       "archived": false,
-      "stars": 38747,
+      "stars": 38753,
       "contributors": 82,
       "latestVersion": "v3.1.6",
       "createdAt": "2025-02-25T02:17:18Z",
@@ -3219,14 +3219,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-20T14:17:08.000Z",
-        "checkedAt": "2026-12-29T09:17:36.719Z",
+        "checkedAt": "2026-12-29T15:02:57.047Z",
         "lastAlive": "2026-12-29"
       }
     },
     "github/spec-kit": {
       "lastPush": "2026-12-24T21:53:14Z",
       "archived": false,
-      "stars": 157458,
+      "stars": 157508,
       "contributors": 391,
       "latestVersion": "v1.5.1",
       "createdAt": "2025-08-21T22:54:31Z",
@@ -3235,14 +3235,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:17:38.608Z",
+        "checkedAt": "2026-12-29T15:02:58.271Z",
         "lastAlive": "2026-12-29"
       }
     },
     "yamadashy/repomix": {
-      "lastPush": "2026-12-29T07:55:12Z",
+      "lastPush": "2026-12-29T14:37:35Z",
       "archived": false,
-      "stars": 30204,
+      "stars": 30209,
       "contributors": 96,
       "latestVersion": "v1.19.0",
       "createdAt": "2024-07-13T07:11:32Z",
@@ -3251,46 +3251,47 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-04T09:57:57.000Z",
-        "checkedAt": "2026-12-29T09:17:40.254Z",
+        "checkedAt": "2026-12-29T15:02:59.477Z",
         "lastAlive": "2026-12-29"
       }
     },
     "coderamp-labs/gitingest": {
       "lastPush": "2026-12-23T22:32:05Z",
       "archived": false,
-      "stars": 16452,
+      "stars": 16454,
       "contributors": 55,
       "latestVersion": "v0.3.1",
       "createdAt": "2024-11-29T08:27:18Z",
       "live": {
         "url": "https://gitingest.com",
-        "ok": true,
-        "status": 200,
-        "tlsExpiresAt": "2027-02-16T10:16:58.000Z",
-        "checkedAt": "2026-12-29T09:17:41.678Z",
+        "ok": false,
+        "status": null,
+        "error": "timeout",
+        "tlsExpiresAt": null,
+        "checkedAt": "2026-12-29T15:03:00.493Z",
         "lastAlive": "2026-12-29"
       }
     },
     "mufeedvh/code2prompt": {
-      "lastPush": "2026-12-28T18:38:32Z",
+      "lastPush": "2026-12-29T12:15:11Z",
       "archived": false,
-      "stars": 7805,
-      "contributors": 55,
-      "latestVersion": "v4.4.0",
+      "stars": 7804,
+      "contributors": 56,
+      "latestVersion": "v5.0.0",
       "createdAt": "2024-03-09T12:42:06Z",
       "live": {
         "url": "https://code2prompt.dev",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-19T23:46:17.000Z",
-        "checkedAt": "2026-12-29T09:17:43.076Z",
+        "checkedAt": "2026-12-29T15:03:11.940Z",
         "lastAlive": "2026-12-29"
       }
     },
     "oraios/serena": {
       "lastPush": "2026-12-28T13:31:03Z",
       "archived": false,
-      "stars": 32602,
+      "stars": 32610,
       "contributors": 292,
       "latestVersion": "v2.1.0",
       "createdAt": "2025-03-23T22:35:24Z",
@@ -3299,14 +3300,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": null,
-        "checkedAt": "2026-12-29T09:17:44.990Z",
+        "checkedAt": "2026-12-29T15:03:13.669Z",
         "lastAlive": "2026-12-29"
       }
     },
     "microsoft/playwright-mcp": {
       "lastPush": "2026-12-28T21:48:33Z",
       "archived": false,
-      "stars": 41634,
+      "stars": 41645,
       "contributors": 76,
       "latestVersion": "v0.0.88",
       "createdAt": "2025-03-21T17:48:36Z",
@@ -3315,14 +3316,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
-        "checkedAt": "2026-12-29T09:29:49.476Z",
+        "checkedAt": "2026-12-29T15:03:14.965Z",
         "lastAlive": "2026-12-29"
       }
     },
     "ChromeDevTools/chrome-devtools-mcp": {
-      "lastPush": "2026-12-28T15:05:18Z",
+      "lastPush": "2026-12-29T14:50:43Z",
       "archived": false,
-      "stars": 64932,
+      "stars": 64947,
       "contributors": 194,
       "latestVersion": "chrome-devtools-mcp-v1.17.0",
       "createdAt": "2025-09-11T10:39:55Z",
@@ -3331,30 +3332,30 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-22T08:34:45.000Z",
-        "checkedAt": "2026-12-29T09:17:48.285Z",
+        "checkedAt": "2026-12-29T15:03:16.611Z",
         "lastAlive": "2026-12-29"
       }
     },
     "upstash/context7": {
-      "lastPush": "2026-12-29T09:01:57Z",
+      "lastPush": "2026-12-29T09:46:25Z",
       "archived": false,
-      "stars": 67105,
+      "stars": 67121,
       "contributors": 150,
-      "latestVersion": "@upstash/context7-mcp@4.9.20",
+      "latestVersion": "@upstash/context7-mcp@4.9.21",
       "createdAt": "2025-03-26T23:40:39Z",
       "live": {
         "url": "https://context7.com",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-02T15:22:33.000Z",
-        "checkedAt": "2026-12-29T09:17:50.124Z",
+        "checkedAt": "2026-12-29T15:03:18.007Z",
         "lastAlive": "2026-12-29"
       }
     },
     "PrefectHQ/fastmcp": {
-      "lastPush": "2026-12-29T09:02:43Z",
+      "lastPush": "2026-12-29T15:01:04Z",
       "archived": false,
-      "stars": 29169,
+      "stars": 29172,
       "contributors": 488,
       "latestVersion": "v4.2.12",
       "createdAt": "2024-11-30T01:47:40Z",
@@ -3363,12 +3364,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-24T18:38:55.000Z",
-        "checkedAt": "2026-12-29T09:17:51.626Z",
+        "checkedAt": "2026-12-29T15:03:19.261Z",
         "lastAlive": "2026-12-29"
       }
     },
     "gitbutlerapp/gitbutler": {
-      "lastPush": "2026-12-29T09:02:19Z",
+      "lastPush": "2026-12-29T14:49:23Z",
       "archived": false,
       "stars": 22158,
       "contributors": 182,
@@ -3379,14 +3380,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-06-06T12:02:14.000Z",
-        "checkedAt": "2026-12-29T09:17:53.031Z",
+        "checkedAt": "2026-12-29T15:03:21.386Z",
         "lastAlive": "2026-12-29"
       }
     },
     "millionco/react-doctor": {
       "lastPush": "2026-12-21T16:28:39Z",
       "archived": false,
-      "stars": 15379,
+      "stars": 15380,
       "contributors": 17,
       "latestVersion": "oxlint-plugin-react-doctor@0.9.23",
       "createdAt": "2026-02-13T09:02:13Z",
@@ -3395,14 +3396,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-18T15:46:00.000Z",
-        "checkedAt": "2026-12-29T09:17:54.558Z",
+        "checkedAt": "2026-12-29T15:03:22.798Z",
         "lastAlive": "2026-12-29"
       }
     },
     "The-PR-Agent/pr-agent": {
       "lastPush": "2026-12-28T23:15:40Z",
       "archived": false,
-      "stars": 17341,
+      "stars": 17342,
       "contributors": 497,
       "latestVersion": "v0.51.0",
       "createdAt": "2023-07-05T21:02:15Z",
@@ -3411,7 +3412,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-12T05:21:18.000Z",
-        "checkedAt": "2026-12-29T09:17:56.077Z",
+        "checkedAt": "2026-12-29T15:03:24.641Z",
         "lastAlive": "2026-12-29"
       }
     },
@@ -3427,14 +3428,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:17:57.729Z",
+        "checkedAt": "2026-12-29T15:03:25.831Z",
         "lastAlive": "2026-12-29"
       }
     },
     "colbymchenry/codegraph": {
-      "lastPush": "2026-12-29T08:30:56Z",
+      "lastPush": "2026-12-29T14:57:31Z",
       "archived": false,
-      "stars": 81407,
+      "stars": 81419,
       "contributors": 57,
       "latestVersion": "v1.6.7",
       "createdAt": "2026-01-18T21:45:37Z",
@@ -3443,7 +3444,7 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-29T09:17:59.192Z",
+        "checkedAt": "2026-12-29T15:03:26.901Z",
         "lastAlive": "2026-12-29"
       }
     }
@@ -5080,9 +5081,9 @@
       "date": "2026-12-29",
       "projects": {
         "crabrowser/cra": {
-          "lastPush": "2026-12-29T08:59:22Z",
+          "lastPush": "2026-12-29T13:18:34Z",
           "archived": false,
-          "stars": 2021,
+          "stars": 2033,
           "contributors": 130,
           "latestVersion": "v1.0.7",
           "createdAt": "2026-10-24T17:47:26Z",
@@ -5090,17 +5091,17 @@
           "urlStatus": 200
         },
         "jmaorr/Browsa": {
-          "lastPush": "2026-12-29T02:38:38Z",
+          "lastPush": "2026-12-29T13:30:20Z",
           "archived": false,
           "stars": 21,
-          "contributors": 3,
+          "contributors": 5,
           "latestVersion": null,
           "createdAt": "2026-11-01T10:25:11Z",
           "urlOk": true,
           "urlStatus": 200
         },
         "Compass-Browser/Compass": {
-          "lastPush": "2026-12-28T05:47:40Z",
+          "lastPush": "2026-12-29T10:10:52Z",
           "archived": false,
           "stars": 52,
           "contributors": 9,
@@ -5134,7 +5135,7 @@
         "razegrowth/Quo": {
           "lastPush": "2026-12-27T15:04:32Z",
           "archived": false,
-          "stars": 23,
+          "stars": 24,
           "contributors": 136,
           "latestVersion": "v1.0.17",
           "createdAt": "2026-11-18T21:59:56Z",
@@ -5144,7 +5145,7 @@
         "driceroland/Search": {
           "lastPush": "2026-12-28T19:39:05Z",
           "archived": false,
-          "stars": 4945,
+          "stars": 4947,
           "contributors": 241,
           "latestVersion": "v1.0.31",
           "createdAt": "2026-09-20T10:29:47Z",
@@ -5152,7 +5153,7 @@
           "urlStatus": 200
         },
         "krishkalaria12/bay": {
-          "lastPush": "2026-12-29T08:22:18Z",
+          "lastPush": "2026-12-29T11:35:23Z",
           "archived": false,
           "stars": 68,
           "contributors": 4,
@@ -5184,9 +5185,9 @@
           "urlStatus": 200
         },
         "ZigaoWang/zigzag": {
-          "lastPush": "2026-12-29T09:07:25Z",
+          "lastPush": "2026-12-29T14:07:36Z",
           "archived": false,
-          "stars": 477,
+          "stars": 478,
           "contributors": 20,
           "latestVersion": "v1.0.1",
           "createdAt": "2026-10-25T12:17:56Z",
@@ -5205,19 +5206,19 @@
           "urlStatus": 200
         },
         "levochkaa/OpenArc": {
-          "lastPush": "2026-12-29T09:08:32Z",
+          "lastPush": "2026-12-29T12:41:22Z",
           "archived": false,
-          "stars": 42,
+          "stars": 43,
           "contributors": 1,
-          "latestVersion": "v0.6.9-57",
+          "latestVersion": "v0.6.12-63",
           "createdAt": "2026-04-18T19:06:41Z",
           "urlOk": true,
           "urlStatus": 200
         },
         "ardia-browser/ardia": {
-          "lastPush": "2026-12-29T09:10:17Z",
+          "lastPush": "2026-12-29T14:54:16Z",
           "archived": false,
-          "stars": 6282,
+          "stars": 6293,
           "contributors": 120,
           "latestVersion": "v0.2.53",
           "createdAt": "2026-06-19T19:56:08Z",
@@ -5247,7 +5248,7 @@
           "urlStatus": 200
         },
         "phibrowser/phibrowser-mac": {
-          "lastPush": "2026-12-29T09:09:45Z",
+          "lastPush": "2026-12-29T14:27:35Z",
           "archived": false,
           "stars": 489,
           "contributors": 31,
@@ -5259,7 +5260,7 @@
         "yetanotherbrowser/yab": {
           "lastPush": "2026-12-27T07:41:28Z",
           "archived": false,
-          "stars": 1033,
+          "stars": 1034,
           "contributors": 49,
           "latestVersion": null,
           "createdAt": "2026-11-14T23:56:32Z",
@@ -5267,7 +5268,7 @@
           "urlStatus": 200
         },
         "bitbonsai/myarc": {
-          "lastPush": "2026-12-28T21:50:00Z",
+          "lastPush": "2026-12-29T14:40:08Z",
           "archived": false,
           "stars": 12,
           "contributors": 1,
@@ -5287,7 +5288,7 @@
           "urlStatus": 200
         },
         "quiddance/aven": {
-          "lastPush": "2026-12-29T09:08:12Z",
+          "lastPush": "2026-12-29T14:40:36Z",
           "archived": false,
           "stars": 2,
           "contributors": 2,
@@ -5350,7 +5351,7 @@
           "urlStatus": 200
         },
         "perpetus/Krypton": {
-          "lastPush": "2026-12-29T06:15:09Z",
+          "lastPush": "2026-12-29T12:52:16Z",
           "archived": false,
           "stars": 6,
           "contributors": 2,
@@ -5433,7 +5434,7 @@
           "urlStatus": 200
         },
         "bnfy/blanc": {
-          "lastPush": "2026-12-29T05:36:23Z",
+          "lastPush": "2026-12-29T14:07:24Z",
           "archived": false,
           "stars": 189,
           "contributors": 3,
@@ -5485,7 +5486,7 @@
           "urlStatus": 200
         },
         "tapeo/pola-browser-app": {
-          "lastPush": "2026-12-28T19:16:15Z",
+          "lastPush": "2026-12-29T14:54:59Z",
           "archived": false,
           "stars": 1,
           "contributors": 1,
@@ -5495,9 +5496,9 @@
           "urlStatus": 200
         },
         "zephium-browser/Zephium": {
-          "lastPush": "2026-12-29T08:13:12Z",
+          "lastPush": "2026-12-29T14:01:36Z",
           "archived": false,
-          "stars": 1443,
+          "stars": 1445,
           "contributors": 27,
           "latestVersion": "v1.0.5",
           "createdAt": "2026-06-15T19:55:15Z",
@@ -5539,7 +5540,7 @@
         "3SENN/atelier": {
           "lastPush": "2026-12-29T06:17:16Z",
           "archived": false,
-          "stars": 2,
+          "stars": 3,
           "contributors": 3,
           "latestVersion": "v1.11.0",
           "createdAt": "2026-11-17T09:29:22Z",
@@ -5610,11 +5611,11 @@
           "urlStatus": 200
         },
         "YSamed/yalqen": {
-          "lastPush": "2026-12-29T09:08:05Z",
+          "lastPush": "2026-12-29T14:53:38Z",
           "archived": false,
           "stars": 152,
           "contributors": 16,
-          "latestVersion": "v0.5.34",
+          "latestVersion": "v0.5.35",
           "createdAt": "2026-09-25T13:01:23Z",
           "urlOk": true,
           "urlStatus": 200
@@ -5633,7 +5634,7 @@
         "tielemans-dev/woven": {
           "lastPush": "2026-12-25T21:57:31Z",
           "archived": false,
-          "stars": 87,
+          "stars": 88,
           "contributors": 4,
           "latestVersion": "ilo-v0.3.0",
           "createdAt": "2026-10-24T11:52:00Z",
@@ -5641,7 +5642,7 @@
           "urlStatus": 200
         },
         "petterblaasmo/lun": {
-          "lastPush": "2026-12-29T09:09:06Z",
+          "lastPush": "2026-12-29T12:30:09Z",
           "archived": false,
           "stars": 9,
           "contributors": 15,
@@ -5693,7 +5694,7 @@
           "urlStatus": 200
         },
         "Quavon-dev/tarn-browser": {
-          "lastPush": "2026-12-29T01:08:00Z",
+          "lastPush": "2026-12-29T12:22:14Z",
           "archived": false,
           "stars": 118,
           "contributors": 9,
@@ -5714,17 +5715,17 @@
           "urlStatus": 200
         },
         "red545/airc": {
-          "lastPush": "2026-12-29T00:26:32Z",
+          "lastPush": "2026-12-29T14:37:01Z",
           "archived": false,
           "stars": 3,
           "contributors": 1,
-          "latestVersion": "v0.1.101",
+          "latestVersion": "v0.1.102",
           "createdAt": "2026-11-06T17:43:09Z",
           "urlOk": true,
           "urlStatus": 200
         },
         "ysalitrynskyi/stedding-browser": {
-          "lastPush": "2026-12-29T01:44:33Z",
+          "lastPush": "2026-12-29T13:23:36Z",
           "archived": false,
           "stars": 283,
           "contributors": 2,
@@ -5734,11 +5735,11 @@
           "urlStatus": 200
         },
         "yenebeb/yarc": {
-          "lastPush": "2026-12-29T08:17:55Z",
+          "lastPush": "2026-12-29T12:29:45Z",
           "archived": false,
           "stars": 22,
           "contributors": 6,
-          "latestVersion": "v0.5.4",
+          "latestVersion": "v0.5.5",
           "createdAt": "2026-11-01T15:30:08Z",
           "urlOk": true,
           "urlStatus": 200
@@ -5746,7 +5747,7 @@
         "zen-browser/desktop": {
           "lastPush": "2026-12-27T23:48:22Z",
           "archived": false,
-          "stars": 46652,
+          "stars": 46655,
           "contributors": 327,
           "latestVersion": "1.28b",
           "createdAt": "2024-03-28T00:05:55Z",
@@ -5878,9 +5879,9 @@
           "urlStatus": 200
         },
         "Undermove/meridian-browser": {
-          "lastPush": "2026-12-29T09:08:41Z",
+          "lastPush": "2026-12-29T14:59:13Z",
           "archived": false,
-          "stars": 68,
+          "stars": 69,
           "contributors": 10,
           "latestVersion": "v1.15.1",
           "createdAt": "2026-10-23T06:56:02Z",
@@ -5952,7 +5953,7 @@
           "urlStatus": 200
         },
         "Alexays/Lilo": {
-          "lastPush": "2026-12-26T08:44:26Z",
+          "lastPush": "2026-12-29T13:39:32Z",
           "archived": false,
           "stars": 68,
           "contributors": 11,
@@ -5982,11 +5983,11 @@
           "urlStatus": 200
         },
         "JoSanson/velair": {
-          "lastPush": "2026-12-29T03:24:51Z",
+          "lastPush": "2026-12-29T11:48:14Z",
           "archived": false,
           "stars": 11,
           "contributors": 3,
-          "latestVersion": "v0.5.15",
+          "latestVersion": "v0.5.16",
           "createdAt": "2026-10-10T11:24:07Z",
           "urlOk": true,
           "urlStatus": 200
@@ -6034,7 +6035,7 @@
           "urlStatus": 200
         },
         "AFK-surf/zan": {
-          "lastPush": "2026-12-29T09:13:50Z",
+          "lastPush": "2026-12-29T14:55:57Z",
           "archived": false,
           "stars": 10,
           "contributors": 9,
@@ -6054,9 +6055,9 @@
           "urlStatus": 200
         },
         "MultiboxLabs/wren-browser": {
-          "lastPush": "2026-12-29T02:56:44Z",
+          "lastPush": "2026-12-29T14:34:43Z",
           "archived": false,
-          "stars": 38,
+          "stars": 39,
           "contributors": 2,
           "latestVersion": "v0.11.0",
           "createdAt": "2026-10-17T21:43:03Z",
@@ -6202,7 +6203,7 @@
           "urlStatus": 200
         },
         "baculinivan-web/Point": {
-          "lastPush": "2026-12-24T09:32:45Z",
+          "lastPush": "2026-12-29T13:57:39Z",
           "archived": false,
           "stars": 18,
           "contributors": 3,
@@ -6214,7 +6215,7 @@
         "MorganDavid/describe-browser": {
           "lastPush": "2026-12-26T19:12:46Z",
           "archived": false,
-          "stars": 20,
+          "stars": 21,
           "contributors": 1,
           "latestVersion": "v0.4.0",
           "createdAt": "2026-12-13T08:04:08Z",
@@ -6222,10 +6223,10 @@
           "urlStatus": 200
         },
         "crest-browser/Crest": {
-          "lastPush": "2026-12-29T09:07:16Z",
+          "lastPush": "2026-12-29T14:49:29Z",
           "archived": false,
           "stars": 1639,
-          "contributors": 31,
+          "contributors": 32,
           "latestVersion": "v0.14.0",
           "createdAt": "2026-08-15T21:50:11Z",
           "urlOk": true,
@@ -6243,7 +6244,7 @@
           "urlStatus": 200
         },
         "Crescent-Browser/crescent-browser": {
-          "lastPush": "2026-12-28T19:29:28Z",
+          "lastPush": "2026-12-29T14:24:40Z",
           "archived": false,
           "stars": 0,
           "contributors": 1,
@@ -6263,7 +6264,7 @@
           "urlStatus": 200
         },
         "lucianodiisouza/flecha-browser": {
-          "lastPush": "2026-12-28T15:22:32Z",
+          "lastPush": "2026-12-29T13:57:31Z",
           "archived": false,
           "stars": 166,
           "contributors": 15,
@@ -6314,9 +6315,9 @@
           "urlStatus": 200
         },
         "magnetite-browser/magnetite": {
-          "lastPush": "2026-12-28T10:54:09Z",
+          "lastPush": "2026-12-29T13:11:25Z",
           "archived": false,
-          "stars": 111,
+          "stars": 112,
           "contributors": 11,
           "latestVersion": "v0.0.38",
           "createdAt": "2026-11-07T00:55:34Z",
@@ -6376,7 +6377,7 @@
           "urlStatus": 200
         },
         "Kjell6/Tara-Browser": {
-          "lastPush": "2026-12-29T08:22:54Z",
+          "lastPush": "2026-12-29T14:34:29Z",
           "archived": false,
           "stars": 160,
           "contributors": 6,
@@ -6386,7 +6387,7 @@
           "urlStatus": 200
         },
         "by-architect/Dejavu": {
-          "lastPush": "2026-12-29T02:25:17Z",
+          "lastPush": "2026-12-29T12:01:38Z",
           "archived": false,
           "stars": 238,
           "contributors": null,
@@ -6408,7 +6409,7 @@
         "visiuun/ark-browser": {
           "lastPush": "2026-12-28T21:31:43Z",
           "archived": false,
-          "stars": 58,
+          "stars": 59,
           "contributors": 2,
           "latestVersion": "v1.22.0",
           "createdAt": "2026-11-14T16:43:36Z",
@@ -6702,10 +6703,10 @@
           "urlStatus": 200
         },
         "pingdotgg/t3code": {
-          "lastPush": "2026-12-29T09:09:35Z",
+          "lastPush": "2026-12-29T15:00:52Z",
           "archived": false,
-          "stars": 116090,
-          "contributors": 2040,
+          "stars": 116514,
+          "contributors": 2046,
           "latestVersion": "v0.1.18",
           "createdAt": "2026-02-08T23:46:22Z",
           "urlOk": true,
@@ -6714,7 +6715,7 @@
         "hardbeat920/monocode": {
           "lastPush": "2026-12-23T09:05:57Z",
           "archived": false,
-          "stars": 4573,
+          "stars": 4577,
           "contributors": 88,
           "latestVersion": "v0.16.0",
           "createdAt": "2026-08-20T09:16:02Z",
@@ -6722,9 +6723,9 @@
           "urlStatus": 200
         },
         "usezoes/zoes": {
-          "lastPush": "2026-12-29T08:53:34Z",
+          "lastPush": "2026-12-29T14:56:42Z",
           "archived": false,
-          "stars": 336,
+          "stars": 365,
           "contributors": 12,
           "latestVersion": "v0.1.108",
           "createdAt": "2026-09-30T07:35:50Z",
@@ -6732,19 +6733,19 @@
           "urlStatus": 200
         },
         "stablyai/orca": {
-          "lastPush": "2026-12-29T09:16:15Z",
+          "lastPush": "2026-12-29T15:01:45Z",
           "archived": false,
-          "stars": 221486,
-          "contributors": 1558,
+          "stars": 222332,
+          "contributors": 1571,
           "latestVersion": "v1.4.326",
           "createdAt": "2026-03-17T03:28:57Z",
           "urlOk": true,
           "urlStatus": 200
         },
         "anomalyco/opencode": {
-          "lastPush": "2026-12-29T09:14:42Z",
+          "lastPush": "2026-12-29T15:00:06Z",
           "archived": false,
-          "stars": 237390,
+          "stars": 237490,
           "contributors": 1128,
           "latestVersion": "v2.7.0",
           "createdAt": "2025-04-30T20:08:00Z",
@@ -6754,7 +6755,7 @@
         "earendil-works/pi": {
           "lastPush": "2026-12-28T02:37:20Z",
           "archived": false,
-          "stars": 130370,
+          "stars": 130447,
           "contributors": 325,
           "latestVersion": "v1.12.0",
           "createdAt": "2025-08-09T14:03:50Z",
@@ -6764,7 +6765,7 @@
         "OpenHands/openhands": {
           "lastPush": "2026-12-29T09:08:59Z",
           "archived": false,
-          "stars": 96641,
+          "stars": 96655,
           "contributors": 619,
           "latestVersion": "v1.60.0",
           "createdAt": "2024-03-13T03:33:31Z",
@@ -6782,9 +6783,9 @@
           "urlStatus": 200
         },
         "Kilo-Org/kilocode": {
-          "lastPush": "2026-12-29T08:18:50Z",
+          "lastPush": "2026-12-29T14:56:49Z",
           "archived": false,
-          "stars": 28438,
+          "stars": 28439,
           "contributors": 1279,
           "latestVersion": "jetbrains/v7.2.1",
           "createdAt": "2025-03-10T15:34:26Z",
@@ -6794,7 +6795,7 @@
         "aaif-goose/goose": {
           "lastPush": "2026-12-29T00:26:35Z",
           "archived": false,
-          "stars": 58348,
+          "stars": 58358,
           "contributors": 741,
           "latestVersion": "v1.64.0",
           "createdAt": "2024-08-23T19:03:36Z",
@@ -6802,9 +6803,9 @@
           "urlStatus": 200
         },
         "charmbracelet/crush": {
-          "lastPush": "2026-12-29T07:35:26Z",
+          "lastPush": "2026-12-29T13:42:49Z",
           "archived": false,
-          "stars": 29886,
+          "stars": 29888,
           "contributors": 180,
           "latestVersion": "v1.2.1",
           "createdAt": "2025-05-21T12:14:57Z",
@@ -6812,7 +6813,7 @@
           "urlStatus": 200
         },
         "manaflow-ai/cmux": {
-          "lastPush": "2026-12-29T09:16:29Z",
+          "lastPush": "2026-12-29T15:01:52Z",
           "archived": false,
           "stars": 29338,
           "contributors": 273,
@@ -6822,9 +6823,9 @@
           "urlStatus": 200
         },
         "getpaseo/paseo": {
-          "lastPush": "2026-12-29T08:57:18Z",
+          "lastPush": "2026-12-29T14:57:01Z",
           "archived": false,
-          "stars": 29159,
+          "stars": 29185,
           "contributors": 366,
           "latestVersion": "v0.23.0",
           "createdAt": "2025-10-13T12:27:02Z",
@@ -6834,7 +6835,7 @@
         "BloopAI/vibe-kanban": {
           "lastPush": "2026-12-05T10:39:54Z",
           "archived": false,
-          "stars": 29101,
+          "stars": 29106,
           "contributors": 69,
           "latestVersion": "v0.1.48.1796459290",
           "createdAt": "2025-06-14T19:10:21Z",
@@ -6844,7 +6845,7 @@
         "openchamber/openchamber": {
           "lastPush": "2026-12-29T02:48:09Z",
           "archived": false,
-          "stars": 14129,
+          "stars": 14133,
           "contributors": 526,
           "latestVersion": "v2.12.1",
           "createdAt": "2025-09-11T10:34:59Z",
@@ -6852,19 +6853,19 @@
           "urlStatus": 200
         },
         "omnigent-ai/omnigent": {
-          "lastPush": "2026-12-29T09:16:40Z",
+          "lastPush": "2026-12-29T14:27:27Z",
           "archived": false,
-          "stars": 11972,
-          "contributors": 380,
+          "stars": 11974,
+          "contributors": 381,
           "latestVersion": "v0.27.0",
           "createdAt": "2026-06-11T12:18:13Z",
           "urlOk": true,
           "urlStatus": 200
         },
         "OrchestratorInc/agent-orchestrator": {
-          "lastPush": "2026-12-29T09:16:24Z",
+          "lastPush": "2026-12-29T15:01:50Z",
           "archived": false,
-          "stars": 16288,
+          "stars": 16297,
           "contributors": 172,
           "latestVersion": "v0.16.3",
           "createdAt": "2026-02-13T09:52:36Z",
@@ -6872,9 +6873,9 @@
           "urlStatus": 200
         },
         "generalaction/emdash": {
-          "lastPush": "2026-12-29T09:13:40Z",
+          "lastPush": "2026-12-29T13:44:01Z",
           "archived": false,
-          "stars": 6423,
+          "stars": 6424,
           "contributors": 180,
           "latestVersion": "v1.2.31",
           "createdAt": "2025-08-28T07:19:57Z",
@@ -6882,9 +6883,9 @@
           "urlStatus": 200
         },
         "ParadevAI/Paradev": {
-          "lastPush": "2026-12-29T09:16:07Z",
+          "lastPush": "2026-12-29T14:42:57Z",
           "archived": false,
-          "stars": 17769,
+          "stars": 17771,
           "contributors": 186,
           "latestVersion": "desktop-v2.2.0",
           "createdAt": "2025-10-21T09:16:51Z",
@@ -6892,40 +6893,40 @@
           "urlStatus": 200
         },
         "BytePioneer-AI/codex-host": {
-          "lastPush": "2026-12-29T09:14:54Z",
+          "lastPush": "2026-12-29T15:01:06Z",
           "archived": false,
-          "stars": 4623,
-          "contributors": 196,
-          "latestVersion": "v0.66.0",
+          "stars": 4638,
+          "contributors": 199,
+          "latestVersion": "v0.67.0",
           "createdAt": "2026-07-24T08:06:43Z",
           "urlOk": true,
           "urlStatus": 200
         },
         "makecindy/cindy": {
-          "lastPush": "2026-12-29T09:15:35Z",
+          "lastPush": "2026-12-29T15:01:18Z",
           "archived": false,
-          "stars": 11756,
+          "stars": 11771,
           "contributors": 364,
-          "latestVersion": "v0.1.212",
+          "latestVersion": "v0.1.214",
           "createdAt": "2026-07-22T17:49:34Z",
           "urlOk": true,
           "urlStatus": 200
         },
         "kirodotdev/KiroCrew": {
-          "lastPush": "2026-12-29T09:16:54Z",
+          "lastPush": "2026-12-29T15:01:12Z",
           "archived": false,
-          "stars": 5578,
-          "contributors": 492,
-          "latestVersion": "v0.17.0",
+          "stars": 5583,
+          "contributors": 493,
+          "latestVersion": "v0.17.1",
           "createdAt": "2026-07-16T21:21:54Z",
           "urlOk": true,
           "urlStatus": 200
         },
         "agent-of-empires/agent-of-empires": {
-          "lastPush": "2026-12-29T09:13:24Z",
+          "lastPush": "2026-12-29T15:02:05Z",
           "archived": false,
-          "stars": 5516,
-          "contributors": 173,
+          "stars": 5515,
+          "contributors": 174,
           "latestVersion": "v1.31.0",
           "createdAt": "2026-01-09T17:23:31Z",
           "urlOk": true,
@@ -6934,7 +6935,7 @@
         "crynta/terax-ai": {
           "lastPush": "2026-12-29T00:28:28Z",
           "archived": false,
-          "stars": 9540,
+          "stars": 9537,
           "contributors": 89,
           "latestVersion": "v1.0.2",
           "createdAt": "2026-04-21T18:33:12Z",
@@ -6942,7 +6943,7 @@
           "urlStatus": 200
         },
         "tryatlas/atlas": {
-          "lastPush": "2026-12-28T12:41:48Z",
+          "lastPush": "2026-12-29T11:19:23Z",
           "archived": false,
           "stars": 9039,
           "contributors": 60,
@@ -6952,9 +6953,9 @@
           "urlStatus": 200
         },
         "get-bb/bb": {
-          "lastPush": "2026-12-29T09:16:55Z",
+          "lastPush": "2026-12-29T14:59:06Z",
           "archived": false,
-          "stars": 7165,
+          "stars": 7177,
           "contributors": 137,
           "latestVersion": "desktop-v0.52.1",
           "createdAt": "2026-02-24T22:32:40Z",
@@ -6962,11 +6963,11 @@
           "urlStatus": 200
         },
         "coleam00/Archon": {
-          "lastPush": "2026-12-29T09:10:47Z",
+          "lastPush": "2026-12-29T15:01:31Z",
           "archived": false,
-          "stars": 24232,
-          "contributors": 118,
-          "latestVersion": "v0.21.0",
+          "stars": 24233,
+          "contributors": 119,
+          "latestVersion": "v0.21.1",
           "createdAt": "2025-02-07T21:04:12Z",
           "urlOk": true,
           "urlStatus": 200
@@ -6974,7 +6975,7 @@
         "1jehuang/jcode": {
           "lastPush": "2026-12-29T04:55:56Z",
           "archived": false,
-          "stars": 24243,
+          "stars": 24253,
           "contributors": 65,
           "latestVersion": "v1.12.0",
           "createdAt": "2026-01-05T09:43:36Z",
@@ -6982,9 +6983,9 @@
           "urlStatus": 200
         },
         "QwenLM/qwen-code": {
-          "lastPush": "2026-12-29T09:16:14Z",
+          "lastPush": "2026-12-29T15:02:12Z",
           "archived": false,
-          "stars": 31666,
+          "stars": 31674,
           "contributors": 712,
           "latestVersion": "sdk-typescript-v0.1.64",
           "createdAt": "2025-06-26T01:37:46Z",
@@ -6994,7 +6995,7 @@
         "zed-industries/zed": {
           "lastPush": "2026-12-29T02:43:49Z",
           "archived": false,
-          "stars": 97800,
+          "stars": 97818,
           "contributors": 2503,
           "latestVersion": "v1.33.0",
           "createdAt": "2021-02-20T03:01:06Z",
@@ -7004,7 +7005,7 @@
         "onlook-dev/onlook": {
           "lastPush": "2026-12-27T01:07:08Z",
           "archived": false,
-          "stars": 28791,
+          "stars": 28792,
           "contributors": 112,
           "latestVersion": "v2.0.2",
           "createdAt": "2024-06-25T19:16:02Z",
@@ -7012,10 +7013,10 @@
           "urlStatus": 200
         },
         "can1357/oh-my-pi": {
-          "lastPush": "2026-12-29T09:16:16Z",
+          "lastPush": "2026-12-29T14:16:23Z",
           "archived": false,
-          "stars": 42166,
-          "contributors": 1347,
+          "stars": 42192,
+          "contributors": 1348,
           "latestVersion": "v19.8.16",
           "createdAt": "2025-12-31T14:01:28Z",
           "urlOk": true,
@@ -7024,7 +7025,7 @@
         "Twigpine/openclaude": {
           "lastPush": "2026-12-29T03:33:36Z",
           "archived": false,
-          "stars": 34901,
+          "stars": 34902,
           "contributors": 184,
           "latestVersion": "v0.40.0",
           "createdAt": "2026-04-01T03:15:49Z",
@@ -7032,9 +7033,9 @@
           "urlStatus": 200
         },
         "codewhale-hq/Codewhale": {
-          "lastPush": "2026-12-29T08:36:00Z",
+          "lastPush": "2026-12-29T12:18:48Z",
           "archived": false,
-          "stars": 41318,
+          "stars": 41316,
           "contributors": 296,
           "latestVersion": "v0.10.5",
           "createdAt": "2026-01-19T18:21:01Z",
@@ -7042,9 +7043,9 @@
           "urlStatus": 200
         },
         "storytold/craft-anything": {
-          "lastPush": "2026-12-29T09:16:00Z",
+          "lastPush": "2026-12-29T14:54:09Z",
           "archived": false,
-          "stars": 56904,
+          "stars": 57022,
           "contributors": 158,
           "latestVersion": "v0.7.0",
           "createdAt": "2026-10-31T14:50:00Z",
@@ -7054,7 +7055,7 @@
         "herdrdev/herdr": {
           "lastPush": "2026-12-05T21:06:12Z",
           "archived": false,
-          "stars": 56804,
+          "stars": 56828,
           "contributors": 91,
           "latestVersion": "v0.9.5",
           "createdAt": "2026-03-27T17:54:33Z",
@@ -7062,9 +7063,9 @@
           "urlStatus": 200
         },
         "langchain-ai/open-swe": {
-          "lastPush": "2026-12-29T08:22:31Z",
+          "lastPush": "2026-12-29T14:17:39Z",
           "archived": false,
-          "stars": 11373,
+          "stars": 11375,
           "contributors": 112,
           "latestVersion": "desktop-v0.3.31",
           "createdAt": "2025-05-21T21:44:24Z",
@@ -7082,9 +7083,9 @@
           "urlStatus": 200
         },
         "vastsa/PI-Desktop": {
-          "lastPush": "2026-12-29T08:54:51Z",
+          "lastPush": "2026-12-29T14:54:01Z",
           "archived": false,
-          "stars": 8801,
+          "stars": 8804,
           "contributors": 167,
           "latestVersion": "v0.25.2",
           "createdAt": "2023-03-22T14:23:39Z",
@@ -7092,21 +7093,21 @@
           "urlStatus": 200
         },
         "code-yeongyu/oh-my-openagent": {
-          "lastPush": "2026-12-29T08:59:39Z",
+          "lastPush": "2026-12-29T13:59:10Z",
           "archived": false,
-          "stars": 71666,
+          "stars": 71671,
           "contributors": 435,
-          "latestVersion": "v5.1.202",
+          "latestVersion": "v5.1.203",
           "createdAt": "2025-12-03T01:40:05Z",
           "urlOk": true,
           "urlStatus": 200
         },
         "ccusage/ccusage": {
-          "lastPush": "2026-12-29T05:26:11Z",
+          "lastPush": "2026-12-29T10:58:30Z",
           "archived": false,
-          "stars": 20086,
+          "stars": 20087,
           "contributors": 84,
-          "latestVersion": "v20.1.6",
+          "latestVersion": "v20.1.7",
           "createdAt": "2025-05-29T16:56:50Z",
           "urlOk": true,
           "urlStatus": 200
@@ -7114,7 +7115,7 @@
         "musistudio/claude-code-router": {
           "lastPush": "2026-12-29T01:09:51Z",
           "archived": false,
-          "stars": 38747,
+          "stars": 38753,
           "contributors": 82,
           "latestVersion": "v3.1.6",
           "createdAt": "2025-02-25T02:17:18Z",
@@ -7124,7 +7125,7 @@
         "github/spec-kit": {
           "lastPush": "2026-12-24T21:53:14Z",
           "archived": false,
-          "stars": 157458,
+          "stars": 157508,
           "contributors": 391,
           "latestVersion": "v1.5.1",
           "createdAt": "2025-08-21T22:54:31Z",
@@ -7132,9 +7133,9 @@
           "urlStatus": 200
         },
         "yamadashy/repomix": {
-          "lastPush": "2026-12-29T07:55:12Z",
+          "lastPush": "2026-12-29T14:37:35Z",
           "archived": false,
-          "stars": 30204,
+          "stars": 30209,
           "contributors": 96,
           "latestVersion": "v1.19.0",
           "createdAt": "2024-07-13T07:11:32Z",
@@ -7144,19 +7145,19 @@
         "coderamp-labs/gitingest": {
           "lastPush": "2026-12-23T22:32:05Z",
           "archived": false,
-          "stars": 16452,
+          "stars": 16454,
           "contributors": 55,
           "latestVersion": "v0.3.1",
           "createdAt": "2024-11-29T08:27:18Z",
-          "urlOk": true,
-          "urlStatus": 200
+          "urlOk": false,
+          "urlStatus": null
         },
         "mufeedvh/code2prompt": {
-          "lastPush": "2026-12-28T18:38:32Z",
+          "lastPush": "2026-12-29T12:15:11Z",
           "archived": false,
-          "stars": 7805,
-          "contributors": 55,
-          "latestVersion": "v4.4.0",
+          "stars": 7804,
+          "contributors": 56,
+          "latestVersion": "v5.0.0",
           "createdAt": "2024-03-09T12:42:06Z",
           "urlOk": true,
           "urlStatus": 200
@@ -7164,7 +7165,7 @@
         "oraios/serena": {
           "lastPush": "2026-12-28T13:31:03Z",
           "archived": false,
-          "stars": 32602,
+          "stars": 32610,
           "contributors": 292,
           "latestVersion": "v2.1.0",
           "createdAt": "2025-03-23T22:35:24Z",
@@ -7174,7 +7175,7 @@
         "microsoft/playwright-mcp": {
           "lastPush": "2026-12-28T21:48:33Z",
           "archived": false,
-          "stars": 41634,
+          "stars": 41645,
           "contributors": 76,
           "latestVersion": "v0.0.88",
           "createdAt": "2025-03-21T17:48:36Z",
@@ -7182,9 +7183,9 @@
           "urlStatus": 200
         },
         "ChromeDevTools/chrome-devtools-mcp": {
-          "lastPush": "2026-12-28T15:05:18Z",
+          "lastPush": "2026-12-29T14:50:43Z",
           "archived": false,
-          "stars": 64932,
+          "stars": 64947,
           "contributors": 194,
           "latestVersion": "chrome-devtools-mcp-v1.17.0",
           "createdAt": "2025-09-11T10:39:55Z",
@@ -7192,19 +7193,19 @@
           "urlStatus": 200
         },
         "upstash/context7": {
-          "lastPush": "2026-12-29T09:01:57Z",
+          "lastPush": "2026-12-29T09:46:25Z",
           "archived": false,
-          "stars": 67105,
+          "stars": 67121,
           "contributors": 150,
-          "latestVersion": "@upstash/context7-mcp@4.9.20",
+          "latestVersion": "@upstash/context7-mcp@4.9.21",
           "createdAt": "2025-03-26T23:40:39Z",
           "urlOk": true,
           "urlStatus": 200
         },
         "PrefectHQ/fastmcp": {
-          "lastPush": "2026-12-29T09:02:43Z",
+          "lastPush": "2026-12-29T15:01:04Z",
           "archived": false,
-          "stars": 29169,
+          "stars": 29172,
           "contributors": 488,
           "latestVersion": "v4.2.12",
           "createdAt": "2024-11-30T01:47:40Z",
@@ -7212,7 +7213,7 @@
           "urlStatus": 200
         },
         "gitbutlerapp/gitbutler": {
-          "lastPush": "2026-12-29T09:02:19Z",
+          "lastPush": "2026-12-29T14:49:23Z",
           "archived": false,
           "stars": 22158,
           "contributors": 182,
@@ -7224,7 +7225,7 @@
         "millionco/react-doctor": {
           "lastPush": "2026-12-21T16:28:39Z",
           "archived": false,
-          "stars": 15379,
+          "stars": 15380,
           "contributors": 17,
           "latestVersion": "oxlint-plugin-react-doctor@0.9.23",
           "createdAt": "2026-02-13T09:02:13Z",
@@ -7234,7 +7235,7 @@
         "The-PR-Agent/pr-agent": {
           "lastPush": "2026-12-28T23:15:40Z",
           "archived": false,
-          "stars": 17341,
+          "stars": 17342,
           "contributors": 497,
           "latestVersion": "v0.51.0",
           "createdAt": "2023-07-05T21:02:15Z",
@@ -7252,9 +7253,9 @@
           "urlStatus": 200
         },
         "colbymchenry/codegraph": {
-          "lastPush": "2026-12-29T08:30:56Z",
+          "lastPush": "2026-12-29T14:57:31Z",
           "archived": false,
-          "stars": 81407,
+          "stars": 81419,
           "contributors": 57,
           "latestVersion": "v1.6.7",
           "createdAt": "2026-01-18T21:45:37Z",
