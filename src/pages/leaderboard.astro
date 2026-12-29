@@ -117,7 +117,7 @@ const unmeasured = projects
 
           <p class="result-count" role="status" aria-live="polite" data-count>
             Showing {visibleByDefault} projects with commits {WINDOW_PHRASES.week}{unmeasured.length > 0 &&
-              ` · ${unmeasured.length} repo-less not measured`}
+              ` · ${unmeasured.length} repo-less not\u00a0measured`}
           </p>
 
           <div class="table-wrap">
@@ -304,16 +304,20 @@ const unmeasured = projects
         }
 
         if (countEl) {
-          const measured = collapsed
-            ? `Showing top ${Math.min(visible, LIMIT)} of ${visible} projects with commits ${phrases[state.window]}`
-            : `Showing ${visible} projects with commits ${phrases[state.window]}`;
-          const unmeasured =
-            unmeasuredCount > 0
-              ? collapsed && unmeasuredShown < unmeasuredCount
-                ? ` · ${unmeasuredShown} of ${unmeasuredCount} repo-less not measured`
-                : ` · ${unmeasuredCount} repo-less not measured`
-              : "";
-          countEl.textContent = measured + unmeasured;
+          if (phone.matches) {
+            const measured = collapsed ? `Top ${Math.min(visible, LIMIT)} of ${visible}` : `Showing ${visible} projects`;
+            const unmeasured =
+              unmeasuredCount > 0
+                ? collapsed && unmeasuredShown < unmeasuredCount
+                  ? ` · +${unmeasuredShown} repo-less\u00a0unmeasured`
+                  : ` · ${unmeasuredCount} repo-less\u00a0unmeasured`
+                : "";
+            countEl.textContent = measured + unmeasured;
+          } else {
+            const measured = `Showing ${visible} projects with commits ${phrases[state.window]}`;
+            const unmeasured = unmeasuredCount > 0 ? ` · ${unmeasuredCount} repo-less not\u00a0measured` : "";
+            countEl.textContent = measured + unmeasured;
+          }
         }
         if (emptyEl) emptyEl.hidden = visible !== 0;
       };
@@ -433,6 +437,7 @@ const unmeasured = projects
     font-size: 0.75rem;
     letter-spacing: 0.04em;
     color: var(--ink-faint);
+    text-wrap: pretty;
   }
   .table-wrap {
     overflow-x: auto;
