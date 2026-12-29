@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#f4f1e9"/>
-  <rect x="3.5" y="3.5" width="57" height="57" rx="8" fill="none" stroke="#1d1c18" stroke-width="2"/>
-  <text x="31" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-style="italic" fill="#1d1c18">A</text>
+  <style>
+    :root { --paper: #f4f1e9; --ink: #1d1c18; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #15130f; --ink: #ece7db; }
+    }
+  </style>
+  <rect width="64" height="64" rx="10" fill="var(--paper)"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="8" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <text x="31" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-style="italic" fill="var(--ink)">A</text>
 </svg>

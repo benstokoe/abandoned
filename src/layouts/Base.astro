@@ -24,24 +24,82 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="theme-color" content="#f4f1e9" />
+    <meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("has-js");
+        const metas = document.querySelectorAll('meta[name="theme-color"]');
+        const colors = { light: "#f4f1e9", dark: "#15130f" };
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        let theme = "system";
+        try {
+          const saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark" || saved === "system") theme = saved;
+        } catch {}
+        const apply = () => {
+          if (theme === "system") delete root.dataset.theme;
+          else root.dataset.theme = theme;
+          metas.forEach((meta, index) => {
+            if (theme === "system") {
+              meta.content = index === 0 ? colors.light : colors.dark;
+              meta.media = index === 0 ? "(prefers-color-scheme: light)" : "(prefers-color-scheme: dark)";
+            } else {
+              meta.content = colors[theme];
+              meta.removeAttribute("media");
+            }
+          });
+        };
+        window.abandonedTheme = {
+          get: () => theme,
+          set: (next) => {
+            if (next !== "light" && next !== "dark" && next !== "system") return;
+            theme = next;
+            try {
+              localStorage.setItem("theme", next);
+            } catch {}
+            apply();
+          },
+          sync: () => {
+            try {
+              const saved = localStorage.getItem("theme");
+              theme = saved === "light" || saved === "dark" ? saved : "system";
+            } catch {
+              theme = "system";
+            }
+            apply();
+          },
+        };
+        apply();
+      })();
+    </script>
     <style is:global>
       :root {
-        --paper: #f4f1e9;
-        --paper-raised: #fbf9f4;
-        --ink: #1d1c18;
-        --ink-soft: #4c483f;
-        --ink-faint: #6b6558;
-        --rule: #d8d2c4;
-        --accent: #7a2e2e;
-        --accent-soft: #9a4a44;
-        --moss: #3f5a3a;
-        --amber: #8a5a1c;
+        color-scheme: light dark;
+        --paper: light-dark(#f4f1e9, #15130f);
+        --paper-raised: light-dark(#fbf9f4, #1e1b16);
+        --ink: light-dark(#1d1c18, #ece7db);
+        --ink-soft: light-dark(#4c483f, #c4bcab);
+        --ink-faint: light-dark(#6b6558, #9c9484);
+        --rule: light-dark(#d8d2c4, #3a3429);
+        --accent: light-dark(#7a2e2e, #e08e80);
+        --accent-soft: light-dark(#9a4a44, #d98272);
+        --moss: light-dark(#3f5a3a, #93b98a);
+        --amber: light-dark(#8a5a1c, #d9a35c);
+        --glow: light-dark(rgba(255, 255, 255, 0.6), rgba(255, 236, 214, 0.05));
+        --shadow: light-dark(0 6px 20px -14px rgba(29, 28, 24, 0.45), 0 8px 24px -12px rgba(0, 0, 0, 0.75));
         --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
         --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
         --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
       }
       * {
         box-sizing: border-box;
@@ -51,6 +109,7 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github
         color: var(--ink);
         font-family: var(--sans);
         -webkit-font-smoothing: antialiased;
+        caret-color: var(--accent);
       }
       body {
         margin: 0;
@@ -58,7 +117,7 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github
         display: flex;
         flex-direction: column;
         background:
-          radial-gradient(1200px 500px at 50% -10%, rgba(255, 255, 255, 0.6), transparent 70%),
+          radial-gradient(1200px 500px at 50% -10%, var(--glow), transparent 70%),
           var(--paper);
       }
       ::selection {
@@ -147,6 +206,31 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github
       .nav-toggle {
         display: none;
       }
+      .theme-control {
+        display: none;
+        margin-left: auto;
+        flex: none;
+      }
+      html.has-js .theme-control {
+        display: inline-flex;
+        align-items: center;
+      }
+      .theme-select {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+        padding: 0.35rem 0.55rem;
+        min-height: 32px;
+        background: var(--paper-raised);
+        color: var(--ink-soft);
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        cursor: pointer;
+      }
+      .theme-select:hover {
+        color: var(--ink);
+        border-color: var(--ink-faint);
+      }
       @media (max-width: 640px) {
         .site-header {
           padding: 0.5rem 0;
@@ -161,6 +245,13 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github
           min-height: 44px;
           display: inline-flex;
           align-items: center;
+        }
+        .theme-control {
+          margin-left: 0;
+        }
+        .theme-select {
+          min-height: 44px;
+          padding-inline: 0.55rem;
         }
         html.has-js .nav-toggle {
           display: inline-flex;
@@ -361,15 +452,20 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github
         white-space: nowrap;
       }
     </style>
-    <script is:inline>
-      document.documentElement.classList.add("has-js");
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
         <a class="wordmark" href={base}>Abandoned</a>
+        <div class="theme-control">
+          <label class="visually-hidden" for="theme-select">Theme</label>
+          <select id="theme-select" class="theme-select" data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
         <button
           class="nav-toggle"
           type="button"
@@ -399,6 +495,20 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github
         </nav>
       </div>
     </header>
+    <script is:inline>
+      (() => {
+        const select = document.querySelector("[data-theme-select]");
+        const theme = window.abandonedTheme;
+        if (!select || !theme) return;
+        select.value = theme.get();
+        select.addEventListener("change", () => theme.set(select.value));
+        window.addEventListener("storage", (event) => {
+          if (event.key !== "theme") return;
+          theme.sync();
+          select.value = theme.get();
+        });
+      })();
+    </script>
     <script is:inline>
       (() => {
         const header = document.querySelector(".site-header");
