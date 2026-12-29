@@ -2,12 +2,13 @@
 import Base from "../layouts/Base.astro";
 import { FRESH_BANDS, freshnessBadgeClass, freshnessHint, freshnessLabel } from "../lib/model";
 
+const base = import.meta.env.BASE_URL;
 const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
 ---
 
 <Base
   title="Method — Abandoned"
-  description="The three abandonment signals, the evidence fields, the statuses and the freshness bands behind Abandoned."
+  description="The three abandonment signals, the evidence fields, the statuses, the freshness bands and the counting rules behind Abandoned."
   current="method"
 >
   <section class="hero wrap">
@@ -119,6 +120,130 @@ const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
         be abandoned while fresher, if its repository is archived or its live URL is down.
       </p>
     </div>
+    <div class="method-grid method-more">
+      <div>
+        <h2>Maker &amp; build fields</h2>
+        <dl class="method-terms">
+          <div>
+            <dt>Maker</dt>
+            <dd>The person or team credited on the project, with contributors counted from the repository.</dd>
+          </div>
+          <div>
+            <dt>Engine</dt>
+            <dd>The build engine or framework recorded for the project.</dd>
+          </div>
+          <div>
+            <dt>Language</dt>
+            <dd>Programming languages read from the repository.</dd>
+          </div>
+          <div>
+            <dt>Platform</dt>
+            <dd>Platforms the project ships on.</dd>
+          </div>
+          <div>
+            <dt>First release</dt>
+            <dd>
+              The date the project first released, or the repository was created. “Out for” is the age since then.
+            </dd>
+          </div>
+          <div>
+            <dt>Arc-like</dt>
+            <dd>byearc's percentage match against Arc — a directory score, not a judgment made here.</dd>
+          </div>
+          <div>
+            <dt>Open source</dt>
+            <dd>Whether the source is open, as recorded in the directory.</dd>
+          </div>
+          <div>
+            <dt>AI</dt>
+            <dd>Whether the project uses AI, and how.</dd>
+          </div>
+          <div>
+            <dt>Telemetry</dt>
+            <dd>Whether the project reports telemetry.</dd>
+          </div>
+          <div>
+            <dt>Bloat</dt>
+            <dd>The bloat rating, with the items counted toward it.</dd>
+          </div>
+        </dl>
+        <p class="fresh-note">Maker, stack and flags come from the byearc directory.</p>
+      </div>
+      <div>
+        <h2>Successor and replacement</h2>
+        <dl class="method-terms">
+          <div>
+            <dt>Replaced by</dt>
+            <dd>
+              A successor project recorded by hand on the entry — what took over once this one stopped. It is linked
+              when the successor is also in the collection, and named otherwise.
+            </dd>
+          </div>
+        </dl>
+        <h2>Feeds and badge</h2>
+        <dl class="method-terms">
+          <div>
+            <dt>RSS and JSON feeds</dt>
+            <dd>
+              Newly added and newly abandoned or changed projects, newest first. Linked from the
+              <a href={`${base}stats/`}>stats page</a> and advertised in every page head.
+            </dd>
+          </div>
+          <div>
+            <dt>README badge</dt>
+            <dd>
+              Each entry has an SVG badge at <code>/badge/&lt;slug&gt;.svg</code> and a copyable README snippet on its
+              page.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+    <div class="method-grid method-more">
+      <div>
+        <h2>Leaderboard counting</h2>
+        <dl class="method-terms">
+          <div>
+            <dt>Commits</dt>
+            <dd>
+              Commits counted on each repository's default branch in a rolling window: day is the last 24 hours, week 7
+              days, month 30 days, year 365 days.
+            </dd>
+          </div>
+          <div>
+            <dt>Ranking</dt>
+            <dd>
+              Ordered by commits in the chosen window, then by stars, then by name. A project with no commits in the
+              window is not shown.
+            </dd>
+          </div>
+          <div>
+            <dt>Not measured</dt>
+            <dd>
+              Repo-less entries follow the table unranked: there is no commit history to count. On a phone the board
+              shows the top 25 with a disclosure for the rest.
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <div>
+        <h2>Stats counts</h2>
+        <dl class="method-terms">
+          <div>
+            <dt>Derived, not estimated</dt>
+            <dd>
+              Every figure on the <a href={`${base}stats/`}>stats page</a> uses the same evidence and abandonment window
+              as the collection: freshness distribution, category and age breakdowns, most starred abandoned and
+              longest abandoned.
+            </dd>
+          </div>
+          <div>
+            <dt>Age buckets</dt>
+            <dd>Counted from “Out for”: the first release, or the repository creation date.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
   </section>
 </Base>
 
@@ -159,7 +284,8 @@ const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
   }
   .method-signals h2,
   .method-grid h2,
-  .method-fresh h2 {
+  .method-fresh h2,
+  .method-more h2 {
     font-family: var(--mono);
     font-weight: 400;
     font-size: 0.75rem;
@@ -181,10 +307,30 @@ const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
     gap: 1.5rem 3rem;
     padding-top: 1.75rem;
   }
-  .method-fresh {
+  .method-fresh,
+  .method-more {
     margin-top: 1.75rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--rule);
+  }
+  .method-grid.method-more {
+    padding-top: 1.5rem;
+  }
+  .method-more h2:not(:first-child) {
+    margin-top: 1.35rem;
+  }
+  .method-terms dd code {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink);
+  }
+  .method-terms a {
+    color: var(--ink-soft);
+    text-decoration-color: var(--rule);
+    text-underline-offset: 2px;
+  }
+  .method-terms a:hover {
+    color: var(--ink);
   }
   .method-terms--fresh {
     display: grid;
