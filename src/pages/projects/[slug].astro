@@ -49,11 +49,19 @@ const statusClass = abandonment.abandoned
   : abandonment.observed
     ? "badge--pushing"
     : "badge--unobserved";
+
+const slug = slugFor(key);
+const siteUrl = (Astro.site ?? new URL("https://benstokoe.github.io")).toString().replace(/\/$/, "");
+const ogImage = `${siteUrl}${base}og/${slug}.png`;
+const badgeUrl = `${siteUrl}${base}badge/${slug}.svg`;
+const pageUrl = `${siteUrl}${base}projects/${slug}/`;
+const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
 ---
 
 <Base
   title={`${project.name} — Abandoned`}
   description={project.note ?? `Evidence for ${project.name} (${key}).`}
+  ogImage={ogImage}
 >
   <article class="detail wrap">
     <a class="back" href={base} data-back>← The collection</a>
@@ -215,6 +223,25 @@ const statusClass = abandonment.abandoned
       </dl>
     </section>
 
+    <section class="block" aria-labelledby="badge">
+      <h2 id="badge">Badge</h2>
+      <div class="badge-box">
+        <img
+          src={`${base}badge/${slug}.svg`}
+          width="204"
+          height="36"
+          alt={`Listed on Abandoned badge for ${project.name}`}
+          loading="lazy"
+        />
+        <p class="badge-copy">Add this badge to your README:</p>
+        <div class="snippet">
+          <pre><code id="badge-snippet">{badgeSnippet}</code></pre>
+          <button type="button" class="copy-btn" data-copy-badge>Copy README snippet</button>
+        </div>
+        <p class="copy-status" role="status" aria-live="polite" data-copy-status></p>
+      </div>
+    </section>
+
     {
       history.length > 0 && (
         <section class="block" aria-labelledby="history">
@@ -266,6 +293,38 @@ const statusClass = abandonment.abandoned
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         event.preventDefault();
         history.back();
+      });
+    })();
+  </script>
+  <script is:inline>
+    (() => {
+      const btn = document.querySelector("[data-copy-badge]");
+      const code = document.getElementById("badge-snippet");
+      const status = document.querySelector("[data-copy-status]");
+      if (!btn || !code || !status) return;
+      const label = btn.textContent || "Copy README snippet";
+      let timer;
+      btn.addEventListener("click", async () => {
+        const text = code.textContent || "";
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error("clipboard unavailable");
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Copied";
+          status.textContent = "README snippet copied to the clipboard.";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          btn.textContent = "Press Ctrl+C or ⌘C";
+          status.textContent = "Snippet selected — copy it with your keyboard.";
+        }
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.textContent = label;
+          status.textContent = "";
+        }, 2400);
       });
     })();
   </script>
@@ -423,6 +482,77 @@ const statusClass = abandonment.abandoned
     font-size: 0.82rem;
     color: var(--ink-faint);
     margin-top: 0.15rem;
+  }
+  .badge-box {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper-raised);
+    padding: 1.1rem 1.25rem 1.15rem;
+  }
+  .badge-box img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  .badge-copy {
+    margin: 0.85rem 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .snippet {
+    display: flex;
+    align-items: stretch;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+  .snippet pre {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0.65rem 0.75rem;
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--paper);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .copy-btn {
+    flex: none;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.8rem;
+    min-height: 36px;
+    background: var(--paper);
+    color: var(--ink-soft);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: color 120ms ease, border-color 120ms ease;
+  }
+  .copy-btn:hover {
+    color: var(--ink);
+    border-color: var(--ink-faint);
+  }
+  .copy-status {
+    margin: 0.5rem 0 0;
+    min-height: 1.2em;
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+  }
+  @media (max-width: 640px) {
+    .snippet {
+      flex-direction: column;
+    }
+    .copy-btn {
+      min-height: 44px;
+    }
   }
   .table-wrap {
     overflow-x: auto;
