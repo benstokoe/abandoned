@@ -57,15 +57,19 @@ _Avoid_: Aging, slowing
 _Avoid_: Quiet, cooling off
 
 **Stale**:
-**Freshness** band: **Last activity** more than 180 days ago. This is where the six-month abandonment signal begins; **Abandoned** is still also true if the repo is archived or the **Site** is down.
+**Freshness** band: **Last activity** more than 180 days ago. A fixed band, separate from the **Abandonment window**; **Abandoned** is also true if the repo is archived or the **Site** is down.
 _Avoid_: Dead, abandoned, inactive
+
+**Abandonment window**:
+The threshold for the stale signal: 1 week, 2 weeks, 1 month, 3 months, 6 months (default), or 1 year since **Last activity**. A visitor setting on the collection, persisted in the URL (`abandoned`) and localStorage; archived repos and down sites stay **Abandoned** regardless of the window.
+_Avoid_: Stale window, timeout, cutoff
 
 **Unobserved**:
 No **Evidence** recorded yet, so no **Abandoned** status and no **Freshness** band are derived.
 _Avoid_: Unknown, unchecked
 
 **Abandoned**:
-The derived status of a **Project**: its repo is archived, or no activity for 180 days or more, or its **Site** is down. Computed from **Evidence**, never a human verdict.
+The derived status of a **Project**: its repo is archived, or no activity for longer than the **Abandonment window** (6 months by default), or its **Site** is down. Computed from **Evidence**, never a human verdict.
 _Avoid_: Dead, inactive
 
 **Window**:
