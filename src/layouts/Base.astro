@@ -2,11 +2,16 @@
 interface Props {
   title: string;
   description?: string;
-  current?: "collection" | "method" | "leaderboard";
+  current?: "collection" | "method" | "leaderboard" | "stats";
+  ogImage?: string;
 }
-const { title, description = "A museum of vibe-coded things their owners stopped pushing.", current } = Astro.props;
+const {
+  title,
+  description = "A museum of vibe-coded things their owners stopped pushing.",
+  current,
+  ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site ?? "https://benstokoe.github.io").toString(),
+} = Astro.props;
 const base = import.meta.env.BASE_URL;
-const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github.io").toString();
 ---
 
 <!doctype html>
@@ -27,6 +32,8 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github
     <meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Abandoned" href={`${base}rss.xml`} />
+    <link rel="alternate" type="application/feed+json" title="Abandoned" href={`${base}feed.json`} />
     <title>{title}</title>
     <script is:inline>
       (() => {
@@ -483,6 +490,7 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github
           <a href={`${base}leaderboard/`} aria-current={current === "leaderboard" ? "page" : undefined}>
             Leaderboard
           </a>
+          <a href={`${base}stats/`} aria-current={current === "stats" ? "page" : undefined}>Stats</a>
           <a href={`${base}method/`} aria-current={current === "method" ? "page" : undefined}>Method</a>
           <a
             class="nav-submit"

@@ -11,6 +11,7 @@
     "refresh:activity": "node scripts/refresh.mjs --activity-only"
   },
   "dependencies": {
-    "astro": "^5.16.0"
+    "astro": "^5.16.0",
+    "sharp": "^0.35.6"
   }
 }
