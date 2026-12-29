@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-28T16:41:15.452Z",
+  "generatedAt": "2026-12-29T09:17:59.349Z",
   "projects": {
     "crabrowser/cra": {
-      "day": 179,
-      "week": 2030,
-      "month": 5372,
-      "year": 7116
+      "day": 142,
+      "week": 1883,
+      "month": 5443,
+      "year": 7201
     },
     "jmaorr/Browsa": {
       "day": 0,
@@ -14,64 +14,64 @@
       "year": 809
     },
     "Compass-Browser/Compass": {
-      "day": 3,
-      "week": 161,
-      "month": 491,
+      "day": 0,
+      "week": 149,
+      "month": 476,
       "year": 1768
     },
     "razegrowth/Quo": {
       "day": 0,
       "week": 3,
-      "month": 31,
+      "month": 25,
       "year": 1463
     },
     "driceroland/Search": {
-      "day": 1,
-      "week": 174,
-      "month": 1022,
-      "year": 2704
+      "day": 3,
+      "week": 176,
+      "month": 1013,
+      "year": 2706
     },
     "krishkalaria12/bay": {
-      "day": 29,
-      "week": 690,
-      "month": 1976,
-      "year": 4641
+      "day": 400,
+      "week": 1076,
+      "month": 2283,
+      "year": 5052
     },
     "ZigaoWang/zigzag": {
-      "day": 90,
-      "week": 1760,
-      "month": 4326,
-      "year": 10136
+      "day": 157,
+      "week": 1863,
+      "month": 4302,
+      "year": 10342
     },
     "levochkaa/OpenArc": {
-      "day": 13,
-      "week": 1043,
-      "month": 3334,
-      "year": 4353
+      "day": 57,
+      "week": 1083,
+      "month": 3299,
+      "year": 4397
     },
     "ardia-browser/ardia": {
-      "day": 172,
-      "week": 1905,
-      "month": 5371,
-      "year": 14286
+      "day": 167,
+      "week": 1788,
+      "month": 5455,
+      "year": 14398
     },
     "phibrowser/phibrowser-mac": {
       "day": 0,
-      "week": 67,
+      "week": 46,
       "month": 335,
       "year": 2615
     },
     "yetanotherbrowser/yab": {
       "day": 0,
-      "week": 36,
-      "month": 110,
+      "week": 16,
+      "month": 105,
       "year": 212
     },
     "bitbonsai/myarc": {
-      "day": 16,
-      "week": 178,
-      "month": 796,
-      "year": 1490
+      "day": 17,
+      "week": 167,
+      "month": 801,
+      "year": 1499
     },
     "swissyai/odebrowser": {
       "day": 0,
@@ -80,28 +80,28 @@
       "year": 194
     },
     "quiddance/aven": {
-      "day": 54,
-      "week": 210,
-      "month": 320,
-      "year": 665
+      "day": 38,
+      "week": 223,
+      "month": 338,
+      "year": 683
     },
     "artemisbrowser/artemis": {
-      "day": 1,
-      "week": 4,
-      "month": 17,
-      "year": 212
+      "day": 3,
+      "week": 7,
+      "month": 20,
+      "year": 215
     },
     "odybrowser/ody": {
-      "day": 145,
-      "week": 434,
-      "month": 827,
-      "year": 1556
+      "day": 36,
+      "week": 422,
+      "month": 844,
+      "year": 1579
     },
     "perpetus/Krypton": {
-      "day": 10,
-      "week": 28,
-      "month": 38,
-      "year": 46
+      "day": 2,
+      "week": 29,
+      "month": 39,
+      "year": 47
     },
     "roee-hersh/arcla": {
       "day": 0,
@@ -116,10 +116,10 @@
       "year": 135
     },
     "skonester/Shiira": {
-      "day": 15,
-      "week": 15,
-      "month": 17,
-      "year": 43
+      "day": 4,
+      "week": 19,
+      "month": 21,
+      "year": 47
     },
     "April-June-August/Crack-Browser": {
       "day": 0,
@@ -128,28 +128,28 @@
       "year": 13
     },
     "bnfy/blanc": {
-      "day": 72,
-      "week": 755,
-      "month": 2046,
-      "year": 6154
+      "day": 119,
+      "week": 798,
+      "month": 2096,
+      "year": 6247
     },
     "kudium/web-browser": {
       "day": 2,
       "week": 22,
       "month": 134,
-      "year": 319
+      "year": 321
     },
     "nook-browser/Nook": {
-      "day": 0,
-      "week": 0,
-      "month": 14,
-      "year": 877
+      "day": 33,
+      "week": 33,
+      "month": 74,
+      "year": 938
     },
     "tapeo/pola-browser-app": {
-      "day": 4,
-      "week": 110,
-      "month": 164,
-      "year": 164
+      "day": 7,
+      "week": 99,
+      "month": 171,
+      "year": 171
     },
     "zephium-browser/Zephium": {
       "day": 0,
@@ -158,10 +158,10 @@
       "year": 5698
     },
     "AfterColour/lyra-browser": {
-      "day": 1,
-      "week": 30,
-      "month": 150,
-      "year": 278
+      "day": 8,
+      "week": 38,
+      "month": 156,
+      "year": 286
     },
     "3SENN/atelier": {
       "day": 0,
@@ -182,87 +182,87 @@
       "year": 103
     },
     "notnaki/vane": {
-      "day": 6,
-      "week": 71,
-      "month": 299,
-      "year": 1098
+      "day": 4,
+      "week": 59,
+      "month": 298,
+      "year": 1101
     },
     "YSamed/yalqen": {
-      "day": 19,
-      "week": 46,
-      "month": 253,
-      "year": 1014
+      "day": 22,
+      "week": 56,
+      "month": 264,
+      "year": 1028
     },
     "tielemans-dev/woven": {
       "day": 0,
       "week": 2,
-      "month": 1093,
+      "month": 870,
       "year": 8393
     },
     "petterblaasmo/lun": {
-      "day": 0,
-      "week": 178,
-      "month": 2033,
-      "year": 2590
+      "day": 642,
+      "week": 1236,
+      "month": 3012,
+      "year": 3658
     },
     "sol-browser/sol": {
-      "day": 1,
+      "day": 0,
       "week": 5,
       "month": 10,
       "year": 34
     },
     "CaptureContext/arx-browser": {
       "day": 0,
-      "week": 16,
-      "month": 719,
+      "week": 8,
+      "month": 626,
       "year": 899
     },
     "Quavon-dev/tarn-browser": {
-      "day": 2,
-      "week": 201,
-      "month": 1419,
-      "year": 1714
+      "day": 13,
+      "week": 205,
+      "month": 1307,
+      "year": 1725
     },
     "red545/airc": {
-      "day": 1,
-      "week": 11,
-      "month": 146,
-      "year": 324
+      "day": 6,
+      "week": 16,
+      "month": 141,
+      "year": 329
     },
     "ysalitrynskyi/stedding-browser": {
-      "day": 13,
-      "week": 127,
-      "month": 626,
-      "year": 1625
+      "day": 12,
+      "week": 131,
+      "month": 630,
+      "year": 1634
     },
     "yenebeb/yarc": {
-      "day": 5,
+      "day": 3,
       "week": 112,
-      "month": 243,
-      "year": 504
+      "month": 244,
+      "year": 505
     },
     "zen-browser/desktop": {
-      "day": 2,
-      "week": 29,
-      "month": 130,
-      "year": 1291
+      "day": 0,
+      "week": 27,
+      "month": 129,
+      "year": 1287
     },
     "judioo/darni": {
       "day": 0,
-      "week": 75,
-      "month": 829,
+      "week": 4,
+      "month": 826,
       "year": 2145
     },
     "dpfaffenbauer/OpenArch": {
       "day": 0,
-      "week": 1,
+      "week": 0,
       "month": 29,
       "year": 318
     },
     "Rektoooooo/bow": {
       "day": 0,
       "week": 1,
-      "month": 36,
+      "month": 21,
       "year": 313
     },
     "SailfishBrowser/macOS": {
@@ -272,10 +272,10 @@
       "year": 440
     },
     "computer-agent-labs/dew": {
-      "day": 16,
-      "week": 222,
-      "month": 1973,
-      "year": 8100
+      "day": 8,
+      "week": 179,
+      "month": 1882,
+      "year": 8108
     },
     "steeven-th/flux": {
       "day": 0,
@@ -292,14 +292,14 @@
     "ybouane/melon": {
       "day": 0,
       "week": 191,
-      "month": 1058,
+      "month": 1047,
       "year": 2466
     },
     "Undermove/meridian-browser": {
-      "day": 20,
-      "week": 120,
-      "month": 609,
-      "year": 1424
+      "day": 37,
+      "week": 119,
+      "month": 624,
+      "year": 1442
     },
     "Donnadieu/notarc": {
       "day": 0,
@@ -327,15 +327,15 @@
     },
     "little-browser/little-browser": {
       "day": 0,
-      "week": 82,
-      "month": 242,
+      "week": 71,
+      "month": 216,
       "year": 333
     },
     "JoSanson/velair": {
-      "day": 2,
-      "week": 2,
-      "month": 56,
-      "year": 156
+      "day": 4,
+      "week": 4,
+      "month": 58,
+      "year": 158
     },
     "Acira-dev/AciraBrowser": {
       "day": 0,
@@ -346,29 +346,29 @@
     "kageroumado/refrax-browser": {
       "day": 0,
       "week": 8,
-      "month": 25,
+      "month": 23,
       "year": 666
     },
     "AFK-surf/zan": {
-      "day": 87,
-      "week": 558,
-      "month": 1515,
-      "year": 1515
+      "day": 80,
+      "week": 562,
+      "month": 1571,
+      "year": 1571
     },
     "carpaaaaa/oriel": {
       "day": 0,
-      "week": 8,
+      "week": 7,
       "month": 61,
       "year": 524
     },
     "MultiboxLabs/wren-browser": {
-      "day": 80,
-      "week": 237,
-      "month": 408,
-      "year": 1099
+      "day": 96,
+      "week": 256,
+      "month": 455,
+      "year": 1146
     },
     "liangmiQwQ/Afterglow": {
-      "day": 1,
+      "day": 0,
       "week": 66,
       "month": 66,
       "year": 66
@@ -382,7 +382,7 @@
     "kodolaHQ/Ressac": {
       "day": 0,
       "week": 0,
-      "month": 822,
+      "month": 748,
       "year": 3293
     },
     "yuvrajangadsingh/camber": {
@@ -410,64 +410,64 @@
       "year": 480
     },
     "crest-browser/Crest": {
-      "day": 12,
-      "week": 83,
-      "month": 263,
-      "year": 1153
+      "day": 48,
+      "week": 127,
+      "month": 300,
+      "year": 1199
     },
     "Crescent-Browser/crescent-browser": {
-      "day": 6,
+      "day": 4,
       "week": 37,
-      "month": 99,
-      "year": 99
+      "month": 100,
+      "year": 100
     },
     "brow-app/brow": {
-      "day": 4,
-      "week": 67,
+      "day": 0,
+      "week": 53,
       "month": 100,
       "year": 284
     },
     "lucianodiisouza/flecha-browser": {
-      "day": 137,
+      "day": 132,
       "week": 198,
       "month": 310,
       "year": 920
     },
     "MayankJha0333/Kite": {
       "day": 2,
-      "week": 2,
-      "month": 451,
-      "year": 517
+      "week": 3,
+      "month": 452,
+      "year": 518
     },
     "amsultan2010/radian-browser": {
       "day": 0,
       "week": 0,
-      "month": 2,
+      "month": 0,
       "year": 568
     },
     "d4mr/tangent": {
-      "day": 7,
-      "week": 345,
+      "day": 0,
+      "week": 218,
       "month": 1310,
       "year": 2099
     },
     "magnetite-browser/magnetite": {
       "day": 0,
-      "week": 37,
-      "month": 195,
+      "week": 35,
+      "month": 192,
       "year": 468
     },
     "VastSea0/hilal-browser": {
-      "day": 1,
-      "week": 274,
-      "month": 477,
-      "year": 1238
+      "day": 2,
+      "week": 275,
+      "month": 449,
+      "year": 1239
     },
     "insacc/keystone": {
-      "day": 8,
-      "week": 48,
-      "month": 223,
-      "year": 223
+      "day": 7,
+      "week": 41,
+      "month": 225,
+      "year": 225
     },
     "the-ora/browser": {
       "day": 0,
@@ -476,28 +476,28 @@
       "year": 119
     },
     "Kjell6/Tara-Browser": {
-      "day": 67,
-      "week": 502,
-      "month": 1222,
-      "year": 1737
+      "day": 89,
+      "week": 544,
+      "month": 1270,
+      "year": 1790
     },
     "by-architect/Dejavu": {
-      "day": 1,
+      "day": 0,
       "week": 11,
-      "month": 244,
-      "year": 77607
+      "month": 241,
+      "year": 77593
     },
     "Dweep4269/sideraven": {
       "day": 0,
       "week": 0,
-      "month": 6,
-      "year": 4088
+      "month": 4,
+      "year": 4086
     },
     "visiuun/ark-browser": {
-      "day": 1,
-      "week": 10,
-      "month": 52,
-      "year": 81
+      "day": 2,
+      "week": 8,
+      "month": 53,
+      "year": 82
     },
     "amar3ndar/nook-android": {
       "day": 0,
@@ -521,7 +521,7 @@
       "day": 0,
       "week": 13,
       "month": 18,
-      "year": 1409
+      "year": 1403
     },
     "scadavide55/Tacet": {
       "day": 0,
@@ -572,10 +572,10 @@
       "year": 31
     },
     "dr-baker/Arcium-macOS": {
-      "day": 0,
-      "week": 0,
-      "month": 0,
-      "year": 984
+      "day": 6,
+      "week": 88,
+      "month": 396,
+      "year": 1600
     },
     "joinprototype/kaizu": {
       "day": 0,
@@ -622,7 +622,7 @@
     "okafrancois/circa": {
       "day": 0,
       "week": 0,
-      "month": 144,
+      "month": 142,
       "year": 1233
     },
     "amenophis/arbalete": {
@@ -630,6 +630,342 @@
       "week": 0,
       "month": 119,
       "year": 951
+    },
+    "pingdotgg/t3code": {
+      "day": 282,
+      "week": 1929,
+      "month": 9569,
+      "year": 24567
+    },
+    "hardbeat920/monocode": {
+      "day": 0,
+      "week": 1,
+      "month": 1,
+      "year": 1559
+    },
+    "usezoes/zoes": {
+      "day": 26,
+      "week": 110,
+      "month": 697,
+      "year": 1381
+    },
+    "stablyai/orca": {
+      "day": 1368,
+      "week": 7547,
+      "month": 16913,
+      "year": 43275
+    },
+    "anomalyco/opencode": {
+      "day": 86,
+      "week": 688,
+      "month": 6033,
+      "year": 26340
+    },
+    "earendil-works/pi": {
+      "day": 0,
+      "week": 625,
+      "month": 7171,
+      "year": 15063
+    },
+    "OpenHands/openhands": {
+      "day": 3,
+      "week": 50,
+      "month": 383,
+      "year": 3910
+    },
+    "cline/cline": {
+      "day": 0,
+      "week": 0,
+      "month": 22,
+      "year": 3432
+    },
+    "Kilo-Org/kilocode": {
+      "day": 8,
+      "week": 162,
+      "month": 736,
+      "year": 28651
+    },
+    "aaif-goose/goose": {
+      "day": 0,
+      "week": 5,
+      "month": 113,
+      "year": 3227
+    },
+    "charmbracelet/crush": {
+      "day": 9,
+      "week": 183,
+      "month": 499,
+      "year": 3095
+    },
+    "manaflow-ai/cmux": {
+      "day": 6,
+      "week": 37,
+      "month": 882,
+      "year": 22812
+    },
+    "getpaseo/paseo": {
+      "day": 52,
+      "week": 539,
+      "month": 1769,
+      "year": 8185
+    },
+    "BloopAI/vibe-kanban": {
+      "day": 0,
+      "week": 0,
+      "month": 12,
+      "year": 876
+    },
+    "openchamber/openchamber": {
+      "day": 0,
+      "week": 681,
+      "month": 2321,
+      "year": 10180
+    },
+    "omnigent-ai/omnigent": {
+      "day": 149,
+      "week": 505,
+      "month": 2803,
+      "year": 9999
+    },
+    "OrchestratorInc/agent-orchestrator": {
+      "day": 129,
+      "week": 698,
+      "month": 1808,
+      "year": 6503
+    },
+    "generalaction/emdash": {
+      "day": 41,
+      "week": 1368,
+      "month": 2757,
+      "year": 11825
+    },
+    "ParadevAI/Paradev": {
+      "day": 43,
+      "week": 171,
+      "month": 1032,
+      "year": 6289
+    },
+    "BytePioneer-AI/codex-host": {
+      "day": 235,
+      "week": 2049,
+      "month": 4875,
+      "year": 9446
+    },
+    "makecindy/cindy": {
+      "day": 342,
+      "week": 3142,
+      "month": 8260,
+      "year": 32284
+    },
+    "kirodotdev/KiroCrew": {
+      "day": 394,
+      "week": 1795,
+      "month": 7875,
+      "year": 30907
+    },
+    "agent-of-empires/agent-of-empires": {
+      "day": 55,
+      "week": 322,
+      "month": 1099,
+      "year": 4618
+    },
+    "crynta/terax-ai": {
+      "day": 29,
+      "week": 35,
+      "month": 361,
+      "year": 1272
+    },
+    "tryatlas/atlas": {
+      "day": 0,
+      "week": 0,
+      "month": 14,
+      "year": 2723
+    },
+    "get-bb/bb": {
+      "day": 38,
+      "week": 132,
+      "month": 934,
+      "year": 8993
+    },
+    "coleam00/Archon": {
+      "day": 64,
+      "week": 173,
+      "month": 1082,
+      "year": 5699
+    },
+    "1jehuang/jcode": {
+      "day": 37,
+      "week": 612,
+      "month": 2217,
+      "year": 14761
+    },
+    "QwenLM/qwen-code": {
+      "day": 120,
+      "week": 832,
+      "month": 3285,
+      "year": 13331
+    },
+    "zed-industries/zed": {
+      "day": 2,
+      "week": 16,
+      "month": 293,
+      "year": 7500
+    },
+    "onlook-dev/onlook": {
+      "day": 0,
+      "week": 31,
+      "month": 220,
+      "year": 275
+    },
+    "can1357/oh-my-pi": {
+      "day": 52,
+      "week": 1488,
+      "month": 8254,
+      "year": 51381
+    },
+    "Twigpine/openclaude": {
+      "day": 8,
+      "week": 81,
+      "month": 260,
+      "year": 1738
+    },
+    "codewhale-hq/Codewhale": {
+      "day": 0,
+      "week": 309,
+      "month": 1802,
+      "year": 17889
+    },
+    "storytold/craft-anything": {
+      "day": 6,
+      "week": 97,
+      "month": 672,
+      "year": 2930
+    },
+    "herdrdev/herdr": {
+      "day": 0,
+      "week": 0,
+      "month": 5,
+      "year": 1889
+    },
+    "langchain-ai/open-swe": {
+      "day": 0,
+      "week": 0,
+      "month": 884,
+      "year": 4763
+    },
+    "olimorris/codecompanion.nvim": {
+      "day": 0,
+      "week": 6,
+      "month": 28,
+      "year": 571
+    },
+    "vastsa/PI-Desktop": {
+      "day": 59,
+      "week": 367,
+      "month": 1431,
+      "year": 8468
+    },
+    "code-yeongyu/oh-my-openagent": {
+      "day": 63,
+      "week": 1616,
+      "month": 9358,
+      "year": 48541
+    },
+    "ccusage/ccusage": {
+      "day": 41,
+      "week": 255,
+      "month": 472,
+      "year": 2785
+    },
+    "musistudio/claude-code-router": {
+      "day": 0,
+      "week": 0,
+      "month": 0,
+      "year": 712
+    },
+    "github/spec-kit": {
+      "day": 0,
+      "week": 3,
+      "month": 135,
+      "year": 2125
+    },
+    "yamadashy/repomix": {
+      "day": 73,
+      "week": 241,
+      "month": 495,
+      "year": 2763
+    },
+    "coderamp-labs/gitingest": {
+      "day": 0,
+      "week": 0,
+      "month": 0,
+      "year": 0
+    },
+    "mufeedvh/code2prompt": {
+      "day": 11,
+      "week": 104,
+      "month": 116,
+      "year": 237
+    },
+    "oraios/serena": {
+      "day": 5,
+      "week": 21,
+      "month": 52,
+      "year": 1842
+    },
+    "microsoft/playwright-mcp": {
+      "day": 2,
+      "week": 4,
+      "month": 21,
+      "year": 232
+    },
+    "ChromeDevTools/chrome-devtools-mcp": {
+      "day": 2,
+      "week": 17,
+      "month": 139,
+      "year": 1473
+    },
+    "upstash/context7": {
+      "day": 4,
+      "week": 44,
+      "month": 151,
+      "year": 857
+    },
+    "PrefectHQ/fastmcp": {
+      "day": 51,
+      "week": 187,
+      "month": 786,
+      "year": 2844
+    },
+    "gitbutlerapp/gitbutler": {
+      "day": 33,
+      "week": 322,
+      "month": 656,
+      "year": 17105
+    },
+    "millionco/react-doctor": {
+      "day": 0,
+      "week": 0,
+      "month": 453,
+      "year": 2046
+    },
+    "The-PR-Agent/pr-agent": {
+      "day": 0,
+      "week": 2,
+      "month": 32,
+      "year": 1950
+    },
+    "lnkiai/m3e-canvas": {
+      "day": 0,
+      "week": 0,
+      "month": 0,
+      "year": 276
+    },
+    "colbymchenry/codegraph": {
+      "day": 11,
+      "week": 48,
+      "month": 221,
+      "year": 2207
     }
   }
 }
