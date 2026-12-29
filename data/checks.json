@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-28T09:50:26.377Z",
+  "generatedAt": "2026-12-29T09:17:59.349Z",
   "projects": {
     "crabrowser/cra": {
-      "lastPush": "2026-12-28T09:38:18Z",
+      "lastPush": "2026-12-29T08:59:22Z",
       "archived": false,
-      "stars": 1977,
+      "stars": 2021,
       "contributors": 130,
-      "latestVersion": "v1.0.6",
+      "latestVersion": "v1.0.7",
       "createdAt": "2026-10-24T17:47:26Z",
       "live": {
         "url": "https://crabrowser.app/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-25T17:59:31.000Z",
-        "checkedAt": "2026-12-28T09:47:39.374Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:12:52.495Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "jmaorr/Browsa": {
-      "lastPush": "2026-12-26T10:43:07Z",
+      "lastPush": "2026-12-29T02:38:38Z",
       "archived": false,
-      "stars": 20,
+      "stars": 21,
       "contributors": 3,
       "latestVersion": null,
       "createdAt": "2026-11-01T10:25:11Z",
@@ -29,14 +29,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-01T23:44:56.000Z",
-        "checkedAt": "2026-12-28T09:47:40.623Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:12:54.155Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Compass-Browser/Compass": {
       "lastPush": "2026-12-28T05:47:40Z",
       "archived": false,
-      "stars": 51,
+      "stars": 52,
       "contributors": 9,
       "latestVersion": "v20261226.1200",
       "createdAt": "2026-11-07T20:11:44Z",
@@ -45,8 +45,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-18T16:57:41.000Z",
-        "checkedAt": "2026-12-28T09:47:42.269Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:12:55.943Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "faro": {
@@ -62,8 +62,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-27T08:07:17.000Z",
-        "checkedAt": "2026-12-28T09:47:42.399Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:12:56.129Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "luma": {
@@ -79,8 +79,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-23T21:50:44.000Z",
-        "checkedAt": "2026-12-28T09:47:42.482Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:12:56.205Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "razegrowth/Quo": {
@@ -95,28 +95,28 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-19T01:04:49.000Z",
-        "checkedAt": "2026-12-28T09:47:43.670Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:12:58.018Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "driceroland/Search": {
-      "lastPush": "2026-12-27T14:26:46Z",
+      "lastPush": "2026-12-28T19:39:05Z",
       "archived": false,
-      "stars": 4940,
+      "stars": 4945,
       "contributors": 241,
-      "latestVersion": "v1.0.30",
+      "latestVersion": "v1.0.31",
       "createdAt": "2026-09-20T10:29:47Z",
       "live": {
         "url": "https://searchbrowser.app/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-02T13:20:24.000Z",
-        "checkedAt": "2026-12-28T09:47:44.915Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:12:59.468Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "krishkalaria12/bay": {
-      "lastPush": "2026-12-28T05:43:53Z",
+      "lastPush": "2026-12-29T08:22:18Z",
       "archived": false,
       "stars": 68,
       "contributors": 4,
@@ -127,8 +127,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-18T14:27:46.000Z",
-        "checkedAt": "2026-12-28T09:47:46.201Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:01.023Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "halo": {
@@ -144,8 +144,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-08T10:55:28.000Z",
-        "checkedAt": "2026-12-28T09:47:46.301Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:01.129Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "orbit": {
@@ -161,14 +161,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-04T18:26:05.000Z",
-        "checkedAt": "2026-12-28T09:47:46.421Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:01.251Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "ZigaoWang/zigzag": {
-      "lastPush": "2026-12-28T09:11:57Z",
+      "lastPush": "2026-12-29T09:07:25Z",
       "archived": false,
-      "stars": 474,
+      "stars": 477,
       "contributors": 20,
       "latestVersion": "v1.0.1",
       "createdAt": "2026-10-25T12:17:56Z",
@@ -177,8 +177,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-23T07:23:35.000Z",
-        "checkedAt": "2026-12-28T09:47:47.484Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:02.648Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "nova": {
@@ -194,14 +194,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-28T03:07:28.000Z",
-        "checkedAt": "2026-12-28T09:47:47.947Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:03.114Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "levochkaa/OpenArc": {
-      "lastPush": "2026-12-27T15:39:22Z",
+      "lastPush": "2026-12-29T09:08:32Z",
       "archived": false,
-      "stars": 38,
+      "stars": 42,
       "contributors": 1,
       "latestVersion": "v0.6.9-57",
       "createdAt": "2026-04-18T19:06:41Z",
@@ -210,15 +210,15 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-20T07:40:34.000Z",
-        "checkedAt": "2026-12-28T09:47:49.640Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:04.941Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "ardia-browser/ardia": {
-      "lastPush": "2026-12-28T09:42:09Z",
+      "lastPush": "2026-12-29T09:10:17Z",
       "archived": false,
-      "stars": 6245,
-      "contributors": 118,
+      "stars": 6282,
+      "contributors": 120,
       "latestVersion": "v0.2.53",
       "createdAt": "2026-06-19T19:56:08Z",
       "live": {
@@ -226,8 +226,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-11T11:37:30.000Z",
-        "checkedAt": "2026-12-28T09:47:51.328Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:06.771Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "velo": {
@@ -243,8 +243,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-09T14:42:26.000Z",
-        "checkedAt": "2026-12-28T09:47:51.666Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:06.892Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "emerald": {
@@ -260,14 +260,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-12T18:18:23.000Z",
-        "checkedAt": "2026-12-28T09:47:51.980Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:07.151Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "phibrowser/phibrowser-mac": {
-      "lastPush": "2026-12-28T07:42:40Z",
+      "lastPush": "2026-12-29T09:09:45Z",
       "archived": false,
-      "stars": 488,
+      "stars": 489,
       "contributors": 31,
       "latestVersion": "v2.23.0",
       "createdAt": "2026-03-30T10:46:48Z",
@@ -276,14 +276,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T03:30:01.000Z",
-        "checkedAt": "2026-12-28T09:47:53.422Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:10.013Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "yetanotherbrowser/yab": {
       "lastPush": "2026-12-27T07:41:28Z",
       "archived": false,
-      "stars": 1032,
+      "stars": 1033,
       "contributors": 49,
       "latestVersion": null,
       "createdAt": "2026-11-14T23:56:32Z",
@@ -292,24 +292,24 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-25T12:13:31.000Z",
-        "checkedAt": "2026-12-28T09:47:55.015Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:11.872Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "bitbonsai/myarc": {
-      "lastPush": "2026-12-28T09:34:43Z",
+      "lastPush": "2026-12-28T21:50:00Z",
       "archived": false,
       "stars": 12,
       "contributors": 1,
-      "latestVersion": "v1.1.7",
+      "latestVersion": "v1.2.0",
       "createdAt": "2026-10-24T03:45:05Z",
       "live": {
         "url": "https://myarc.dev/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-24T21:58:48.000Z",
-        "checkedAt": "2026-12-28T09:47:56.112Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:13.669Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "swissyai/odebrowser": {
@@ -324,12 +324,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-12T15:55:36.000Z",
-        "checkedAt": "2026-12-28T09:47:57.556Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:15.079Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "quiddance/aven": {
-      "lastPush": "2026-12-28T09:46:44Z",
+      "lastPush": "2026-12-29T09:08:12Z",
       "archived": false,
       "stars": 2,
       "contributors": 2,
@@ -340,8 +340,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-06-27T17:52:02.000Z",
-        "checkedAt": "2026-12-28T09:47:58.715Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:16.807Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "dia": {
@@ -357,8 +357,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-16T14:25:02.000Z",
-        "checkedAt": "2026-12-28T09:47:59.855Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:17.895Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "contrail": {
@@ -374,12 +374,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-03T00:01:58.000Z",
-        "checkedAt": "2026-12-28T09:47:59.925Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:17.969Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "artemisbrowser/artemis": {
-      "lastPush": "2026-12-27T17:20:56Z",
+      "lastPush": "2026-12-29T08:51:40Z",
       "archived": false,
       "stars": 15,
       "contributors": 1,
@@ -389,9 +389,9 @@
         "url": "https://artemisbrowser.app",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-02-21T12:04:57.000Z",
-        "checkedAt": "2026-12-28T09:48:01.180Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-02-27T00:33:21.000Z",
+        "checkedAt": "2026-12-29T09:13:19.524Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "kalos": {
@@ -407,28 +407,28 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-07T07:24:30.000Z",
-        "checkedAt": "2026-12-28T09:48:01.273Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:19.615Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "odybrowser/ody": {
-      "lastPush": "2026-12-28T09:34:55Z",
+      "lastPush": "2026-12-29T08:34:47Z",
       "archived": false,
       "stars": 2,
       "contributors": 2,
-      "latestVersion": "v1.1.0",
+      "latestVersion": "v1.2.0",
       "createdAt": "2026-11-08T15:59:47Z",
       "live": {
         "url": "https://odybrowser.com/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-05T16:12:24.000Z",
-        "checkedAt": "2026-12-28T09:48:02.439Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:21.097Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "perpetus/Krypton": {
-      "lastPush": "2026-12-28T09:32:40Z",
+      "lastPush": "2026-12-29T06:15:09Z",
       "archived": false,
       "stars": 6,
       "contributors": 2,
@@ -439,8 +439,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-10T06:18:13.000Z",
-        "checkedAt": "2026-12-28T09:48:03.905Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:22.668Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "roee-hersh/arcla": {
@@ -454,9 +454,9 @@
         "url": "https://github.com/roee-hersh/arcla",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:48:05.228Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:13:24.226Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "ortix": {
@@ -472,8 +472,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-11T11:58:08.000Z",
-        "checkedAt": "2026-12-28T09:48:05.804Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:24.808Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "redclayai/millie": {
@@ -487,25 +487,25 @@
         "url": "https://github.com/redclayai/millie",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:48:07.021Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:13:26.344Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "skonester/Shiira": {
-      "lastPush": "2026-12-28T04:16:04Z",
+      "lastPush": "2026-12-29T07:56:57Z",
       "archived": false,
       "stars": 0,
       "contributors": 2,
-      "latestVersion": "v1.2.0",
+      "latestVersion": "v1.2.1",
       "createdAt": "2026-05-18T07:03:46Z",
       "live": {
         "url": "https://github.com/skonester/Shiira",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:48:08.593Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:13:28.541Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "April-June-August/Crack-Browser": {
@@ -519,9 +519,9 @@
         "url": "https://github.com/April-June-August/Crack-Browser",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:48:10.152Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:13:30.561Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "callisto": {
@@ -537,8 +537,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-07T02:58:21.000Z",
-        "checkedAt": "2026-12-28T09:48:10.899Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:31.222Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "astraia": {
@@ -554,14 +554,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-23T06:01:17.000Z",
-        "checkedAt": "2026-12-28T09:48:11.457Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:32.002Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "bnfy/blanc": {
-      "lastPush": "2026-12-28T05:57:30Z",
+      "lastPush": "2026-12-29T05:36:23Z",
       "archived": false,
-      "stars": 188,
+      "stars": 189,
       "contributors": 3,
       "latestVersion": "v1.56.1",
       "createdAt": "2026-07-03T15:06:24Z",
@@ -570,40 +570,40 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-08T22:47:43.000Z",
-        "checkedAt": "2026-12-28T09:48:13.019Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:33.618Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "kudium/web-browser": {
-      "lastPush": "2026-12-27T21:31:39Z",
+      "lastPush": "2026-12-29T05:08:08Z",
       "archived": false,
       "stars": 5,
       "contributors": 3,
-      "latestVersion": "v1.0.76",
+      "latestVersion": "v1.0.77",
       "createdAt": "2026-11-08T00:26:20Z",
       "live": {
         "url": "https://browser.kudium.com",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-22T14:31:08.000Z",
-        "checkedAt": "2026-12-28T09:48:14.298Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:35.288Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "nook-browser/Nook": {
-      "lastPush": "2026-12-14T18:24:38Z",
+      "lastPush": "2026-12-29T02:50:46Z",
       "archived": false,
-      "stars": 2102,
-      "contributors": 24,
-      "latestVersion": "v1.7.0",
+      "stars": 2101,
+      "contributors": 25,
+      "latestVersion": "v1.8.0",
       "createdAt": "2025-08-01T21:25:52Z",
       "live": {
         "url": "https://browsewithnook.com/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-27T02:01:27.000Z",
-        "checkedAt": "2026-12-28T09:48:16.105Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:37.177Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "satori": {
@@ -619,8 +619,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-16T05:31:09.000Z",
-        "checkedAt": "2026-12-28T09:48:16.561Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:37.770Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "firn": {
@@ -636,30 +636,30 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-04T22:10:43.000Z",
-        "checkedAt": "2026-12-28T09:48:17.015Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:37.972Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "tapeo/pola-browser-app": {
-      "lastPush": "2026-12-28T09:38:56Z",
+      "lastPush": "2026-12-28T19:16:15Z",
       "archived": false,
       "stars": 1,
       "contributors": 1,
-      "latestVersion": "v1.9.0",
+      "latestVersion": "v1.10.0",
       "createdAt": "2026-12-17T11:17:22Z",
       "live": {
         "url": "https://polabrowser.com",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-14T20:06:56.000Z",
-        "checkedAt": "2026-12-28T09:48:18.148Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:39.390Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "zephium-browser/Zephium": {
-      "lastPush": "2026-12-28T08:09:51Z",
+      "lastPush": "2026-12-29T08:13:12Z",
       "archived": false,
-      "stars": 1439,
+      "stars": 1443,
       "contributors": 27,
       "latestVersion": "v1.0.5",
       "createdAt": "2026-06-15T19:55:15Z",
@@ -668,8 +668,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-09T16:16:20.000Z",
-        "checkedAt": "2026-12-28T09:48:19.401Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:41.216Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "1zero": {
@@ -685,8 +685,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-04T21:53:58.000Z",
-        "checkedAt": "2026-12-28T09:48:19.553Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:41.369Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "aside": {
@@ -702,28 +702,28 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-23T22:09:03.000Z",
-        "checkedAt": "2026-12-28T09:48:20.150Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:41.704Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "AfterColour/lyra-browser": {
-      "lastPush": "2026-12-27T19:24:02Z",
+      "lastPush": "2026-12-28T22:34:44Z",
       "archived": false,
       "stars": 6,
       "contributors": 1,
-      "latestVersion": "v0.9.8",
+      "latestVersion": "v0.9.9",
       "createdAt": "2026-11-14T12:58:08Z",
       "live": {
         "url": "https://aftercolour.github.io/lyra-browser/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-28T09:48:21.127Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:43.053Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "3SENN/atelier": {
-      "lastPush": "2026-12-23T06:35:02Z",
+      "lastPush": "2026-12-29T06:17:16Z",
       "archived": false,
       "stars": 2,
       "contributors": 3,
@@ -734,8 +734,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-15T17:08:50.000Z",
-        "checkedAt": "2026-12-28T09:48:22.235Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:44.551Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "use": {
@@ -751,8 +751,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-28T09:48:22.309Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:44.641Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "stoic": {
@@ -768,8 +768,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-16T07:52:07.000Z",
-        "checkedAt": "2026-12-28T09:48:22.450Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:44.791Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "haaardikkk/drift-macos": {
@@ -784,8 +784,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-28T09:48:24.521Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:47.024Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "UndefinedWork/Nous-Browser": {
@@ -800,14 +800,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-21T14:51:14.000Z",
-        "checkedAt": "2026-12-28T09:48:25.685Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:48.631Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "notnaki/vane": {
-      "lastPush": "2026-12-28T08:54:54Z",
+      "lastPush": "2026-12-29T02:04:27Z",
       "archived": false,
-      "stars": 58,
+      "stars": 59,
       "contributors": 6,
       "latestVersion": "v0.3.1",
       "createdAt": "2026-09-01T19:29:15Z",
@@ -816,8 +816,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-10T08:29:16.000Z",
-        "checkedAt": "2026-12-28T09:48:27.453Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:50.621Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "muna": {
@@ -833,12 +833,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-10T12:04:51.000Z",
-        "checkedAt": "2026-12-28T09:48:27.762Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:51.337Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "YSamed/yalqen": {
-      "lastPush": "2026-12-28T09:25:29Z",
+      "lastPush": "2026-12-29T09:08:05Z",
       "archived": false,
       "stars": 152,
       "contributors": 16,
@@ -848,9 +848,9 @@
         "url": "https://yalqen.com/",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-05T18:41:54.000Z",
-        "checkedAt": "2026-12-28T09:48:28.774Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-28T21:58:15.000Z",
+        "checkedAt": "2026-12-29T09:13:52.671Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "pulse": {
@@ -866,8 +866,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-07T00:01:36.000Z",
-        "checkedAt": "2026-12-28T09:48:29.274Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:52.773Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "tielemans-dev/woven": {
@@ -882,24 +882,24 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-28T15:27:37.000Z",
-        "checkedAt": "2026-12-28T09:48:30.747Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:55.019Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "petterblaasmo/lun": {
-      "lastPush": "2026-12-28T00:48:02Z",
+      "lastPush": "2026-12-29T09:09:06Z",
       "archived": false,
       "stars": 9,
       "contributors": 15,
-      "latestVersion": "v0.6.14",
+      "latestVersion": "v0.7.0",
       "createdAt": "2026-11-25T11:54:33Z",
       "live": {
         "url": "https://lunbrowser.com/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T19:23:24.000Z",
-        "checkedAt": "2026-12-28T09:48:31.727Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:56.432Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "lako": {
@@ -915,8 +915,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-14T19:04:32.000Z",
-        "checkedAt": "2026-12-28T09:48:31.923Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:56.831Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "sol-browser/sol": {
@@ -931,8 +931,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-03T14:18:07.000Z",
-        "checkedAt": "2026-12-28T09:48:33.152Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:13:58.594Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "CaptureContext/arx-browser": {
@@ -947,8 +947,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-16T12:56:00.000Z",
-        "checkedAt": "2026-12-28T09:48:34.520Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:00.422Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "art": {
@@ -964,12 +964,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-23T11:15:44.000Z",
-        "checkedAt": "2026-12-28T09:48:34.588Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:00.495Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Quavon-dev/tarn-browser": {
-      "lastPush": "2026-12-27T15:53:23Z",
+      "lastPush": "2026-12-29T01:08:00Z",
       "archived": false,
       "stars": 118,
       "contributors": 9,
@@ -980,8 +980,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-13T19:57:50.000Z",
-        "checkedAt": "2026-12-28T09:48:35.882Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:02.441Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "sval": {
@@ -997,30 +997,30 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-04T06:46:33.000Z",
-        "checkedAt": "2026-12-28T09:48:36.028Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:02.608Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "red545/airc": {
-      "lastPush": "2026-12-27T11:27:17Z",
+      "lastPush": "2026-12-29T00:26:32Z",
       "archived": false,
       "stars": 3,
       "contributors": 1,
-      "latestVersion": "v0.1.99",
+      "latestVersion": "v0.1.101",
       "createdAt": "2026-11-06T17:43:09Z",
       "live": {
         "url": "https://aircbrowser.com",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-04T11:06:51.000Z",
-        "checkedAt": "2026-12-28T09:48:37.261Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:04.408Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "ysalitrynskyi/stedding-browser": {
-      "lastPush": "2026-12-28T09:44:41Z",
+      "lastPush": "2026-12-29T01:44:33Z",
       "archived": false,
-      "stars": 282,
+      "stars": 283,
       "contributors": 2,
       "latestVersion": "v0.8.1",
       "createdAt": "2026-08-30T16:09:10Z",
@@ -1029,30 +1029,30 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-10T13:16:32.000Z",
-        "checkedAt": "2026-12-28T09:48:38.593Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:06.309Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "yenebeb/yarc": {
-      "lastPush": "2026-12-28T07:47:02Z",
+      "lastPush": "2026-12-29T08:17:55Z",
       "archived": false,
       "stars": 22,
       "contributors": 6,
-      "latestVersion": "v0.5.3",
+      "latestVersion": "v0.5.4",
       "createdAt": "2026-11-01T15:30:08Z",
       "live": {
         "url": "https://yarc.app/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-22T18:59:52.000Z",
-        "checkedAt": "2026-12-28T09:48:39.700Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:07.893Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "zen-browser/desktop": {
       "lastPush": "2026-12-27T23:48:22Z",
       "archived": false,
-      "stars": 46647,
+      "stars": 46652,
       "contributors": 327,
       "latestVersion": "1.28b",
       "createdAt": "2024-03-28T00:05:55Z",
@@ -1061,8 +1061,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-25T23:02:48.000Z",
-        "checkedAt": "2026-12-28T09:48:40.987Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:09.688Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "gloss": {
@@ -1078,8 +1078,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-24T07:27:15.000Z",
-        "checkedAt": "2026-12-28T09:48:41.127Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:09.801Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "aux": {
@@ -1095,30 +1095,30 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-01T01:27:50.000Z",
-        "checkedAt": "2026-12-28T09:48:41.229Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:09.925Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "judioo/darni": {
-      "lastPush": "2026-12-27T21:49:54Z",
+      "lastPush": "2026-12-28T13:14:01Z",
       "archived": false,
       "stars": 7,
       "contributors": 1,
-      "latestVersion": "v2026.1228.3499",
+      "latestVersion": "v2026.1228.3510",
       "createdAt": "2026-11-06T04:29:38Z",
       "live": {
         "url": "https://darni.imara.ae/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-17T16:55:50.000Z",
-        "checkedAt": "2026-12-28T09:48:42.713Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:11.782Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "dpfaffenbauer/OpenArch": {
       "lastPush": "2026-12-22T07:43:30Z",
       "archived": false,
-      "stars": 20,
+      "stars": 21,
       "contributors": 4,
       "latestVersion": "v0.5.8",
       "createdAt": "2026-10-27T12:15:33Z",
@@ -1126,9 +1126,9 @@
         "url": "https://openarch.app/",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-02-06T08:26:21.000Z",
-        "checkedAt": "2026-12-28T09:48:44.363Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-02-26T16:01:58.000Z",
+        "checkedAt": "2026-12-29T09:14:13.862Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "reun": {
@@ -1144,8 +1144,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-13T16:25:55.000Z",
-        "checkedAt": "2026-12-28T09:48:44.503Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:13.984Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Rektoooooo/bow": {
@@ -1159,9 +1159,9 @@
         "url": "https://github.com/Rektoooooo/bow",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:48:45.635Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:14:15.638Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "SailfishBrowser/macOS": {
@@ -1176,15 +1176,15 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-26T11:32:44.000Z",
-        "checkedAt": "2026-12-28T09:48:47.333Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:18.144Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "computer-agent-labs/dew": {
-      "lastPush": "2026-12-28T03:15:38Z",
+      "lastPush": "2026-12-29T02:09:14Z",
       "archived": false,
-      "stars": 169,
-      "contributors": 3,
+      "stars": 170,
+      "contributors": 4,
       "latestVersion": "engine-4C4C4496-5555-3144-A11B-15F60F42E836",
       "createdAt": "2026-12-07T20:52:26Z",
       "live": {
@@ -1192,8 +1192,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-01T20:40:09.000Z",
-        "checkedAt": "2026-12-28T09:48:49.077Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:20.015Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "steeven-th/flux": {
@@ -1208,8 +1208,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-10T13:07:24.000Z",
-        "checkedAt": "2026-12-28T09:48:50.149Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:21.446Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "holsu": {
@@ -1225,8 +1225,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-17T12:12:54.000Z",
-        "checkedAt": "2026-12-28T09:48:50.260Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:21.576Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "imdewan/zepper-browser": {
@@ -1241,14 +1241,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-27T23:06:38.000Z",
-        "checkedAt": "2026-12-28T09:48:51.276Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:22.964Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "ybouane/melon": {
-      "lastPush": "2026-12-27T23:50:24Z",
+      "lastPush": "2026-12-28T13:31:32Z",
       "archived": false,
-      "stars": 232,
+      "stars": 233,
       "contributors": 3,
       "latestVersion": "v159.0.8154.112-1.0.25",
       "createdAt": "2026-11-30T16:01:52Z",
@@ -1257,24 +1257,24 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-05T15:37:25.000Z",
-        "checkedAt": "2026-12-28T09:48:52.875Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:24.819Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Undermove/meridian-browser": {
-      "lastPush": "2026-12-28T06:12:24Z",
+      "lastPush": "2026-12-29T09:08:41Z",
       "archived": false,
       "stars": 68,
       "contributors": 10,
-      "latestVersion": "v1.12.0",
+      "latestVersion": "v1.15.1",
       "createdAt": "2026-10-23T06:56:02Z",
       "live": {
         "url": "https://meridianbrowser.app/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-18T10:34:56.000Z",
-        "checkedAt": "2026-12-28T09:48:54.208Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:26.483Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Donnadieu/notarc": {
@@ -1289,8 +1289,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-28T09:48:55.432Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:28.177Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "pharos": {
@@ -1306,8 +1306,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-08T01:41:46.000Z",
-        "checkedAt": "2026-12-28T09:48:55.627Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:28.343Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "narwhal": {
@@ -1323,12 +1323,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-06-06T01:44:05.000Z",
-        "checkedAt": "2026-12-28T09:48:55.735Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:28.430Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "doctorspider42/zitter": {
-      "lastPush": "2026-12-24T23:40:44Z",
+      "lastPush": "2026-12-28T17:08:20Z",
       "archived": false,
       "stars": 2,
       "contributors": 2,
@@ -1338,9 +1338,9 @@
         "url": "https://github.com/doctorspider42/zitter",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:48:57.284Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:14:30.244Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "eimyr": {
@@ -1356,8 +1356,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-02T14:19:39.000Z",
-        "checkedAt": "2026-12-28T09:48:57.730Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:30.900Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "ivy": {
@@ -1373,8 +1373,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-25T18:12:58.000Z",
-        "checkedAt": "2026-12-28T09:48:57.976Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:31.367Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Alexays/Lilo": {
@@ -1389,8 +1389,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-19T08:18:24.000Z",
-        "checkedAt": "2026-12-28T09:48:59.045Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:32.749Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "tienshiao/detour": {
@@ -1405,8 +1405,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-17T02:20:42.000Z",
-        "checkedAt": "2026-12-28T09:49:00.395Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:34.638Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "little-browser/little-browser": {
@@ -1421,24 +1421,24 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-06-05T06:04:28.000Z",
-        "checkedAt": "2026-12-28T09:49:01.771Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:36.246Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "JoSanson/velair": {
-      "lastPush": "2026-12-28T03:44:06Z",
+      "lastPush": "2026-12-29T03:24:51Z",
       "archived": false,
       "stars": 11,
       "contributors": 3,
-      "latestVersion": "v0.5.13",
+      "latestVersion": "v0.5.15",
       "createdAt": "2026-10-10T11:24:07Z",
       "live": {
         "url": "https://velair.app/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-15T06:19:59.000Z",
-        "checkedAt": "2026-12-28T09:49:03.857Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:38.530Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Acira-dev/AciraBrowser": {
@@ -1453,8 +1453,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-22T10:35:37.000Z",
-        "checkedAt": "2026-12-28T09:49:05.599Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:40.342Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "journey": {
@@ -1470,8 +1470,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-23T13:23:59.000Z",
-        "checkedAt": "2026-12-28T09:49:07.013Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:40.561Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "radium": {
@@ -1487,8 +1487,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-23T16:39:32.000Z",
-        "checkedAt": "2026-12-28T09:49:08.990Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:42.325Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "kageroumado/refrax-browser": {
@@ -1503,15 +1503,15 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-21T03:00:35.000Z",
-        "checkedAt": "2026-12-28T09:49:10.375Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:44.261Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "AFK-surf/zan": {
-      "lastPush": "2026-12-28T09:48:01Z",
+      "lastPush": "2026-12-29T09:13:50Z",
       "archived": false,
       "stars": 10,
-      "contributors": 8,
+      "contributors": 9,
       "latestVersion": "v0.5.6",
       "createdAt": "2026-12-06T07:57:16Z",
       "live": {
@@ -1519,14 +1519,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-15T05:58:35.000Z",
-        "checkedAt": "2026-12-28T09:49:11.742Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:45.685Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "carpaaaaa/oriel": {
       "lastPush": "2026-12-23T15:53:25Z",
       "archived": false,
-      "stars": 20,
+      "stars": 21,
       "contributors": 4,
       "latestVersion": "v0.1.45",
       "createdAt": "2026-11-23T21:27:01Z",
@@ -1535,12 +1535,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-22T13:37:33.000Z",
-        "checkedAt": "2026-12-28T09:49:13.078Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:47.305Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "MultiboxLabs/wren-browser": {
-      "lastPush": "2026-12-28T00:38:59Z",
+      "lastPush": "2026-12-29T02:56:44Z",
       "archived": false,
       "stars": 38,
       "contributors": 2,
@@ -1550,9 +1550,9 @@
         "url": "https://wrenbrowser.com/",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-01-28T22:30:26.000Z",
-        "checkedAt": "2026-12-28T09:49:14.362Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-02-26T21:33:31.000Z",
+        "checkedAt": "2026-12-29T09:14:48.757Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "liangmiQwQ/Afterglow": {
@@ -1566,9 +1566,9 @@
         "url": "https://github.com/liangmiQwQ/Afterglow",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:49:15.290Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:14:50.073Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "holoholo": {
@@ -1584,8 +1584,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-19T16:24:25.000Z",
-        "checkedAt": "2026-12-28T09:49:15.836Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:50.750Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "satel-lite": {
@@ -1601,8 +1601,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-02T23:53:12.000Z",
-        "checkedAt": "2026-12-28T09:49:15.997Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:51.214Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "tiff75009/arcreborn": {
@@ -1617,8 +1617,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-01T20:21:05.000Z",
-        "checkedAt": "2026-12-28T09:49:17.036Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:52.807Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "surf": {
@@ -1634,8 +1634,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-07T19:13:02.000Z",
-        "checkedAt": "2026-12-28T09:49:17.517Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:53.030Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "aster": {
@@ -1651,8 +1651,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-16T22:47:09.000Z",
-        "checkedAt": "2026-12-28T09:49:17.653Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:53.448Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "park": {
@@ -1667,9 +1667,9 @@
         "url": "https://parkweb.co/",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-01-27T16:03:50.000Z",
-        "checkedAt": "2026-12-28T09:49:17.762Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-29T06:27:13.000Z",
+        "checkedAt": "2026-12-29T09:14:53.651Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "the-browser": {
@@ -1685,8 +1685,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-04T08:26:42.000Z",
-        "checkedAt": "2026-12-28T09:49:18.204Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:54.064Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "kodolaHQ/Ressac": {
@@ -1701,14 +1701,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-12T23:26:06.000Z",
-        "checkedAt": "2026-12-28T09:49:19.572Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:55.798Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "yuvrajangadsingh/camber": {
       "lastPush": "2026-12-16T08:29:39Z",
       "archived": false,
-      "stars": 29,
+      "stars": 30,
       "contributors": 2,
       "latestVersion": "v0.6.6",
       "createdAt": "2026-10-26T07:41:20Z",
@@ -1717,8 +1717,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-30T06:07:22.000Z",
-        "checkedAt": "2026-12-28T09:49:20.626Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:57.081Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "ego-lite": {
@@ -1734,8 +1734,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-05-14T13:56:48.000Z",
-        "checkedAt": "2026-12-28T09:49:21.001Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:57.406Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "cam-browser/cam-browser": {
@@ -1750,8 +1750,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-28T09:49:22.116Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:58.900Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "flight": {
@@ -1767,8 +1767,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-08T14:51:11.000Z",
-        "checkedAt": "2026-12-28T09:49:22.315Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:14:59.049Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "baculinivan-web/Point": {
@@ -1783,14 +1783,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-28T09:49:23.573Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:00.635Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "MorganDavid/describe-browser": {
       "lastPush": "2026-12-26T19:12:46Z",
       "archived": false,
-      "stars": 15,
+      "stars": 20,
       "contributors": 1,
       "latestVersion": "v0.4.0",
       "createdAt": "2026-12-13T08:04:08Z",
@@ -1799,15 +1799,15 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-19T08:36:50.000Z",
-        "checkedAt": "2026-12-28T09:49:24.847Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:02.029Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "crest-browser/Crest": {
-      "lastPush": "2026-12-28T07:27:04Z",
+      "lastPush": "2026-12-29T09:07:16Z",
       "archived": false,
       "stars": 1639,
-      "contributors": 29,
+      "contributors": 31,
       "latestVersion": "v0.14.0",
       "createdAt": "2026-08-15T21:50:11Z",
       "live": {
@@ -1815,8 +1815,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-14T13:13:19.000Z",
-        "checkedAt": "2026-12-28T09:49:26.008Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:03.692Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "creamy": {
@@ -1832,12 +1832,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-27T13:30:27.000Z",
-        "checkedAt": "2026-12-28T09:49:26.252Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:03.920Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Crescent-Browser/crescent-browser": {
-      "lastPush": "2026-12-28T09:21:36Z",
+      "lastPush": "2026-12-28T19:29:28Z",
       "archived": false,
       "stars": 0,
       "contributors": 1,
@@ -1848,8 +1848,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-11T12:20:59.000Z",
-        "checkedAt": "2026-12-28T09:49:27.337Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:05.365Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "brow-app/brow": {
@@ -1864,12 +1864,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-28T09:49:28.895Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:07.343Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "lucianodiisouza/flecha-browser": {
-      "lastPush": "2026-12-21T15:05:15Z",
+      "lastPush": "2026-12-28T15:22:32Z",
       "archived": false,
       "stars": 166,
       "contributors": 15,
@@ -1880,24 +1880,24 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-23T23:49:26.000Z",
-        "checkedAt": "2026-12-28T09:49:29.966Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:08.914Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "MayankJha0333/Kite": {
-      "lastPush": "2026-12-28T08:14:48Z",
+      "lastPush": "2026-12-29T06:32:14Z",
       "archived": false,
       "stars": 4,
       "contributors": 1,
-      "latestVersion": "2.3.0",
+      "latestVersion": "2.3.1",
       "createdAt": "2026-11-04T20:20:35Z",
       "live": {
         "url": "https://kite-browser.vercel.app/",
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-29T11:46:09.000Z",
-        "checkedAt": "2026-12-28T09:49:31.128Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:10.477Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "amsultan2010/radian-browser": {
@@ -1911,15 +1911,15 @@
         "url": "https://github.com/amsultan2010/radian-browser",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:49:32.321Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:15:12.082Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "d4mr/tangent": {
       "lastPush": "2026-12-28T03:33:44Z",
       "archived": false,
-      "stars": 8,
+      "stars": 9,
       "contributors": 2,
       "latestVersion": null,
       "createdAt": "2026-12-25T00:27:24Z",
@@ -1928,8 +1928,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-21T00:42:55.000Z",
-        "checkedAt": "2026-12-28T09:49:34.130Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:14.204Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "rudder": {
@@ -1945,14 +1945,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-14T09:49:21.000Z",
-        "checkedAt": "2026-12-28T09:49:34.209Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:14.295Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "magnetite-browser/magnetite": {
-      "lastPush": "2026-12-27T13:02:25Z",
+      "lastPush": "2026-12-28T10:54:09Z",
       "archived": false,
-      "stars": 108,
+      "stars": 111,
       "contributors": 11,
       "latestVersion": "v0.0.38",
       "createdAt": "2026-11-07T00:55:34Z",
@@ -1961,14 +1961,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-08T22:07:40.000Z",
-        "checkedAt": "2026-12-28T09:49:35.251Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:15.776Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "VastSea0/hilal-browser": {
-      "lastPush": "2026-12-28T09:43:48Z",
+      "lastPush": "2026-12-28T19:59:39Z",
       "archived": false,
-      "stars": 42,
+      "stars": 43,
       "contributors": 5,
       "latestVersion": "v0.6.0",
       "createdAt": "2026-05-12T21:14:31Z",
@@ -1977,30 +1977,30 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-29T11:46:09.000Z",
-        "checkedAt": "2026-12-28T09:49:36.292Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:18.102Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "insacc/keystone": {
-      "lastPush": "2026-12-28T09:44:52Z",
+      "lastPush": "2026-12-28T18:32:09Z",
       "archived": false,
       "stars": 0,
       "contributors": 1,
-      "latestVersion": "v0.0.5-202612262204",
+      "latestVersion": "v0.0.6-202612281327",
       "createdAt": "2026-12-11T14:56:31Z",
       "live": {
         "url": "https://github.com/insacc/keystone",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:49:38.067Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:15:19.994Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "the-ora/browser": {
       "lastPush": "2026-12-27T15:54:16Z",
       "archived": false,
-      "stars": 2235,
+      "stars": 2236,
       "contributors": 27,
       "latestVersion": "v0.2.16",
       "createdAt": "2025-08-09T22:25:31Z",
@@ -2009,8 +2009,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-22T01:41:27.000Z",
-        "checkedAt": "2026-12-28T09:49:39.637Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:21.954Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "lens": {
@@ -2026,8 +2026,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-24T16:53:02.000Z",
-        "checkedAt": "2026-12-28T09:49:40.100Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:22.421Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "tweed": {
@@ -2043,14 +2043,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-14T22:28:33.000Z",
-        "checkedAt": "2026-12-28T09:49:40.214Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:22.601Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Kjell6/Tara-Browser": {
-      "lastPush": "2026-12-28T09:43:11Z",
+      "lastPush": "2026-12-29T08:22:54Z",
       "archived": false,
-      "stars": 156,
+      "stars": 160,
       "contributors": 6,
       "latestVersion": "v2.1.1",
       "createdAt": "2026-09-21T15:32:19Z",
@@ -2059,14 +2059,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-18T21:32:01.000Z",
-        "checkedAt": "2026-12-28T09:49:41.571Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:24.643Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "by-architect/Dejavu": {
-      "lastPush": "2026-12-28T01:07:54Z",
+      "lastPush": "2026-12-29T02:25:17Z",
       "archived": false,
-      "stars": 237,
+      "stars": 238,
       "contributors": null,
       "latestVersion": "v5.0.1",
       "createdAt": "2026-09-25T10:32:50Z",
@@ -2075,14 +2075,14 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-15T02:00:13.000Z",
-        "checkedAt": "2026-12-28T09:49:51.686Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:35.108Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Dweep4269/sideraven": {
       "lastPush": "2026-12-20T10:47:08Z",
       "archived": false,
-      "stars": 218,
+      "stars": 219,
       "contributors": 528,
       "latestVersion": "v1.4.1",
       "createdAt": "2026-10-11T18:15:55Z",
@@ -2090,25 +2090,25 @@
         "url": "https://github.com/Dweep4269/sideraven",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:49:53.461Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:15:37.036Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "visiuun/ark-browser": {
-      "lastPush": "2026-12-26T17:10:58Z",
+      "lastPush": "2026-12-28T21:31:43Z",
       "archived": false,
-      "stars": 56,
+      "stars": 58,
       "contributors": 2,
-      "latestVersion": "v1.21.0",
+      "latestVersion": "v1.22.0",
       "createdAt": "2026-11-14T16:43:36Z",
       "live": {
         "url": "https://github.com/visiuun/ark-browser",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:49:55.126Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:15:38.817Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "amar3ndar/nook-android": {
@@ -2122,9 +2122,9 @@
         "url": "https://github.com/amar3ndar/nook-android",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:49:56.642Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:15:40.718Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "sleepyturtler/Haven-Browser": {
@@ -2138,15 +2138,15 @@
         "url": "https://github.com/sleepyturtler/Haven-Browser",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:49:58.355Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:15:42.845Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Nerzouille/Koan": {
-      "lastPush": "2026-12-25T04:49:23Z",
+      "lastPush": "2026-12-28T11:33:06Z",
       "archived": false,
-      "stars": 24,
+      "stars": 23,
       "contributors": 4,
       "latestVersion": "v1.0.0-beta.3",
       "createdAt": "2026-10-12T09:20:56Z",
@@ -2154,9 +2154,9 @@
         "url": "https://github.com/Nerzouille/Koan",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:50:00.077Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:15:44.777Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Kuret/Mellow": {
@@ -2170,9 +2170,9 @@
         "url": "https://github.com/Kuret/Mellow",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:50:01.640Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:15:46.997Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "facet": {
@@ -2188,8 +2188,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-05T06:49:28.000Z",
-        "checkedAt": "2026-12-28T09:50:02.029Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:47.641Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "beam": {
@@ -2205,8 +2205,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-24T04:21:24.000Z",
-        "checkedAt": "2026-12-28T09:50:02.102Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:47.710Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "tern": {
@@ -2222,8 +2222,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-26T14:27:53.000Z",
-        "checkedAt": "2026-12-28T09:50:02.184Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:47.801Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "scadavide55/Tacet": {
@@ -2238,8 +2238,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-28T09:50:03.401Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:49.451Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "surfpad": {
@@ -2254,9 +2254,9 @@
         "url": "https://surfpad.app/",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-02-27T19:21:08.000Z",
-        "checkedAt": "2026-12-28T09:50:03.573Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-02-27T04:34:05.000Z",
+        "checkedAt": "2026-12-29T09:15:49.638Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "unitybtw/nova-browser": {
@@ -2271,8 +2271,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-29T11:46:09.000Z",
-        "checkedAt": "2026-12-28T09:50:04.529Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:50.979Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "amadoubaui/orbe": {
@@ -2286,9 +2286,9 @@
         "url": "https://github.com/amadoubaui/orbe",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:50:05.579Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:15:52.441Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "debdeepsen2004/arcky": {
@@ -2303,8 +2303,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-28T09:50:06.898Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:54.295Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "aamancio/talos-browser": {
@@ -2319,8 +2319,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-21T20:45:48.000Z",
-        "checkedAt": "2026-12-28T09:50:07.991Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:55.757Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "marvinvr/my-browser": {
@@ -2334,9 +2334,9 @@
         "url": "https://github.com/marvinvr/my-browser",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:50:08.959Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:15:57.086Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "earlybrowser/early-browser": {
@@ -2351,8 +2351,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": null,
-        "checkedAt": "2026-12-28T09:50:10.470Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:59.231Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "viola": {
@@ -2368,8 +2368,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-22T18:21:14.000Z",
-        "checkedAt": "2026-12-28T09:50:10.731Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:15:59.502Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Oblada-Browser/oblada": {
@@ -2384,8 +2384,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-28T09:50:11.995Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:16:01.085Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "mine": {
@@ -2401,12 +2401,12 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-29T15:19:05.000Z",
-        "checkedAt": "2026-12-28T09:50:12.158Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:16:01.306Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "dr-baker/Arcium-macOS": {
-      "lastPush": "2026-11-03T07:37:51Z",
+      "lastPush": "2026-12-29T06:45:20Z",
       "archived": false,
       "stars": 33,
       "contributors": 22,
@@ -2416,9 +2416,9 @@
         "url": "https://github.com/dr-baker/Arcium-macOS",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:50:13.549Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:16:03.049Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "joinprototype/kaizu": {
@@ -2432,9 +2432,9 @@
         "url": "https://kaizu.joinprototype.com/",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-01-28T21:20:40.000Z",
-        "checkedAt": "2026-12-28T09:50:15.155Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-02-26T20:19:14.000Z",
+        "checkedAt": "2026-12-29T09:16:04.911Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Bambeek/solamar": {
@@ -2449,8 +2449,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-03-24T09:06:47.000Z",
-        "checkedAt": "2026-12-28T09:50:16.186Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:16:06.333Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Nesbesss/Feather": {
@@ -2464,9 +2464,9 @@
         "url": "https://github.com/Nesbesss/Feather",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:50:17.462Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:16:08.133Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "flashrod/orb": {
@@ -2481,8 +2481,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-29T11:46:09.000Z",
-        "checkedAt": "2026-12-28T09:50:19.377Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:16:10.272Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "davidjbeveridge/tangent": {
@@ -2496,9 +2496,9 @@
         "url": "https://github.com/davidjbeveridge/tangent",
         "ok": true,
         "status": 200,
-        "tlsExpiresAt": "2027-03-26T00:16:15.000Z",
-        "checkedAt": "2026-12-28T09:50:20.718Z",
-        "lastAlive": "2026-12-28"
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:16:11.848Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "ivantacca/swell": {
@@ -2513,8 +2513,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-28T09:50:22.565Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:16:14.050Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "Tequila-sunset671/somnia": {
@@ -2529,8 +2529,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
-        "checkedAt": "2026-12-28T09:50:23.651Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:16:15.402Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "okafrancois/circa": {
@@ -2545,8 +2545,8 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-01-29T22:38:37.000Z",
-        "checkedAt": "2026-12-28T09:50:24.882Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:16:17.125Z",
+        "lastAlive": "2026-12-29"
       }
     },
     "amenophis/arbalete": {
@@ -2561,8 +2561,890 @@
         "ok": true,
         "status": 200,
         "tlsExpiresAt": "2027-02-04T14:44:50.000Z",
-        "checkedAt": "2026-12-28T09:50:26.189Z",
-        "lastAlive": "2026-12-28"
+        "checkedAt": "2026-12-29T09:16:18.840Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "pingdotgg/t3code": {
+      "lastPush": "2026-12-29T09:09:35Z",
+      "archived": false,
+      "stars": 116090,
+      "contributors": 2040,
+      "latestVersion": "v0.1.18",
+      "createdAt": "2026-02-08T23:46:22Z",
+      "live": {
+        "url": "https://t3.codes/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-18T15:13:55.000Z",
+        "checkedAt": "2026-12-29T09:16:20.538Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "hardbeat920/monocode": {
+      "lastPush": "2026-12-23T09:05:57Z",
+      "archived": false,
+      "stars": 4573,
+      "contributors": 88,
+      "latestVersion": "v0.16.0",
+      "createdAt": "2026-08-20T09:16:02Z",
+      "live": {
+        "url": "https://usemono.dev/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-22T00:29:16.000Z",
+        "checkedAt": "2026-12-29T09:16:21.811Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "usezoes/zoes": {
+      "lastPush": "2026-12-29T08:53:34Z",
+      "archived": false,
+      "stars": 336,
+      "contributors": 12,
+      "latestVersion": "v0.1.108",
+      "createdAt": "2026-09-30T07:35:50Z",
+      "live": {
+        "url": "https://zoes.dev/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-24T15:53:09.000Z",
+        "checkedAt": "2026-12-29T09:16:23.657Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "stablyai/orca": {
+      "lastPush": "2026-12-29T09:16:15Z",
+      "archived": false,
+      "stars": 221486,
+      "contributors": 1558,
+      "latestVersion": "v1.4.326",
+      "createdAt": "2026-03-17T03:28:57Z",
+      "live": {
+        "url": "https://orca.dev/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T03:36:27.000Z",
+        "checkedAt": "2026-12-29T09:16:26.435Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "anomalyco/opencode": {
+      "lastPush": "2026-12-29T09:14:42Z",
+      "archived": false,
+      "stars": 237390,
+      "contributors": 1128,
+      "latestVersion": "v2.7.0",
+      "createdAt": "2025-04-30T20:08:00Z",
+      "live": {
+        "url": "https://opencode.ai",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-27T03:44:33.000Z",
+        "checkedAt": "2026-12-29T09:16:27.970Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "earendil-works/pi": {
+      "lastPush": "2026-12-28T02:37:20Z",
+      "archived": false,
+      "stars": 130370,
+      "contributors": 325,
+      "latestVersion": "v1.12.0",
+      "createdAt": "2025-08-09T14:03:50Z",
+      "live": null
+    },
+    "OpenHands/openhands": {
+      "lastPush": "2026-12-29T09:08:59Z",
+      "archived": false,
+      "stars": 96641,
+      "contributors": 619,
+      "latestVersion": "v1.60.0",
+      "createdAt": "2024-03-13T03:33:31Z",
+      "live": {
+        "url": "https://openhands.dev",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-21T16:49:57.000Z",
+        "checkedAt": "2026-12-29T09:16:30.944Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "cline/cline": {
+      "lastPush": "2026-12-23T21:24:18Z",
+      "archived": false,
+      "stars": 72429,
+      "contributors": 357,
+      "latestVersion": "v4.1.30",
+      "createdAt": "2024-07-06T07:28:10Z",
+      "live": {
+        "url": "https://cline.bot",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-25T14:42:36.000Z",
+        "checkedAt": "2026-12-29T09:16:32.860Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "Kilo-Org/kilocode": {
+      "lastPush": "2026-12-29T08:18:50Z",
+      "archived": false,
+      "stars": 28438,
+      "contributors": 1279,
+      "latestVersion": "jetbrains/v7.2.1",
+      "createdAt": "2025-03-10T15:34:26Z",
+      "live": {
+        "url": "https://kilo.ai/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-08T12:22:54.000Z",
+        "checkedAt": "2026-12-29T09:16:34.557Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "aaif-goose/goose": {
+      "lastPush": "2026-12-29T00:26:35Z",
+      "archived": false,
+      "stars": 58348,
+      "contributors": 741,
+      "latestVersion": "v1.64.0",
+      "createdAt": "2024-08-23T19:03:36Z",
+      "live": {
+        "url": "https://goose-docs.ai/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-08T18:40:21.000Z",
+        "checkedAt": "2026-12-29T09:16:36.371Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "charmbracelet/crush": {
+      "lastPush": "2026-12-29T07:35:26Z",
+      "archived": false,
+      "stars": 29886,
+      "contributors": 180,
+      "latestVersion": "v1.2.1",
+      "createdAt": "2025-05-21T12:14:57Z",
+      "live": {
+        "url": "https://crush.charm.land",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-10T14:02:28.000Z",
+        "checkedAt": "2026-12-29T09:16:37.924Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "manaflow-ai/cmux": {
+      "lastPush": "2026-12-29T09:16:29Z",
+      "archived": false,
+      "stars": 29338,
+      "contributors": 273,
+      "latestVersion": "v0.65.2.2",
+      "createdAt": "2026-01-28T10:03:24Z",
+      "live": {
+        "url": "https://cmux.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-18T11:27:36.000Z",
+        "checkedAt": "2026-12-29T09:16:39.380Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "getpaseo/paseo": {
+      "lastPush": "2026-12-29T08:57:18Z",
+      "archived": false,
+      "stars": 29159,
+      "contributors": 366,
+      "latestVersion": "v0.23.0",
+      "createdAt": "2025-10-13T12:27:02Z",
+      "live": {
+        "url": "https://paseo.sh",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-01T18:43:21.000Z",
+        "checkedAt": "2026-12-29T09:16:40.815Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "BloopAI/vibe-kanban": {
+      "lastPush": "2026-12-05T10:39:54Z",
+      "archived": false,
+      "stars": 29101,
+      "contributors": 69,
+      "latestVersion": "v0.1.48.1796459290",
+      "createdAt": "2025-06-14T19:10:21Z",
+      "live": {
+        "url": "https://www.vibekanban.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-24T16:21:03.000Z",
+        "checkedAt": "2026-12-29T09:16:42.639Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "openchamber/openchamber": {
+      "lastPush": "2026-12-29T02:48:09Z",
+      "archived": false,
+      "stars": 14129,
+      "contributors": 526,
+      "latestVersion": "v2.12.1",
+      "createdAt": "2025-09-11T10:34:59Z",
+      "live": {
+        "url": "https://openchamber.dev/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-04T03:18:47.000Z",
+        "checkedAt": "2026-12-29T09:16:44.348Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "omnigent-ai/omnigent": {
+      "lastPush": "2026-12-29T09:16:40Z",
+      "archived": false,
+      "stars": 11972,
+      "contributors": 380,
+      "latestVersion": "v0.27.0",
+      "createdAt": "2026-06-11T12:18:13Z",
+      "live": {
+        "url": "https://omnigent.ai",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T15:07:37.000Z",
+        "checkedAt": "2026-12-29T09:16:45.877Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "OrchestratorInc/agent-orchestrator": {
+      "lastPush": "2026-12-29T09:16:24Z",
+      "archived": false,
+      "stars": 16288,
+      "contributors": 172,
+      "latestVersion": "v0.16.3",
+      "createdAt": "2026-02-13T09:52:36Z",
+      "live": {
+        "url": "https://orchestrator.inc",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-20T07:44:32.000Z",
+        "checkedAt": "2026-12-29T09:16:47.233Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "generalaction/emdash": {
+      "lastPush": "2026-12-29T09:13:40Z",
+      "archived": false,
+      "stars": 6423,
+      "contributors": 180,
+      "latestVersion": "v1.2.31",
+      "createdAt": "2025-08-28T07:19:57Z",
+      "live": {
+        "url": "https://emdash.com/classic",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-21T14:07:02.000Z",
+        "checkedAt": "2026-12-29T09:16:48.687Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "ParadevAI/Paradev": {
+      "lastPush": "2026-12-29T09:16:07Z",
+      "archived": false,
+      "stars": 17769,
+      "contributors": 186,
+      "latestVersion": "desktop-v2.2.0",
+      "createdAt": "2025-10-21T09:16:51Z",
+      "live": {
+        "url": "https://paradev.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-08T20:47:12.000Z",
+        "checkedAt": "2026-12-29T09:16:50.794Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "BytePioneer-AI/codex-host": {
+      "lastPush": "2026-12-29T09:14:54Z",
+      "archived": false,
+      "stars": 4623,
+      "contributors": 196,
+      "latestVersion": "v0.66.0",
+      "createdAt": "2026-07-24T08:06:43Z",
+      "live": {
+        "url": "https://chost.dev",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-25T04:44:11.000Z",
+        "checkedAt": "2026-12-29T09:16:52.327Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "makecindy/cindy": {
+      "lastPush": "2026-12-29T09:15:35Z",
+      "archived": false,
+      "stars": 11756,
+      "contributors": 364,
+      "latestVersion": "v0.1.212",
+      "createdAt": "2026-07-22T17:49:34Z",
+      "live": {
+        "url": "https://cindy.app",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-25T23:59:59.000Z",
+        "checkedAt": "2026-12-29T09:16:53.864Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "kirodotdev/KiroCrew": {
+      "lastPush": "2026-12-29T09:16:54Z",
+      "archived": false,
+      "stars": 5578,
+      "contributors": 492,
+      "latestVersion": "v0.17.0",
+      "createdAt": "2026-07-16T21:21:54Z",
+      "live": {
+        "url": "https://kiro.dev/crew/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-05-04T00:11:33.000Z",
+        "checkedAt": "2026-12-29T09:16:56.892Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "agent-of-empires/agent-of-empires": {
+      "lastPush": "2026-12-29T09:13:24Z",
+      "archived": false,
+      "stars": 5516,
+      "contributors": 173,
+      "latestVersion": "v1.31.0",
+      "createdAt": "2026-01-09T17:23:31Z",
+      "live": {
+        "url": "http://www.agent-of-empires.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": null,
+        "checkedAt": "2026-12-29T09:16:58.413Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "crynta/terax-ai": {
+      "lastPush": "2026-12-29T00:28:28Z",
+      "archived": false,
+      "stars": 9540,
+      "contributors": 89,
+      "latestVersion": "v1.0.2",
+      "createdAt": "2026-04-21T18:33:12Z",
+      "live": {
+        "url": "https://terax.app",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-01T12:26:27.000Z",
+        "checkedAt": "2026-12-29T09:16:59.859Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "tryatlas/atlas": {
+      "lastPush": "2026-12-28T12:41:48Z",
+      "archived": false,
+      "stars": 9039,
+      "contributors": 60,
+      "latestVersion": "alpha-0.6.0",
+      "createdAt": "2026-05-14T16:48:52Z",
+      "live": {
+        "url": "https://www.tryatlas.cc/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-18T12:48:40.000Z",
+        "checkedAt": "2026-12-29T09:17:02.003Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "get-bb/bb": {
+      "lastPush": "2026-12-29T09:16:55Z",
+      "archived": false,
+      "stars": 7165,
+      "contributors": 137,
+      "latestVersion": "desktop-v0.52.1",
+      "createdAt": "2026-02-24T22:32:40Z",
+      "live": {
+        "url": "https://getbb.app",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-06T05:45:50.000Z",
+        "checkedAt": "2026-12-29T09:17:03.465Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "coleam00/Archon": {
+      "lastPush": "2026-12-29T09:10:47Z",
+      "archived": false,
+      "stars": 24232,
+      "contributors": 118,
+      "latestVersion": "v0.21.0",
+      "createdAt": "2025-02-07T21:04:12Z",
+      "live": {
+        "url": "https://archon.diy",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-04T21:03:51.000Z",
+        "checkedAt": "2026-12-29T09:17:04.821Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "1jehuang/jcode": {
+      "lastPush": "2026-12-29T04:55:56Z",
+      "archived": false,
+      "stars": 24243,
+      "contributors": 65,
+      "latestVersion": "v1.12.0",
+      "createdAt": "2026-01-05T09:43:36Z",
+      "live": {
+        "url": "https://jcode.sh",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-01-30T04:10:14.000Z",
+        "checkedAt": "2026-12-29T09:17:06.181Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "QwenLM/qwen-code": {
+      "lastPush": "2026-12-29T09:16:14Z",
+      "archived": false,
+      "stars": 31666,
+      "contributors": 712,
+      "latestVersion": "sdk-typescript-v0.1.64",
+      "createdAt": "2025-06-26T01:37:46Z",
+      "live": {
+        "url": "https://qwenlm.github.io/qwen-code-docs/en/users/overview",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": null,
+        "checkedAt": "2026-12-29T09:17:07.619Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "zed-industries/zed": {
+      "lastPush": "2026-12-29T02:43:49Z",
+      "archived": false,
+      "stars": 97800,
+      "contributors": 2503,
+      "latestVersion": "v1.33.0",
+      "createdAt": "2021-02-20T03:01:06Z",
+      "live": {
+        "url": "https://zed.dev",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-27T00:32:47.000Z",
+        "checkedAt": "2026-12-29T09:17:09.496Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "onlook-dev/onlook": {
+      "lastPush": "2026-12-27T01:07:08Z",
+      "archived": false,
+      "stars": 28791,
+      "contributors": 112,
+      "latestVersion": "v2.0.2",
+      "createdAt": "2024-06-25T19:16:02Z",
+      "live": {
+        "url": "https://onlook.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-11T03:45:44.000Z",
+        "checkedAt": "2026-12-29T09:17:11.041Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "can1357/oh-my-pi": {
+      "lastPush": "2026-12-29T09:16:16Z",
+      "archived": false,
+      "stars": 42166,
+      "contributors": 1347,
+      "latestVersion": "v19.8.16",
+      "createdAt": "2025-12-31T14:01:28Z",
+      "live": {
+        "url": "https://omp.sh",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-06T06:45:10.000Z",
+        "checkedAt": "2026-12-29T09:17:12.659Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "Twigpine/openclaude": {
+      "lastPush": "2026-12-29T03:33:36Z",
+      "archived": false,
+      "stars": 34901,
+      "contributors": 184,
+      "latestVersion": "v0.40.0",
+      "createdAt": "2026-04-01T03:15:49Z",
+      "live": {
+        "url": "https://openclaude.twigpine.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-13T14:24:16.000Z",
+        "checkedAt": "2026-12-29T09:17:14.055Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "codewhale-hq/Codewhale": {
+      "lastPush": "2026-12-29T08:36:00Z",
+      "archived": false,
+      "stars": 41318,
+      "contributors": 296,
+      "latestVersion": "v0.10.5",
+      "createdAt": "2026-01-19T18:21:01Z",
+      "live": {
+        "url": "https://codewhale.net/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": null,
+        "checkedAt": "2026-12-29T09:17:15.646Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "storytold/craft-anything": {
+      "lastPush": "2026-12-29T09:16:00Z",
+      "archived": false,
+      "stars": 56904,
+      "contributors": 158,
+      "latestVersion": "v0.7.0",
+      "createdAt": "2026-10-31T14:50:00Z",
+      "live": null
+    },
+    "herdrdev/herdr": {
+      "lastPush": "2026-12-05T21:06:12Z",
+      "archived": false,
+      "stars": 56804,
+      "contributors": 91,
+      "latestVersion": "v0.9.5",
+      "createdAt": "2026-03-27T17:54:33Z",
+      "live": {
+        "url": "https://herdr.dev",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T19:49:29.000Z",
+        "checkedAt": "2026-12-29T09:17:20.301Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "langchain-ai/open-swe": {
+      "lastPush": "2026-12-29T08:22:31Z",
+      "archived": false,
+      "stars": 11373,
+      "contributors": 112,
+      "latestVersion": "desktop-v0.3.31",
+      "createdAt": "2025-05-21T21:44:24Z",
+      "live": {
+        "url": "https://www.langchain.com/blog/open-swe-an-open-source-framework-for-internal-coding-agents",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-25T05:31:32.000Z",
+        "checkedAt": "2026-12-29T09:17:21.965Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "olimorris/codecompanion.nvim": {
+      "lastPush": "2026-12-25T09:19:12Z",
+      "archived": false,
+      "stars": 7003,
+      "contributors": 212,
+      "latestVersion": "v20.7.0",
+      "createdAt": "2023-12-27T17:32:51Z",
+      "live": {
+        "url": "https://codecompanion.olimorris.dev",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-18T22:34:03.000Z",
+        "checkedAt": "2026-12-29T09:17:23.409Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "vastsa/PI-Desktop": {
+      "lastPush": "2026-12-29T08:54:51Z",
+      "archived": false,
+      "stars": 8801,
+      "contributors": 167,
+      "latestVersion": "v0.25.2",
+      "createdAt": "2023-03-22T14:23:39Z",
+      "live": {
+        "url": "https://www.aiuo.net",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T20:40:15.000Z",
+        "checkedAt": "2026-12-29T09:17:24.719Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "code-yeongyu/oh-my-openagent": {
+      "lastPush": "2026-12-29T08:59:39Z",
+      "archived": false,
+      "stars": 71666,
+      "contributors": 435,
+      "latestVersion": "v5.1.202",
+      "createdAt": "2025-12-03T01:40:05Z",
+      "live": {
+        "url": "https://omo.dev",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-27T01:03:19.000Z",
+        "checkedAt": "2026-12-29T09:17:26.683Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "ccusage/ccusage": {
+      "lastPush": "2026-12-29T05:26:11Z",
+      "archived": false,
+      "stars": 20086,
+      "contributors": 84,
+      "latestVersion": "v20.1.6",
+      "createdAt": "2025-05-29T16:56:50Z",
+      "live": {
+        "url": "https://ccusage.com/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-20T19:31:49.000Z",
+        "checkedAt": "2026-12-29T09:17:35.227Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "musistudio/claude-code-router": {
+      "lastPush": "2026-12-29T01:09:51Z",
+      "archived": false,
+      "stars": 38747,
+      "contributors": 82,
+      "latestVersion": "v3.1.6",
+      "createdAt": "2025-02-25T02:17:18Z",
+      "live": {
+        "url": "https://ccrdesk.top/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-20T14:17:08.000Z",
+        "checkedAt": "2026-12-29T09:17:36.719Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "github/spec-kit": {
+      "lastPush": "2026-12-24T21:53:14Z",
+      "archived": false,
+      "stars": 157458,
+      "contributors": 391,
+      "latestVersion": "v1.5.1",
+      "createdAt": "2025-08-21T22:54:31Z",
+      "live": {
+        "url": "https://github.github.com/spec-kit/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-29T09:17:38.608Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "yamadashy/repomix": {
+      "lastPush": "2026-12-29T07:55:12Z",
+      "archived": false,
+      "stars": 30204,
+      "contributors": 96,
+      "latestVersion": "v1.19.0",
+      "createdAt": "2024-07-13T07:11:32Z",
+      "live": {
+        "url": "https://repomix.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-04T09:57:57.000Z",
+        "checkedAt": "2026-12-29T09:17:40.254Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "coderamp-labs/gitingest": {
+      "lastPush": "2026-12-23T22:32:05Z",
+      "archived": false,
+      "stars": 16452,
+      "contributors": 55,
+      "latestVersion": "v0.3.1",
+      "createdAt": "2024-11-29T08:27:18Z",
+      "live": {
+        "url": "https://gitingest.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-16T10:16:58.000Z",
+        "checkedAt": "2026-12-29T09:17:41.678Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "mufeedvh/code2prompt": {
+      "lastPush": "2026-12-28T18:38:32Z",
+      "archived": false,
+      "stars": 7805,
+      "contributors": 55,
+      "latestVersion": "v4.4.0",
+      "createdAt": "2024-03-09T12:42:06Z",
+      "live": {
+        "url": "https://code2prompt.dev",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-19T23:46:17.000Z",
+        "checkedAt": "2026-12-29T09:17:43.076Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "oraios/serena": {
+      "lastPush": "2026-12-28T13:31:03Z",
+      "archived": false,
+      "stars": 32602,
+      "contributors": 292,
+      "latestVersion": "v2.1.0",
+      "createdAt": "2025-03-23T22:35:24Z",
+      "live": {
+        "url": "https://oraios.github.io/serena",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": null,
+        "checkedAt": "2026-12-29T09:17:44.990Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "microsoft/playwright-mcp": {
+      "lastPush": "2026-12-28T21:48:33Z",
+      "archived": false,
+      "stars": 41634,
+      "contributors": 76,
+      "latestVersion": "v0.0.88",
+      "createdAt": "2025-03-21T17:48:36Z",
+      "live": {
+        "url": "https://github.com/microsoft/playwright-mcp",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-27T23:42:09.000Z",
+        "checkedAt": "2026-12-29T09:29:49.476Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "ChromeDevTools/chrome-devtools-mcp": {
+      "lastPush": "2026-12-28T15:05:18Z",
+      "archived": false,
+      "stars": 64932,
+      "contributors": 194,
+      "latestVersion": "chrome-devtools-mcp-v1.17.0",
+      "createdAt": "2025-09-11T10:39:55Z",
+      "live": {
+        "url": "https://developer.chrome.com/docs/devtools/agents",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-22T08:34:45.000Z",
+        "checkedAt": "2026-12-29T09:17:48.285Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "upstash/context7": {
+      "lastPush": "2026-12-29T09:01:57Z",
+      "archived": false,
+      "stars": 67105,
+      "contributors": 150,
+      "latestVersion": "@upstash/context7-mcp@4.9.20",
+      "createdAt": "2025-03-26T23:40:39Z",
+      "live": {
+        "url": "https://context7.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-02T15:22:33.000Z",
+        "checkedAt": "2026-12-29T09:17:50.124Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "PrefectHQ/fastmcp": {
+      "lastPush": "2026-12-29T09:02:43Z",
+      "archived": false,
+      "stars": 29169,
+      "contributors": 488,
+      "latestVersion": "v4.2.12",
+      "createdAt": "2024-11-30T01:47:40Z",
+      "live": {
+        "url": "https://gofastmcp.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-24T18:38:55.000Z",
+        "checkedAt": "2026-12-29T09:17:51.626Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "gitbutlerapp/gitbutler": {
+      "lastPush": "2026-12-29T09:02:19Z",
+      "archived": false,
+      "stars": 22158,
+      "contributors": 182,
+      "latestVersion": "release/0.23.8",
+      "createdAt": "2023-01-31T14:56:22Z",
+      "live": {
+        "url": "https://gitbutler.com",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-06-06T12:02:14.000Z",
+        "checkedAt": "2026-12-29T09:17:53.031Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "millionco/react-doctor": {
+      "lastPush": "2026-12-21T16:28:39Z",
+      "archived": false,
+      "stars": 15379,
+      "contributors": 17,
+      "latestVersion": "oxlint-plugin-react-doctor@0.9.23",
+      "createdAt": "2026-02-13T09:02:13Z",
+      "live": {
+        "url": "https://react.doctor",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-18T15:46:00.000Z",
+        "checkedAt": "2026-12-29T09:17:54.558Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "The-PR-Agent/pr-agent": {
+      "lastPush": "2026-12-28T23:15:40Z",
+      "archived": false,
+      "stars": 17341,
+      "contributors": 497,
+      "latestVersion": "v0.51.0",
+      "createdAt": "2023-07-05T21:02:15Z",
+      "live": {
+        "url": "https://www.pr-agent.ai",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-03-12T05:21:18.000Z",
+        "checkedAt": "2026-12-29T09:17:56.077Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "lnkiai/m3e-canvas": {
+      "lastPush": "2026-12-01T11:21:59Z",
+      "archived": false,
+      "stars": 11277,
+      "contributors": 17,
+      "latestVersion": "v1.0.0",
+      "createdAt": "2026-09-02T04:36:34Z",
+      "live": {
+        "url": "https://lnkiai.github.io/m3e-canvas/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-29T09:17:57.729Z",
+        "lastAlive": "2026-12-29"
+      }
+    },
+    "colbymchenry/codegraph": {
+      "lastPush": "2026-12-29T08:30:56Z",
+      "archived": false,
+      "stars": 81407,
+      "contributors": 57,
+      "latestVersion": "v1.6.7",
+      "createdAt": "2026-01-18T21:45:37Z",
+      "live": {
+        "url": "https://colbymchenry.github.io/codegraph/",
+        "ok": true,
+        "status": 200,
+        "tlsExpiresAt": "2027-02-26T23:45:44.000Z",
+        "checkedAt": "2026-12-29T09:17:59.192Z",
+        "lastAlive": "2026-12-29"
       }
     }
   },
@@ -4189,6 +5071,2193 @@
           "contributors": 4,
           "latestVersion": "v0.11.0",
           "createdAt": "2026-10-23T19:52:53Z",
+          "urlOk": true,
+          "urlStatus": 200
+        }
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "projects": {
+        "crabrowser/cra": {
+          "lastPush": "2026-12-29T08:59:22Z",
+          "archived": false,
+          "stars": 2021,
+          "contributors": 130,
+          "latestVersion": "v1.0.7",
+          "createdAt": "2026-10-24T17:47:26Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "jmaorr/Browsa": {
+          "lastPush": "2026-12-29T02:38:38Z",
+          "archived": false,
+          "stars": 21,
+          "contributors": 3,
+          "latestVersion": null,
+          "createdAt": "2026-11-01T10:25:11Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Compass-Browser/Compass": {
+          "lastPush": "2026-12-28T05:47:40Z",
+          "archived": false,
+          "stars": 52,
+          "contributors": 9,
+          "latestVersion": "v20261226.1200",
+          "createdAt": "2026-11-07T20:11:44Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "faro": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-19",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "luma": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-19",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": null,
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "razegrowth/Quo": {
+          "lastPush": "2026-12-27T15:04:32Z",
+          "archived": false,
+          "stars": 23,
+          "contributors": 136,
+          "latestVersion": "v1.0.17",
+          "createdAt": "2026-11-18T21:59:56Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "driceroland/Search": {
+          "lastPush": "2026-12-28T19:39:05Z",
+          "archived": false,
+          "stars": 4945,
+          "contributors": 241,
+          "latestVersion": "v1.0.31",
+          "createdAt": "2026-09-20T10:29:47Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "krishkalaria12/bay": {
+          "lastPush": "2026-12-29T08:22:18Z",
+          "archived": false,
+          "stars": 68,
+          "contributors": 4,
+          "latestVersion": "v1.9.1",
+          "createdAt": "2026-09-23T16:10:17Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "halo": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-22",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-23",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "orbit": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-17",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-10-27",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ZigaoWang/zigzag": {
+          "lastPush": "2026-12-29T09:07:25Z",
+          "archived": false,
+          "stars": 477,
+          "contributors": 20,
+          "latestVersion": "v1.0.1",
+          "createdAt": "2026-10-25T12:17:56Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "nova": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-10-31",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "levochkaa/OpenArc": {
+          "lastPush": "2026-12-29T09:08:32Z",
+          "archived": false,
+          "stars": 42,
+          "contributors": 1,
+          "latestVersion": "v0.6.9-57",
+          "createdAt": "2026-04-18T19:06:41Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ardia-browser/ardia": {
+          "lastPush": "2026-12-29T09:10:17Z",
+          "archived": false,
+          "stars": 6282,
+          "contributors": 120,
+          "latestVersion": "v0.2.53",
+          "createdAt": "2026-06-19T19:56:08Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "velo": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-14",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-12-11",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "emerald": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-23",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2025",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "phibrowser/phibrowser-mac": {
+          "lastPush": "2026-12-29T09:09:45Z",
+          "archived": false,
+          "stars": 489,
+          "contributors": 31,
+          "latestVersion": "v2.23.0",
+          "createdAt": "2026-03-30T10:46:48Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "yetanotherbrowser/yab": {
+          "lastPush": "2026-12-27T07:41:28Z",
+          "archived": false,
+          "stars": 1033,
+          "contributors": 49,
+          "latestVersion": null,
+          "createdAt": "2026-11-14T23:56:32Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "bitbonsai/myarc": {
+          "lastPush": "2026-12-28T21:50:00Z",
+          "archived": false,
+          "stars": 12,
+          "contributors": 1,
+          "latestVersion": "v1.2.0",
+          "createdAt": "2026-10-24T03:45:05Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "swissyai/odebrowser": {
+          "lastPush": "2026-12-08T22:04:15Z",
+          "archived": false,
+          "stars": 0,
+          "contributors": 1,
+          "latestVersion": "v0.8.158",
+          "createdAt": "2026-11-13T23:26:23Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "quiddance/aven": {
+          "lastPush": "2026-12-29T09:08:12Z",
+          "archived": false,
+          "stars": 2,
+          "contributors": 2,
+          "latestVersion": "macos/v1.0.1",
+          "createdAt": "2026-11-12T01:02:36Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "dia": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2025-06-11",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "contrail": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-14",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-10-31",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "artemisbrowser/artemis": {
+          "lastPush": "2026-12-29T08:51:40Z",
+          "archived": false,
+          "stars": 15,
+          "contributors": 1,
+          "latestVersion": "v1.1.0-2",
+          "createdAt": "2026-10-30T10:59:19Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "kalos": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-17",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-21",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "odybrowser/ody": {
+          "lastPush": "2026-12-29T08:34:47Z",
+          "archived": false,
+          "stars": 2,
+          "contributors": 2,
+          "latestVersion": "v1.2.0",
+          "createdAt": "2026-11-08T15:59:47Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "perpetus/Krypton": {
+          "lastPush": "2026-12-29T06:15:09Z",
+          "archived": false,
+          "stars": 6,
+          "contributors": 2,
+          "latestVersion": null,
+          "createdAt": "2026-08-24T04:59:14Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "roee-hersh/arcla": {
+          "lastPush": "2026-12-27T11:06:05Z",
+          "archived": false,
+          "stars": 3,
+          "contributors": 2,
+          "latestVersion": "arcla-1.3.2",
+          "createdAt": "2026-11-23T10:06:38Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ortix": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-04",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2025-12-27",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "redclayai/millie": {
+          "lastPush": "2026-12-23T06:41:55Z",
+          "archived": false,
+          "stars": 2,
+          "contributors": 3,
+          "latestVersion": "v2.98",
+          "createdAt": "2026-06-28T02:40:26Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "skonester/Shiira": {
+          "lastPush": "2026-12-29T07:56:57Z",
+          "archived": false,
+          "stars": 0,
+          "contributors": 2,
+          "latestVersion": "v1.2.1",
+          "createdAt": "2026-05-18T07:03:46Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "April-June-August/Crack-Browser": {
+          "lastPush": "2026-12-14T01:34:06Z",
+          "archived": false,
+          "stars": 2,
+          "contributors": 1,
+          "latestVersion": "v2026.12.2",
+          "createdAt": "2026-11-23T05:52:41Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "callisto": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-21",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-12",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "astraia": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-26",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-12-01",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "bnfy/blanc": {
+          "lastPush": "2026-12-29T05:36:23Z",
+          "archived": false,
+          "stars": 189,
+          "contributors": 3,
+          "latestVersion": "v1.56.1",
+          "createdAt": "2026-07-03T15:06:24Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "kudium/web-browser": {
+          "lastPush": "2026-12-29T05:08:08Z",
+          "archived": false,
+          "stars": 5,
+          "contributors": 3,
+          "latestVersion": "v1.0.77",
+          "createdAt": "2026-11-08T00:26:20Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "nook-browser/Nook": {
+          "lastPush": "2026-12-29T02:50:46Z",
+          "archived": false,
+          "stars": 2101,
+          "contributors": 25,
+          "latestVersion": "v1.8.0",
+          "createdAt": "2025-08-01T21:25:52Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "satori": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-17",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-09-25",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "firn": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-21",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-10-08",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "tapeo/pola-browser-app": {
+          "lastPush": "2026-12-28T19:16:15Z",
+          "archived": false,
+          "stars": 1,
+          "contributors": 1,
+          "latestVersion": "v1.10.0",
+          "createdAt": "2026-12-17T11:17:22Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "zephium-browser/Zephium": {
+          "lastPush": "2026-12-29T08:13:12Z",
+          "archived": false,
+          "stars": 1443,
+          "contributors": 27,
+          "latestVersion": "v1.0.5",
+          "createdAt": "2026-06-15T19:55:15Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "1zero": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-16",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-10-04",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "aside": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-10",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-02-25",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "AfterColour/lyra-browser": {
+          "lastPush": "2026-12-28T22:34:44Z",
+          "archived": false,
+          "stars": 6,
+          "contributors": 1,
+          "latestVersion": "v0.9.9",
+          "createdAt": "2026-11-14T12:58:08Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "3SENN/atelier": {
+          "lastPush": "2026-12-29T06:17:16Z",
+          "archived": false,
+          "stars": 2,
+          "contributors": 3,
+          "latestVersion": "v1.11.0",
+          "createdAt": "2026-11-17T09:29:22Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "use": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-10",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-10-04",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "stoic": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-12",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-10",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "haaardikkk/drift-macos": {
+          "lastPush": "2026-12-08T05:57:39Z",
+          "archived": false,
+          "stars": 1,
+          "contributors": 1,
+          "latestVersion": "v3.7.0",
+          "createdAt": "2026-12-06T05:40:54Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "UndefinedWork/Nous-Browser": {
+          "lastPush": "2026-12-17T14:22:19Z",
+          "archived": false,
+          "stars": 1,
+          "contributors": 1,
+          "latestVersion": "v1.4.31",
+          "createdAt": "2026-10-25T01:32:38Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "notnaki/vane": {
+          "lastPush": "2026-12-29T02:04:27Z",
+          "archived": false,
+          "stars": 59,
+          "contributors": 6,
+          "latestVersion": "v0.3.1",
+          "createdAt": "2026-09-01T19:29:15Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "muna": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-27",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-12",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "YSamed/yalqen": {
+          "lastPush": "2026-12-29T09:08:05Z",
+          "archived": false,
+          "stars": 152,
+          "contributors": 16,
+          "latestVersion": "v0.5.34",
+          "createdAt": "2026-09-25T13:01:23Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "pulse": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-19",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-12-19",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "tielemans-dev/woven": {
+          "lastPush": "2026-12-25T21:57:31Z",
+          "archived": false,
+          "stars": 87,
+          "contributors": 4,
+          "latestVersion": "ilo-v0.3.0",
+          "createdAt": "2026-10-24T11:52:00Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "petterblaasmo/lun": {
+          "lastPush": "2026-12-29T09:09:06Z",
+          "archived": false,
+          "stars": 9,
+          "contributors": 15,
+          "latestVersion": "v0.7.0",
+          "createdAt": "2026-11-25T11:54:33Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "lako": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-04",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-17",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "sol-browser/sol": {
+          "lastPush": "2026-12-28T09:15:08Z",
+          "archived": false,
+          "stars": 20,
+          "contributors": 1,
+          "latestVersion": "v0.19.1",
+          "createdAt": "2026-11-04T14:03:10Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "CaptureContext/arx-browser": {
+          "lastPush": "2026-12-23T23:14:18Z",
+          "archived": false,
+          "stars": 6,
+          "contributors": 1,
+          "latestVersion": "0.6.0",
+          "createdAt": "2026-11-21T18:28:28Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "art": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-03",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Quavon-dev/tarn-browser": {
+          "lastPush": "2026-12-29T01:08:00Z",
+          "archived": false,
+          "stars": 118,
+          "contributors": 9,
+          "latestVersion": "v0.2.0",
+          "createdAt": "2026-11-15T20:12:43Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "sval": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-23",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-04",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "red545/airc": {
+          "lastPush": "2026-12-29T00:26:32Z",
+          "archived": false,
+          "stars": 3,
+          "contributors": 1,
+          "latestVersion": "v0.1.101",
+          "createdAt": "2026-11-06T17:43:09Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ysalitrynskyi/stedding-browser": {
+          "lastPush": "2026-12-29T01:44:33Z",
+          "archived": false,
+          "stars": 283,
+          "contributors": 2,
+          "latestVersion": "v0.8.1",
+          "createdAt": "2026-08-30T16:09:10Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "yenebeb/yarc": {
+          "lastPush": "2026-12-29T08:17:55Z",
+          "archived": false,
+          "stars": 22,
+          "contributors": 6,
+          "latestVersion": "v0.5.4",
+          "createdAt": "2026-11-01T15:30:08Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "zen-browser/desktop": {
+          "lastPush": "2026-12-27T23:48:22Z",
+          "archived": false,
+          "stars": 46652,
+          "contributors": 327,
+          "latestVersion": "1.28b",
+          "createdAt": "2024-03-28T00:05:55Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "gloss": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-25",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-12-22",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "aux": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-16",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-05",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "judioo/darni": {
+          "lastPush": "2026-12-28T13:14:01Z",
+          "archived": false,
+          "stars": 7,
+          "contributors": 1,
+          "latestVersion": "v2026.1228.3510",
+          "createdAt": "2026-11-06T04:29:38Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "dpfaffenbauer/OpenArch": {
+          "lastPush": "2026-12-22T07:43:30Z",
+          "archived": false,
+          "stars": 21,
+          "contributors": 4,
+          "latestVersion": "v0.5.8",
+          "createdAt": "2026-10-27T12:15:33Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "reun": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-21",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-09",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Rektoooooo/bow": {
+          "lastPush": "2026-12-23T11:28:59Z",
+          "archived": false,
+          "stars": 2,
+          "contributors": 1,
+          "latestVersion": "v0.2.5",
+          "createdAt": "2026-10-26T14:19:26Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "SailfishBrowser/macOS": {
+          "lastPush": "2026-12-03T13:07:37Z",
+          "archived": false,
+          "stars": 57,
+          "contributors": 6,
+          "latestVersion": "v0.1.11",
+          "createdAt": "2026-10-27T12:40:12Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "computer-agent-labs/dew": {
+          "lastPush": "2026-12-29T02:09:14Z",
+          "archived": false,
+          "stars": 170,
+          "contributors": 4,
+          "latestVersion": "engine-4C4C4496-5555-3144-A11B-15F60F42E836",
+          "createdAt": "2026-12-07T20:52:26Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "steeven-th/flux": {
+          "lastPush": "2026-12-02T10:12:45Z",
+          "archived": false,
+          "stars": 2,
+          "contributors": 2,
+          "latestVersion": "v0.7.0",
+          "createdAt": "2026-10-30T13:46:56Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "holsu": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-22",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-12-14",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "imdewan/zepper-browser": {
+          "lastPush": "2026-12-22T19:58:52Z",
+          "archived": false,
+          "stars": 5,
+          "contributors": 1,
+          "latestVersion": "v0.2.7",
+          "createdAt": "2026-10-05T04:19:18Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ybouane/melon": {
+          "lastPush": "2026-12-28T13:31:32Z",
+          "archived": false,
+          "stars": 233,
+          "contributors": 3,
+          "latestVersion": "v159.0.8154.112-1.0.25",
+          "createdAt": "2026-11-30T16:01:52Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Undermove/meridian-browser": {
+          "lastPush": "2026-12-29T09:08:41Z",
+          "archived": false,
+          "stars": 68,
+          "contributors": 10,
+          "latestVersion": "v1.15.1",
+          "createdAt": "2026-10-23T06:56:02Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Donnadieu/notarc": {
+          "lastPush": "2026-12-18T15:24:40Z",
+          "archived": false,
+          "stars": 8,
+          "contributors": 1,
+          "latestVersion": "v0.30.25",
+          "createdAt": "2026-10-23T04:31:12Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "pharos": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-11",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-14",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "narwhal": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-17",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-11",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "doctorspider42/zitter": {
+          "lastPush": "2026-12-28T17:08:20Z",
+          "archived": false,
+          "stars": 2,
+          "contributors": 2,
+          "latestVersion": "v1.5.0",
+          "createdAt": "2026-10-15T14:57:47Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "eimyr": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-02",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-12",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ivy": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-23",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-12-22",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Alexays/Lilo": {
+          "lastPush": "2026-12-26T08:44:26Z",
+          "archived": false,
+          "stars": 68,
+          "contributors": 11,
+          "latestVersion": "v0.21.0",
+          "createdAt": "2026-10-24T09:05:52Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "tienshiao/detour": {
+          "lastPush": "2026-12-25T08:38:25Z",
+          "archived": false,
+          "stars": 1,
+          "contributors": 1,
+          "latestVersion": "v0.7.1",
+          "createdAt": "2026-03-09T09:23:59Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "little-browser/little-browser": {
+          "lastPush": "2026-12-27T03:24:55Z",
+          "archived": false,
+          "stars": 1,
+          "contributors": 3,
+          "latestVersion": "v159.0.8154.112-3",
+          "createdAt": "2026-11-19T02:54:58Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "JoSanson/velair": {
+          "lastPush": "2026-12-29T03:24:51Z",
+          "archived": false,
+          "stars": 11,
+          "contributors": 3,
+          "latestVersion": "v0.5.15",
+          "createdAt": "2026-10-10T11:24:07Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Acira-dev/AciraBrowser": {
+          "lastPush": "2026-12-26T12:57:10Z",
+          "archived": false,
+          "stars": 27,
+          "contributors": 1,
+          "latestVersion": "windows-v0.1.0-beta.15",
+          "createdAt": "2026-11-03T00:02:41Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "journey": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-15",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "radium": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-16",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-25",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "kageroumado/refrax-browser": {
+          "lastPush": "2026-12-27T06:40:07Z",
+          "archived": false,
+          "stars": 55,
+          "contributors": 2,
+          "latestVersion": "v0.45.0",
+          "createdAt": "2026-05-21T22:27:05Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "AFK-surf/zan": {
+          "lastPush": "2026-12-29T09:13:50Z",
+          "archived": false,
+          "stars": 10,
+          "contributors": 9,
+          "latestVersion": "v0.5.6",
+          "createdAt": "2026-12-06T07:57:16Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "carpaaaaa/oriel": {
+          "lastPush": "2026-12-23T15:53:25Z",
+          "archived": false,
+          "stars": 21,
+          "contributors": 4,
+          "latestVersion": "v0.1.45",
+          "createdAt": "2026-11-23T21:27:01Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "MultiboxLabs/wren-browser": {
+          "lastPush": "2026-12-29T02:56:44Z",
+          "archived": false,
+          "stars": 38,
+          "contributors": 2,
+          "latestVersion": "v0.11.0",
+          "createdAt": "2026-10-17T21:43:03Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "liangmiQwQ/Afterglow": {
+          "lastPush": "2026-12-27T21:54:09Z",
+          "archived": false,
+          "stars": 4,
+          "contributors": 1,
+          "latestVersion": "v0.5.0",
+          "createdAt": "2026-12-19T04:49:36Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "holoholo": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-14",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-10-31",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "satel-lite": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-23",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-12-03",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "tiff75009/arcreborn": {
+          "lastPush": "2026-12-20T20:40:51Z",
+          "archived": false,
+          "stars": 10,
+          "contributors": 1,
+          "latestVersion": "v1.5.11",
+          "createdAt": "2026-11-04T00:15:35Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "surf": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-14",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-23",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "aster": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-12",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-10-28",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "park": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-17",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-16",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "the-browser": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-11",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-06",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "kodolaHQ/Ressac": {
+          "lastPush": "2026-12-27T13:33:38Z",
+          "archived": false,
+          "stars": 7,
+          "contributors": 3,
+          "latestVersion": "v0.1.43",
+          "createdAt": "2026-11-14T21:20:22Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "yuvrajangadsingh/camber": {
+          "lastPush": "2026-12-16T08:29:39Z",
+          "archived": false,
+          "stars": 30,
+          "contributors": 2,
+          "latestVersion": "v0.6.6",
+          "createdAt": "2026-10-26T07:41:20Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ego-lite": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-05",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "cam-browser/cam-browser": {
+          "lastPush": "2026-12-25T13:41:54Z",
+          "archived": false,
+          "stars": 9,
+          "contributors": 2,
+          "latestVersion": "v0.2.5",
+          "createdAt": "2026-12-15T17:41:32Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "flight": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-17",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-10-27",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "baculinivan-web/Point": {
+          "lastPush": "2026-12-24T09:32:45Z",
+          "archived": false,
+          "stars": 18,
+          "contributors": 3,
+          "latestVersion": "v0.4.0",
+          "createdAt": "2026-07-23T13:30:18Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "MorganDavid/describe-browser": {
+          "lastPush": "2026-12-26T19:12:46Z",
+          "archived": false,
+          "stars": 20,
+          "contributors": 1,
+          "latestVersion": "v0.4.0",
+          "createdAt": "2026-12-13T08:04:08Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "crest-browser/Crest": {
+          "lastPush": "2026-12-29T09:07:16Z",
+          "archived": false,
+          "stars": 1639,
+          "contributors": 31,
+          "latestVersion": "v0.14.0",
+          "createdAt": "2026-08-15T21:50:11Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "creamy": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-24",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-12-01",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Crescent-Browser/crescent-browser": {
+          "lastPush": "2026-12-28T19:29:28Z",
+          "archived": false,
+          "stars": 0,
+          "contributors": 1,
+          "latestVersion": "desktop-v0.1.5",
+          "createdAt": "2026-12-15T16:07:21Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "brow-app/brow": {
+          "lastPush": "2026-12-27T21:04:29Z",
+          "archived": false,
+          "stars": 4,
+          "contributors": 22,
+          "latestVersion": "v0.3.4",
+          "createdAt": "2026-12-21T22:20:42Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "lucianodiisouza/flecha-browser": {
+          "lastPush": "2026-12-28T15:22:32Z",
+          "archived": false,
+          "stars": 166,
+          "contributors": 15,
+          "latestVersion": "v0.1.6",
+          "createdAt": "2026-10-22T17:03:15Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "MayankJha0333/Kite": {
+          "lastPush": "2026-12-29T06:32:14Z",
+          "archived": false,
+          "stars": 4,
+          "contributors": 1,
+          "latestVersion": "2.3.1",
+          "createdAt": "2026-11-04T20:20:35Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "amsultan2010/radian-browser": {
+          "lastPush": "2026-11-29T07:05:33Z",
+          "archived": false,
+          "stars": 21,
+          "contributors": 9,
+          "latestVersion": "v0.17.0",
+          "createdAt": "2026-10-22T19:44:37Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "d4mr/tangent": {
+          "lastPush": "2026-12-28T03:33:44Z",
+          "archived": false,
+          "stars": 9,
+          "contributors": 2,
+          "latestVersion": null,
+          "createdAt": "2026-12-25T00:27:24Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "rudder": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-12",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "magnetite-browser/magnetite": {
+          "lastPush": "2026-12-28T10:54:09Z",
+          "archived": false,
+          "stars": 111,
+          "contributors": 11,
+          "latestVersion": "v0.0.38",
+          "createdAt": "2026-11-07T00:55:34Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "VastSea0/hilal-browser": {
+          "lastPush": "2026-12-28T19:59:39Z",
+          "archived": false,
+          "stars": 43,
+          "contributors": 5,
+          "latestVersion": "v0.6.0",
+          "createdAt": "2026-05-12T21:14:31Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "insacc/keystone": {
+          "lastPush": "2026-12-28T18:32:09Z",
+          "archived": false,
+          "stars": 0,
+          "contributors": 1,
+          "latestVersion": "v0.0.6-202612281327",
+          "createdAt": "2026-12-11T14:56:31Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "the-ora/browser": {
+          "lastPush": "2026-12-27T15:54:16Z",
+          "archived": false,
+          "stars": 2236,
+          "contributors": 27,
+          "latestVersion": "v0.2.16",
+          "createdAt": "2025-08-09T22:25:31Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "lens": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-18",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-10-30",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "tweed": {
+          "lastPush": null,
+          "lastUpdate": "2026-12-16",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-16",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Kjell6/Tara-Browser": {
+          "lastPush": "2026-12-29T08:22:54Z",
+          "archived": false,
+          "stars": 160,
+          "contributors": 6,
+          "latestVersion": "v2.1.1",
+          "createdAt": "2026-09-21T15:32:19Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "by-architect/Dejavu": {
+          "lastPush": "2026-12-29T02:25:17Z",
+          "archived": false,
+          "stars": 238,
+          "contributors": null,
+          "latestVersion": "v5.0.1",
+          "createdAt": "2026-09-25T10:32:50Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Dweep4269/sideraven": {
+          "lastPush": "2026-12-20T10:47:08Z",
+          "archived": false,
+          "stars": 219,
+          "contributors": 528,
+          "latestVersion": "v1.4.1",
+          "createdAt": "2026-10-11T18:15:55Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "visiuun/ark-browser": {
+          "lastPush": "2026-12-28T21:31:43Z",
+          "archived": false,
+          "stars": 58,
+          "contributors": 2,
+          "latestVersion": "v1.22.0",
+          "createdAt": "2026-11-14T16:43:36Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "amar3ndar/nook-android": {
+          "lastPush": "2026-12-27T14:22:14Z",
+          "archived": false,
+          "stars": 3,
+          "contributors": 1,
+          "latestVersion": "v1.5.2",
+          "createdAt": "2026-12-18T16:50:15Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "sleepyturtler/Haven-Browser": {
+          "lastPush": "2026-12-27T13:44:14Z",
+          "archived": false,
+          "stars": 1,
+          "contributors": 4,
+          "latestVersion": "0.2.1",
+          "createdAt": "2026-11-30T17:38:54Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Nerzouille/Koan": {
+          "lastPush": "2026-12-28T11:33:06Z",
+          "archived": false,
+          "stars": 23,
+          "contributors": 4,
+          "latestVersion": "v1.0.0-beta.3",
+          "createdAt": "2026-10-12T09:20:56Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Kuret/Mellow": {
+          "lastPush": "2026-12-24T05:34:35Z",
+          "archived": false,
+          "stars": 6,
+          "contributors": 3,
+          "latestVersion": "mellow-v0.4.2",
+          "createdAt": "2026-09-15T15:24:01Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "facet": {
+          "lastPush": null,
+          "lastUpdate": "2026-11-21",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-06",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "beam": {
+          "lastPush": null,
+          "lastUpdate": "2026-11-01",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-01-14",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "tern": {
+          "lastPush": null,
+          "lastUpdate": "2026-11-16",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-10-25",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "scadavide55/Tacet": {
+          "lastPush": "2026-11-11T12:32:05Z",
+          "archived": false,
+          "stars": 13,
+          "contributors": 1,
+          "latestVersion": "v1.8",
+          "createdAt": "2026-10-26T17:35:09Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "surfpad": {
+          "lastPush": null,
+          "lastUpdate": "2026-07-07",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-02-19",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "unitybtw/nova-browser": {
+          "lastPush": "2026-11-20T19:51:47Z",
+          "archived": false,
+          "stars": 12,
+          "contributors": 1,
+          "latestVersion": "v1.5.3",
+          "createdAt": "2026-07-23T13:48:33Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "amadoubaui/orbe": {
+          "lastPush": "2026-10-15T00:46:50Z",
+          "archived": false,
+          "stars": 3,
+          "contributors": 8,
+          "latestVersion": "v0.15.5",
+          "createdAt": "2026-10-08T00:11:16Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "debdeepsen2004/arcky": {
+          "lastPush": "2026-10-22T20:45:55Z",
+          "archived": false,
+          "stars": 0,
+          "contributors": 1,
+          "latestVersion": "v0.9.2",
+          "createdAt": "2026-10-22T19:59:02Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "aamancio/talos-browser": {
+          "lastPush": "2026-09-25T15:36:30Z",
+          "archived": false,
+          "stars": 3,
+          "contributors": 3,
+          "latestVersion": "v0.104.0",
+          "createdAt": "2026-06-07T21:45:55Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "marvinvr/my-browser": {
+          "lastPush": "2026-10-23T17:26:36Z",
+          "archived": false,
+          "stars": 2,
+          "contributors": 1,
+          "latestVersion": "v0.6.2",
+          "createdAt": "2026-10-22T18:23:13Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "earlybrowser/early-browser": {
+          "lastPush": "2026-11-24T01:09:13Z",
+          "archived": false,
+          "stars": 5,
+          "contributors": 1,
+          "latestVersion": "v0.2.4",
+          "createdAt": "2026-10-09T03:04:47Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "viola": {
+          "lastPush": null,
+          "lastUpdate": "2026-08-31",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-07-30",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Oblada-Browser/oblada": {
+          "lastPush": "2026-11-10T15:46:36Z",
+          "archived": false,
+          "stars": 12,
+          "contributors": 1,
+          "latestVersion": "0.5.3",
+          "createdAt": "2026-10-20T10:01:24Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "mine": {
+          "lastPush": null,
+          "lastUpdate": "2026-11-04",
+          "archived": false,
+          "stars": null,
+          "contributors": null,
+          "latestVersion": null,
+          "createdAt": "2026-11-01",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "dr-baker/Arcium-macOS": {
+          "lastPush": "2026-12-29T06:45:20Z",
+          "archived": false,
+          "stars": 33,
+          "contributors": 22,
+          "latestVersion": "arcium-macos-pre-acceptance-2026-08-21",
+          "createdAt": "2026-08-21T05:41:18Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "joinprototype/kaizu": {
+          "lastPush": "2026-11-20T19:14:10Z",
+          "archived": false,
+          "stars": 0,
+          "contributors": 1,
+          "latestVersion": "v0.2.5",
+          "createdAt": "2026-10-30T21:51:20Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Bambeek/solamar": {
+          "lastPush": "2026-12-04T14:44:37Z",
+          "archived": false,
+          "stars": 8,
+          "contributors": 1,
+          "latestVersion": "v0.1.0",
+          "createdAt": "2026-10-25T04:13:35Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Nesbesss/Feather": {
+          "lastPush": "2026-10-28T18:34:12Z",
+          "archived": false,
+          "stars": 0,
+          "contributors": 1,
+          "latestVersion": "v0.1.0",
+          "createdAt": "2026-10-28T18:33:48Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "flashrod/orb": {
+          "lastPush": "2026-10-29T10:05:06Z",
+          "archived": false,
+          "stars": 1,
+          "contributors": 1,
+          "latestVersion": "v0.1.0-alpha.2",
+          "createdAt": "2026-10-23T09:18:30Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "davidjbeveridge/tangent": {
+          "lastPush": "2026-12-21T09:26:45Z",
+          "archived": false,
+          "stars": 0,
+          "contributors": 2,
+          "latestVersion": "v0.1.1",
+          "createdAt": "2026-10-22T18:33:21Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ivantacca/swell": {
+          "lastPush": "2026-11-03T14:17:38Z",
+          "archived": false,
+          "stars": 34,
+          "contributors": 2,
+          "latestVersion": "v0.55.0-alpha",
+          "createdAt": "2026-10-26T17:41:24Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Tequila-sunset671/somnia": {
+          "lastPush": "2026-07-09T12:09:37Z",
+          "archived": false,
+          "stars": 3,
+          "contributors": 1,
+          "latestVersion": "v0.4",
+          "createdAt": "2026-07-02T12:16:27Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "okafrancois/circa": {
+          "lastPush": "2026-12-17T21:47:02Z",
+          "archived": false,
+          "stars": 2,
+          "contributors": 1,
+          "latestVersion": "v0.81.0",
+          "createdAt": "2026-10-28T09:31:53Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "amenophis/arbalete": {
+          "lastPush": "2026-12-18T14:02:34Z",
+          "archived": true,
+          "stars": 25,
+          "contributors": 4,
+          "latestVersion": "v0.11.0",
+          "createdAt": "2026-10-23T19:52:53Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "pingdotgg/t3code": {
+          "lastPush": "2026-12-29T09:09:35Z",
+          "archived": false,
+          "stars": 116090,
+          "contributors": 2040,
+          "latestVersion": "v0.1.18",
+          "createdAt": "2026-02-08T23:46:22Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "hardbeat920/monocode": {
+          "lastPush": "2026-12-23T09:05:57Z",
+          "archived": false,
+          "stars": 4573,
+          "contributors": 88,
+          "latestVersion": "v0.16.0",
+          "createdAt": "2026-08-20T09:16:02Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "usezoes/zoes": {
+          "lastPush": "2026-12-29T08:53:34Z",
+          "archived": false,
+          "stars": 336,
+          "contributors": 12,
+          "latestVersion": "v0.1.108",
+          "createdAt": "2026-09-30T07:35:50Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "stablyai/orca": {
+          "lastPush": "2026-12-29T09:16:15Z",
+          "archived": false,
+          "stars": 221486,
+          "contributors": 1558,
+          "latestVersion": "v1.4.326",
+          "createdAt": "2026-03-17T03:28:57Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "anomalyco/opencode": {
+          "lastPush": "2026-12-29T09:14:42Z",
+          "archived": false,
+          "stars": 237390,
+          "contributors": 1128,
+          "latestVersion": "v2.7.0",
+          "createdAt": "2025-04-30T20:08:00Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "earendil-works/pi": {
+          "lastPush": "2026-12-28T02:37:20Z",
+          "archived": false,
+          "stars": 130370,
+          "contributors": 325,
+          "latestVersion": "v1.12.0",
+          "createdAt": "2025-08-09T14:03:50Z",
+          "urlOk": null,
+          "urlStatus": null
+        },
+        "OpenHands/openhands": {
+          "lastPush": "2026-12-29T09:08:59Z",
+          "archived": false,
+          "stars": 96641,
+          "contributors": 619,
+          "latestVersion": "v1.60.0",
+          "createdAt": "2024-03-13T03:33:31Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "cline/cline": {
+          "lastPush": "2026-12-23T21:24:18Z",
+          "archived": false,
+          "stars": 72429,
+          "contributors": 357,
+          "latestVersion": "v4.1.30",
+          "createdAt": "2024-07-06T07:28:10Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Kilo-Org/kilocode": {
+          "lastPush": "2026-12-29T08:18:50Z",
+          "archived": false,
+          "stars": 28438,
+          "contributors": 1279,
+          "latestVersion": "jetbrains/v7.2.1",
+          "createdAt": "2025-03-10T15:34:26Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "aaif-goose/goose": {
+          "lastPush": "2026-12-29T00:26:35Z",
+          "archived": false,
+          "stars": 58348,
+          "contributors": 741,
+          "latestVersion": "v1.64.0",
+          "createdAt": "2024-08-23T19:03:36Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "charmbracelet/crush": {
+          "lastPush": "2026-12-29T07:35:26Z",
+          "archived": false,
+          "stars": 29886,
+          "contributors": 180,
+          "latestVersion": "v1.2.1",
+          "createdAt": "2025-05-21T12:14:57Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "manaflow-ai/cmux": {
+          "lastPush": "2026-12-29T09:16:29Z",
+          "archived": false,
+          "stars": 29338,
+          "contributors": 273,
+          "latestVersion": "v0.65.2.2",
+          "createdAt": "2026-01-28T10:03:24Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "getpaseo/paseo": {
+          "lastPush": "2026-12-29T08:57:18Z",
+          "archived": false,
+          "stars": 29159,
+          "contributors": 366,
+          "latestVersion": "v0.23.0",
+          "createdAt": "2025-10-13T12:27:02Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "BloopAI/vibe-kanban": {
+          "lastPush": "2026-12-05T10:39:54Z",
+          "archived": false,
+          "stars": 29101,
+          "contributors": 69,
+          "latestVersion": "v0.1.48.1796459290",
+          "createdAt": "2025-06-14T19:10:21Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "openchamber/openchamber": {
+          "lastPush": "2026-12-29T02:48:09Z",
+          "archived": false,
+          "stars": 14129,
+          "contributors": 526,
+          "latestVersion": "v2.12.1",
+          "createdAt": "2025-09-11T10:34:59Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "omnigent-ai/omnigent": {
+          "lastPush": "2026-12-29T09:16:40Z",
+          "archived": false,
+          "stars": 11972,
+          "contributors": 380,
+          "latestVersion": "v0.27.0",
+          "createdAt": "2026-06-11T12:18:13Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "OrchestratorInc/agent-orchestrator": {
+          "lastPush": "2026-12-29T09:16:24Z",
+          "archived": false,
+          "stars": 16288,
+          "contributors": 172,
+          "latestVersion": "v0.16.3",
+          "createdAt": "2026-02-13T09:52:36Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "generalaction/emdash": {
+          "lastPush": "2026-12-29T09:13:40Z",
+          "archived": false,
+          "stars": 6423,
+          "contributors": 180,
+          "latestVersion": "v1.2.31",
+          "createdAt": "2025-08-28T07:19:57Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ParadevAI/Paradev": {
+          "lastPush": "2026-12-29T09:16:07Z",
+          "archived": false,
+          "stars": 17769,
+          "contributors": 186,
+          "latestVersion": "desktop-v2.2.0",
+          "createdAt": "2025-10-21T09:16:51Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "BytePioneer-AI/codex-host": {
+          "lastPush": "2026-12-29T09:14:54Z",
+          "archived": false,
+          "stars": 4623,
+          "contributors": 196,
+          "latestVersion": "v0.66.0",
+          "createdAt": "2026-07-24T08:06:43Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "makecindy/cindy": {
+          "lastPush": "2026-12-29T09:15:35Z",
+          "archived": false,
+          "stars": 11756,
+          "contributors": 364,
+          "latestVersion": "v0.1.212",
+          "createdAt": "2026-07-22T17:49:34Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "kirodotdev/KiroCrew": {
+          "lastPush": "2026-12-29T09:16:54Z",
+          "archived": false,
+          "stars": 5578,
+          "contributors": 492,
+          "latestVersion": "v0.17.0",
+          "createdAt": "2026-07-16T21:21:54Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "agent-of-empires/agent-of-empires": {
+          "lastPush": "2026-12-29T09:13:24Z",
+          "archived": false,
+          "stars": 5516,
+          "contributors": 173,
+          "latestVersion": "v1.31.0",
+          "createdAt": "2026-01-09T17:23:31Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "crynta/terax-ai": {
+          "lastPush": "2026-12-29T00:28:28Z",
+          "archived": false,
+          "stars": 9540,
+          "contributors": 89,
+          "latestVersion": "v1.0.2",
+          "createdAt": "2026-04-21T18:33:12Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "tryatlas/atlas": {
+          "lastPush": "2026-12-28T12:41:48Z",
+          "archived": false,
+          "stars": 9039,
+          "contributors": 60,
+          "latestVersion": "alpha-0.6.0",
+          "createdAt": "2026-05-14T16:48:52Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "get-bb/bb": {
+          "lastPush": "2026-12-29T09:16:55Z",
+          "archived": false,
+          "stars": 7165,
+          "contributors": 137,
+          "latestVersion": "desktop-v0.52.1",
+          "createdAt": "2026-02-24T22:32:40Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "coleam00/Archon": {
+          "lastPush": "2026-12-29T09:10:47Z",
+          "archived": false,
+          "stars": 24232,
+          "contributors": 118,
+          "latestVersion": "v0.21.0",
+          "createdAt": "2025-02-07T21:04:12Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "1jehuang/jcode": {
+          "lastPush": "2026-12-29T04:55:56Z",
+          "archived": false,
+          "stars": 24243,
+          "contributors": 65,
+          "latestVersion": "v1.12.0",
+          "createdAt": "2026-01-05T09:43:36Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "QwenLM/qwen-code": {
+          "lastPush": "2026-12-29T09:16:14Z",
+          "archived": false,
+          "stars": 31666,
+          "contributors": 712,
+          "latestVersion": "sdk-typescript-v0.1.64",
+          "createdAt": "2025-06-26T01:37:46Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "zed-industries/zed": {
+          "lastPush": "2026-12-29T02:43:49Z",
+          "archived": false,
+          "stars": 97800,
+          "contributors": 2503,
+          "latestVersion": "v1.33.0",
+          "createdAt": "2021-02-20T03:01:06Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "onlook-dev/onlook": {
+          "lastPush": "2026-12-27T01:07:08Z",
+          "archived": false,
+          "stars": 28791,
+          "contributors": 112,
+          "latestVersion": "v2.0.2",
+          "createdAt": "2024-06-25T19:16:02Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "can1357/oh-my-pi": {
+          "lastPush": "2026-12-29T09:16:16Z",
+          "archived": false,
+          "stars": 42166,
+          "contributors": 1347,
+          "latestVersion": "v19.8.16",
+          "createdAt": "2025-12-31T14:01:28Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "Twigpine/openclaude": {
+          "lastPush": "2026-12-29T03:33:36Z",
+          "archived": false,
+          "stars": 34901,
+          "contributors": 184,
+          "latestVersion": "v0.40.0",
+          "createdAt": "2026-04-01T03:15:49Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "codewhale-hq/Codewhale": {
+          "lastPush": "2026-12-29T08:36:00Z",
+          "archived": false,
+          "stars": 41318,
+          "contributors": 296,
+          "latestVersion": "v0.10.5",
+          "createdAt": "2026-01-19T18:21:01Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "storytold/craft-anything": {
+          "lastPush": "2026-12-29T09:16:00Z",
+          "archived": false,
+          "stars": 56904,
+          "contributors": 158,
+          "latestVersion": "v0.7.0",
+          "createdAt": "2026-10-31T14:50:00Z",
+          "urlOk": null,
+          "urlStatus": null
+        },
+        "herdrdev/herdr": {
+          "lastPush": "2026-12-05T21:06:12Z",
+          "archived": false,
+          "stars": 56804,
+          "contributors": 91,
+          "latestVersion": "v0.9.5",
+          "createdAt": "2026-03-27T17:54:33Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "langchain-ai/open-swe": {
+          "lastPush": "2026-12-29T08:22:31Z",
+          "archived": false,
+          "stars": 11373,
+          "contributors": 112,
+          "latestVersion": "desktop-v0.3.31",
+          "createdAt": "2025-05-21T21:44:24Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "olimorris/codecompanion.nvim": {
+          "lastPush": "2026-12-25T09:19:12Z",
+          "archived": false,
+          "stars": 7003,
+          "contributors": 212,
+          "latestVersion": "v20.7.0",
+          "createdAt": "2023-12-27T17:32:51Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "vastsa/PI-Desktop": {
+          "lastPush": "2026-12-29T08:54:51Z",
+          "archived": false,
+          "stars": 8801,
+          "contributors": 167,
+          "latestVersion": "v0.25.2",
+          "createdAt": "2023-03-22T14:23:39Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "code-yeongyu/oh-my-openagent": {
+          "lastPush": "2026-12-29T08:59:39Z",
+          "archived": false,
+          "stars": 71666,
+          "contributors": 435,
+          "latestVersion": "v5.1.202",
+          "createdAt": "2025-12-03T01:40:05Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ccusage/ccusage": {
+          "lastPush": "2026-12-29T05:26:11Z",
+          "archived": false,
+          "stars": 20086,
+          "contributors": 84,
+          "latestVersion": "v20.1.6",
+          "createdAt": "2025-05-29T16:56:50Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "musistudio/claude-code-router": {
+          "lastPush": "2026-12-29T01:09:51Z",
+          "archived": false,
+          "stars": 38747,
+          "contributors": 82,
+          "latestVersion": "v3.1.6",
+          "createdAt": "2025-02-25T02:17:18Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "github/spec-kit": {
+          "lastPush": "2026-12-24T21:53:14Z",
+          "archived": false,
+          "stars": 157458,
+          "contributors": 391,
+          "latestVersion": "v1.5.1",
+          "createdAt": "2025-08-21T22:54:31Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "yamadashy/repomix": {
+          "lastPush": "2026-12-29T07:55:12Z",
+          "archived": false,
+          "stars": 30204,
+          "contributors": 96,
+          "latestVersion": "v1.19.0",
+          "createdAt": "2024-07-13T07:11:32Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "coderamp-labs/gitingest": {
+          "lastPush": "2026-12-23T22:32:05Z",
+          "archived": false,
+          "stars": 16452,
+          "contributors": 55,
+          "latestVersion": "v0.3.1",
+          "createdAt": "2024-11-29T08:27:18Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "mufeedvh/code2prompt": {
+          "lastPush": "2026-12-28T18:38:32Z",
+          "archived": false,
+          "stars": 7805,
+          "contributors": 55,
+          "latestVersion": "v4.4.0",
+          "createdAt": "2024-03-09T12:42:06Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "oraios/serena": {
+          "lastPush": "2026-12-28T13:31:03Z",
+          "archived": false,
+          "stars": 32602,
+          "contributors": 292,
+          "latestVersion": "v2.1.0",
+          "createdAt": "2025-03-23T22:35:24Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "microsoft/playwright-mcp": {
+          "lastPush": "2026-12-28T21:48:33Z",
+          "archived": false,
+          "stars": 41634,
+          "contributors": 76,
+          "latestVersion": "v0.0.88",
+          "createdAt": "2025-03-21T17:48:36Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "ChromeDevTools/chrome-devtools-mcp": {
+          "lastPush": "2026-12-28T15:05:18Z",
+          "archived": false,
+          "stars": 64932,
+          "contributors": 194,
+          "latestVersion": "chrome-devtools-mcp-v1.17.0",
+          "createdAt": "2025-09-11T10:39:55Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "upstash/context7": {
+          "lastPush": "2026-12-29T09:01:57Z",
+          "archived": false,
+          "stars": 67105,
+          "contributors": 150,
+          "latestVersion": "@upstash/context7-mcp@4.9.20",
+          "createdAt": "2025-03-26T23:40:39Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "PrefectHQ/fastmcp": {
+          "lastPush": "2026-12-29T09:02:43Z",
+          "archived": false,
+          "stars": 29169,
+          "contributors": 488,
+          "latestVersion": "v4.2.12",
+          "createdAt": "2024-11-30T01:47:40Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "gitbutlerapp/gitbutler": {
+          "lastPush": "2026-12-29T09:02:19Z",
+          "archived": false,
+          "stars": 22158,
+          "contributors": 182,
+          "latestVersion": "release/0.23.8",
+          "createdAt": "2023-01-31T14:56:22Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "millionco/react-doctor": {
+          "lastPush": "2026-12-21T16:28:39Z",
+          "archived": false,
+          "stars": 15379,
+          "contributors": 17,
+          "latestVersion": "oxlint-plugin-react-doctor@0.9.23",
+          "createdAt": "2026-02-13T09:02:13Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "The-PR-Agent/pr-agent": {
+          "lastPush": "2026-12-28T23:15:40Z",
+          "archived": false,
+          "stars": 17341,
+          "contributors": 497,
+          "latestVersion": "v0.51.0",
+          "createdAt": "2023-07-05T21:02:15Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "lnkiai/m3e-canvas": {
+          "lastPush": "2026-12-01T11:21:59Z",
+          "archived": false,
+          "stars": 11277,
+          "contributors": 17,
+          "latestVersion": "v1.0.0",
+          "createdAt": "2026-09-02T04:36:34Z",
+          "urlOk": true,
+          "urlStatus": 200
+        },
+        "colbymchenry/codegraph": {
+          "lastPush": "2026-12-29T08:30:56Z",
+          "archived": false,
+          "stars": 81407,
+          "contributors": 57,
+          "latestVersion": "v1.6.7",
+          "createdAt": "2026-01-18T21:45:37Z",
           "urlOk": true,
           "urlStatus": 200
         }

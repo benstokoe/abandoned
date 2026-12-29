@@ -3087,6 +3087,454 @@
       "openSource": "Yes",
       "ai": "No AI",
       "bloat": "None found"
+    },
+    {
+      "name": "T3 Code",
+      "repo": "pingdotgg/t3code",
+      "url": "https://t3.codes/",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Desktop, web and mobile front end for controlling Claude Code, Codex and other local coding-agent CLIs."
+    },
+    {
+      "name": "MonoCode",
+      "repo": "hardbeat920/monocode",
+      "url": "https://usemono.dev/",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Native GUI for running and steering coding agents from a single workspace."
+    },
+    {
+      "name": "Zoes",
+      "repo": "usezoes/zoes",
+      "url": "https://zoes.dev/",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Native Rust agentic development environment for Claude Code, Codex, Cursor and OpenCode."
+    },
+    {
+      "name": "Orca",
+      "repo": "stablyai/orca",
+      "url": "https://orca.dev/",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Desktop app for running a fleet of coding agents in parallel git worktrees."
+    },
+    {
+      "name": "OpenCode",
+      "repo": "anomalyco/opencode",
+      "url": "https://opencode.ai",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Open-source terminal coding agent with build and plan modes and a client/server core."
+    },
+    {
+      "name": "Pi",
+      "repo": "earendil-works/pi",
+      "url": null,
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Minimal terminal coding agent and toolkit extensible with skills and packages."
+    },
+    {
+      "name": "OpenHands",
+      "repo": "OpenHands/openhands",
+      "url": "https://openhands.dev",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Web control center for running and automating software-development agents."
+    },
+    {
+      "name": "Cline",
+      "repo": "cline/cline",
+      "url": "https://cline.bot",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Autonomous coding agent as an IDE extension, CLI and SDK with model-provider choice."
+    },
+    {
+      "name": "Kilo Code",
+      "repo": "Kilo-Org/kilocode",
+      "url": "https://kilo.ai/",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "All-in-one agentic engineering platform spanning editor, CLI and cloud agents."
+    },
+    {
+      "name": "Goose",
+      "repo": "aaif-goose/goose",
+      "url": "https://goose-docs.ai/",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Extensible open-source agent with a desktop app and CLI for coding and local tasks."
+    },
+    {
+      "name": "Crush",
+      "repo": "charmbracelet/crush",
+      "url": "https://crush.charm.land",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Glamorous terminal coding agent with LSP context, MCP support and switchable models."
+    },
+    {
+      "name": "cmux",
+      "repo": "manaflow-ai/cmux",
+      "url": "https://cmux.com",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Native macOS terminal with vertical tabs and notifications for AI coding agents."
+    },
+    {
+      "name": "Paseo",
+      "repo": "getpaseo/paseo",
+      "url": "https://paseo.sh",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Desktop, mobile and CLI client that orchestrates multiple coding agents in parallel."
+    },
+    {
+      "name": "Vibe Kanban",
+      "repo": "BloopAI/vibe-kanban",
+      "url": "https://www.vibekanban.com/",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Kanban board that runs coding agents in per-issue git workspaces."
+    },
+    {
+      "name": "OpenChamber",
+      "repo": "openchamber/openchamber",
+      "url": "https://openchamber.dev/",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Workspace for running and reviewing OpenCode agent sessions on desktop, web and mobile."
+    },
+    {
+      "name": "Omnigent",
+      "repo": "omnigent-ai/omnigent",
+      "url": "https://omnigent.ai",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Meta-harness that runs multiple coding-agent CLIs in shared, orchestrated sessions."
+    },
+    {
+      "name": "Agent Orchestrator",
+      "repo": "OrchestratorInc/agent-orchestrator",
+      "url": "https://orchestrator.inc",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Desktop app that plans, runs and supervises fleets of agents from task to merged PR."
+    },
+    {
+      "name": "Emdash",
+      "repo": "generalaction/emdash",
+      "url": "https://emdash.com/classic",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Desktop app for running coding agents in parallel across separate git worktrees."
+    },
+    {
+      "name": "Paradev",
+      "repo": "ParadevAI/Paradev",
+      "url": "https://paradev.com",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Open-source Codex App and Conductor alternative for orchestrating parallel coding agents."
+    },
+    {
+      "name": "Codex Host",
+      "repo": "BytePioneer-AI/codex-host",
+      "url": "https://chost.dev",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Desktop, web and mobile GUI for running and delegating across many coding agents."
+    },
+    {
+      "name": "Cindy",
+      "repo": "makecindy/cindy",
+      "url": "https://cindy.app",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Open-source agent client that runs Claude Code, Codex and Pi on desktop and mobile."
+    },
+    {
+      "name": "KiroCrew",
+      "repo": "kirodotdev/KiroCrew",
+      "url": "https://kiro.dev/crew/",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Persistent agent workspace with scheduled tasks, memory and Slack or Discord access."
+    },
+    {
+      "name": "Agent of Empires",
+      "repo": "agent-of-empires/agent-of-empires",
+      "url": "http://www.agent-of-empires.com/",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Session manager for running Claude Code and OpenCode agents in parallel from TUI or web."
+    },
+    {
+      "name": "Terax",
+      "repo": "crynta/terax-ai",
+      "url": "https://terax.app",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Lightweight terminal-first agentic development environment for coding agents."
+    },
+    {
+      "name": "Atlas",
+      "repo": "tryatlas/atlas",
+      "url": "https://www.tryatlas.cc/",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Source control for agents: run multiple coding agents, track changes and query them."
+    },
+    {
+      "name": "BB",
+      "repo": "get-bb/bb",
+      "url": "https://getbb.app",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Agent IDE built around running coding agents against your repository."
+    },
+    {
+      "name": "Archon",
+      "repo": "coleam00/Archon",
+      "url": "https://archon.diy",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Open-source harness builder that runs Claude Code, Codex and Pi through gated YAML steps."
+    },
+    {
+      "name": "Jcode",
+      "repo": "1jehuang/jcode",
+      "url": "https://jcode.sh",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Rust terminal coding agent built for many parallel sessions with low memory use."
+    },
+    {
+      "name": "Qwen Code",
+      "repo": "QwenLM/qwen-code",
+      "url": "https://qwenlm.github.io/qwen-code-docs/en/users/overview",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Terminal coding agent for Qwen and other models with IDE and SDK front ends."
+    },
+    {
+      "name": "Zed",
+      "repo": "zed-industries/zed",
+      "url": "https://zed.dev",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "High-performance multiplayer code editor with built-in agent and ACP support."
+    },
+    {
+      "name": "Onlook",
+      "repo": "onlook-dev/onlook",
+      "url": "https://onlook.com",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Desktop design canvas that runs your repo and edits it through Claude Code or Codex."
+    },
+    {
+      "name": "Oh My Pi",
+      "repo": "can1357/oh-my-pi",
+      "url": "https://omp.sh",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Terminal coding agent with LSP, debugger and subagents built in."
+    },
+    {
+      "name": "OpenClaude",
+      "repo": "Twigpine/openclaude",
+      "url": "https://openclaude.twigpine.com",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Terminal coding agent that runs on OpenAI-compatible, Gemini and Ollama backends."
+    },
+    {
+      "name": "Codewhale",
+      "repo": "codewhale-hq/Codewhale",
+      "url": "https://codewhale.net/",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Rust terminal agent with sandboxed commands, sub-agents and change receipts."
+    },
+    {
+      "name": "Craft Anything",
+      "repo": "storytold/craft-anything",
+      "url": null,
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Rust engine that inspects a site, app or game and has an agent rebuild it."
+    },
+    {
+      "name": "Herdr",
+      "repo": "herdrdev/herdr",
+      "url": "https://herdr.dev",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Terminal multiplexer that keeps coding agents running and shows which are blocked."
+    },
+    {
+      "name": "Open SWE",
+      "repo": "langchain-ai/open-swe",
+      "url": "https://www.langchain.com/blog/open-swe-an-open-source-framework-for-internal-coding-agents",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "LangChain's asynchronous coding agent that implements changes and opens PRs."
+    },
+    {
+      "name": "CodeCompanion.nvim",
+      "repo": "olimorris/codecompanion.nvim",
+      "url": "https://codecompanion.olimorris.dev",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Neovim plugin for chatting with LLMs and driving ACP coding agents."
+    },
+    {
+      "name": "PI Desktop",
+      "repo": "vastsa/PI-Desktop",
+      "url": "https://www.aiuo.net",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Local-first desktop app for running coding agents in persistent sessions with plugins."
+    },
+    {
+      "name": "Oh My OpenAgent",
+      "repo": "code-yeongyu/oh-my-openagent",
+      "url": "https://omo.dev",
+      "category": "Agents",
+      "added": "2026-12-29",
+      "note": "Terminal coding agent with multi-model routing and git-backed memory."
+    },
+    {
+      "name": "ccusage",
+      "repo": "ccusage/ccusage",
+      "url": "https://ccusage.com/",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "CLI that reads local coding-agent logs and reports token use and cost."
+    },
+    {
+      "name": "Claude Code Router",
+      "repo": "musistudio/claude-code-router",
+      "url": "https://ccrdesk.top/",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "Local control plane that routes coding-agent requests across model providers."
+    },
+    {
+      "name": "Spec Kit",
+      "repo": "github/spec-kit",
+      "url": "https://github.github.com/spec-kit/",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "GitHub toolkit for spec-driven development with coding agents."
+    },
+    {
+      "name": "Repomix",
+      "repo": "yamadashy/repomix",
+      "url": "https://repomix.com",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "Packs an entire repository into one AI-friendly file with token counts."
+    },
+    {
+      "name": "Gitingest",
+      "repo": "coderamp-labs/gitingest",
+      "url": "https://gitingest.com",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "Turns any GitHub URL into a prompt-friendly extract of the codebase."
+    },
+    {
+      "name": "code2prompt",
+      "repo": "mufeedvh/code2prompt",
+      "url": "https://code2prompt.dev",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "CLI that converts a codebase into a single LLM prompt with source tree and templates."
+    },
+    {
+      "name": "Serena",
+      "repo": "oraios/serena",
+      "url": "https://oraios.github.io/serena",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "MCP toolkit for semantic code retrieval and editing with coding agents."
+    },
+    {
+      "name": "Playwright MCP",
+      "repo": "microsoft/playwright-mcp",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "MCP server that gives coding agents structured browser automation through Playwright."
+    },
+    {
+      "name": "Chrome DevTools MCP",
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://developer.chrome.com/docs/devtools/agents",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "MCP server exposing Chrome DevTools inspection and performance tools to agents."
+    },
+    {
+      "name": "Context7",
+      "repo": "upstash/context7",
+      "url": "https://context7.com",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "MCP documentation server that feeds up-to-date library docs to coding agents."
+    },
+    {
+      "name": "FastMCP",
+      "repo": "PrefectHQ/fastmcp",
+      "url": "https://gofastmcp.com",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "Python framework for building MCP servers and clients."
+    },
+    {
+      "name": "GitButler",
+      "repo": "gitbutlerapp/gitbutler",
+      "url": "https://gitbutler.com",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "Git client with stacked and parallel branches, as a desktop GUI and CLI."
+    },
+    {
+      "name": "React Doctor",
+      "repo": "millionco/react-doctor",
+      "url": "https://react.doctor",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "Checks React code written by agents and flags bad patterns."
+    },
+    {
+      "name": "PR-Agent",
+      "repo": "The-PR-Agent/pr-agent",
+      "url": "https://www.pr-agent.ai",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "Open-source PR reviewer and describer that runs in CI."
+    },
+    {
+      "name": "m3e-canvas",
+      "repo": "lnkiai/m3e-canvas",
+      "url": "https://lnkiai.github.io/m3e-canvas/",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "Browser sketchpad for Material 3 Expressive screens that exports coding prompts."
+    },
+    {
+      "name": "CodeGraph",
+      "repo": "colbymchenry/codegraph",
+      "url": "https://colbymchenry.github.io/codegraph/",
+      "category": "Tools",
+      "added": "2026-12-29",
+      "note": "Pre-indexed code knowledge graph auto-synced for coding agents."
     }
   ]
 }
