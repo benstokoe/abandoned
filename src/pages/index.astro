@@ -120,17 +120,28 @@ const stateChoices = [
 ];
 ---
 
-<Base title="Abandoned — a museum of stopped things" current="collection">
+<Base title="Abandoned — a museum of vibe-coded things" current="collection">
   <section class="hero wrap">
-    <h1>Things their owners stopped pushing.</h1>
+    <h1>A museum of vibe-coded things.</h1>
     <p class="lede">
-      A museum of vibe-coded projects left standing. Nothing here is called dead by opinion: the evidence is shown
-      beside it, and every entry is re-checked daily.
+      Most are still pushing; a few have stopped. Every entry is re-checked daily, and the evidence sits beside its
+      status — nothing here is called abandoned by opinion.
     </p>
     <dl class="tally">
       <div class="tally-lead">
         <dt>Abandoned</dt>
-        <dd data-tally="abandoned">{counts.abandoned}</dd>
+        <dd>
+          <button
+            type="button"
+            class="tally-link"
+            data-show-abandoned
+            aria-pressed="false"
+            aria-label={`Show ${counts.abandoned} abandoned projects`}
+          >
+            <span data-tally="abandoned">{counts.abandoned}</span>
+            <span class="tally-link-action" data-show-abandoned-label aria-hidden="true">Show →</span>
+          </button>
+        </dd>
       </div>
       <div>
         <dt>Still pushing</dt>
@@ -360,6 +371,8 @@ const stateChoices = [
       const morePanel = document.querySelector("[data-more-panel]");
       const activeCount = document.querySelector("[data-active-count]");
       const windowSelect = document.querySelector("[data-abandoned-window]");
+      const showAbandoned = document.querySelector("[data-show-abandoned]");
+      const showAbandonedLabel = document.querySelector("[data-show-abandoned-label]");
 
       const WINDOWS = {
         "1w": { days: 7, label: "1 week" },
@@ -498,7 +511,21 @@ const stateChoices = [
         list.appendChild(fragment);
       };
 
+      const syncShowAbandoned = () => {
+        if (!showAbandoned) return;
+        const active = state.state === "abandoned";
+        const count = showAbandoned.querySelector("[data-tally]")?.textContent ?? "";
+        showAbandoned.classList.toggle("is-active", active);
+        showAbandoned.setAttribute("aria-pressed", String(active));
+        showAbandoned.setAttribute(
+          "aria-label",
+          active ? `Showing ${count} abandoned projects — clear filter` : `Show ${count} abandoned projects`,
+        );
+        if (showAbandonedLabel) showAbandonedLabel.textContent = active ? "Clear" : "Show →";
+      };
+
       const syncActive = () => {
+        syncShowAbandoned();
         const active = (state.state !== "all" ? 1 : 0) + (state.sort !== "newest" ? 1 : 0);
         if (activeCount) {
           activeCount.hidden = active === 0;
@@ -555,6 +582,13 @@ const stateChoices = [
       for (const b of stateButtons) {
         b.addEventListener("click", () => {
           state.state = b.dataset.stateFilter;
+          activate(stateButtons, "stateFilter", state.state);
+          update(false);
+        });
+      }
+      if (showAbandoned) {
+        showAbandoned.addEventListener("click", () => {
+          state.state = state.state === "abandoned" ? "all" : "abandoned";
           activate(stateButtons, "stateFilter", state.state);
           update(false);
         });
@@ -667,6 +701,40 @@ const stateChoices = [
     color: var(--accent);
   }
   .tally-lead dt {
+    color: var(--accent);
+  }
+  .tally-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    cursor: pointer;
+    transition: border-color 120ms ease;
+  }
+  .tally-link:hover,
+  .tally-link.is-active {
+    border-bottom-color: var(--accent);
+  }
+  .tally-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .tally-link-action {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    transition: color 120ms ease;
+  }
+  .tally-link:hover .tally-link-action,
+  .tally-link.is-active .tally-link-action {
     color: var(--accent);
   }
   .tally-note {
@@ -1107,6 +1175,10 @@ const stateChoices = [
     }
     .tally-lead dd {
       font-size: 1.9rem;
+    }
+    .tally-link {
+      min-height: 44px;
+      align-items: center;
     }
     .tally dd {
       font-size: 1.4rem;

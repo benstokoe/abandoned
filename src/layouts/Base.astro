@@ -4,14 +4,18 @@ interface Props {
   description?: string;
   current?: "collection" | "method" | "leaderboard" | "stats";
   ogImage?: string;
+  noindex?: boolean;
 }
 const {
   title,
-  description = "A museum of vibe-coded things their owners stopped pushing.",
+  description = "A museum of vibe-coded things: most still pushing, a few stopped, each with the evidence beside it.",
   current,
   ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site ?? "https://benstokoe.github.io").toString(),
+  noindex = false,
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const site = Astro.site ?? new URL("https://benstokoe.github.io");
+const canonical = new URL(Astro.url.pathname, site).toString();
 ---
 
 <!doctype html>
@@ -24,6 +28,9 @@ const base = import.meta.env.BASE_URL;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Abandoned" />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && <meta property="og:url" content={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -586,8 +593,8 @@ const base = import.meta.env.BASE_URL;
     <footer class="site-footer">
       <div class="wrap">
         <p>
-          Abandoned is derived from evidence, never a verdict. The three signals and every field are set out in the
-          <a href={`${base}method/`}>method</a>.
+          Abandoned is derived from evidence, never a verdict. The three signals, the fields and the counting rules are
+          set out in the <a href={`${base}method/`}>method</a>.
         </p>
         <p class="eyebrow">Collected by hand. Refreshed daily by a bot.</p>
       </div>

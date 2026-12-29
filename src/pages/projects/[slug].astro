@@ -111,12 +111,16 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
         <h1>{project.name}</h1>
         <span class="title-badges">
           <span class:list={["badge", statusClass]}>{statusLabel(abandonment)}</span>
-          <span
-            class:list={["badge", freshnessBadgeClass(freshness.band)]}
-            title={freshnessHint(freshness.band)}
-          >
-            {freshnessLabel(freshness.band)}
-          </span>
+          {
+            (abandonment.observed || freshness.band !== "unobserved") && (
+              <span
+                class:list={["badge", freshnessBadgeClass(freshness.band)]}
+                title={freshnessHint(freshness.band)}
+              >
+                {freshnessLabel(freshness.band)}
+              </span>
+            )
+          }
           {
             revival.revived && (
               <span class="badge badge--revived" title={`A new push landed ${formatDate(revival.revivedAt)} after going stale`}>

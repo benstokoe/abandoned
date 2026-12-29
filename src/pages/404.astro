@@ -1,0 +1,93 @@
+---
+import Base from "../layouts/Base.astro";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base
+  title="Not in the collection — Abandoned"
+  description="That address is not a project or a page on Abandoned."
+  noindex
+>
+  <section class="hero wrap">
+    <h1>Not in the collection.</h1>
+    <p class="lede">
+      That address is not a project or a page on Abandoned. It may have been mistyped, or the thing was never
+      catalogued.
+    </p>
+    <p class="actions">
+      <a class="action" href={base}>← Back to the collection</a>
+      <a class="action action--quiet" href={`${base}method/`}>Read the method</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 4rem 0 3rem;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 5vw, 3.3rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0 0 1rem;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  .lede {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 42rem;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin: 1.75rem 0 0;
+  }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 1.05rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--paper);
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  .action:hover {
+    background: color-mix(in srgb, var(--ink) 86%, var(--paper));
+  }
+  .action--quiet {
+    color: var(--ink-soft);
+    background: transparent;
+    border-color: var(--rule);
+  }
+  .action--quiet:hover {
+    color: var(--ink);
+    border-color: var(--ink-faint);
+    background: transparent;
+  }
+  @media (max-width: 640px) {
+    .hero {
+      padding: 2rem 0 1.5rem;
+    }
+    .lede {
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .action {
+      min-height: 44px;
+    }
+  }
+</style>

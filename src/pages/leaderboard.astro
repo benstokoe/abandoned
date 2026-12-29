@@ -85,12 +85,12 @@ const unmeasured = projects
   current="leaderboard"
 >
   <section class="hero wrap">
-    <p class="eyebrow">Leaderboard · Refreshed {formatDate(activity.generatedAt ?? checks.generatedAt)}</p>
     <h1>Who's still pushing.</h1>
     <p class="lede">
       Projects ranked by commits on their default branch in a rolling window, with contributors, stars and freshness
       alongside. Repo-less entries follow the table unranked as not measured: there is no commit history to count.
     </p>
+    <p class="hero-note">On the evidence · refreshed {formatDate(activity.generatedAt ?? checks.generatedAt)}</p>
   </section>
 
   <section class="board wrap" aria-label="Leaderboard table">
@@ -205,6 +205,10 @@ const unmeasured = projects
             </table>
           </div>
 
+          <button type="button" class="filter show-all" data-show-all hidden aria-expanded="false">
+            Show all
+          </button>
+
           <div class="no-commits" hidden>
             <p>No commits landed in this window. Try a longer one.</p>
             <button type="button" class="filter" data-window-jump="week">Show the week</button>
@@ -225,12 +229,17 @@ const unmeasured = projects
       const buttons = Array.from(document.querySelectorAll("[data-window]"));
       const rows = Array.from(document.querySelectorAll("[data-row]"));
       const tbody = document.querySelector("[data-rows]");
+      const unmeasuredRows = Array.from(document.querySelectorAll("[data-unmeasured] tr"));
+      const showAll = document.querySelector("[data-show-all]");
       const countEl = document.querySelector("[data-count]");
       const emptyEl = document.querySelector(".no-commits");
       const jump = document.querySelector("[data-window-jump]");
-      const unmeasuredCount = document.querySelectorAll("[data-unmeasured] tr").length;
+      const unmeasuredCount = unmeasuredRows.length;
       if (!tbody || rows.length === 0) return;
 
+      const phone = window.matchMedia("(max-width: 720px)");
+      const LIMIT = 25;
+      const UNMEASURED_LIMIT = 8;
       const windows = ["day", "week", "month", "year"];
       const phrases = {
         day: "in the last 24 hours",
@@ -238,7 +247,7 @@ const unmeasured = projects
         month: "in the last 30 days",
         year: "in the last 365 days",
       };
-      const state = { window: "week" };
+      const state = { window: "week", expanded: false };
 
       const params = new URLSearchParams(location.search);
       const requested = params.get("window");
@@ -270,21 +279,41 @@ const unmeasured = projects
         const fragment = document.createDocumentFragment();
         for (const row of ordered) {
           const count = countFor(row);
-          row.hidden = count <= 0;
-          const rank = row.querySelector("[data-rank]");
-          const commits = row.querySelector("[data-commits]");
-          if (count > 0) {
+          const inWindow = count > 0;
+          if (inWindow) {
             visible += 1;
+            const rank = row.querySelector("[data-rank]");
+            const commits = row.querySelector("[data-commits]");
             if (rank) rank.textContent = String(visible).padStart(2, "0");
             if (commits) commits.textContent = count.toLocaleString("en-GB");
           }
+          row.hidden = !inWindow || (phone.matches && !state.expanded && visible > LIMIT);
           fragment.appendChild(row);
         }
         tbody.appendChild(fragment);
+
+        const overflow = visible > LIMIT || unmeasuredCount > UNMEASURED_LIMIT;
+        const collapsed = phone.matches && !state.expanded && overflow;
+        const unmeasuredShown = collapsed ? Math.min(unmeasuredCount, UNMEASURED_LIMIT) : unmeasuredCount;
+        for (const [index, row] of unmeasuredRows.entries()) row.hidden = index >= unmeasuredShown;
+
+        if (showAll) {
+          showAll.hidden = !(phone.matches && overflow);
+          showAll.setAttribute("aria-expanded", String(phone.matches && state.expanded));
+          showAll.textContent = state.expanded ? `Show top ${LIMIT}` : `Show all ${visible + unmeasuredCount} projects`;
+        }
+
         if (countEl) {
-          countEl.textContent =
-            `Showing ${visible} projects with commits ${phrases[state.window]}` +
-            (unmeasuredCount > 0 ? ` · ${unmeasuredCount} repo-less not measured` : "");
+          const measured = collapsed
+            ? `Showing top ${Math.min(visible, LIMIT)} of ${visible} projects with commits ${phrases[state.window]}`
+            : `Showing ${visible} projects with commits ${phrases[state.window]}`;
+          const unmeasured =
+            unmeasuredCount > 0
+              ? collapsed && unmeasuredShown < unmeasuredCount
+                ? ` · ${unmeasuredShown} of ${unmeasuredCount} repo-less not measured`
+                : ` · ${unmeasuredCount} repo-less not measured`
+              : "";
+          countEl.textContent = measured + unmeasured;
         }
         if (emptyEl) emptyEl.hidden = visible !== 0;
       };
@@ -299,6 +328,7 @@ const unmeasured = projects
       const setWindow = (value) => {
         if (!windows.includes(value)) return;
         state.window = value;
+        state.expanded = false;
         activate();
         apply();
         syncUrl();
@@ -308,6 +338,13 @@ const unmeasured = projects
         b.addEventListener("click", () => setWindow(b.dataset.window));
       }
       if (jump) jump.addEventListener("click", () => setWindow("week"));
+      if (showAll) {
+        showAll.addEventListener("click", () => {
+          state.expanded = !state.expanded;
+          apply();
+        });
+      }
+      phone.addEventListener("change", apply);
 
       activate();
       apply();
@@ -320,8 +357,12 @@ const unmeasured = projects
     padding: 3.75rem 0 2.5rem;
     border-bottom: 1px solid var(--rule);
   }
-  .hero .eyebrow {
-    margin: 0 0 0.75rem;
+  .hero-note {
+    margin: 1rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
   }
   .hero h1 {
     font-family: var(--serif);
@@ -522,6 +563,17 @@ const unmeasured = projects
       display: inline-flex;
       align-items: center;
       padding: 0.35rem 0.85rem;
+    }
+  }
+  .show-all {
+    display: none;
+    margin-top: 1rem;
+  }
+  @media (max-width: 720px) {
+    .show-all:not([hidden]) {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
     }
   }
   @media (max-width: 720px) {

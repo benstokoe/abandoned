@@ -109,12 +109,12 @@ const abandonedTotal = entries.filter((e) => e.abandonment.abandoned).length;
   current="stats"
 >
   <section class="hero wrap">
-    <p class="eyebrow">Stats · Refreshed {formatDate(checks.generatedAt)}</p>
     <h1>The ledger, counted.</h1>
     <p class="lede">
       {total} projects catalogued, {abandonedTotal} abandoned on the evidence. Every count below is derived from the
       same evidence as the collection: nothing is estimated and nothing is a verdict.
     </p>
+    <p class="hero-note">On the evidence · refreshed {formatDate(checks.generatedAt)}</p>
   </section>
 
   <div class="stats wrap">
@@ -316,8 +316,12 @@ const abandonedTotal = entries.filter((e) => e.abandonment.abandoned).length;
     padding: 3.75rem 0 2.5rem;
     border-bottom: 1px solid var(--rule);
   }
-  .hero .eyebrow {
-    margin: 0 0 0.75rem;
+  .hero-note {
+    margin: 1rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
   }
   .hero h1 {
     font-family: var(--serif);
