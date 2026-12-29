@@ -1,0 +1,231 @@
+---
+import Base from "../layouts/Base.astro";
+import { FRESH_BANDS, freshnessBadgeClass, freshnessHint, freshnessLabel } from "../lib/model";
+
+const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
+---
+
+<Base
+  title="Method — Abandoned"
+  description="The three abandonment signals, the evidence fields, the statuses and the freshness bands behind Abandoned."
+  current="method"
+>
+  <section class="hero wrap">
+    <h1>Method</h1>
+    <p class="lede">
+      Abandoned is derived from evidence, never a verdict. Every project is re-checked daily, and its status is read
+      from three signals.
+    </p>
+  </section>
+
+  <section class="method wrap" aria-label="How status is derived">
+    <ol class="method-signals">
+      <li>
+        <h2>Repository archived</h2>
+        <p>The owner archived the repository on GitHub.</p>
+      </li>
+      <li>
+        <h2>No push in six months</h2>
+        <p>The last push, or the source list's last update when there is no repository, is 180 days old or more.</p>
+      </li>
+      <li>
+        <h2>Live site down</h2>
+        <p>The project's live URL did not answer on the latest check.</p>
+      </li>
+    </ol>
+    <div class="method-grid">
+      <div>
+        <h2>What the evidence fields mean</h2>
+        <dl class="method-terms">
+          <div>
+            <dt>Last push</dt>
+            <dd>Date of the latest push to the repository, or the source list's last update when there is no repository.</dd>
+          </div>
+          <div>
+            <dt>Out for</dt>
+            <dd>Age since the repository was created, or the project first released.</dd>
+          </div>
+          <div>
+            <dt>Last version</dt>
+            <dd>Latest release or tag recorded at the last check.</dd>
+          </div>
+          <div>
+            <dt>Live URL · Last alive</dt>
+            <dd>Whether the project's site answered on the last check, and the date it last answered.</dd>
+          </div>
+          <div>
+            <dt>History</dt>
+            <dd>One row per daily check, kept so a status can be traced over time.</dd>
+          </div>
+        </dl>
+      </div>
+      <div>
+        <h2>What the statuses mean</h2>
+        <dl class="method-terms">
+          <div>
+            <dt>Abandoned</dt>
+            <dd>At least one of the three signals is present.</dd>
+          </div>
+          <div>
+            <dt>Still pushing</dt>
+            <dd>Evidence exists and none of the signals are present. Not a judgment about the work.</dd>
+          </div>
+          <div>
+            <dt>Unobserved</dt>
+            <dd>No evidence recorded yet, so no status is derived.</dd>
+          </div>
+          <div>
+            <dt>Vibe-coded</dt>
+            <dd>A curator's call on whether a project was vibe-coded — never an automated verdict.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+    <div class="method-fresh">
+      <h2>What the freshness bands mean</h2>
+      <dl class="method-terms method-terms--fresh">
+        {
+          freshOrder.map((band) => (
+            <div>
+              <dt>
+                <span class:list={["badge", freshnessBadgeClass(band)]}>{freshnessLabel(band)}</span>
+              </dt>
+              <dd>{freshnessHint(band)}.</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="fresh-note">
+        Freshness is read from the last activity date: the latest push, or the source list's last update when there is
+        no repository. Stale is where the six-month abandonment signal begins; a project can also be abandoned while
+        fresher, if its repository is archived or its live URL is down.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 3.75rem 0 2.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 5vw, 3.3rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0 0 1rem;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  .lede {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 42rem;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .method {
+    padding-top: 2rem;
+  }
+  .method-signals {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    margin: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .method-signals h2,
+  .method-grid h2,
+  .method-fresh h2 {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0 0 0.45rem;
+  }
+  .method-signals p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 3rem;
+    padding-top: 1.75rem;
+  }
+  .method-fresh {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .method-terms--fresh {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2rem;
+  }
+  .method-terms--fresh dt {
+    display: flex;
+  }
+  .fresh-note {
+    margin: 0.9rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 56ch;
+    text-wrap: pretty;
+  }
+  .method-terms {
+    margin: 0;
+  }
+  .method-terms div {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .method-terms div:last-child {
+    border-bottom: 0;
+  }
+  .method-terms dt {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+  .method-terms dd {
+    margin: 0.15rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  @media (max-width: 720px) {
+    .method-signals {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .method-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .method-terms--fresh {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero {
+      padding: 1.75rem 0 1.4rem;
+    }
+    .lede {
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+  }
+</style>

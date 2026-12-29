@@ -30,6 +30,7 @@ Serif (`--serif`) is for display and project names; sans (`--sans`) for prose; m
 - The leaderboard is a ledger table (rank, project, commits, freshness, contributors, stars, last push); on phones at ≤720px it stacks into key/value cards like the detail history.
 - Chips and links are at least 44px tall on phones; on the list, the project title link stretches over the whole card.
 - Controls name their action, active states use ink on paper (never inverted on hover), and the list reports `Showing N of M entries`.
+- The method page is its own direct route (`/method/`): mono-label section headings over serif display and key/value term lists; the header marks Method active with `aria-current="page"`.
 - The collection shows search and a quiet `Filters` disclosure (with an active-count badge) by default; status and freshness live in one mutually exclusive Show facet inside it, and every filter stays addressable through `?q`, `?category`, `?status`, `?freshness`, `?sort`.
 - Hover may lift a card 1px; motion is short (120–140ms) and there are no decorative animations.
-- On phones the header is one row — wordmark and a 44px menu button (hamburger) — with the nav in a paper panel that opens and closes on tap, Esc, or an outside tap; links are 44px tall and the panel stays open without JS. The detail history stacks as key/value rows, and the method section collapses to one column.
+- On phones the header is one row — wordmark and a 44px menu button (hamburger) — with the nav in a paper panel that opens and closes on tap, Esc, or an outside tap; links are 44px tall and the panel stays open without JS. The detail history stacks as key/value rows, and the method page collapses to one column.
