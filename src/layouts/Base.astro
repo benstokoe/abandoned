@@ -144,38 +144,101 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github
         color: var(--ink);
         border-bottom-color: var(--ink-faint);
       }
-      .nav-submit .short {
+      .nav-toggle {
         display: none;
       }
       @media (max-width: 640px) {
         .site-header {
-          padding: 0.55rem 0 0.15rem;
+          padding: 0.5rem 0;
         }
         .site-header .wrap {
           flex-wrap: wrap;
-          row-gap: 0;
+          align-items: center;
+          row-gap: 0.5rem;
         }
         .wordmark {
-          flex-basis: 100%;
-          min-height: 32px;
+          flex: 1 1 auto;
+          min-height: 44px;
           display: inline-flex;
           align-items: center;
+        }
+        html.has-js .nav-toggle {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex: none;
+          width: 44px;
+          height: 44px;
+          padding: 0;
+          background: var(--paper-raised);
+          color: var(--ink-soft);
+          border: 1px solid var(--rule);
+          border-radius: 3px;
+          cursor: pointer;
+          transition:
+            color 140ms ease,
+            border-color 140ms ease,
+            background-color 140ms ease;
+        }
+        html.has-js .nav-toggle:hover,
+        html.has-js .nav-toggle[aria-expanded="true"] {
+          color: var(--ink);
+          border-color: var(--ink-faint);
+        }
+        html.has-js .nav-toggle[aria-expanded="true"] {
+          background: var(--paper);
+        }
+        .nav-toggle-icon {
+          display: block;
+          width: 20px;
+          height: 20px;
+        }
+        .nav-toggle-icon path {
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 1.5;
+          stroke-linecap: round;
+          transform-box: fill-box;
+          transform-origin: center;
+          transition: transform 140ms ease;
+        }
+        .nav-toggle[aria-expanded="true"] .nav-toggle-icon path:first-child {
+          transform: translateY(3.5px) rotate(45deg);
+        }
+        .nav-toggle[aria-expanded="true"] .nav-toggle-icon path:last-child {
+          transform: translateY(-3.5px) rotate(-45deg);
         }
         .site-header nav {
+          flex-basis: 100%;
           width: 100%;
-          justify-content: space-between;
-          gap: 0.75rem;
+          flex-direction: column;
+          gap: 0;
+          padding: 0.125rem 0;
+          background: var(--paper-raised);
+          border: 1px solid var(--rule);
+          border-radius: 3px;
         }
-        .site-header nav a {
-          display: inline-flex;
-          align-items: center;
-          min-height: 44px;
-        }
-        .nav-submit .long {
+        .site-header nav[hidden] {
           display: none;
         }
-        .nav-submit .short {
-          display: inline;
+        .site-header nav a {
+          display: flex;
+          align-items: center;
+          min-height: 44px;
+          padding: 0 0.875rem;
+        }
+        .site-header nav a + a {
+          border-top: 1px solid var(--rule);
+        }
+        .site-header nav a:hover,
+        .site-header nav a[aria-current="page"] {
+          color: var(--ink);
+          background: color-mix(in srgb, var(--ink) 5%, transparent);
+          border-bottom-color: transparent;
+        }
+        .site-header nav a[aria-current="page"] {
+          color: var(--accent);
+          background: color-mix(in srgb, var(--accent) 7%, transparent);
         }
       }
       main {
@@ -298,13 +361,28 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github
         white-space: nowrap;
       }
     </style>
+    <script is:inline>
+      document.documentElement.classList.add("has-js");
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
         <a class="wordmark" href={base}>Abandoned</a>
-        <nav aria-label="Primary">
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Open menu"
+        >
+          <svg class="nav-toggle-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="M3 6.5h14"></path>
+            <path d="M3 13.5h14"></path>
+          </svg>
+        </button>
+        <nav id="site-nav" aria-label="Primary">
           <a href={base} aria-current={current === "collection" ? "page" : undefined}>The collection</a>
           <a href={`${base}leaderboard/`} aria-current={current === "leaderboard" ? "page" : undefined}>
             Leaderboard
@@ -316,12 +394,66 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? "https://benstokoe.github
             rel="noopener"
             aria-label="Submit a thing"
           >
-            <span class="long">Submit a thing</span>
-            <span class="short" aria-hidden="true">Submit</span>
+            Submit a thing
           </a>
         </nav>
       </div>
     </header>
+    <script is:inline>
+      (() => {
+        const header = document.querySelector(".site-header");
+        const toggle = header?.querySelector(".nav-toggle");
+        const nav = header?.querySelector("#site-nav");
+        if (!header || !toggle || !nav) return;
+        const mobile = window.matchMedia("(max-width: 640px)");
+        const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+
+        const setOpen = (open, moveFocus = false) => {
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+          if (open) {
+            nav.removeAttribute("hidden");
+            if (moveFocus) nav.querySelector("a")?.focus();
+          } else {
+            if (mobile.matches) nav.setAttribute("hidden", "");
+            if (moveFocus) toggle.focus();
+          }
+        };
+
+        const sync = () => {
+          if (mobile.matches) {
+            setOpen(false);
+          } else {
+            nav.removeAttribute("hidden");
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.setAttribute("aria-label", "Open menu");
+          }
+        };
+        sync();
+        mobile.addEventListener("change", sync);
+
+        toggle.addEventListener("click", () => {
+          const open = !isOpen();
+          setOpen(open, open);
+        });
+
+        nav.addEventListener("click", (event) => {
+          if (event.target.closest("a") && mobile.matches) setOpen(false);
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && isOpen()) setOpen(false, true);
+        });
+
+        document.addEventListener("pointerdown", (event) => {
+          if (isOpen() && !header.contains(event.target)) setOpen(false);
+        });
+
+        document.addEventListener("focusin", (event) => {
+          if (mobile.matches && isOpen() && !header.contains(event.target)) setOpen(false);
+        });
+      })();
+    </script>
     <main id="main" tabindex="-1">
       <slot />
     </main>
