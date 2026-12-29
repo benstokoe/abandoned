@@ -24,6 +24,7 @@ export interface Project {
   ai?: string;
   bloat?: string;
   bloatItems?: string[];
+  successors?: string[];
 }
 
 export interface LiveEvidence {
@@ -258,6 +259,62 @@ export function formatLiveState(
   if (state.ok === null) return "—";
   if (state.ok) return `Answering (HTTP ${state.status ?? "—"})`;
   return state.status ? `Down (HTTP ${state.status})` : `Down (${state.error ?? "no response"})`;
+}
+
+export interface SuccessorRef {
+  name: string;
+  slug: string | null;
+}
+
+export function successorsFor(project: Project, projects: Project[]): SuccessorRef[] {
+  return (project.successors ?? []).map((name) => {
+    const match = projects.find((p) => p.name.toLowerCase() === name.toLowerCase());
+    return { name: match?.name ?? name, slug: match ? slugFor(projectKey(match)) : null };
+  });
+}
+
+export interface SiblingRef {
+  project: Project;
+  slug: string;
+  freshness: Freshness;
+}
+
+export function siblingsFor(
+  project: Project,
+  projects: Project[],
+  checks: ChecksFile,
+  limit = 3,
+  now = new Date(),
+): SiblingRef[] {
+  const selfKey = projectKey(project);
+  const self = deriveFreshness(evidenceFor(checks, selfKey), now);
+  const successorNames = new Set((project.successors ?? []).map((n) => n.toLowerCase()));
+  return projects
+    .filter(
+      (candidate) =>
+        candidate.category === project.category &&
+        projectKey(candidate) !== selfKey &&
+        !successorNames.has(candidate.name.toLowerCase()),
+    )
+    .map((candidate) => {
+      const key = projectKey(candidate);
+      return {
+        project: candidate,
+        slug: slugFor(key),
+        freshness: deriveFreshness(evidenceFor(checks, key), now),
+      };
+    })
+    .sort((a, b) => {
+      const distance = (ref: SiblingRef) => {
+        if (self.daysSinceActivity === null || ref.freshness.daysSinceActivity === null) return Infinity;
+        return Math.abs(ref.freshness.daysSinceActivity - self.daysSinceActivity);
+      };
+      const da = distance(a);
+      const db = distance(b);
+      if (da !== db) return da - db;
+      return a.project.name.localeCompare(b.project.name);
+    })
+    .slice(0, limit);
 }
 
 export function lastActivityFor(project: Project, evidence: ProjectEvidence | undefined): string | null {

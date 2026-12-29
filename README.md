@@ -36,4 +36,4 @@ Set `GITHUB_TOKEN` to lift the GitHub API rate limit (the workflow uses the buil
 3. Optional: schedule the refresh yourself with **Actions → Refresh evidence → Run workflow**.
 4. The site defaults to `https://benstokoe.github.io/abandoned/`. Set repository variables `SITE_URL` and `BASE_PATH` (or edit `astro.config.mjs`) when a custom domain lands.
 
-Submissions arrive through the issue form in `.github/ISSUE_TEMPLATE/submit-project.yml`; the curator admits them into `data/projects.json` by hand.
+Submissions arrive through the issue form in `.github/ISSUE_TEMPLATE/submit-project.yml`. `submission.yml` validates the form, checks the repository exists, rejects duplicates and opens a pull request that adds the entry to `data/projects.json`; the curator reviews the pull request and merges it. See `docs/adr/0004-submission-workflow-opens-a-curator-pr.md`.

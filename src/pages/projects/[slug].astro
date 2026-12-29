@@ -16,9 +16,11 @@ import {
   loadChecks,
   loadProjects,
   projectKey,
+  siblingsFor,
   signalLabel,
   slugFor,
   statusLabel,
+  successorsFor,
 } from "../../lib/model";
 
 const base = import.meta.env.BASE_URL;
@@ -39,6 +41,8 @@ const evidence = evidenceFor(checks, key);
 const abandonment = deriveAbandonment(evidence, now);
 const freshness = deriveFreshness(evidence, now);
 const live = evidence?.live ?? null;
+const successors = successorsFor(project, projects);
+const siblings = siblingsFor(project, projects, checks, 3, now);
 const history = (checks.history ?? [])
   .filter((h) => h.projects?.[key])
   .map((h) => ({ date: h.date, ...h.projects[key] }))
@@ -87,6 +91,22 @@ const statusClass = abandonment.abandoned
           )
         }
       </p>
+      {
+        successors.length > 0 && (
+          <p class="succession">
+            <span class="succession-label">Replaced by</span>
+            <span class="succession-arrow" aria-hidden="true">→</span>
+            <span class="succession-list">
+              {successors.map((s, i) => (
+                <>
+                  {i > 0 && ", "}
+                  {s.slug ? <a href={`${base}projects/${s.slug}/`}>{s.name}</a> : <span>{s.name}</span>}
+                </>
+              ))}
+            </span>
+          </p>
+        )
+      }
     </header>
 
     <section class="block" aria-labelledby="verdict">
@@ -250,6 +270,31 @@ const statusClass = abandonment.abandoned
         </section>
       )
     }
+    {
+      siblings.length > 0 && (
+        <section class="block" aria-labelledby="siblings">
+          <h2 id="siblings">Also see</h2>
+          <ul class="siblings">
+            {siblings.map((s) => (
+              <li>
+                <div class="sibling-head">
+                  <a class="sibling-name" href={`${base}projects/${s.slug}/`}>
+                    {s.project.name}
+                  </a>
+                  <span
+                    class:list={["badge", freshnessBadgeClass(s.freshness.band)]}
+                    title={freshnessHint(s.freshness.band)}
+                  >
+                    {freshnessLabel(s.freshness.band)}
+                  </span>
+                </div>
+                {s.project.note && <p class="sibling-note">{s.project.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </article>
 
   <script is:inline>
@@ -342,6 +387,68 @@ const statusClass = abandonment.abandoned
   .links a:hover {
     color: var(--ink);
     text-decoration-color: var(--ink-faint);
+  }
+  .succession {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.45rem;
+    margin: 0.75rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .succession-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .succession-arrow {
+    color: var(--accent);
+  }
+  .succession-list a {
+    color: var(--accent);
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    text-underline-offset: 3px;
+  }
+  .succession-list a:hover {
+    text-decoration-color: var(--accent);
+  }
+  .siblings {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .siblings li {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sibling-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+  }
+  .sibling-name {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    text-decoration: none;
+    color: var(--ink);
+    border-bottom: 1px solid transparent;
+  }
+  .sibling-name:hover {
+    border-bottom-color: var(--ink-faint);
+  }
+  .sibling-note {
+    margin: 0.35rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    text-wrap: pretty;
   }
   .block {
     padding: 2rem 0 0;
@@ -465,7 +572,9 @@ const statusClass = abandonment.abandoned
     .head {
       padding: 1.25rem 0 1.75rem;
     }
-    .links a {
+    .links a,
+    .succession-list a,
+    .sibling-name {
       display: inline-flex;
       align-items: center;
       min-height: 44px;

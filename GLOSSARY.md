@@ -68,6 +68,10 @@ _Avoid_: Uptime, last seen, last check
 One of a fixed list of five assigned to each **Project**: Browsers, Agents, Games, Tools, Sites. Browsers anchors the collection.
 _Avoid_: Tag, topic, label
 
+**Successor**:
+A **Project** that people moved to when another stopped. Recorded on the stopped **Project** as `successors` and shown as "Replaced by →"; a curator's note, never derived from **Evidence**.
+_Avoid_: Replacement, heir, fork
+
 **Vibe-coded**:
 A curator's subjective call on whether a **Project** was vibe-coded. Markers such as README wording, a `CLAUDE.md` or `.cursor` file, and tool commit trailers are recorded as **Evidence** supporting the call, never as the call itself.
 _Avoid_: AI-generated, AI-built

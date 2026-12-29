@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for digging something up. A submission is a pitch, not an entry: the curator checks the evidence and adds it to the collection by hand.
+        Thanks for digging something up. A submission is a pitch, not an entry: the workflow opens a pull request with the entry, and the curator checks the evidence and merges it by hand.
   - type: input
     id: name
     attributes:
