@@ -110,6 +110,32 @@ export interface ActivityFile {
   projects: Record<string, ActivityEntry>;
 }
 
+export const ABANDONED_WINDOWS = ["1w", "2w", "1m", "3m", "6m", "1y"] as const;
+export type AbandonedWindow = (typeof ABANDONED_WINDOWS)[number];
+export const DEFAULT_ABANDONED_WINDOW: AbandonedWindow = "6m";
+export const ABANDONED_WINDOW_DAYS: Record<AbandonedWindow, number> = {
+  "1w": 7,
+  "2w": 14,
+  "1m": 30,
+  "3m": 90,
+  "6m": 180,
+  "1y": 365,
+};
+export const ABANDONED_WINDOW_LABELS: Record<AbandonedWindow, string> = {
+  "1w": "1 week",
+  "2w": "2 weeks",
+  "1m": "1 month",
+  "3m": "3 months",
+  "6m": "6 months",
+  "1y": "1 year",
+};
+
+export function abandonedWindow(value: string | null | undefined): AbandonedWindow {
+  return ABANDONED_WINDOWS.includes(value as AbandonedWindow)
+    ? (value as AbandonedWindow)
+    : DEFAULT_ABANDONED_WINDOW;
+}
+
 const STALE_DAYS = 180;
 const dataRoot = path.resolve(process.cwd(), "data");
 
@@ -213,13 +239,19 @@ export function freshnessHint(band: FreshnessBand): string {
   }
 }
 
-export function deriveAbandonment(evidence: ProjectEvidence | undefined, now = new Date()): Abandonment {
+export function deriveAbandonment(
+  evidence: ProjectEvidence | undefined,
+  now = new Date(),
+  window: AbandonedWindow = DEFAULT_ABANDONED_WINDOW,
+): Abandonment {
   if (!evidence) {
     return { abandoned: false, observed: false, signals: [], daysSincePush: null };
   }
   const signals: AbandonSignal[] = [];
   const freshness = deriveFreshness(evidence, now);
-  if (freshness.band === "stale") signals.push("stale");
+  if (freshness.daysSinceActivity !== null && freshness.daysSinceActivity > ABANDONED_WINDOW_DAYS[window]) {
+    signals.push("stale");
+  }
   if (evidence.archived) signals.push("archived");
   if (evidence.live && evidence.live.ok === false) signals.push("url-down");
   return {
@@ -230,12 +262,12 @@ export function deriveAbandonment(evidence: ProjectEvidence | undefined, now = n
   };
 }
 
-export function signalLabel(signal: AbandonSignal): string {
+export function signalLabel(signal: AbandonSignal, window: AbandonedWindow = DEFAULT_ABANDONED_WINDOW): string {
   switch (signal) {
     case "archived":
       return "Repository archived";
     case "stale":
-      return "No update in six months";
+      return `No update in ${ABANDONED_WINDOW_LABELS[window]}`;
     case "url-down":
       return "Live URL is down";
   }

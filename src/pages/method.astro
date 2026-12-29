@@ -25,8 +25,13 @@ const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
         <p>The owner archived the repository on GitHub.</p>
       </li>
       <li>
-        <h2>No push in six months</h2>
-        <p>The last push, or the source list's last update when there is no repository, is 180 days old or more.</p>
+        <h2>No push in the chosen window</h2>
+        <p>
+          The last push, or the source list's last update when there is no repository, is older than the abandonment
+          window. Choose 1 week, 2 weeks, 1 month, 3 months, 6 months (the default), or 1 year on the collection; the
+          choice lives in the URL and is remembered on this device. Archived and live-URL-down signals ignore the
+          window.
+        </p>
       </li>
       <li>
         <h2>Live site down</h2>
@@ -109,8 +114,9 @@ const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
       </dl>
       <p class="fresh-note">
         Freshness is read from the last activity date: the latest push, or the source list's last update when there is
-        no repository. Stale is where the six-month abandonment signal begins; a project can also be abandoned while
-        fresher, if its repository is archived or its live URL is down.
+        no repository. Freshness bands are fixed; the six-month default abandonment window begins at Stale, and the
+        collection's setting can move the stale signal earlier or later without changing the bands. A project can also
+        be abandoned while fresher, if its repository is archived or its live URL is down.
       </p>
     </div>
   </section>

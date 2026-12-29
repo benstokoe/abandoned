@@ -185,8 +185,9 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
         )
       }
       <p class="fine">
-        Abandoned means any of: repository archived, latest push six months (180 days) ago or older, or live URL not
-        answering. It is a reading of the evidence, not a judgment about the work.
+        Abandoned means any of: repository archived, latest push more than the abandonment window ago (six months, 180
+        days, by default), or live URL not answering. The collection lets visitors choose the window. It is a reading
+        of the evidence, not a judgment about the work.
         <a href={`${base}method/`}>Read the method</a>.
       </p>
     </section>
