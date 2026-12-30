@@ -1,5 +1,5 @@
 ---
-import wordmarkFont from "../assets/fonts/cinzel-wordmark.woff2?url";
+import wordmarkFont from "../assets/fonts/staatliches-wordmark.woff2?url";
 
 interface Props {
   title: string;
@@ -95,10 +95,10 @@ const canonical = new URL(Astro.url.pathname, site).toString();
     </script>
     <style is:global>
       @font-face {
-        font-family: "Cinzel Wordmark";
-        src: url("../assets/fonts/cinzel-wordmark.woff2") format("woff2");
+        font-family: "Staatliches Wordmark";
+        src: url("../assets/fonts/staatliches-wordmark.woff2") format("woff2");
         font-style: normal;
-        font-weight: 600;
+        font-weight: 400;
         font-display: swap;
         unicode-range: U+41, U+61-62, U+64-65, U+6e-6f;
       }
@@ -202,12 +202,12 @@ const canonical = new URL(Astro.url.pathname, site).toString();
         gap: 1rem;
       }
       .wordmark {
-        font-family: "Cinzel Wordmark", var(--serif);
-        font-size: 1.35rem;
+        font-family: "Staatliches Wordmark", var(--serif);
+        font-size: 1.4rem;
         letter-spacing: 0.04em;
         text-decoration: none;
         font-style: normal;
-        font-weight: 600;
+        font-weight: 400;
       }
       .site-header nav {
         font-family: var(--mono);
