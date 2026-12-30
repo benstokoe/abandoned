@@ -26,7 +26,7 @@ Dark contrast on both dark papers: ink 13.9:1+, ink-soft 9.1:1+, ink-faint 5.7:1
 
 Freshness badges follow the status badge treatment (mono, tracked caps, pill, dot): `--moss` for Very fresh and Fresh (`--moss` at 8% tint behind Very fresh), `--ink-soft` for Getting on, `--amber` for Cooling, `--accent` for Stale, `--ink-faint` for Unobserved (`badge--no-evidence`).
 
-Serif (`--serif`) is for display and project names; sans (`--sans`) for prose; mono (`--mono`) for data, labels and controls.
+Serif (`--serif`) is for display and project names; sans (`--sans`) for prose; mono (`--mono`) for data, labels and controls. The header "Abandoned" wordmark alone uses a self-hosted Fraunces italic 600 subset (OFL, `src/assets/fonts/fraunces-wordmark.woff2`); everything else keeps `--serif`.
 
 ## Rules
 
