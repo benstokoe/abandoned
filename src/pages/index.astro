@@ -694,6 +694,7 @@ const stateChoices = [
     font-family: var(--serif);
     font-size: 1.9rem;
     line-height: 1.1;
+    font-variant-numeric: tabular-nums;
   }
   .tally-lead dd {
     font-size: 2.7rem;
@@ -715,10 +716,12 @@ const stateChoices = [
     border: 0;
     border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
     cursor: pointer;
-    transition: border-color 120ms ease;
+    transition:
+      border-color 120ms ease,
+      scale 150ms ease-out;
   }
-  .tally-link:hover,
-  .tally-link.is-active {
+  .tally-link.is-active,
+  .tally-link:active {
     border-bottom-color: var(--accent);
   }
   .tally-link:focus-visible {
@@ -726,6 +729,9 @@ const stateChoices = [
     outline-offset: 3px;
   }
   .tally-link-action {
+    display: inline-block;
+    min-width: 3.5rem;
+    text-align: left;
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.08em;
@@ -733,9 +739,22 @@ const stateChoices = [
     color: var(--ink-faint);
     transition: color 120ms ease;
   }
-  .tally-link:hover .tally-link-action,
-  .tally-link.is-active .tally-link-action {
+  .tally-link.is-active .tally-link-action,
+  .tally-link:active .tally-link-action {
     color: var(--accent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tally-link:hover {
+      border-bottom-color: var(--accent);
+    }
+    .tally-link:hover .tally-link-action {
+      color: var(--accent);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tally-link:active {
+      scale: 0.96;
+    }
   }
   .tally-note {
     margin: 0.9rem 0 0;
@@ -778,8 +797,10 @@ const stateChoices = [
     cursor: pointer;
     transition: border-color 120ms ease;
   }
-  .threshold-select select:hover {
-    border-color: var(--ink-faint);
+  @media (hover: hover) and (pointer: fine) {
+    .threshold-select select:hover {
+      border-color: var(--ink-faint);
+    }
   }
   .threshold-select select:focus-visible {
     outline: 2px solid var(--accent);
@@ -804,7 +825,7 @@ const stateChoices = [
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    height: 2.25rem;
+    min-height: 2.25rem;
     padding: 0 0.85rem;
     font-family: var(--mono);
     font-size: 0.75rem;
@@ -815,15 +836,19 @@ const stateChoices = [
     border: 1px solid var(--rule);
     border-radius: 999px;
     cursor: pointer;
-    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease,
+      border-color 120ms ease,
+      scale 150ms ease-out;
   }
-  .more-toggle:hover {
-    border-color: var(--ink-faint);
+  .more-toggle.has-active,
+  .more-toggle:active {
     color: var(--ink);
+    border-color: var(--ink-faint);
   }
-  .more-toggle.has-active {
-    color: var(--ink);
-    border-color: var(--ink-faint);
+  .more-toggle:active {
+    background-color: color-mix(in srgb, var(--ink) 6%, transparent);
   }
   .more-toggle:focus-visible {
     outline: 2px solid var(--accent);
@@ -834,6 +859,32 @@ const stateChoices = [
   }
   .more-toggle[aria-expanded="true"] .more-icon {
     transform: rotate(180deg);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .more-toggle:hover {
+      border-color: var(--ink-faint);
+      color: var(--ink);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .more-toggle:active {
+      scale: 0.96;
+    }
+    .more-panel:not([hidden]) {
+      animation: panel-in 180ms ease-out;
+      transform-origin: top left;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .more-icon {
+      transition: none;
+    }
+  }
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
   }
   .more-count {
     display: inline-flex;
@@ -895,6 +946,7 @@ const stateChoices = [
     background: var(--paper-raised);
     border: 1px solid var(--rule);
     border-radius: 3px;
+    transition: border-color 120ms ease;
   }
   .search input::-webkit-search-cancel-button {
     display: none;
@@ -913,8 +965,10 @@ const stateChoices = [
     color: var(--ink-faint);
     opacity: 1;
   }
-  .search input:hover {
-    border-color: var(--ink-faint);
+  @media (hover: hover) and (pointer: fine) {
+    .search input:hover {
+      border-color: var(--ink-faint);
+    }
   }
   .search input:focus-visible {
     outline: 2px solid var(--accent);
@@ -922,7 +976,7 @@ const stateChoices = [
     border-color: var(--accent);
   }
   .search-clear {
-    height: 2.25rem;
+    min-height: 2.25rem;
     padding: 0 0.75rem;
     font-family: var(--mono);
     font-size: 0.75rem;
@@ -933,10 +987,27 @@ const stateChoices = [
     border: 1px solid var(--rule);
     border-radius: 999px;
     cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease,
+      border-color 120ms ease,
+      scale 150ms ease-out;
   }
-  .search-clear:hover {
+  .search-clear:active {
     color: var(--ink);
     border-color: var(--ink-faint);
+    background-color: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .search-clear:hover {
+      color: var(--ink);
+      border-color: var(--ink-faint);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .search-clear:active {
+      scale: 0.96;
+    }
   }
   .filters {
     display: flex;
@@ -944,33 +1015,56 @@ const stateChoices = [
     gap: 0.5rem;
   }
   .filter {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
     background: transparent;
     border: 1px solid var(--rule);
     border-radius: 999px;
     padding: 0.42rem 0.85rem;
     color: var(--ink-soft);
     cursor: pointer;
-    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease,
+      border-color 120ms ease,
+      scale 150ms ease-out;
   }
   .filter span {
     color: var(--ink-faint);
     margin-left: 0.3rem;
   }
-  .filter:hover:not(:disabled):not(.is-active) {
+  .filter:active:not(:disabled):not(.is-active) {
     border-color: var(--ink-faint);
     color: var(--ink);
+    background-color: color-mix(in srgb, var(--ink) 6%, transparent);
   }
   .filter.is-active {
     background: var(--ink);
     border-color: var(--ink);
     color: var(--paper);
   }
+  .filter.is-active:active {
+    background: color-mix(in srgb, var(--ink) 88%, var(--paper));
+  }
   .filter.is-active span {
     color: color-mix(in srgb, var(--paper) 70%, transparent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .filter:hover:not(:disabled):not(.is-active) {
+      border-color: var(--ink-faint);
+      color: var(--ink);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .filter:active:not(:disabled) {
+      scale: 0.96;
+    }
   }
   .filter--gap {
     margin-left: 0.5rem;
@@ -984,6 +1078,7 @@ const stateChoices = [
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
     color: var(--ink-faint);
   }
   .list {
@@ -998,10 +1093,12 @@ const stateChoices = [
     padding: 1.35rem 1.5rem 1.4rem;
     transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
   }
-  .card:hover {
-    border-color: color-mix(in srgb, var(--ink-faint) 70%, var(--rule));
-    transform: translateY(-1px);
-    box-shadow: var(--shadow);
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      border-color: color-mix(in srgb, var(--ink-faint) 70%, var(--rule));
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
   }
   .card:has(.card-title a:focus-visible) {
     outline: 2px solid var(--accent);
@@ -1019,6 +1116,9 @@ const stateChoices = [
   }
   .card-head .eyebrow {
     margin: 0;
+  }
+  .card-num {
+    font-variant-numeric: tabular-nums;
   }
   .badges {
     display: flex;
@@ -1046,10 +1146,12 @@ const stateChoices = [
   .card-title a:focus-visible {
     outline: none;
   }
-  .card:hover .card-title a {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover .card-title a {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
   }
   .card-note {
     margin: 0.45rem 0 0;
@@ -1135,8 +1237,10 @@ const stateChoices = [
     text-transform: uppercase;
     color: var(--ink-faint);
   }
-  .card:hover .inspect {
-    color: var(--ink);
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover .inspect {
+      color: var(--ink);
+    }
   }
   .empty {
     font-family: var(--serif);

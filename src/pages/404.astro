@@ -53,6 +53,7 @@ const base = import.meta.env.BASE_URL;
   .action {
     display: inline-flex;
     align-items: center;
+    min-height: 40px;
     padding: 0.55rem 1.05rem;
     font-family: var(--mono);
     font-size: 0.75rem;
@@ -63,9 +64,13 @@ const base = import.meta.env.BASE_URL;
     background: var(--ink);
     border: 1px solid var(--ink);
     border-radius: 999px;
-    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease,
+      border-color 120ms ease,
+      scale 150ms ease-out;
   }
-  .action:hover {
+  .action:active {
     background: color-mix(in srgb, var(--ink) 86%, var(--paper));
   }
   .action--quiet {
@@ -73,10 +78,25 @@ const base = import.meta.env.BASE_URL;
     background: transparent;
     border-color: var(--rule);
   }
-  .action--quiet:hover {
+  .action--quiet:active {
     color: var(--ink);
     border-color: var(--ink-faint);
-    background: transparent;
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .action:hover {
+      background: color-mix(in srgb, var(--ink) 86%, var(--paper));
+    }
+    .action--quiet:hover {
+      color: var(--ink);
+      border-color: var(--ink-faint);
+      background: transparent;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .action:active {
+      scale: 0.96;
+    }
   }
   @media (max-width: 640px) {
     .hero {

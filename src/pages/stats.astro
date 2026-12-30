@@ -475,9 +475,11 @@ const abandonedTotal = entries.filter((e) => e.abandonment.abandoned).length;
     font-size: 1.02rem;
     text-decoration: none;
   }
-  td.project a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  @media (hover: hover) and (pointer: fine) {
+    td.project a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
   td.project .cat {
     display: block;
@@ -530,8 +532,10 @@ const abandonedTotal = entries.filter((e) => e.abandonment.abandoned).length;
     text-decoration-color: var(--ink-faint);
     text-underline-offset: 3px;
   }
-  .feed-links a:hover {
-    color: var(--accent);
+  @media (hover: hover) and (pointer: fine) {
+    .feed-links a:hover {
+      color: var(--accent);
+    }
   }
   @media (max-width: 820px) {
     .duo {
