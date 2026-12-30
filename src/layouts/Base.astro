@@ -1,4 +1,6 @@
 ---
+import wordmarkFont from "../assets/fonts/fraunces-wordmark.woff2?url";
+
 interface Props {
   title: string;
   description?: string;
@@ -39,6 +41,7 @@ const canonical = new URL(Astro.url.pathname, site).toString();
     <meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="preload" href={wordmarkFont} as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="application/rss+xml" title="Abandoned" href={`${base}rss.xml`} />
     <link rel="alternate" type="application/feed+json" title="Abandoned" href={`${base}feed.json`} />
     <title>{title}</title>
@@ -91,6 +94,14 @@ const canonical = new URL(Astro.url.pathname, site).toString();
       })();
     </script>
     <style is:global>
+      @font-face {
+        font-family: "Fraunces Wordmark";
+        src: url("../assets/fonts/fraunces-wordmark.woff2") format("woff2");
+        font-style: italic;
+        font-weight: 600;
+        font-display: swap;
+        unicode-range: U+41, U+61-62, U+64-65, U+6e-6f;
+      }
       :root {
         color-scheme: light dark;
         --paper: light-dark(#f4f1e9, #15130f);
@@ -191,11 +202,12 @@ const canonical = new URL(Astro.url.pathname, site).toString();
         gap: 1rem;
       }
       .wordmark {
-        font-family: var(--serif);
+        font-family: "Fraunces Wordmark", var(--serif);
         font-size: 1.35rem;
         letter-spacing: 0.01em;
         text-decoration: none;
         font-style: italic;
+        font-weight: 600;
       }
       .site-header nav {
         font-family: var(--mono);
