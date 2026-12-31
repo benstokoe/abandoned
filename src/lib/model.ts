@@ -112,7 +112,7 @@ export interface ActivityFile {
 
 export const ABANDONED_WINDOWS = ["1w", "2w", "1m", "3m", "6m", "1y"] as const;
 export type AbandonedWindow = (typeof ABANDONED_WINDOWS)[number];
-export const DEFAULT_ABANDONED_WINDOW: AbandonedWindow = "6m";
+export const DEFAULT_ABANDONED_WINDOW: AbandonedWindow = "3m";
 export const ABANDONED_WINDOW_DAYS: Record<AbandonedWindow, number> = {
   "1w": 7,
   "2w": 14,
@@ -136,7 +136,7 @@ export function abandonedWindow(value: string | null | undefined): AbandonedWind
     : DEFAULT_ABANDONED_WINDOW;
 }
 
-const STALE_DAYS = 180;
+const STALE_DAYS = ABANDONED_WINDOW_DAYS[DEFAULT_ABANDONED_WINDOW];
 const dataRoot = path.resolve(process.cwd(), "data");
 
 function readData<T>(file: string, fallback: T): T {

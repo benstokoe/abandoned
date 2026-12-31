@@ -1,4 +1,6 @@
 import {
+  ABANDONED_WINDOW_DAYS,
+  DEFAULT_ABANDONED_WINDOW,
   deriveAbandonment,
   deriveFreshness,
   evidenceFor,
@@ -12,7 +14,7 @@ import {
   type SnapshotEntry,
 } from "./model";
 
-const STALE_DAYS = 180;
+const STALE_DAYS = ABANDONED_WINDOW_DAYS[DEFAULT_ABANDONED_WINDOW];
 const DAY_MS = 86_400_000;
 
 export type FeedKind = "added" | "abandoned" | "changed";

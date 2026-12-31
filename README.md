@@ -18,7 +18,7 @@ npm run preview
 - `data/activity.json` — own default-branch commits in rolling day, week, month and year windows (upstream imports excluded; unseparable histories stored as null and shown as not measured).
 - `data/review-<year>.json` — fixed calendar-year own-commit counts by repository and month for the year in review; collect a new year with `npm run review:collect -- --year=2027`.
 
-Abandoned is derived from evidence at build time (archived OR no push or update in six months OR live URL down). It is never a human verdict.
+Abandoned is derived from evidence at build time (archived OR no push or update in three months OR live URL down). It is never a human verdict.
 
 ## Refresh evidence
 
