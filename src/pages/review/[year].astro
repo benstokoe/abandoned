@@ -1,6 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import {
+  ABANDONED_WINDOW_LABELS,
+  DEFAULT_ABANDONED_WINDOW,
   deriveAbandonment,
   formatDate,
   freshnessBadgeClass,
@@ -28,6 +30,7 @@ const fmt = (value: number) => value.toLocaleString("en-GB");
 const monthMax = Math.max(1, ...review.months.map((month) => month.count));
 const busiestMax = Math.max(1, ...review.busiest.map((item) => item.commits));
 const peakMonth = review.peakMonth;
+const defaultWindowLabel = ABANDONED_WINDOW_LABELS[DEFAULT_ABANDONED_WINDOW];
 const statusAtYearEnd = review.entries.map((entry) => ({
   entry,
   abandonment: deriveAbandonment(entry.evidence, review.asOf),
@@ -90,7 +93,7 @@ const pushingAtYearEnd = statusAtYearEnd.filter(
         <div class="total">
           <dt>Went quiet in {year}</dt>
           <dd>{fmt(review.quiet.length)}</dd>
-          <p>Pushed in {year}, then archived or past six months silent.</p>
+          <p>Pushed in {year}, then archived or past {defaultWindowLabel} silent.</p>
         </div>
       </dl>
     </section>
@@ -254,7 +257,7 @@ const pushingAtYearEnd = statusAtYearEnd.filter(
         <h2 id="quiet-heading">Went quiet in {year}</h2>
         {
           review.quiet.length === 0 ? (
-            <p class="empty">No project with a {year} push was archived or past the six-month line by 31 Dec {year}.</p>
+            <p class="empty">No project with a {year} push was archived or past the {defaultWindowLabel} line by 31 Dec {year}.</p>
           ) : (
             <div class="table-wrap">
               <table class="stack">
@@ -294,7 +297,7 @@ const pushingAtYearEnd = statusAtYearEnd.filter(
           )
         }
         <p class="panel-note">
-          A project that had activity in {year}, then became archived or passed the default six-month silence threshold
+          A project that had activity in {year}, then became archived or passed the default {defaultWindowLabel} silence threshold
           by 31 Dec {year}. Read from the evidence snapshot, not a stored status history. At year end: {
             fmt(abandonedAtYearEnd)
           } abandoned, {fmt(pushingAtYearEnd)} still pushing, {fmt(unobservedAtYearEnd)} unobserved.

@@ -61,7 +61,7 @@ _Avoid_: Quiet, cooling off
 _Avoid_: Dead, abandoned, inactive
 
 **Abandonment window**:
-The threshold for the stale signal: 1 week, 2 weeks, 1 month, 3 months, 6 months (default), or 1 year since **Last activity**. A visitor setting on the collection, persisted in the URL (`abandoned`) and localStorage; archived repos and down sites stay **Abandoned** regardless of the window.
+The threshold for the stale signal: 1 week, 2 weeks, 1 month, 3 months (default), 6 months, or 1 year since **Last activity**. A visitor setting on the collection, persisted in the URL (`abandoned`) and localStorage; archived repos and down sites stay **Abandoned** regardless of the window.
 _Avoid_: Stale window, timeout, cutoff
 
 **Unobserved**:
@@ -69,7 +69,7 @@ No **Evidence** recorded yet, so no **Abandoned** status and no **Freshness** ba
 _Avoid_: Unknown, unchecked
 
 **Abandoned**:
-The derived status of a **Project**: its repo is archived, or no activity for longer than the **Abandonment window** (6 months by default), or its **Site** is down. Computed from **Evidence**, never a human verdict.
+The derived status of a **Project**: its repo is archived, or no activity for longer than the **Abandonment window** (3 months by default), or its **Site** is down. Computed from **Evidence**, never a human verdict.
 _Avoid_: Dead, inactive
 
 **Window**:

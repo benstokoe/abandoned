@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
+  ABANDONED_WINDOW_DAYS,
   CATEGORIES,
+  DEFAULT_ABANDONED_WINDOW,
   deriveAbandonment,
   deriveFreshness,
   evidenceFor,
@@ -224,7 +226,7 @@ export function buildReview(
       const last = entry.lastActivity;
       if (!last || bucketFor(last) !== String(year)) return false;
       const age = Math.floor((asOf.getTime() - new Date(last).getTime()) / 86_400_000);
-      return entry.evidence?.archived === true || age > 180;
+      return entry.evidence?.archived === true || age > ABANDONED_WINDOW_DAYS[DEFAULT_ABANDONED_WINDOW];
     })
     .sort((a, b) => (b.freshness.daysSinceActivity ?? 0) - (a.freshness.daysSinceActivity ?? 0));
 
