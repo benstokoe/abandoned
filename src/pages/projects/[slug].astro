@@ -428,7 +428,11 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
         <p class="badge-copy">Add this badge to your README:</p>
         <div class="snippet">
           <pre><code id="badge-snippet">{badgeSnippet}</code></pre>
-          <button type="button" class="copy-btn" data-copy-badge>Copy README snippet</button>
+          <button type="button" class="copy-btn" data-copy-badge>
+            <span class="is-shown" data-copy-idle>Copy README snippet</span>
+            <span data-copy-done aria-hidden="true">Copied</span>
+            <span data-copy-fail aria-hidden="true">Press Ctrl+C or ⌘C</span>
+          </button>
         </div>
         <p class="copy-status" role="status" aria-live="polite" data-copy-status></p>
       </div>
@@ -519,27 +523,44 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
       const code = document.getElementById("badge-snippet");
       const status = document.querySelector("[data-copy-status]");
       if (!btn || !code || !status) return;
-      const label = btn.textContent || "Copy README snippet";
+      const labels = {
+        idle: btn.querySelector("[data-copy-idle]"),
+        done: btn.querySelector("[data-copy-done]"),
+        fail: btn.querySelector("[data-copy-fail]"),
+      };
+      const showLabel = (state) => {
+        for (const [key, el] of Object.entries(labels)) {
+          if (!el) continue;
+          const shown = key === state;
+          el.classList.toggle("is-shown", shown);
+          el.setAttribute("aria-hidden", String(!shown));
+        }
+      };
       let timer;
+      let attempt = 0;
       btn.addEventListener("click", async () => {
+        const current = ++attempt;
         const text = code.textContent || "";
         try {
           if (!navigator.clipboard?.writeText) throw new Error("clipboard unavailable");
           await navigator.clipboard.writeText(text);
-          btn.textContent = "Copied";
+          if (current !== attempt) return;
+          showLabel("done");
           status.textContent = "README snippet copied to the clipboard.";
         } catch {
+          if (current !== attempt) return;
           const range = document.createRange();
           range.selectNodeContents(code);
           const selection = window.getSelection();
           selection?.removeAllRanges();
           selection?.addRange(range);
-          btn.textContent = "Press Ctrl+C or ⌘C";
+          showLabel("fail");
           status.textContent = "Snippet selected — copy it with your keyboard.";
         }
         clearTimeout(timer);
         timer = setTimeout(() => {
-          btn.textContent = label;
+          if (current !== attempt) return;
+          showLabel("idle");
           status.textContent = "";
         }, 2400);
       });
@@ -561,10 +582,12 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     text-decoration: none;
     color: var(--ink-faint);
   }
-  .back:hover {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  @media (hover: hover) and (pointer: fine) {
+    .back:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
   .head {
     padding: 2rem 0 2.25rem;
@@ -593,6 +616,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     letter-spacing: -0.015em;
     margin: 0;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
   .note {
     margin: 0.9rem 0 0;
@@ -615,9 +639,14 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     text-decoration-color: var(--rule);
     text-underline-offset: 3px;
   }
-  .links a:hover {
-    color: var(--ink);
-    text-decoration-color: var(--ink-faint);
+  .links a {
+    overflow-wrap: anywhere;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .links a:hover {
+      color: var(--ink);
+      text-decoration-color: var(--ink-faint);
+    }
   }
   .succession {
     display: flex;
@@ -643,8 +672,10 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
     text-underline-offset: 3px;
   }
-  .succession-list a:hover {
-    text-decoration-color: var(--accent);
+  @media (hover: hover) and (pointer: fine) {
+    .succession-list a:hover {
+      text-decoration-color: var(--accent);
+    }
   }
   .siblings {
     list-style: none;
@@ -670,8 +701,10 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     color: var(--ink);
     border-bottom: 1px solid transparent;
   }
-  .sibling-name:hover {
-    border-bottom-color: var(--ink-faint);
+  @media (hover: hover) and (pointer: fine) {
+    .sibling-name:hover {
+      border-bottom-color: var(--ink-faint);
+    }
   }
   .sibling-note {
     margin: 0.35rem 0 0;
@@ -801,23 +834,49 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     overflow-wrap: anywhere;
   }
   .copy-btn {
+    display: inline-grid;
+    place-items: center;
     flex: none;
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     padding: 0.45rem 0.8rem;
-    min-height: 36px;
+    min-height: 40px;
     background: var(--paper);
     color: var(--ink-soft);
     border: 1px solid var(--rule);
     border-radius: 3px;
     cursor: pointer;
-    transition: color 120ms ease, border-color 120ms ease;
+    transition:
+      color 120ms ease,
+      border-color 120ms ease,
+      background-color 120ms ease,
+      scale 150ms ease-out;
   }
-  .copy-btn:hover {
+  .copy-btn > span {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    white-space: nowrap;
+  }
+  .copy-btn > span.is-shown {
+    visibility: visible;
+  }
+  .copy-btn:active {
     color: var(--ink);
     border-color: var(--ink-faint);
+    background-color: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .copy-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink-faint);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .copy-btn:active {
+      scale: 0.96;
+    }
   }
   .copy-status {
     margin: 0.5rem 0 0;

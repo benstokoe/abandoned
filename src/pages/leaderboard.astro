@@ -410,6 +410,9 @@ const unmeasured = projects
     gap: 0.5rem;
   }
   .filter {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.06em;
@@ -420,16 +423,35 @@ const unmeasured = projects
     padding: 0.42rem 0.85rem;
     color: var(--ink-soft);
     cursor: pointer;
-    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease,
+      border-color 120ms ease,
+      scale 150ms ease-out;
   }
-  .filter:hover:not(.is-active) {
+  .filter:active:not(.is-active) {
     border-color: var(--ink-faint);
     color: var(--ink);
+    background-color: color-mix(in srgb, var(--ink) 6%, transparent);
   }
   .filter.is-active {
     background: var(--ink);
     border-color: var(--ink);
     color: var(--paper);
+  }
+  .filter.is-active:active {
+    background: color-mix(in srgb, var(--ink) 88%, var(--paper));
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .filter:hover:not(.is-active) {
+      border-color: var(--ink-faint);
+      color: var(--ink);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .filter:active:not(:disabled) {
+      scale: 0.96;
+    }
   }
   .result-count {
     margin: 0 0 1rem;
@@ -472,10 +494,12 @@ const unmeasured = projects
     text-align: right;
   }
   tbody tr {
-    transition: background 120ms ease;
+    transition: background-color 120ms ease;
   }
-  tbody tr:hover {
-    background: color-mix(in srgb, var(--ink) 3%, var(--paper-raised));
+  @media (hover: hover) and (pointer: fine) {
+    tbody tr:hover {
+      background: color-mix(in srgb, var(--ink) 3%, var(--paper-raised));
+    }
   }
   tbody tr[hidden] {
     display: none;
@@ -492,9 +516,11 @@ const unmeasured = projects
     font-size: 1.02rem;
     text-decoration: none;
   }
-  td.project a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  @media (hover: hover) and (pointer: fine) {
+    td.project a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
   td.project .cat {
     display: block;
@@ -610,9 +636,7 @@ const unmeasured = projects
       padding: 0.65rem 0.9rem;
       margin-bottom: 0.65rem;
     }
-    tbody tr:hover {
-      background: var(--paper-raised);
-    }
+
     tbody tr:last-child {
       margin-bottom: 0;
     }

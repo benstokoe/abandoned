@@ -329,8 +329,10 @@ const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
     text-decoration-color: var(--rule);
     text-underline-offset: 2px;
   }
-  .method-terms a:hover {
-    color: var(--ink);
+  @media (hover: hover) and (pointer: fine) {
+    .method-terms a:hover {
+      color: var(--ink);
+    }
   }
   .method-terms--fresh {
     display: grid;

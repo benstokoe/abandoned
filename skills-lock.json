@@ -84,6 +84,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "make-interfaces-feel-better": {
+      "commit": "120bddc4ccd092115d1d1db3df43f89b5b274f2c",
+      "computedHash": "59fae6e68350a61031048ec68eb503e790a9ebf39fb5ac9508092b75e22c94f6",
+      "skillPath": "skills/make-interfaces-feel-better/SKILL.md",
+      "source": "jakubkrehel/make-interfaces-feel-better",
+      "sourceType": "github"
+    },
     "pr": {
       "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
       "computedHash": "a66195583d0f9323004cdd4da169f93449071f29023671f3e31a916e740f6861",

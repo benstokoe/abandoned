@@ -70,6 +70,15 @@ const canonical = new URL(Astro.url.pathname, site).toString();
             }
           });
         };
+        let frame = 0;
+        const applyQuietly = () => {
+          root.classList.add("theme-switching");
+          apply();
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => {
+            frame = requestAnimationFrame(() => root.classList.remove("theme-switching"));
+          });
+        };
         window.abandonedTheme = {
           get: () => theme,
           set: (next) => {
@@ -78,7 +87,7 @@ const canonical = new URL(Astro.url.pathname, site).toString();
             try {
               localStorage.setItem("theme", next);
             } catch {}
-            apply();
+            applyQuietly();
           },
           sync: () => {
             try {
@@ -87,7 +96,7 @@ const canonical = new URL(Astro.url.pathname, site).toString();
             } catch {
               theme = "system";
             }
-            apply();
+            applyQuietly();
           },
         };
         apply();
@@ -125,6 +134,11 @@ const canonical = new URL(Astro.url.pathname, site).toString();
       }
       :root[data-theme="dark"] {
         color-scheme: dark;
+      }
+      :root.theme-switching *,
+      :root.theme-switching *::before,
+      :root.theme-switching *::after {
+        transition: none !important;
       }
       * {
         box-sizing: border-box;
@@ -224,10 +238,15 @@ const canonical = new URL(Astro.url.pathname, site).toString();
         padding-bottom: 1px;
         white-space: nowrap;
       }
-      .site-header nav a:hover,
       .site-header nav a[aria-current="page"] {
         color: var(--ink);
         border-bottom-color: var(--ink-faint);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .site-header nav a:hover {
+          color: var(--ink);
+          border-bottom-color: var(--ink-faint);
+        }
       }
       .nav-toggle {
         display: none;
@@ -246,16 +265,21 @@ const canonical = new URL(Astro.url.pathname, site).toString();
         font-size: 0.75rem;
         letter-spacing: 0.04em;
         padding: 0.35rem 0.55rem;
-        min-height: 32px;
+        min-height: 36px;
         background: var(--paper-raised);
         color: var(--ink-soft);
         border: 1px solid var(--rule);
         border-radius: 3px;
         cursor: pointer;
+        transition:
+          color 120ms ease,
+          border-color 120ms ease;
       }
-      .theme-select:hover {
-        color: var(--ink);
-        border-color: var(--ink-faint);
+      @media (hover: hover) and (pointer: fine) {
+        .theme-select:hover {
+          color: var(--ink);
+          border-color: var(--ink-faint);
+        }
       }
       @media (max-width: 640px) {
         .site-header {
@@ -295,15 +319,34 @@ const canonical = new URL(Astro.url.pathname, site).toString();
           transition:
             color 140ms ease,
             border-color 140ms ease,
-            background-color 140ms ease;
+            background-color 140ms ease,
+            scale 150ms ease-out;
         }
-        html.has-js .nav-toggle:hover,
         html.has-js .nav-toggle[aria-expanded="true"] {
           color: var(--ink);
           border-color: var(--ink-faint);
-        }
-        html.has-js .nav-toggle[aria-expanded="true"] {
           background: var(--paper);
+        }
+        html.has-js .nav-toggle:active {
+          color: var(--ink);
+          border-color: var(--ink-faint);
+          background: var(--paper);
+        }
+        @media (hover: hover) and (pointer: fine) {
+          html.has-js .nav-toggle:hover {
+            color: var(--ink);
+            border-color: var(--ink-faint);
+          }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          html.has-js .nav-toggle:active {
+            scale: 0.96;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .nav-toggle-icon path {
+            transition: none;
+          }
         }
         .nav-toggle-icon {
           display: block;
@@ -347,15 +390,29 @@ const canonical = new URL(Astro.url.pathname, site).toString();
         .site-header nav a + a {
           border-top: 1px solid var(--rule);
         }
-        .site-header nav a:hover,
-        .site-header nav a[aria-current="page"] {
-          color: var(--ink);
-          background: color-mix(in srgb, var(--ink) 5%, transparent);
-          border-bottom-color: transparent;
-        }
         .site-header nav a[aria-current="page"] {
           color: var(--accent);
           background: color-mix(in srgb, var(--accent) 7%, transparent);
+          border-bottom-color: transparent;
+        }
+        @media (hover: hover) and (pointer: fine) {
+          .site-header nav a:hover {
+            color: var(--ink);
+            background: color-mix(in srgb, var(--ink) 5%, transparent);
+            border-bottom-color: transparent;
+          }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          html.has-js .site-header nav:not([hidden]) {
+            animation: nav-panel-in 180ms ease-out;
+            transform-origin: top right;
+          }
+        }
+      }
+      @keyframes nav-panel-in {
+        from {
+          opacity: 0;
+          transform: translateY(-4px) scale(0.98);
         }
       }
       main {
@@ -388,8 +445,10 @@ const canonical = new URL(Astro.url.pathname, site).toString();
         text-decoration-color: var(--rule);
         text-underline-offset: 3px;
       }
-      .site-footer a:hover {
-        color: var(--ink);
+      @media (hover: hover) and (pointer: fine) {
+        .site-footer a:hover {
+          color: var(--ink);
+        }
       }
       .badge {
         display: inline-flex;
