@@ -104,6 +104,83 @@ const canonical = new URL(Astro.url.pathname, site).toString();
         apply();
       })();
     </script>
+    <script is:inline>
+      (() => {
+        const KEY = "abandoned-saved";
+        const listeners = new Set();
+        const clean = (item) => {
+          const entry = typeof item === "string" ? { slug: item, name: item } : item;
+          if (!entry || typeof entry.slug !== "string" || !entry.slug.trim()) return null;
+          return {
+            slug: entry.slug.trim(),
+            name: typeof entry.name === "string" && entry.name ? entry.name : entry.slug.trim(),
+            savedAt: Number(entry.savedAt) || 0,
+          };
+        };
+        const read = () => {
+          try {
+            const raw = JSON.parse(localStorage.getItem(KEY) || "[]");
+            if (!Array.isArray(raw)) return [];
+            const seen = new Set();
+            const out = [];
+            for (const item of raw) {
+              const entry = clean(item);
+              if (!entry || seen.has(entry.slug)) continue;
+              seen.add(entry.slug);
+              out.push(entry);
+            }
+            return out;
+          } catch {
+            return [];
+          }
+        };
+        const notify = () => {
+          const entries = read();
+          for (const fn of listeners) {
+            try {
+              fn(entries);
+            } catch {}
+          }
+        };
+        const write = (entries) => {
+          try {
+            localStorage.setItem(KEY, JSON.stringify(entries));
+          } catch {}
+          notify();
+        };
+        window.abandonedSaved = {
+          key: KEY,
+          list: read,
+          has: (slug) => read().some((entry) => entry.slug === slug),
+          add: (slug, name) => {
+            const entries = read();
+            if (entries.some((entry) => entry.slug === slug)) return;
+            entries.unshift({ slug, name: name || slug, savedAt: Date.now() });
+            write(entries);
+          },
+          remove: (slug) => {
+            const entries = read();
+            const next = entries.filter((entry) => entry.slug !== slug);
+            if (next.length === entries.length) return;
+            write(next);
+          },
+          toggle: (slug, name) => {
+            const entries = read();
+            const exists = entries.some((entry) => entry.slug === slug);
+            if (exists) write(entries.filter((entry) => entry.slug !== slug));
+            else write([{ slug, name: name || slug, savedAt: Date.now() }, ...entries]);
+            return !exists;
+          },
+          subscribe: (fn) => {
+            listeners.add(fn);
+            return () => listeners.delete(fn);
+          },
+        };
+        window.addEventListener("storage", (event) => {
+          if (event.key === KEY) notify();
+        });
+      })();
+    </script>
     <style is:global>
       @font-face {
         font-family: "Staatliches Wordmark";
@@ -216,6 +293,89 @@ const canonical = new URL(Astro.url.pathname, site).toString();
         align-items: baseline;
         justify-content: space-between;
         gap: 1rem;
+      }
+      .save-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        min-height: 36px;
+        padding: 0 0.65rem;
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        background: var(--paper-raised);
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          color 120ms ease,
+          border-color 120ms ease,
+          background-color 120ms ease,
+          scale 150ms ease-out;
+      }
+      .save-btn--icon {
+        width: 36px;
+        padding: 0;
+      }
+      .save-btn svg {
+        width: 16px;
+        height: 16px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      .save-btn[aria-pressed="true"] {
+        color: var(--accent);
+        border-color: color-mix(in srgb, var(--accent) 40%, var(--rule));
+        background: color-mix(in srgb, var(--accent) 9%, var(--paper-raised));
+      }
+      .save-btn[aria-pressed="true"] svg {
+        fill: currentColor;
+      }
+      .save-btn:active {
+        color: var(--ink);
+        border-color: var(--ink-faint);
+        background: color-mix(in srgb, var(--ink) 6%, var(--paper-raised));
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .save-btn:hover {
+          color: var(--ink);
+          border-color: var(--ink-faint);
+        }
+        .save-btn[aria-pressed="true"]:hover {
+          color: var(--accent);
+          border-color: var(--accent);
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .save-btn:active {
+          scale: 0.96;
+        }
+      }
+      @media (max-width: 640px) {
+        .save-btn {
+          min-height: 44px;
+        }
+        .save-btn--icon {
+          width: 44px;
+          min-width: 44px;
+        }
+      }
+      .nav-saved-count {
+        display: inline-block;
+        margin-left: 0.35rem;
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+      }
+      .nav-saved-count[hidden] {
+        display: none;
       }
       .wordmark {
         font-family: "Staatliches Wordmark", var(--serif);
@@ -586,6 +746,9 @@ const canonical = new URL(Astro.url.pathname, site).toString();
             Leaderboard
           </a>
           <a href={`${base}stats/`} aria-current={current === "stats" ? "page" : undefined}>Stats</a>
+          <a href={`${base}?saved=1#projects`} data-saved-link>
+            Saved<span class="nav-saved-count" data-saved-nav-count hidden></span>
+          </a>
           <a href={`${base}method/`} aria-current={current === "method" ? "page" : undefined}>Method</a>
           <a
             class="nav-submit"
@@ -697,5 +860,40 @@ const canonical = new URL(Astro.url.pathname, site).toString();
         </p>
       </div>
     </footer>
+    <script is:inline>
+      (() => {
+        const api = window.abandonedSaved;
+        if (!api) return;
+        const sync = (entries) => {
+          const slugs = new Set(entries.map((entry) => entry.slug));
+          for (const btn of document.querySelectorAll("[data-save-project]")) {
+            const slug = btn.dataset.saveProject;
+            const on = slugs.has(slug);
+            btn.setAttribute("aria-pressed", String(on));
+            const label = btn.querySelector("[data-save-label]");
+            if (label) label.textContent = on ? "Saved" : "Save";
+          }
+          for (const el of document.querySelectorAll("[data-saved-count]")) {
+            el.textContent = String(entries.length);
+          }
+          for (const el of document.querySelectorAll("[data-saved-nav-count]")) {
+            el.textContent = entries.length > 0 ? String(entries.length) : "";
+            el.hidden = entries.length === 0;
+          }
+          for (const link of document.querySelectorAll("[data-saved-link]")) {
+            if (entries.length > 0) link.setAttribute("aria-label", `Saved, ${entries.length} saved`);
+            else link.removeAttribute("aria-label");
+          }
+        };
+        document.addEventListener("click", (event) => {
+          const btn = event.target.closest?.("[data-save-project]");
+          if (!btn) return;
+          event.preventDefault();
+          api.toggle(btn.dataset.saveProject, btn.dataset.saveName);
+        });
+        api.subscribe(sync);
+        sync(api.list());
+      })();
+    </script>
   </body>
 </html>

@@ -199,6 +199,32 @@ const reviews = loadReviews();
             </dd>
           </div>
         </dl>
+        <h2>Saving projects</h2>
+        <dl class="method-terms">
+          <div>
+            <dt>Saved list</dt>
+            <dd>
+              The bookmark on a project card, or Save on a project page, keeps it in the Saved view at
+              <a href={`${base}?saved=1#projects`}>Saved</a>. The list is stored only in this browser on this device
+              under <code>localStorage</code>; nothing is sent to a server and there is no account.
+            </dd>
+          </div>
+          <div>
+            <dt>Live evidence</dt>
+            <dd>
+              Saved projects are shown with the same cards and current evidence as the collection, taken from the last
+              built snapshot of the page data. The status re-derives from the chosen abandonment window just as it does
+              in the collection.
+            </dd>
+          </div>
+          <div>
+            <dt>Projects that leave</dt>
+            <dd>
+              A saved project that is no longer in the collection stays in the Saved view under “no longer in the
+              collection” with a Remove button; no evidence is invented for it.
+            </dd>
+          </div>
+        </dl>
       </div>
     </div>
     <div class="method-grid method-more">
