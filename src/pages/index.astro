@@ -190,6 +190,9 @@ const stateChoices = [
               />
               <button type="button" class="search-clear" data-clear-search hidden>Clear</button>
             </div>
+            <button type="button" class="filter saved-toggle" data-saved-filter aria-pressed="false">
+              Saved <span data-saved-count>0</span>
+            </button>
             <button
               type="button"
               class="more-toggle"
@@ -273,6 +276,8 @@ const stateChoices = [
               data-archived={evidence?.archived ? "true" : "false"}
               data-url-down={evidence?.live && evidence.live.ok === false ? "true" : "false"}
               data-name={project.name}
+              data-slug={slug}
+              data-saved="false"
               data-search={search}
               style={`--i:${index}`}
             >
@@ -301,6 +306,19 @@ const stateChoices = [
                     {freshnessLabel(freshness.band)}
                   </span>
                 </p>
+                <button
+                  type="button"
+                  class="save-btn save-btn--icon card-save"
+                  data-save-project={slug}
+                  data-save-name={project.name}
+                  aria-pressed="false"
+                  aria-label={`Save ${project.name}`}
+                  title={`Save ${project.name}`}
+                >
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="M4 2.5h8v11L8 10.6 4 13.5z"></path>
+                  </svg>
+                </button>
               </div>
               <h2 class="card-title">
                 <a href={`${base}projects/${slug}/`}>{project.name}</a>
@@ -348,6 +366,21 @@ const stateChoices = [
           </p>
           <button type="button" class="filter" data-clear-all>Clear search</button>
         </div>
+
+        <div class="saved-empty" data-saved-empty hidden>
+          <p class="saved-empty-title">Nothing saved yet.</p>
+          <p>
+            Tap the bookmark on any project card, or Save on a project page, to keep it here for later. Saved projects
+            stay in this browser on this device, with their current evidence beside them.
+          </p>
+          <button type="button" class="filter" data-clear-saved>Show the whole collection</button>
+        </div>
+
+        <div class="saved-missing" data-saved-missing hidden>
+          <p class="saved-missing-title">Saved projects no longer in the collection</p>
+          <p>These stay in your saved list so you can remove them; their evidence is no longer recorded here.</p>
+          <ul data-saved-missing-list></ul>
+        </div>
       </>
     )}
   </section>
@@ -373,6 +406,14 @@ const stateChoices = [
       const windowSelect = document.querySelector("[data-abandoned-window]");
       const showAbandoned = document.querySelector("[data-show-abandoned]");
       const showAbandonedLabel = document.querySelector("[data-show-abandoned-label]");
+      const savedFilter = document.querySelector("[data-saved-filter]");
+      const savedEmpty = document.querySelector("[data-saved-empty]");
+      const clearSaved = document.querySelector("[data-clear-saved]");
+      const savedMissing = document.querySelector("[data-saved-missing]");
+      const savedMissingList = document.querySelector("[data-saved-missing-list]");
+      const savedApi = window.abandonedSaved;
+      const savedEntries = () => (savedApi ? savedApi.list() : []);
+      const catalogueSlugs = new Set(cards.map((card) => card.dataset.slug));
 
       const WINDOWS = {
         "1w": { days: 7, label: "1 week" },
@@ -386,7 +427,7 @@ const stateChoices = [
       const windowKeys = Object.keys(WINDOWS);
       const WINDOW_STORAGE_KEY = "abandoned-window";
 
-      const state = { category: "all", state: "all", sort: "newest", query: "", window: DEFAULT_WINDOW };
+      const state = { category: "all", state: "all", sort: "newest", query: "", window: DEFAULT_WINDOW, saved: false };
       const rank = { abandoned: 0, unobserved: 1, pushing: 2 };
       const statusKeys = ["abandoned", "pushing", "unobserved"];
       const statusLabels = { abandoned: "Abandoned", pushing: "Still pushing", unobserved: "Unobserved" };
@@ -403,6 +444,7 @@ const stateChoices = [
       state.state = statusParam !== "all" ? statusParam : freshnessParam;
       state.sort = pick(values(sortButtons, "sort"), params.get("sort"), "newest");
       state.query = params.get("q") ?? "";
+      state.saved = params.get("saved") === "1";
       if (searchInput) searchInput.value = state.query;
       let savedWindow = null;
       try {
@@ -438,6 +480,8 @@ const stateChoices = [
         }
         set("sort", state.sort, "newest");
         set("abandoned", state.window, DEFAULT_WINDOW);
+        if (state.saved) url.searchParams.set("saved", "1");
+        else url.searchParams.delete("saved");
         history.replaceState(null, "", url);
       };
 
@@ -540,8 +584,44 @@ const stateChoices = [
         }
       };
 
+      const renderSavedMissing = (entries) => {
+        if (!savedMissing || !savedMissingList) return;
+        const missing = entries.filter((entry) => !catalogueSlugs.has(entry.slug));
+        savedMissingList.replaceChildren();
+        for (const entry of missing) {
+          const li = document.createElement("li");
+          const name = document.createElement("span");
+          name.className = "saved-missing-name";
+          name.textContent = entry.name;
+          const note = document.createElement("span");
+          note.className = "saved-missing-note";
+          note.textContent = "No longer in the collection";
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "filter";
+          remove.dataset.removeSaved = entry.slug;
+          remove.textContent = "Remove";
+          remove.setAttribute("aria-label", `Remove ${entry.name} from saved`);
+          li.append(name, note, remove);
+          savedMissingList.append(li);
+        }
+        savedMissing.hidden = missing.length === 0 || !state.saved;
+      };
+
+      const syncSavedState = () => {
+        const entries = savedEntries();
+        const slugs = new Set(entries.map((entry) => entry.slug));
+        for (const card of cards) {
+          card.dataset.saved = slugs.has(card.dataset.slug) ? "true" : "false";
+        }
+        renderSavedMissing(entries);
+        return entries;
+      };
+
       const apply = () => {
         const query = state.query.trim().toLowerCase();
+        const entries = savedEntries();
+        const savedTotal = entries.length;
         let visible = 0;
         for (const card of cards) {
           const matchCategory = state.category === "all" || card.dataset.category === state.category;
@@ -551,7 +631,8 @@ const stateChoices = [
               ? card.dataset.status === state.state
               : card.dataset.freshness === state.state);
           const matchQuery = !query || (card.dataset.search || "").includes(query);
-          const show = matchCategory && matchState && matchQuery;
+          const matchSaved = !state.saved || card.dataset.saved === "true";
+          const show = matchCategory && matchState && matchQuery && matchSaved;
           card.hidden = !show;
           if (show) {
             visible += 1;
@@ -559,10 +640,25 @@ const stateChoices = [
             if (num) num.textContent = String(visible).padStart(2, "0");
           }
         }
-        if (countEl) countEl.textContent = `Showing ${visible} of ${cards.length} entries`;
-        if (noMatches) noMatches.hidden = visible !== 0;
+        const noSaved = state.saved && savedTotal === 0;
+        if (savedEmpty) savedEmpty.hidden = !noSaved;
+        if (savedMissing) {
+          savedMissing.hidden = !state.saved || savedMissingList?.children.length === 0;
+        }
+        if (countEl) {
+          countEl.textContent = noSaved
+            ? "No saved projects yet"
+            : state.saved
+              ? `Showing ${visible} of ${savedTotal} saved entries`
+              : `Showing ${visible} of ${cards.length} entries`;
+        }
+        if (noMatches) noMatches.hidden = noSaved || visible !== 0;
         if (noMatchesQuery) noMatchesQuery.textContent = state.query.trim();
         if (clearSearch) clearSearch.hidden = state.query.trim().length === 0;
+        if (savedFilter) {
+          savedFilter.classList.toggle("is-active", state.saved);
+          savedFilter.setAttribute("aria-pressed", String(state.saved));
+        }
       };
 
       const update = (resetOrder) => {
@@ -639,7 +735,33 @@ const stateChoices = [
           applyWindow(true);
         });
       }
+      if (savedFilter) {
+        savedFilter.addEventListener("click", () => {
+          state.saved = !state.saved;
+          update(false);
+        });
+      }
+      if (clearSaved) {
+        clearSaved.addEventListener("click", () => {
+          state.saved = false;
+          update(false);
+        });
+      }
+      if (savedMissingList) {
+        savedMissingList.addEventListener("click", (event) => {
+          const btn = event.target.closest?.("[data-remove-saved]");
+          if (!btn || !savedApi) return;
+          savedApi.remove(btn.dataset.removeSaved);
+        });
+      }
+      if (savedApi) {
+        savedApi.subscribe(() => {
+          syncSavedState();
+          apply();
+        });
+      }
 
+      syncSavedState();
       activate(categoryButtons, "filter", state.category);
       activate(stateButtons, "stateFilter", state.state);
       activate(sortButtons, "sort", state.sort);
@@ -1117,6 +1239,14 @@ const stateChoices = [
   .card-head .eyebrow {
     margin: 0;
   }
+  .card-head .badges {
+    margin-left: auto;
+  }
+  .card-save {
+    position: relative;
+    z-index: 2;
+    align-self: center;
+  }
   .card-num {
     font-variant-numeric: tabular-nums;
   }
@@ -1260,6 +1390,61 @@ const stateChoices = [
   }
   .no-matches[hidden] {
     display: none;
+  }
+  .saved-empty,
+  .saved-missing {
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 1.5rem;
+    color: var(--ink-soft);
+  }
+  .saved-empty[hidden],
+  .saved-missing[hidden] {
+    display: none;
+  }
+  .saved-empty p,
+  .saved-missing p {
+    margin: 0 0 0.9rem;
+    max-width: 60ch;
+    text-wrap: pretty;
+  }
+  .saved-empty .saved-empty-title,
+  .saved-missing .saved-missing-title {
+    margin-bottom: 0.35rem;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--ink);
+  }
+  .saved-missing {
+    margin-top: 1.25rem;
+  }
+  .saved-missing ul {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .saved-missing li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--rule);
+  }
+  .saved-missing-name {
+    color: var(--ink);
+  }
+  .saved-missing-note {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .saved-missing li .filter {
+    margin-left: auto;
   }
   @media (max-width: 640px) {
     .hero {
