@@ -17,12 +17,17 @@ import {
   slugFor,
 } from "../lib/model";
 import { loadReviews } from "../lib/review";
+import { loadCollections, resolveCollection } from "../lib/collections";
 
 const base = import.meta.env.BASE_URL;
 const now = new Date();
 const projects = loadProjects();
 const checks = loadChecks();
 const reviews = loadReviews();
+const collections = loadCollections().map((definition) => ({
+  ...definition,
+  count: resolveCollection(definition, projects, checks, now).total,
+}));
 
 const entries = projects.map((project) => {
   const key = projectKey(project);
@@ -301,6 +306,23 @@ const abandonedTotal = entries.filter((e) => e.abandonment.abandoned).length;
     </div>
 
     {
+      collections.length > 0 && (
+        <section class="panel" aria-labelledby="collections-heading">
+          <h2 id="collections-heading">Collections</h2>
+          <p class="panel-note">Curated lists cut from the same evidence, each with its own page.</p>
+          <p class="feed-links">
+            {collections.map((collection) => (
+              <a href={`${base}collections/${collection.slug}/`}>
+                {collection.title} <span class="feed-count">{collection.count}</span>
+              </a>
+            ))}
+            <a href={`${base}collections/`}>All collections →</a>
+          </p>
+        </section>
+      )
+    }
+
+    {
       reviews.length > 0 && (
         <section class="panel" aria-labelledby="review-heading">
           <h2 id="review-heading">Year in review</h2>
@@ -549,6 +571,10 @@ const abandonedTotal = entries.filter((e) => e.abandonment.abandoned).length;
     color: var(--ink);
     text-decoration-color: var(--ink-faint);
     text-underline-offset: 3px;
+  }
+  .feed-count {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-faint);
   }
   @media (hover: hover) and (pointer: fine) {
     .feed-links a:hover {

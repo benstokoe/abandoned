@@ -1,0 +1,266 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { formatDate, loadChecks, loadProjects } from "../../lib/model";
+import { collectionRule, loadCollections, resolveCollection, sortLabel } from "../../lib/collections";
+
+export function getStaticPaths() {
+  return loadCollections().map((definition) => ({
+    params: { slug: definition.slug },
+    props: { slug: definition.slug },
+  }));
+}
+
+const { slug } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const site = Astro.site ?? new URL("https://benstokoe.github.io");
+const now = new Date();
+const projects = loadProjects();
+const checks = loadChecks();
+const definitions = loadCollections();
+const definition = definitions.find((item) => item.slug === slug);
+if (!definition) throw new Error(`No collection defined for ${slug}`);
+const collection = resolveCollection(definition, projects, checks, now);
+const ogImage = new URL(`${base}og/collections/${slug}.png`, site).toString();
+const rule = collectionRule(definition);
+const order = sortLabel(definition.sort);
+const others = definitions
+  .filter((item) => item.slug !== slug)
+  .map((item) => ({ ...item, count: resolveCollection(item, projects, checks, now).total }));
+const countLabel = `${collection.total} project${collection.total === 1 ? "" : "s"}`;
+---
+
+<Base
+  title={`${definition.title} — Collections — Abandoned`}
+  description={definition.description}
+  ogImage={ogImage}
+>
+  <section class="hero wrap">
+    <a class="back" href={`${base}collections/`}>← All collections</a>
+    <h1>{definition.title}</h1>
+    <p class="lede">{definition.description}</p>
+    <p class="hero-note">
+      {countLabel}
+      {
+        collection.entries.length < collection.total && (
+          <>
+            {" "}· showing {collection.entries.length}, {order.toLowerCase()}
+          </>
+        )
+      }
+      <span class="sep" aria-hidden="true">·</span> {rule}
+      <span class="sep" aria-hidden="true">·</span> refreshed {formatDate(checks.generatedAt)}
+    </p>
+  </section>
+
+  <section class="collection wrap" aria-label={definition.title}>
+    {
+      collection.entries.length === 0 ? (
+        <div class="empty-state">
+          <p class="empty-title">Nothing in the museum fits this collection yet.</p>
+          <p>
+            Membership is re-derived with each check, so a project appears here as soon as the evidence does. Every
+            project in the museum is still on the <a href={`${base}#projects`}>full collection</a>.
+          </p>
+        </div>
+      ) : (
+        <>
+          <p class="result-count" role="status">
+            Showing {collection.entries.length} of {collection.total} entries · {order}
+          </p>
+          <div class="list">
+            {collection.entries.map((entry, index) => (
+              <ProjectCard project={entry.project} checks={checks} now={now} index={index} />
+            ))}
+          </div>
+        </>
+      )
+    }
+
+    {
+      others.length > 0 && (
+        <nav class="more" aria-labelledby="more-heading">
+          <h2 id="more-heading">Other collections</h2>
+          <ul>
+            {others.map((item) => (
+              <li>
+                <a href={`${base}collections/${item.slug}/`}>
+                  <span class="more-title">{item.title}</span>
+                  <span class="more-count">
+                    {item.count} project{item.count === 1 ? "" : "s"}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 2rem 0 2.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    margin-bottom: 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .back:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink-faint);
+    }
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 5vw, 3.3rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0 0 1rem;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+  .lede {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 44rem;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .hero-note {
+    margin: 1rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+    text-wrap: pretty;
+  }
+  .sep {
+    margin-inline: 0.15rem;
+  }
+  .collection {
+    padding-top: 1.75rem;
+  }
+  .result-count {
+    margin: 0 0 1rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-faint);
+  }
+  .list {
+    display: grid;
+    gap: 1rem;
+  }
+  .empty-state {
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 1.5rem;
+    background: var(--paper-raised);
+    color: var(--ink-soft);
+    line-height: 1.6;
+    max-width: 46rem;
+  }
+  .empty-state p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .empty-title {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+    text-wrap: balance;
+  }
+  .empty-state a {
+    color: var(--ink);
+    text-decoration-color: var(--rule);
+    text-underline-offset: 2px;
+  }
+  .more {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .more h2 {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 0.9rem;
+  }
+  .more ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .more a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .more li:last-child a {
+    border-bottom: 0;
+  }
+  .more-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+  .more-count {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .more a:hover .more-title {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero {
+      padding: 1.25rem 0 1.4rem;
+    }
+    .back {
+      min-height: 44px;
+      margin-bottom: 0.6rem;
+    }
+    .lede {
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .more a {
+      min-height: 44px;
+      align-items: center;
+    }
+  }
+</style>

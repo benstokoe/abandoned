@@ -1,0 +1,54 @@
+{
+  "collections": [
+    {
+      "slug": "dead-browsers",
+      "title": "Dead browsers",
+      "description": "Browsers the evidence now calls abandoned — archived, off the air, or quiet past the abandonment window.",
+      "filter": {
+        "category": "Browsers",
+        "status": "abandoned"
+      },
+      "sort": "stars"
+    },
+    {
+      "slug": "big-and-gone",
+      "title": "Big and gone",
+      "description": "Abandoned projects ranked by the stars on their repositories — the loudest stops in the museum.",
+      "filter": {
+        "status": "abandoned",
+        "minStars": 1
+      },
+      "sort": "stars"
+    },
+    {
+      "slug": "ai-first",
+      "title": "AI-first",
+      "description": "Projects whose directory entry puts AI at the centre of how they work, whatever the weather since.",
+      "filter": {
+        "ai": ["AI-first"]
+      },
+      "sort": "newest"
+    },
+    {
+      "slug": "still-pushing",
+      "title": "Still pushing",
+      "description": "Pushed in the last seven days with no abandonment signal — the freshest evidence in the museum.",
+      "filter": {
+        "status": "pushing",
+        "freshness": ["very-fresh"]
+      },
+      "sort": "newest",
+      "limit": 24
+    },
+    {
+      "slug": "revived-2026",
+      "title": "Revived in 2026",
+      "description": "Stale once, then pushed again in 2026 — dated to the push that brought each one back.",
+      "filter": {
+        "revived": true,
+        "revivedYear": 2026
+      },
+      "sort": "newest"
+    }
+  ]
+}
