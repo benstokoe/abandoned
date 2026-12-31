@@ -701,7 +701,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
 
 <style>
   .hero {
-    padding: 3.75rem 0 2.5rem;
+    padding: var(--space-16) 0 var(--space-10);
     border-bottom: 1px solid var(--rule);
   }
   .hero h1 {
@@ -710,7 +710,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
     font-size: clamp(2.1rem, 5vw, 3.3rem);
     line-height: 1.05;
     letter-spacing: -0.015em;
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-4);
     max-width: 16ch;
     text-wrap: balance;
   }
@@ -726,8 +726,8 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 0.75rem 2.75rem;
-    margin: 2rem 0 0;
+    gap: var(--space-3) var(--space-10);
+    margin: var(--space-8) 0 0;
   }
   .tally div {
     display: flex;
@@ -758,7 +758,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
   .tally-link {
     display: inline-flex;
     align-items: baseline;
-    gap: 0.45rem;
+    gap: var(--space-2);
     padding: 0;
     margin: 0;
     font: inherit;
@@ -808,19 +808,19 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
     }
   }
   .tally-note {
-    margin: 0.9rem 0 0;
+    margin: var(--space-3) 0 0;
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.04em;
     color: var(--ink-faint);
   }
   .hero-collections {
-    margin: 0.7rem 0 0;
+    margin: var(--space-3) 0 0;
   }
   .hero-collections a {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: var(--space-1);
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.08em;
@@ -846,8 +846,8 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 0.75rem;
-    margin-top: 1.1rem;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-4);
   }
   .threshold-label {
     font-family: var(--mono);
@@ -865,7 +865,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
     appearance: none;
     -webkit-appearance: none;
     height: 2.25rem;
-    padding: 0 2rem 0 0.75rem;
+    padding: 0 var(--space-8) 0 var(--space-3);
     font-family: var(--mono);
     font-size: 0.8rem;
     letter-spacing: 0.02em;
@@ -888,24 +888,24 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
   }
   .threshold-select svg {
     position: absolute;
-    right: 0.7rem;
+    right: var(--space-3);
     pointer-events: none;
     color: var(--ink-faint);
   }
   .collection {
-    padding-top: 1.75rem;
+    padding-top: var(--space-8);
   }
   .controls {
     display: grid;
-    gap: 0.65rem;
-    margin-bottom: 1rem;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
   }
   .more-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: var(--space-2);
     min-height: 2.25rem;
-    padding: 0 0.85rem;
+    padding: 0 var(--space-3);
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.06em;
@@ -971,7 +971,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
     justify-content: center;
     min-width: 1.15rem;
     height: 1.15rem;
-    padding: 0 0.25rem;
+    padding: 0 var(--space-1);
     font-size: 0.75rem;
     letter-spacing: 0;
     color: var(--paper);
@@ -984,8 +984,8 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
   }
   .more-panel {
     display: grid;
-    gap: 0.65rem;
-    padding: 0.85rem 1rem;
+    gap: var(--space-3);
+    padding: var(--space-4);
     background: var(--paper-raised);
     border: 1px solid var(--rule);
     border-radius: 4px;
@@ -997,7 +997,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 0.85rem;
+    gap: var(--space-2) var(--space-3);
   }
   .control-label {
     flex: 0 0 5.5rem;
@@ -1010,7 +1010,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
   .search {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--space-2);
     flex: 1 1 16rem;
     max-width: 26rem;
   }
@@ -1018,7 +1018,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
     flex: 1 1 auto;
     min-width: 0;
     height: 2.25rem;
-    padding: 0 0.75rem;
+    padding: 0 var(--space-3);
     font-family: var(--sans);
     font-size: 0.9rem;
     color: var(--ink);
@@ -1056,7 +1056,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
   }
   .search-clear {
     min-height: 2.25rem;
-    padding: 0 0.75rem;
+    padding: 0 var(--space-3);
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.08em;
@@ -1091,7 +1091,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--space-2);
   }
   .filter {
     display: inline-flex;
@@ -1105,7 +1105,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
     background: transparent;
     border: 1px solid var(--rule);
     border-radius: 999px;
-    padding: 0.42rem 0.85rem;
+    padding: var(--space-1) var(--space-3);
     color: var(--ink-soft);
     cursor: pointer;
     transition:
@@ -1116,7 +1116,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
   }
   .filter span {
     color: var(--ink-faint);
-    margin-left: 0.3rem;
+    margin-left: var(--space-1);
   }
   .filter:active:not(:disabled):not(.is-active) {
     border-color: var(--ink-faint);
@@ -1146,14 +1146,14 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
     }
   }
   .filter--gap {
-    margin-left: 0.5rem;
+    margin-left: var(--space-2);
   }
   .filter:disabled {
     opacity: 0.4;
     cursor: default;
   }
   .result-count {
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-4);
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.04em;
@@ -1162,22 +1162,22 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
   }
   .list {
     display: grid;
-    gap: 1rem;
+    gap: var(--space-4);
   }
   .empty {
     font-family: var(--serif);
     font-style: italic;
     color: var(--ink-faint);
-    padding: 2rem 0;
+    padding: var(--space-8) 0;
   }
   .no-matches {
     border: 1px dashed var(--rule);
     border-radius: 4px;
-    padding: 1.5rem;
+    padding: var(--space-6);
     color: var(--ink-soft);
   }
   .no-matches p {
-    margin: 0 0 0.9rem;
+    margin: 0 0 var(--space-4);
     text-wrap: pretty;
   }
   .no-matches[hidden] {
@@ -1187,7 +1187,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
   .saved-missing {
     border: 1px dashed var(--rule);
     border-radius: 4px;
-    padding: 1.5rem;
+    padding: var(--space-6);
     color: var(--ink-soft);
   }
   .saved-empty[hidden],
@@ -1196,33 +1196,33 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
   }
   .saved-empty p,
   .saved-missing p {
-    margin: 0 0 0.9rem;
+    margin: 0 0 var(--space-4);
     max-width: 60ch;
     text-wrap: pretty;
   }
   .saved-empty .saved-empty-title,
   .saved-missing .saved-missing-title {
-    margin-bottom: 0.35rem;
+    margin-bottom: var(--space-2);
     font-family: var(--serif);
     font-size: 1.25rem;
     color: var(--ink);
   }
   .saved-missing {
-    margin-top: 1.25rem;
+    margin-top: var(--space-6);
   }
   .saved-missing ul {
     list-style: none;
-    margin: 0.75rem 0 0;
+    margin: var(--space-4) 0 0;
     padding: 0;
     display: grid;
-    gap: 0.5rem;
+    gap: var(--space-2);
   }
   .saved-missing li {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.35rem 0.75rem;
-    padding-top: 0.5rem;
+    gap: var(--space-1) var(--space-3);
+    padding-top: var(--space-2);
     border-top: 1px dashed var(--rule);
   }
   .saved-missing-name {
@@ -1240,7 +1240,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
   }
   @media (max-width: 640px) {
     .hero {
-      padding: 1.75rem 0 1.4rem;
+      padding: var(--space-7) 0 var(--space-6);
     }
     .lede {
       font-size: 1rem;
@@ -1248,8 +1248,8 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
     }
     .tally {
       flex-wrap: nowrap;
-      gap: 0.5rem 1.1rem;
-      margin-top: 1.25rem;
+      gap: var(--space-2) var(--space-5);
+      margin-top: var(--space-5);
     }
     .tally dt {
       letter-spacing: 0.02em;
@@ -1265,20 +1265,20 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
       font-size: 1.4rem;
     }
     .tally-note {
-      margin-top: 0.5rem;
+      margin-top: var(--space-2);
     }
     .collection {
-      padding-top: 1.25rem;
+      padding-top: var(--space-5);
     }
     .controls {
-      gap: 0.5rem;
-      margin-bottom: 0.6rem;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
     }
     .result-count {
-      margin-bottom: 0.75rem;
+      margin-bottom: var(--space-3);
     }
     .control-row {
-      gap: 0.35rem 0.6rem;
+      gap: var(--space-1) var(--space-3);
     }
     .control-label {
       flex-basis: 100%;
@@ -1296,7 +1296,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
     }
     .search-clear {
       height: 2.75rem;
-      padding-inline: 0.9rem;
+      padding-inline: var(--space-4);
     }
     .more-toggle {
       min-height: 2.75rem;
@@ -1305,21 +1305,21 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
       margin-left: 0;
     }
     .more-panel {
-      padding: 0.7rem 0.75rem;
+      padding: var(--space-3);
     }
     .threshold-select select {
       height: 2.75rem;
-      padding-inline: 0.85rem 2.1rem;
+      padding-inline: var(--space-3) var(--space-8);
       font-size: 0.85rem;
     }
     .filters {
-      gap: 0.4rem;
+      gap: var(--space-2);
     }
     .filter {
       min-height: 2.75rem;
       display: inline-flex;
       align-items: center;
-      padding: 0.35rem 0.85rem;
+      padding: var(--space-1) var(--space-3);
     }
   }
 </style>

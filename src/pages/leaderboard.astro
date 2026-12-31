@@ -370,11 +370,11 @@ const unmeasured = projects
 
 <style>
   .hero {
-    padding: 3.75rem 0 2.5rem;
+    padding: var(--space-16) 0 var(--space-10);
     border-bottom: 1px solid var(--rule);
   }
   .hero-note {
-    margin: 1rem 0 0;
+    margin: var(--space-4) 0 0;
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.04em;
@@ -386,7 +386,7 @@ const unmeasured = projects
     font-size: clamp(2.1rem, 5vw, 3.3rem);
     line-height: 1.05;
     letter-spacing: -0.015em;
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-4);
     max-width: 16ch;
     text-wrap: balance;
   }
@@ -399,14 +399,14 @@ const unmeasured = projects
     text-wrap: pretty;
   }
   .board {
-    padding-top: 1.75rem;
+    padding-top: var(--space-8);
   }
   .controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 0.85rem;
-    margin-bottom: 1rem;
+    gap: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-4);
   }
   .control-label {
     flex: 0 0 5.5rem;
@@ -419,7 +419,7 @@ const unmeasured = projects
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--space-2);
   }
   .filter {
     display: inline-flex;
@@ -432,7 +432,7 @@ const unmeasured = projects
     background: transparent;
     border: 1px solid var(--rule);
     border-radius: 999px;
-    padding: 0.42rem 0.85rem;
+    padding: var(--space-1) var(--space-3);
     color: var(--ink-soft);
     cursor: pointer;
     transition:
@@ -466,7 +466,7 @@ const unmeasured = projects
     }
   }
   .result-count {
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-4);
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.04em;
@@ -489,7 +489,7 @@ const unmeasured = projects
   th,
   td {
     text-align: left;
-    padding: 0.65rem 0.85rem;
+    padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--rule);
     white-space: nowrap;
   }
@@ -536,7 +536,7 @@ const unmeasured = projects
   }
   td.project .cat {
     display: block;
-    margin-top: 0.1rem;
+    margin-top: var(--space-1);
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -560,18 +560,18 @@ const unmeasured = projects
   .no-commits {
     border: 1px dashed var(--rule);
     border-radius: 4px;
-    padding: 1.25rem 1.5rem;
-    margin-top: 1rem;
+    padding: var(--space-6);
+    margin-top: var(--space-4);
     color: var(--ink-soft);
   }
   .no-commits p {
-    margin: 0 0 0.75rem;
+    margin: 0 0 var(--space-3);
   }
   .no-commits[hidden] {
     display: none;
   }
   .board-note {
-    margin: 1rem 0 0;
+    margin: var(--space-4) 0 0;
     font-size: 0.85rem;
     line-height: 1.6;
     color: var(--ink-soft);
@@ -582,35 +582,35 @@ const unmeasured = projects
     font-family: var(--serif);
     font-style: italic;
     color: var(--ink-faint);
-    padding: 2rem 0;
+    padding: var(--space-8) 0;
   }
   @media (max-width: 640px) {
     .hero {
-      padding: 1.75rem 0 1.4rem;
+      padding: var(--space-7) 0 var(--space-6);
     }
     .lede {
       font-size: 1rem;
       line-height: 1.55;
     }
     .board {
-      padding-top: 1.25rem;
+      padding-top: var(--space-5);
     }
     .control-label {
       flex-basis: 100%;
     }
     .filters {
-      gap: 0.4rem;
+      gap: var(--space-2);
     }
     .filter {
       min-height: 2.75rem;
       display: inline-flex;
       align-items: center;
-      padding: 0.35rem 0.85rem;
+      padding: var(--space-1) var(--space-3);
     }
   }
   .show-all {
     display: none;
-    margin-top: 1rem;
+    margin-top: var(--space-4);
   }
   @media (max-width: 720px) {
     .show-all:not([hidden]) {
@@ -645,8 +645,8 @@ const unmeasured = projects
       border: 1px solid var(--rule);
       border-radius: 4px;
       background: var(--paper-raised);
-      padding: 0.65rem 0.9rem;
-      margin-bottom: 0.65rem;
+      padding: var(--space-3) var(--space-4);
+      margin-bottom: var(--space-3);
     }
 
     tbody tr:last-child {
@@ -656,9 +656,9 @@ const unmeasured = projects
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 1rem;
+      gap: var(--space-4);
       border: 0;
-      padding: 0.3rem 0;
+      padding: var(--space-1) 0;
       white-space: normal;
       text-align: right;
     }
@@ -680,8 +680,8 @@ const unmeasured = projects
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
-      gap: 0.25rem 1rem;
-      padding-top: 0.1rem;
+      gap: var(--space-1) var(--space-4);
+      padding-top: var(--space-1);
     }
     td.project::before {
       flex-basis: 100%;

@@ -167,7 +167,7 @@ const adoption = adoptionState(project);
     background: var(--paper-raised);
     border: 1px solid var(--rule);
     border-radius: 4px;
-    padding: 1.35rem 1.5rem 1.4rem;
+    padding: var(--space-6);
     transition:
       border-color 140ms ease,
       transform 140ms ease,
@@ -191,8 +191,8 @@ const adoption = adoptionState(project);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    margin-bottom: 0.55rem;
+    gap: var(--space-4);
+    margin-bottom: var(--space-2);
   }
   .card-head .eyebrow {
     margin: 0;
@@ -212,7 +212,7 @@ const adoption = adoptionState(project);
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 0.4rem;
+    gap: var(--space-2);
     margin: 0;
   }
   .card-title {
@@ -242,14 +242,14 @@ const adoption = adoptionState(project);
     }
   }
   .card-note {
-    margin: 0.45rem 0 0;
+    margin: var(--space-2) 0 0;
     color: var(--ink-soft);
     line-height: 1.55;
     max-width: 60ch;
     text-wrap: pretty;
   }
   .card-succession {
-    margin: 0.6rem 0 0;
+    margin: var(--space-2) 0 0;
     font-family: var(--mono);
     font-size: 0.78rem;
     line-height: 1.5;
@@ -262,7 +262,7 @@ const adoption = adoptionState(project);
     color: var(--ink-faint);
   }
   .card-meta {
-    margin: 0.55rem 0 0;
+    margin: var(--space-2) 0 0;
     font-family: var(--mono);
     font-size: 0.75rem;
     line-height: 1.55;
@@ -274,15 +274,15 @@ const adoption = adoptionState(project);
     list-style: none;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.65rem 1.25rem;
-    padding: 0.9rem 0 0;
-    margin: 1rem 0 0;
+    gap: var(--space-3) var(--space-5);
+    padding: var(--space-3) 0 0;
+    margin: var(--space-4) 0 0;
     border-top: 1px dashed var(--rule);
   }
   .evidence-strip li {
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
+    gap: var(--space-1);
     min-width: 0;
   }
   .evidence-strip .k {
@@ -309,7 +309,7 @@ const adoption = adoptionState(project);
     font-variant-numeric: tabular-nums;
   }
   .signals {
-    margin: 0.8rem 0 0;
+    margin: var(--space-3) 0 0;
     font-size: 0.85rem;
     color: var(--accent);
   }
@@ -318,7 +318,7 @@ const adoption = adoptionState(project);
   }
   .inspect {
     display: inline-block;
-    margin-top: 0.9rem;
+    margin-top: var(--space-4);
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.06em;
@@ -332,14 +332,14 @@ const adoption = adoptionState(project);
   }
   @media (max-width: 640px) {
     .card {
-      padding: 1.15rem 1.15rem 1.2rem;
+      padding: var(--space-5);
     }
     .evidence-strip {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem 1rem;
+      gap: var(--space-3) var(--space-4);
     }
     .inspect {
-      margin-top: 1rem;
+      margin-top: var(--space-4);
       display: inline-flex;
       align-items: center;
       min-height: 44px;
