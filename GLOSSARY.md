@@ -92,6 +92,18 @@ _Avoid_: Tag, topic, label
 A **Project** that people moved to when another stopped. Recorded on the stopped **Project** as `successors` and shown as "Replaced by →"; a curator's note, never derived from **Evidence**.
 _Avoid_: Replacement, heir, fork
 
+**Up for adoption**:
+A **Project** whose owner has publicly said it is done and is looking for a maintainer. Recorded on the entry as `upForAdoption` with the owner's wording in `adoptionNote` and a link in `adoptionSource`; a curator's record from the owner's own words, never derived from **Evidence**.
+_Avoid_: Orphaned, unowned, abandoned-but-free
+
+**Adopted**:
+A **Project** that a new maintainer has taken on. Recorded on the entry as `adopted` with `adoptionNote` and `adoptionSource`; a curator's record, never derived from **Evidence**.
+_Avoid_: Rescued, revived, reclaimed
+
+**Still alive report**:
+A correction filed from a **Project** page through the "Still alive — update this" form, reporting the **Project** is still active, up for adoption, adopted, or that a field is wrong. Parsed by the same intake workflow as a submission; the curator opens or merges the resulting pull request.
+_Avoid_: Appeal, dispute, challenge
+
 **Vibe-coded**:
 A curator's subjective call on whether a **Project** was vibe-coded. Markers such as README wording, a `CLAUDE.md` or `.cursor` file, and tool commit trailers are recorded as **Evidence** supporting the call, never as the call itself.
 _Avoid_: AI-generated, AI-built

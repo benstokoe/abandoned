@@ -54,6 +54,14 @@ body:
     validations:
       required: true
   - type: checkboxes
+    id: adoption
+    attributes:
+      label: Adoption (optional)
+      description: Only check this if the owner has publicly said they are done and want a new maintainer.
+      options:
+        - label: The owner has said they are done and the project is looking for a maintainer.
+          required: false
+  - type: checkboxes
     id: evidence
     attributes:
       label: Evidence check

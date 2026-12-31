@@ -4,6 +4,7 @@ import ProjectCard from "../components/ProjectCard.astro";
 import {
   ABANDONED_WINDOWS,
   ABANDONED_WINDOW_LABELS,
+  adoptionState,
   CATEGORIES,
   DEFAULT_ABANDONED_WINDOW,
   FRESH_BANDS,
@@ -68,6 +69,7 @@ const entries = projects
       meta,
       activityMs: activity && !Number.isNaN(new Date(activity).getTime()) ? new Date(activity).getTime() : null,
       status,
+      adoption: adoptionState(project),
       contributors: contributorsFor(project, evidence),
       released: firstVersionFor(project, evidence),
       version: evidence?.latestVersion ?? null,
@@ -112,13 +114,17 @@ const byFreshness = freshOrder
   }))
   .filter((f) => f.count > 0);
 
+const adoptCount = entries.filter((e) => e.adoption === "looking").length;
+const adoptChoice = adoptCount ? [{ key: "adopt" as string, label: "Adopt me", count: adoptCount }] : [];
 const stateChoices = [
   { key: "all", label: "All", count: entries.length },
   ...statusChoices.map(({ key, label, count }) => ({ key: key as string, label, count })),
+  ...adoptChoice,
   ...byFreshness
     .filter((f) => f.key !== "unobserved")
     .map(({ key, label, count }) => ({ key: key as string, label, count })),
 ];
+const firstFreshIndex = statusChoiceCount + adoptChoice.length;
 ---
 
 <Base title="Abandoned — a museum of vibe-coded things" current="collection">
@@ -239,7 +245,7 @@ const stateChoices = [
                       "filter",
                       {
                         "is-active": key === "all",
-                        "filter--gap": index === statusChoiceCount,
+                        "filter--gap": index === statusChoiceCount || index === firstFreshIndex,
                       },
                     ]}
                     data-state-filter={key}
@@ -346,7 +352,7 @@ const stateChoices = [
       const statusLabels = { abandoned: "Abandoned", pushing: "Still pushing", unobserved: "Unobserved" };
       const statusClasses = { abandoned: "badge--abandoned", pushing: "badge--pushing", unobserved: "badge--unobserved" };
       const stateKeys = stateButtons.map((b) => b.dataset.stateFilter);
-      const kindOf = (key) => (statusKeys.includes(key) ? "status" : "freshness");
+      const kindOf = (key) => (key === "adopt" ? "adoption" : statusKeys.includes(key) ? "status" : "freshness");
       const values = (buttons, attr) => buttons.map((b) => b.dataset[attr]);
       const pick = (list, value, fallback) => (list.includes(value) ? value : fallback);
 
@@ -355,6 +361,7 @@ const stateChoices = [
       const statusParam = pick(statusKeys, params.get("status"), "all");
       const freshnessParam = pick(stateKeys, params.get("freshness"), "all");
       state.state = statusParam !== "all" ? statusParam : freshnessParam;
+      if (params.get("adopt") === "1") state.state = "adopt";
       state.sort = pick(values(sortButtons, "sort"), params.get("sort"), "newest");
       state.query = params.get("q") ?? "";
       state.saved = params.get("saved") === "1";
@@ -384,12 +391,19 @@ const stateChoices = [
         if (state.state === "all") {
           url.searchParams.delete("status");
           url.searchParams.delete("freshness");
+          url.searchParams.delete("adopt");
         } else if (kindOf(state.state) === "status") {
           set("status", state.state, "all");
+          url.searchParams.delete("freshness");
+          url.searchParams.delete("adopt");
+        } else if (kindOf(state.state) === "adoption") {
+          url.searchParams.set("adopt", "1");
+          url.searchParams.delete("status");
           url.searchParams.delete("freshness");
         } else {
           set("freshness", state.state, "all");
           url.searchParams.delete("status");
+          url.searchParams.delete("adopt");
         }
         set("sort", state.sort, "newest");
         set("abandoned", state.window, DEFAULT_WINDOW);
@@ -542,7 +556,9 @@ const stateChoices = [
             state.state === "all" ||
             (kindOf(state.state) === "status"
               ? card.dataset.status === state.state
-              : card.dataset.freshness === state.state);
+              : kindOf(state.state) === "adoption"
+                ? card.dataset.adoption === "looking"
+                : card.dataset.freshness === state.state);
           const matchQuery = !query || (card.dataset.search || "").includes(query);
           const matchSaved = !state.saved || card.dataset.saved === "true";
           const show = matchCategory && matchState && matchQuery && matchSaved;

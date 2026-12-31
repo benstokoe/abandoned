@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import {
+  adoptionState,
   bloatItemsFor,
   deriveAbandonment,
   deriveFreshness,
@@ -55,6 +56,8 @@ const history = (checks.history ?? [])
   .map((h) => ({ date: h.date, ...h.projects[key] }))
   .reverse();
 const revival = revivalFor(evidence, checks.history, key);
+const adoption = adoptionState(project);
+const reportUrl = `https://github.com/benstokoe/abandoned/issues/new?template=still-alive.yml&title=${encodeURIComponent(`[Still alive] ${project.name}`)}&project=${encodeURIComponent(key)}`;
 
 const build = {
   maker: project.maker ?? null,
@@ -128,6 +131,16 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
               </span>
             )
           }
+          {adoption === "looking" && (
+            <span class="badge badge--adopt" title="The owner has said they are done; looking for a maintainer">
+              Looking for a maintainer
+            </span>
+          )}
+          {adoption === "adopted" && (
+            <span class="badge badge--adopted" title="A new maintainer has taken this project on">
+              Adopted
+            </span>
+          )}
         </span>
       </div>
       {project.note && <p class="note">{project.note}</p>}
@@ -166,7 +179,24 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
         >
           Compare with…
         </a>
+        <a class="update-link" href={reportUrl} rel="noopener" target="_blank">Still alive — update this ↗</a>
       </div>
+      {
+        adoption && (project.adoptionNote || project.adoptionSource) && (
+          <p class="adoption-note">
+            <span class="succession-label">{adoption === "adopted" ? "Adoption note" : "Owner's note"}</span>
+            <span>
+              {project.adoptionNote}
+              {project.adoptionSource && (
+                <>
+                  {" "}
+                  <a href={project.adoptionSource} rel="noopener">source ↗</a>
+                </>
+              )}
+            </span>
+          </p>
+        )
+      }
       {
         successors.length > 0 && (
           <p class="succession">
@@ -708,6 +738,40 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
       min-height: 44px;
     }
   }
+  .update-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-decoration-color: var(--rule);
+    text-underline-offset: 3px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .update-link:hover {
+      color: var(--ink);
+    }
+  }
+  .adoption-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.45rem;
+    margin: 0.75rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+  .adoption-note a {
+    color: var(--accent);
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    text-underline-offset: 3px;
+  }
   .succession {
     display: flex;
     flex-wrap: wrap;
@@ -1005,6 +1069,8 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
       padding: 1.25rem 0 1.75rem;
     }
     .links a,
+    .update-link,
+    .adoption-note a,
     .succession-list a,
     .sibling-name {
       display: inline-flex;

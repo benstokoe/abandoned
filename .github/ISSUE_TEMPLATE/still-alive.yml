@@ -1,0 +1,52 @@
+name: Still alive — update this
+description: Report that a listed project is still alive, is looking for a maintainer, was adopted, or has a wrong record.
+title: "[Still alive] "
+labels: ["still-alive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for keeping the record honest. The intake workflow finds the project, checks it is in the collection, and opens a pull request or leaves the proposed correction for the curator; nothing changes on the site until the curator merges it.
+  - type: input
+    id: project
+    attributes:
+      label: Project
+      description: The project's name or GitHub repository (owner/name) as it appears in the collection.
+      placeholder: e.g. Arbalete or amenophis/arbalete
+    validations:
+      required: true
+  - type: dropdown
+    id: report
+    attributes:
+      label: What should be updated?
+      description: Pick the closest correction.
+      options:
+        - Still alive — the owner says it is still active
+        - Looking for a maintainer — the owner has said they are done
+        - Adopted — a new maintainer has taken it over
+        - Record correction — a detail in the entry is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: The correction
+      description: Quote the owner's own words when there are any, and say what the entry should say.
+      placeholder: The README says "still maintained, I just moved the repo". The maker line should read …
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: Where the owner said it — README, release note, or post. Leave blank if there is none.
+      placeholder: https://github.com/owner/name#readme
+    validations:
+      required: false
+  - type: checkboxes
+    id: evidence
+    attributes:
+      label: Evidence check
+      options:
+        - label: I have quoted or linked the owner's own words where they exist.
+          required: false

@@ -699,6 +699,22 @@ const canonical = new URL(Astro.url.pathname, site).toString();
       .badge--stale::before {
         background: var(--accent);
       }
+      .badge--adopt {
+        color: var(--amber);
+        border-color: color-mix(in srgb, var(--amber) 35%, var(--rule));
+        background: color-mix(in srgb, var(--amber) 8%, var(--paper-raised));
+      }
+      .badge--adopt::before {
+        background: var(--amber);
+      }
+      .badge--adopted {
+        color: var(--moss);
+        border-color: color-mix(in srgb, var(--moss) 35%, var(--rule));
+        background: color-mix(in srgb, var(--moss) 8%, var(--paper-raised));
+      }
+      .badge--adopted::before {
+        background: var(--moss);
+      }
       .badge--no-evidence {
         color: var(--ink-faint);
       }
