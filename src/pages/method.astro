@@ -326,6 +326,32 @@ const reviews = loadReviews();
             </dd>
           </div>
         </dl>
+        <h2>Comparing two projects</h2>
+        <dl class="method-terms">
+          <div>
+            <dt>Pair</dt>
+            <dd>
+              Pick two entries on the <a href={`${base}compare/`}>compare page</a>. The pair lives in the URL as
+              <code>a</code> and <code>b</code>, so a comparison can be linked or reloaded as it was.
+            </dd>
+          </div>
+          <div>
+            <dt>Fields</dt>
+            <dd>
+              Every metadata and evidence field the site records: category, maker, engine, language, platform, Arc-like,
+              first release and age, contributors, stars, last push, last commit, latest version, archived, live
+              status, last alive, freshness, derived status and successors.
+            </dd>
+          </div>
+          <div>
+            <dt>Dashes and differences</dt>
+            <dd>
+              “—” means nothing is recorded for that field. A dot beside the field name and a faint tint mark rows
+              where the two entries differ; these differences are not warnings, just places to look. Derived status
+              uses the default three-month abandonment window, as on detail pages.
+            </dd>
+          </div>
+        </dl>
       </div>
     </div>
     <div class="method-grid method-more">

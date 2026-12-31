@@ -160,6 +160,12 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
           <span data-save-label>Save</span>
         </button>
         <span class="save-hint">Saved in this browser only</span>
+        <a
+          class="compare-link"
+          href={`${base}compare/?a=${slug}${siblings[0] ? `&b=${siblings[0].slug}` : ""}`}
+        >
+          Compare with…
+        </a>
       </div>
       {
         successors.length > 0 && (
@@ -676,6 +682,31 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     font-size: 0.75rem;
     letter-spacing: 0.04em;
     color: var(--ink-faint);
+  }
+  .compare-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 0.1rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .compare-link:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink-faint);
+    }
+  }
+  @media (max-width: 640px) {
+    .compare-link {
+      min-height: 44px;
+    }
   }
   .succession {
     display: flex;
