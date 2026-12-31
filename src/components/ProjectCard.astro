@@ -1,0 +1,335 @@
+---
+import {
+  contributorsFor,
+  deriveAbandonment,
+  deriveFreshness,
+  engineLabel,
+  evidenceFor,
+  firstVersionFor,
+  formatAge,
+  formatDate,
+  freshnessBadgeClass,
+  freshnessHint,
+  freshnessLabel,
+  languagesLabel,
+  lastActivityFor,
+  platformsLabel,
+  projectKey,
+  signalLabel,
+  slugFor,
+  statusLabel,
+  timeAgo,
+  type ChecksFile,
+  type Project,
+} from "../lib/model";
+
+interface Props {
+  project: Project;
+  checks: ChecksFile;
+  now: Date;
+  index: number;
+}
+
+const { project, checks, now, index } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const key = projectKey(project);
+const evidence = evidenceFor(checks, key);
+const abandonment = deriveAbandonment(evidence, now);
+const freshness = deriveFreshness(evidence, now);
+const activity = lastActivityFor(project, evidence);
+const ago = timeAgo(activity, now);
+const meta = [
+  project.maker,
+  engineLabel(project.engine),
+  languagesLabel(project.languages),
+  platformsLabel(project.platforms, 3),
+  project.arcLike != null ? `${project.arcLike}% Arc-like` : null,
+]
+  .filter(Boolean)
+  .join(" · ");
+const activityMs = activity && !Number.isNaN(new Date(activity).getTime()) ? new Date(activity).getTime() : null;
+const status = !abandonment.observed ? "unobserved" : abandonment.abandoned ? "abandoned" : "pushing";
+const released = firstVersionFor(project, evidence);
+const version = evidence?.latestVersion ?? null;
+const slug = slugFor(key);
+const search = `${project.name} ${project.note ?? ""}`.toLowerCase();
+---
+
+<article
+  class="card"
+  data-category={project.category}
+  data-status={status}
+  data-freshness={freshness.band}
+  data-activity={activityMs ?? ""}
+  data-days={freshness.daysSinceActivity ?? ""}
+  data-observed={abandonment.observed ? "true" : "false"}
+  data-archived={evidence?.archived ? "true" : "false"}
+  data-url-down={evidence?.live && evidence.live.ok === false ? "true" : "false"}
+  data-name={project.name}
+  data-slug={slug}
+  data-saved="false"
+  data-search={search}
+  style={`--i:${index}`}
+>
+  <div class="card-head">
+    <p class="eyebrow">
+      <span class="card-num">{String(index + 1).padStart(2, "0")}</span> · {project.category}
+    </p>
+    <p class="badges" aria-label="Status and freshness">
+      <span
+        data-badge-status
+        class:list={[
+          "badge",
+          abandonment.abandoned
+            ? "badge--abandoned"
+            : abandonment.observed
+              ? "badge--pushing"
+              : "badge--unobserved",
+        ]}
+      >
+        {statusLabel(abandonment)}
+      </span>
+      <span
+        class:list={["badge", freshnessBadgeClass(freshness.band)]}
+        title={freshnessHint(freshness.band)}
+      >
+        {freshnessLabel(freshness.band)}
+      </span>
+    </p>
+    <button
+      type="button"
+      class="save-btn save-btn--icon card-save"
+      data-save-project={slug}
+      data-save-name={project.name}
+      aria-pressed="false"
+      aria-label={`Save ${project.name}`}
+      title={`Save ${project.name}`}
+    >
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M4 2.5h8v11L8 10.6 4 13.5z"></path>
+      </svg>
+    </button>
+  </div>
+  <h2 class="card-title">
+    <a href={`${base}projects/${slug}/`}>{project.name}</a>
+  </h2>
+  {project.note && <p class="card-note">{project.note}</p>}
+  {project.successors && project.successors.length > 0 && (
+    <p class="card-succession">
+      <span class="k">Replaced by</span> <span aria-hidden="true">→</span>{" "}
+      {project.successors.join(", ")}
+    </p>
+  )}
+  {meta && <p class="card-meta">{meta}</p>}
+  <ul class="evidence-strip" aria-label="Evidence">
+    <li>
+      <span class="k" title="Time since the latest push, or the source list's last update">
+        {project.repo ? "Last push" : "Last update"}
+      </span>
+      <span class="v v--ago">{ago}</span>
+      <span class="v-sub">{formatDate(activity)}</span>
+    </li>
+    <li>
+      <span class="k" title="Latest release or tag recorded at the last check">Last version</span>
+      <span class="v">{version ?? "—"}</span>
+    </li>
+    <li>
+      <span class="k" title="Age since the repository was created or the project first released">Out for</span>
+      <span class="v">{formatAge(released, now)}</span>
+    </li>
+    <li>
+      <span class="k" title="GitHub stars at the last check">Stars</span>
+      <span class="v">{evidence?.stars != null ? evidence.stars.toLocaleString("en-GB") : "—"}</span>
+    </li>
+  </ul>
+  <p class="signals" data-signals hidden={abandonment.signals.length === 0}>
+    {abandonment.signals.map((s) => signalLabel(s)).join(" · ")}
+  </p>
+  <span class="inspect" aria-hidden="true">Inspect evidence →</span>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.35rem 1.5rem 1.4rem;
+    transition:
+      border-color 140ms ease,
+      transform 140ms ease,
+      box-shadow 140ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      border-color: color-mix(in srgb, var(--ink-faint) 70%, var(--rule));
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+  }
+  .card:has(.card-title a:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .card[hidden] {
+    display: none;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.55rem;
+  }
+  .card-head .eyebrow {
+    margin: 0;
+  }
+  .card-head .badges {
+    margin-left: auto;
+  }
+  .card-save {
+    position: relative;
+    z-index: 2;
+    align-self: center;
+  }
+  .card-num {
+    font-variant-numeric: tabular-nums;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    margin: 0;
+  }
+  .card-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.55rem;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .card-title a {
+    text-decoration: none;
+  }
+  .card-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .card-title a:focus-visible {
+    outline: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover .card-title a {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+  }
+  .card-note {
+    margin: 0.45rem 0 0;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    max-width: 60ch;
+    text-wrap: pretty;
+  }
+  .card-succession {
+    margin: 0.6rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--accent);
+  }
+  .card-succession .k {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .card-meta {
+    margin: 0.55rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    color: var(--ink-faint);
+    text-wrap: pretty;
+  }
+  .evidence-strip {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem 1.25rem;
+    padding: 0.9rem 0 0;
+    margin: 1rem 0 0;
+    border-top: 1px dashed var(--rule);
+  }
+  .evidence-strip li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .evidence-strip .k {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .evidence-strip .v {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .evidence-strip .v--ago {
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .evidence-strip .v-sub {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .signals {
+    margin: 0.8rem 0 0;
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+  .signals[hidden] {
+    display: none;
+  }
+  .inspect {
+    display: inline-block;
+    margin-top: 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover .inspect {
+      color: var(--ink);
+    }
+  }
+  @media (max-width: 640px) {
+    .card {
+      padding: 1.15rem 1.15rem 1.2rem;
+    }
+    .evidence-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 1rem;
+    }
+    .inspect {
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+</style>

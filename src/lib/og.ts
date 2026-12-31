@@ -177,3 +177,69 @@ export function reviewOgSvg(card: ReviewOgCard): string {
 </svg>
 `;
 }
+
+export interface CollectionOgCard {
+  title: string;
+  description: string;
+  count: string;
+  order: string;
+  refreshed: string;
+  urlLabel: string;
+}
+
+export function collectionOgSvg(card: CollectionOgCard): string {
+  const titleLines = wrap(card.title, 24, 2);
+  const titleSize = titleLines.length > 1 ? 74 : 96;
+  const titleLead = titleLines.length > 1 ? 82 : 104;
+  const titleBase = 244;
+  const titleSvg = titleLines
+    .map(
+      (line, i) =>
+        `<text x="84" y="${titleBase + i * titleLead}" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'DejaVu Serif', serif" font-size="${titleSize}" fill="${INK}">${escapeXml(line)}</text>`,
+    )
+    .join("\n  ");
+
+  const descBase = titleBase + (titleLines.length - 1) * titleLead + 58;
+  const descLines = wrap(card.description, 62, 2);
+  const descSvg = descLines
+    .map(
+      (line, i) =>
+        `<text x="84" y="${descBase + i * 36}" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24" fill="${INK_SOFT}">${escapeXml(line)}</text>`,
+    )
+    .join("\n  ");
+
+  const facts = [
+    ["Projects", card.count],
+    ["Order", card.order],
+    ["Refreshed", card.refreshed],
+  ];
+  const factsSvg = facts
+    .map(([label, value], i) => {
+      const x = 84 + i * 350;
+      return `<text x="${x}" y="524" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" letter-spacing="1.6" fill="${INK_FAINT}">${escapeXml(label.toUpperCase())}</text>
+    <text x="${x}" y="558" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="21" fill="${INK}">${escapeXml(value)}</text>`;
+    })
+    .join("\n  ");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="-10%" r="80%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="${PAPER}"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="5" fill="none" stroke="${RULE}" stroke-width="1.5"/>
+  <text x="84" y="92" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'DejaVu Serif', serif" font-size="34" font-style="italic" fill="${INK}">Abandoned</text>
+  <text x="1116" y="90" text-anchor="end" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" letter-spacing="2.4" fill="${INK_FAINT}">CURATED COLLECTION</text>
+  <line x1="84" y1="118" x2="1116" y2="118" stroke="${RULE}" stroke-width="1.5"/>
+  ${titleSvg}
+  ${descSvg}
+  <line x1="84" y1="496" x2="1116" y2="496" stroke="${RULE}" stroke-width="1.5"/>
+  ${factsSvg}
+  <text x="84" y="592" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" letter-spacing="1.8" fill="${INK_FAINT}">EVIDENCE, NOT A VERDICT</text>
+  <text x="1116" y="592" text-anchor="end" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="${INK_FAINT}">${escapeXml(card.urlLabel)}</text>
+</svg>
+`;
+}

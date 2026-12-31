@@ -328,6 +328,61 @@ const reviews = loadReviews();
         </dl>
       </div>
     </div>
+    <div class="method-grid method-more">
+      <div>
+        <h2>Collections</h2>
+        <dl class="method-terms">
+          <div>
+            <dt>Curated lists</dt>
+            <dd>
+              Named lists at <a href={`${base}collections/`}>/collections/</a>, each with its own page, count, canonical
+              URL and OG card. The index lists every collection with its rule and a preview of its entries.
+            </dd>
+          </div>
+          <div>
+            <dt>Derived membership</dt>
+            <dd>
+              A collection is a filter over the same evidence — category, derived status, freshness band, AI flag, star
+              floor, archived flag or revival — evaluated at build time. Entries move in and out as the checks change;
+              no list is hand-maintained.
+            </dd>
+          </div>
+          <div>
+            <dt>One file</dt>
+            <dd>
+              Definitions live in <code>data/collections.json</code>. Adding a collection is a new entry there and
+              nothing else.
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <div>
+        <h2>Reading a collection</h2>
+        <dl class="method-terms">
+          <div>
+            <dt>Live evidence</dt>
+            <dd>
+              Every card shows the same four-fact evidence strip as the collection, re-derived against the default
+              three-month abandonment window. The rule and sort order are printed above and below the list.
+            </dd>
+          </div>
+          <div>
+            <dt>Counts and limits</dt>
+            <dd>
+              A collection's count is every project that matches its rule. When a collection caps its page length it
+              says how many entries it is showing and sorts the rest the same way.
+            </dd>
+          </div>
+          <div>
+            <dt>Empty collections</dt>
+            <dd>
+              A collection with no matching projects still has a page and shows an empty state; nothing is invented to
+              fill it.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
   </section>
 </Base>
 
