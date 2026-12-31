@@ -536,7 +536,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
 
 <style>
   .hero {
-    padding: 3.75rem 0 2.5rem;
+    padding: var(--space-16) 0 var(--space-10);
     border-bottom: 1px solid var(--rule);
   }
   .hero h1 {
@@ -545,7 +545,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
     font-size: clamp(2.1rem, 5vw, 3.3rem);
     line-height: 1.05;
     letter-spacing: -0.015em;
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-4);
     max-width: 16ch;
     text-wrap: balance;
   }
@@ -558,24 +558,24 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
     text-wrap: pretty;
   }
   .compare {
-    padding-top: 2rem;
+    padding-top: var(--space-8);
   }
   .picker {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: end;
-    gap: 0.75rem 1rem;
+    gap: var(--space-3) var(--space-4);
   }
   .pick {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: var(--space-2);
     min-width: 0;
   }
   .pick label {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--space-2);
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.1em;
@@ -602,7 +602,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
     width: 100%;
     appearance: none;
     min-height: 44px;
-    padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+    padding: var(--space-2) var(--space-8) var(--space-2) var(--space-3);
     font-family: var(--mono);
     font-size: 0.88rem;
     color: var(--ink);
@@ -618,7 +618,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
   .select-wrap svg {
     position: absolute;
     top: 50%;
-    right: 0.75rem;
+    right: var(--space-3);
     transform: translateY(-50%);
     color: var(--ink-faint);
     pointer-events: none;
@@ -627,9 +627,9 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
+    gap: var(--space-2);
     min-height: 44px;
-    padding: 0 0.85rem;
+    padding: 0 var(--space-3);
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.06em;
@@ -672,7 +672,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
     }
   }
   .compare-summary {
-    margin: 1.25rem 0 0;
+    margin: var(--space-5) 0 0;
     min-height: 1.2em;
     font-family: var(--mono);
     font-size: 0.75rem;
@@ -680,7 +680,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
     color: var(--ink-faint);
   }
   .table-wrap {
-    margin-top: 0.85rem;
+    margin-top: var(--space-4);
     border: 1px solid var(--rule);
     border-radius: 4px;
     background: var(--paper-raised);
@@ -699,7 +699,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
   }
   .compare-table thead th {
     vertical-align: bottom;
-    padding: 0.85rem 0.9rem;
+    padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--rule);
     background: var(--paper);
     text-align: left;
@@ -725,7 +725,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
   }
   .compare-table :global(tbody th) {
     vertical-align: top;
-    padding: 0.7rem 0.9rem;
+    padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--rule);
     text-align: left;
     font-weight: 400;
@@ -737,7 +737,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
   }
   .compare-table :global(td) {
     vertical-align: top;
-    padding: 0.7rem 0.9rem;
+    padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--rule);
     border-left: 1px solid var(--rule);
     line-height: 1.45;
@@ -754,7 +754,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
     display: inline-block;
     width: 0.36rem;
     height: 0.36rem;
-    margin-right: 0.4rem;
+    margin-right: var(--space-2);
     border-radius: 50%;
     background: var(--accent);
     vertical-align: 0.1em;
@@ -764,7 +764,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
   }
   :global(.cell-sub) {
     display: block;
-    margin-top: 0.15rem;
+    margin-top: var(--space-1);
     font-family: var(--sans);
     font-size: 0.8rem;
     color: var(--ink-faint);
@@ -783,7 +783,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
     }
   }
   .fine {
-    margin: 1rem 0 0;
+    margin: var(--space-4) 0 0;
     font-size: 0.85rem;
     line-height: 1.6;
     color: var(--ink-soft);
@@ -802,18 +802,18 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
   }
   @media (max-width: 640px) {
     .hero {
-      padding: 1.75rem 0 1.4rem;
+      padding: var(--space-7) 0 var(--space-6);
     }
     .lede {
       font-size: 1rem;
       line-height: 1.55;
     }
     .compare {
-      padding-top: 1.4rem;
+      padding-top: var(--space-5);
     }
     .picker {
       grid-template-columns: 1fr;
-      gap: 0.65rem;
+      gap: var(--space-3);
     }
     .swap-btn {
       width: 100%;
@@ -822,7 +822,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
       font-size: 0.75rem;
     }
     .compare-table thead th {
-      padding: 0.65rem 0.55rem;
+      padding: var(--space-3) var(--space-2);
     }
     .compare-table thead th:first-child {
       width: 31%;
@@ -832,7 +832,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
     }
     .compare-table :global(tbody th),
     .compare-table :global(td) {
-      padding: 0.6rem 0.5rem;
+      padding: var(--space-2);
     }
     .compare-table :global(tbody th) {
       letter-spacing: 0.04em;
@@ -843,7 +843,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
       font-size: 0.75rem;
     }
     .compare-table :global(.badge) {
-      padding: 0.2rem 0.4rem;
+      padding: var(--space-1) var(--space-2);
       letter-spacing: 0.04em;
       white-space: normal;
     }

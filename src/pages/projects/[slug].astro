@@ -622,7 +622,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
 
 <style>
   .detail {
-    padding: 2.25rem 0 0;
+    padding: var(--space-8) 0 0;
   }
   .back {
     display: inline-flex;
@@ -642,7 +642,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     }
   }
   .head {
-    padding: 2rem 0 2.25rem;
+    padding: var(--space-6) 0 var(--space-8);
     border-bottom: 1px solid var(--rule);
   }
   .head .eyebrow {
@@ -652,13 +652,13 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem 1.25rem;
-    margin: 0.75rem 0 0;
+    gap: var(--space-3) var(--space-5);
+    margin: var(--space-3) 0 0;
   }
   .title-badges {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: var(--space-2);
   }
   .head h1 {
     font-family: var(--serif);
@@ -671,7 +671,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     overflow-wrap: break-word;
   }
   .note {
-    margin: 0.9rem 0 0;
+    margin: var(--space-3) 0 0;
     color: var(--ink-soft);
     font-size: 1.02rem;
     line-height: 1.6;
@@ -681,8 +681,8 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    margin: 1.25rem 0 0;
+    gap: var(--space-2) var(--space-6);
+    margin: var(--space-4) 0 0;
     font-family: var(--mono);
     font-size: 0.82rem;
   }
@@ -704,8 +704,8 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 0.85rem;
-    margin: 0.9rem 0 0;
+    gap: var(--space-2) var(--space-3);
+    margin: var(--space-4) 0 0;
   }
   .save-hint {
     font-family: var(--mono);
@@ -718,7 +718,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     align-items: center;
     justify-content: center;
     min-height: 36px;
-    padding: 0 0.1rem;
+    padding: 0;
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.06em;
@@ -759,8 +759,8 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.25rem 0.45rem;
-    margin: 0.75rem 0 0;
+    gap: var(--space-1) var(--space-2);
+    margin: var(--space-3) 0 0;
     font-family: var(--mono);
     font-size: 0.8rem;
     line-height: 1.55;
@@ -776,8 +776,8 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.25rem 0.45rem;
-    margin: 0.75rem 0 0;
+    gap: var(--space-1) var(--space-2);
+    margin: var(--space-3) 0 0;
     font-family: var(--mono);
     font-size: 0.85rem;
     line-height: 1.5;
@@ -808,7 +808,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     border-top: 1px solid var(--rule);
   }
   .siblings li {
-    padding: 0.9rem 0;
+    padding: var(--space-4) 0;
     border-bottom: 1px solid var(--rule);
   }
   .sibling-head {
@@ -816,7 +816,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.4rem 1rem;
+    gap: var(--space-1) var(--space-4);
   }
   .sibling-name {
     font-family: var(--serif);
@@ -831,7 +831,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     }
   }
   .sibling-note {
-    margin: 0.35rem 0 0;
+    margin: var(--space-2) 0 0;
     font-size: 0.92rem;
     line-height: 1.55;
     color: var(--ink-soft);
@@ -839,7 +839,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     text-wrap: pretty;
   }
   .block {
-    padding: 2rem 0 0;
+    padding: var(--space-8) 0 0;
   }
   .block h2 {
     font-family: var(--mono);
@@ -848,7 +848,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-faint);
-    margin: 0 0 0.9rem;
+    margin: 0 0 var(--space-4);
   }
   .verdict {
     margin: 0;
@@ -863,8 +863,8 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     margin: 0;
   }
   .verdict--abandoned ul {
-    margin: 0.5rem 0 0;
-    padding-left: 1.15rem;
+    margin: var(--space-2) 0 0;
+    padding-left: var(--space-5);
     font-family: var(--sans);
     font-size: 0.95rem;
   }
@@ -875,7 +875,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     color: var(--amber);
   }
   .fine {
-    margin: 1rem 0 0;
+    margin: var(--space-4) 0 0;
     font-size: 0.85rem;
     line-height: 1.6;
     color: var(--ink-soft);
@@ -895,7 +895,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     border-top: 1px solid var(--rule);
   }
   .facts > div {
-    padding: 0.9rem 1rem 0.9rem 0;
+    padding: var(--space-4) var(--space-4) var(--space-4) 0;
     border-bottom: 1px solid var(--rule);
   }
   .facts dt {
@@ -906,7 +906,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     color: var(--ink-faint);
   }
   .facts dd {
-    margin: 0.3rem 0 0;
+    margin: var(--space-1) 0 0;
     font-family: var(--mono);
     font-size: 0.88rem;
     line-height: 1.45;
@@ -917,13 +917,13 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     font-family: var(--sans);
     font-size: 0.82rem;
     color: var(--ink-faint);
-    margin-top: 0.15rem;
+    margin-top: var(--space-1);
   }
   .badge-box {
     border: 1px solid var(--rule);
     border-radius: 4px;
     background: var(--paper-raised);
-    padding: 1.1rem 1.25rem 1.15rem;
+    padding: var(--space-6);
   }
   .badge-box img {
     display: block;
@@ -931,21 +931,21 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     height: auto;
   }
   .badge-copy {
-    margin: 0.85rem 0 0;
+    margin: var(--space-4) 0 0;
     font-size: 0.9rem;
     color: var(--ink-soft);
   }
   .snippet {
     display: flex;
     align-items: stretch;
-    gap: 0.5rem;
-    margin-top: 0.6rem;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
   }
   .snippet pre {
     flex: 1 1 auto;
     min-width: 0;
     margin: 0;
-    padding: 0.65rem 0.75rem;
+    padding: var(--space-3);
     overflow-x: auto;
     border: 1px solid var(--rule);
     border-radius: 3px;
@@ -965,7 +965,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     font-size: 0.75rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    padding: 0.45rem 0.8rem;
+    padding: var(--space-2) var(--space-3);
     min-height: 40px;
     background: var(--paper);
     color: var(--ink-soft);
@@ -1003,7 +1003,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     }
   }
   .copy-status {
-    margin: 0.5rem 0 0;
+    margin: var(--space-2) 0 0;
     min-height: 1.2em;
     font-size: 0.82rem;
     color: var(--ink-faint);
@@ -1021,7 +1021,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     color: var(--ink-soft);
   }
   .revived-note {
-    margin: 0 0 0.75rem;
+    margin: 0 0 var(--space-3);
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.04em;
@@ -1043,7 +1043,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
   th,
   td {
     text-align: left;
-    padding: 0.6rem 0.85rem;
+    padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--rule);
     white-space: nowrap;
   }
@@ -1060,13 +1060,13 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
   }
   @media (max-width: 640px) {
     .detail {
-      padding-top: 1.5rem;
+      padding-top: var(--space-5);
     }
     .back {
       min-height: 44px;
     }
     .head {
-      padding: 1.25rem 0 1.75rem;
+      padding: var(--space-4) 0 var(--space-6);
     }
     .links a,
     .update-link,
@@ -1078,7 +1078,10 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
       min-height: 44px;
     }
     .facts > div {
-      padding-right: 0.75rem;
+      padding-right: var(--space-3);
+    }
+    .badge-box {
+      padding: var(--space-5);
     }
   }
   @media (max-width: 639px) {
@@ -1107,8 +1110,8 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
       border: 1px solid var(--rule);
       border-radius: 4px;
       background: var(--paper-raised);
-      padding: 0.65rem 0.9rem;
-      margin-bottom: 0.65rem;
+      padding: var(--space-3) var(--space-4);
+      margin-bottom: var(--space-3);
     }
     tbody tr:last-child {
       margin-bottom: 0;
@@ -1117,9 +1120,9 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 1rem;
+      gap: var(--space-4);
       border: 0;
-      padding: 0.3rem 0;
+      padding: var(--space-1) 0;
       white-space: normal;
       text-align: right;
     }
