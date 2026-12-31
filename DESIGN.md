@@ -38,6 +38,7 @@ Serif (`--serif`) is for display and project names; sans (`--sans`) for prose; m
 - The leaderboard is a ledger table (rank, project, commits, freshness, contributors, stars, last push); on phones at ≤720px it stacks into key/value cards like the detail history.
 - Chips and links are at least 44px tall on phones; on the list, the project title link stretches over the whole card.
 - Controls name their action, active states use ink on paper (never inverted on hover), and the list reports `Showing N of M entries`.
+- The year in review page (`/review/<year>/`) keeps the archive ledger: a four-figure headline band, one shared-scale monthly bar chart, and ledger tables that stack into key/value cards on phones. The year is fixed in its `data/review-<year>.json`, so adding 2027 adds a page and an OG card without a rewrite; the OG card shares the project card frame.
 - The method page is its own direct route (`/method/`): mono-label section headings over serif display and key/value term lists; the header marks Method active with `aria-current="page"`.
 - The collection shows search and a quiet `Filters` disclosure (with an active-count badge) by default; status and freshness live in one mutually exclusive Show facet inside it, and every filter stays addressable through `?q`, `?category`, `?status`, `?freshness`, `?sort`.
 - Hover may lift a card 1px; pointer hover styles are limited to `(hover: hover) and (pointer: fine)` so taps do not stick. Press gives a 0.96 scale with a static tint fallback under reduced motion.

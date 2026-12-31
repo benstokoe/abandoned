@@ -1,5 +1,6 @@
 ---
 import wordmarkFont from "../assets/fonts/staatliches-wordmark.woff2?url";
+import { loadReviews } from "../lib/review";
 
 interface Props {
   title: string;
@@ -16,6 +17,7 @@ const {
   noindex = false,
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const reviews = loadReviews();
 const site = Astro.site ?? new URL("https://benstokoe.github.io");
 const canonical = new URL(Astro.url.pathname, site).toString();
 ---
@@ -279,6 +281,13 @@ const canonical = new URL(Astro.url.pathname, site).toString();
         .theme-select:hover {
           color: var(--ink);
           border-color: var(--ink-faint);
+        }
+      }
+      @media (min-width: 641px) and (max-width: 760px) {
+        .site-header nav {
+          flex-wrap: wrap;
+          justify-content: flex-end;
+          row-gap: 0.35rem;
         }
       }
       @media (max-width: 640px) {
@@ -667,7 +676,25 @@ const canonical = new URL(Astro.url.pathname, site).toString();
           Abandoned is derived from evidence, never a verdict. The three signals, the fields and the counting rules are
           set out in the <a href={`${base}method/`}>method</a>.
         </p>
-        <p class="eyebrow">Collected by hand. Refreshed daily by a bot.</p>
+        <p class="eyebrow">
+          Collected by hand. Refreshed daily by a bot.
+          {
+            reviews.length > 0 && (
+              <>
+                {" "}
+                <span class="footer-review">
+                  Year in review:{" "}
+                  {reviews.map((review, index) => (
+                    <>
+                      {index > 0 && " · "}
+                      <a href={`${base}review/${review.year}/`}>{review.year}</a>
+                    </>
+                  ))}
+                </span>
+              </>
+            )
+          }
+        </p>
       </div>
     </footer>
   </body>

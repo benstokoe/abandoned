@@ -15,6 +15,8 @@ npm run preview
 
 - `data/projects.json` — the curated list: `name`, `repo` (optional; GitHub `owner/name`), `url` (optional), `category` (`Browsers`, `Agents`, `Games`, `Tools`, `Sites`), `added`, `note`, plus optional source metadata (`maker`, `contributors`, `engine`, `languages`, `platforms`, `status`, `arcLike`, `released`, `updated`, `openSource`, `ai`, `bloat`, `bloatItems`). Entries without a GitHub repo are keyed by the slug of their name.
 - `data/checks.json` — evidence snapshots written by the refresh job: last push (or the source list's last update for repo-less entries), archived flag, stars, live URL status + TLS expiry, last alive date, and daily history.
+- `data/activity.json` — own default-branch commits in rolling day, week, month and year windows (upstream imports excluded; unseparable histories stored as null and shown as not measured).
+- `data/review-<year>.json` — fixed calendar-year own-commit counts by repository and month for the year in review; collect a new year with `npm run review:collect -- --year=2027`.
 
 Abandoned is derived from evidence at build time (archived OR no push or update in six months OR live URL down). It is never a human verdict.
 

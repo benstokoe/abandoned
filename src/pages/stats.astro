@@ -16,11 +16,13 @@ import {
   projectKey,
   slugFor,
 } from "../lib/model";
+import { loadReviews } from "../lib/review";
 
 const base = import.meta.env.BASE_URL;
 const now = new Date();
 const projects = loadProjects();
 const checks = loadChecks();
+const reviews = loadReviews();
 
 const entries = projects.map((project) => {
   const key = projectKey(project);
@@ -297,6 +299,22 @@ const abandonedTotal = entries.filter((e) => e.abandonment.abandoned).length;
         }
       </section>
     </div>
+
+    {
+      reviews.length > 0 && (
+        <section class="panel" aria-labelledby="review-heading">
+          <h2 id="review-heading">Year in review</h2>
+          <p class="panel-note">
+            Calendar-year totals for commits, new projects and projects gone quiet.
+          </p>
+          <p class="feed-links">
+            {reviews.map((review) => (
+              <a href={`${base}review/${review.year}/`}>{review.year} in review</a>
+            ))}
+          </p>
+        </section>
+      )
+    }
 
     <section class="panel feeds" aria-labelledby="feeds-heading">
       <h2 id="feeds-heading">Follow the collection</h2>

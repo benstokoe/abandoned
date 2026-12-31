@@ -125,3 +125,55 @@ export function ogSvg(card: OgCard): string {
 </svg>
 `;
 }
+
+export interface ReviewOgCard {
+  year: number;
+  totalCommits: string;
+  started: string;
+  wentQuiet: string;
+  busiestName: string;
+  busiestCommits: string;
+  urlLabel: string;
+}
+
+export function reviewOgSvg(card: ReviewOgCard): string {
+  const title = String(card.year);
+  const busiestLines = wrap(card.busiestName, 18, 1);
+  const facts = [
+    ["Commits in year", card.totalCommits],
+    ["Started in year", card.started],
+    ["Went quiet", card.wentQuiet],
+    ["Busiest project", busiestLines[0] ?? "—"],
+  ];
+  const factsSvg = facts
+    .map(([label, value], i) => {
+      const x = 84 + i * 268;
+      return `<text x="${x}" y="524" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" letter-spacing="1.6" fill="${INK_FAINT}">${escapeXml(label.toUpperCase())}</text>
+    <text x="${x}" y="558" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="21" fill="${INK}">${escapeXml(value)}</text>`;
+    })
+    .join("\n  ");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="-10%" r="80%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="${PAPER}"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="5" fill="none" stroke="${RULE}" stroke-width="1.5"/>
+  <text x="84" y="92" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'DejaVu Serif', serif" font-size="34" font-style="italic" fill="${INK}">Abandoned</text>
+  <text x="1116" y="90" text-anchor="end" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" letter-spacing="2.4" fill="${INK_FAINT}">YEAR IN REVIEW</text>
+  <line x1="84" y1="118" x2="1116" y2="118" stroke="${RULE}" stroke-width="1.5"/>
+  <text x="84" y="322" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'DejaVu Serif', serif" font-size="190" fill="${INK}" letter-spacing="-4">${escapeXml(title)}</text>
+  <text x="552" y="256" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'DejaVu Serif', serif" font-size="46" font-style="italic" fill="${INK_SOFT}">The collection,</text>
+  <text x="552" y="312" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'DejaVu Serif', serif" font-size="46" font-style="italic" fill="${INK_SOFT}">counted.</text>
+  <text x="84" y="392" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="25" fill="${INK_SOFT}">${escapeXml(card.busiestCommits)} commits from the busiest project, ${escapeXml(busiestLines[0] ?? "")}.</text>
+  <line x1="84" y1="496" x2="1116" y2="496" stroke="${RULE}" stroke-width="1.5"/>
+  ${factsSvg}
+  <text x="84" y="592" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" letter-spacing="1.8" fill="${INK_FAINT}">EVIDENCE, NOT A VERDICT</text>
+  <text x="1116" y="592" text-anchor="end" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="${INK_FAINT}">${escapeXml(card.urlLabel)}</text>
+</svg>
+`;
+}

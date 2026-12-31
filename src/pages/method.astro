@@ -1,9 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import { FRESH_BANDS, freshnessBadgeClass, freshnessHint, freshnessLabel } from "../lib/model";
+import { loadReviews } from "../lib/review";
 
 const base = import.meta.env.BASE_URL;
 const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
+const reviews = loadReviews();
 ---
 
 <Base
@@ -206,8 +208,16 @@ const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
           <div>
             <dt>Commits</dt>
             <dd>
-              Commits counted on each repository's default branch in a rolling window: day is the last 24 hours, week 7
-              days, month 30 days, year 365 days.
+              Own commits counted on each repository's default branch in a rolling window: day is the last 24 hours,
+              week 7 days, month 30 days, year 365 days. History predating repository creation is kept when its authors
+              are the project's own and excluded when it is imported upstream.
+            </dd>
+          </div>
+          <div>
+            <dt>Own commits</dt>
+            <dd>
+              Commits made in the project's own repository. A GitHub fork carries its upstream's commits, and a mixed
+              pre-creation history cannot be separated reliably, so those repos are not measured rather than guessed.
             </dd>
           </div>
           <div>
@@ -220,8 +230,9 @@ const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
           <div>
             <dt>Not measured</dt>
             <dd>
-              Repo-less entries follow the table unranked: there is no commit history to count. On a phone the board
-              shows the top 25 with a disclosure for the rest.
+              Repo-less entries, GitHub forks and repos with a mixed pre-creation history follow the table unranked:
+              there is no separable own commit history to count. On a phone the board shows the top 25 with a
+              disclosure for the rest.
             </dd>
           </div>
         </dl>
@@ -240,6 +251,21 @@ const freshOrder = [...FRESH_BANDS, "unobserved"] as const;
           <div>
             <dt>Age buckets</dt>
             <dd>Counted from “Out for”: the first release, or the repository creation date.</dd>
+          </div>
+          <div>
+            <dt>Year in review</dt>
+            <dd>
+              Calendar-year commit totals use the same own-commit rule, collected once into a fixed yearly file and not
+              refreshed daily. Repo-less entries and forks are not measured there either.
+              {
+                reviews[0] && (
+                  <>
+                    {" "}
+                    See the <a href={`${base}review/${reviews[0].year}/`}>{reviews[0].year} year in review</a>.
+                  </>
+                )
+              }
+            </dd>
           </div>
         </dl>
       </div>
