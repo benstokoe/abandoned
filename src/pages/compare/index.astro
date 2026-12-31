@@ -1,0 +1,851 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+  CATEGORIES,
+  contributorsFor,
+  deriveAbandonment,
+  deriveFreshness,
+  engineLabel,
+  evidenceFor,
+  firstVersionFor,
+  formatAge,
+  formatArchived,
+  formatDate,
+  formatLiveState,
+  freshnessBadgeClass,
+  freshnessLabel,
+  languagesLabel,
+  lastActivityFor,
+  loadChecks,
+  loadProjects,
+  platformsLabel,
+  projectKey,
+  signalLabel,
+  slugFor,
+  statusLabel,
+  successorsFor,
+  timeAgo,
+} from "../../lib/model";
+
+const base = import.meta.env.BASE_URL;
+const now = new Date();
+const projects = loadProjects();
+const checks = loadChecks();
+
+const items = projects
+  .map((project) => {
+    const key = projectKey(project);
+    const evidence = evidenceFor(checks, key);
+    const abandonment = deriveAbandonment(evidence, now);
+    const freshness = deriveFreshness(evidence, now);
+    const live = evidence?.live ?? null;
+    const activityRaw = lastActivityFor(project, evidence);
+    const releaseRaw = firstVersionFor(project, evidence);
+    const statusKey = !abandonment.observed ? "unobserved" : abandonment.abandoned ? "abandoned" : "pushing";
+    const statusClass =
+      statusKey === "abandoned" ? "badge--abandoned" : statusKey === "pushing" ? "badge--pushing" : "badge--unobserved";
+    return {
+      slug: slugFor(key),
+      name: project.name,
+      category: project.category,
+      hasRepo: !!project.repo,
+      maker: project.maker ?? null,
+      engine: engineLabel(project.engine),
+      languages: languagesLabel(project.languages),
+      platforms: platformsLabel(project.platforms),
+      arcLike: project.arcLike ?? null,
+      release: releaseRaw ? { date: formatDate(releaseRaw), age: formatAge(releaseRaw, now) } : null,
+      contributors: contributorsFor(project, evidence),
+      stars: evidence?.stars ?? null,
+      activity: activityRaw ? { date: formatDate(activityRaw), ago: timeAgo(activityRaw, now) } : null,
+      lastCommit: evidence?.lastCommit
+        ? { date: formatDate(evidence.lastCommit), ago: timeAgo(evidence.lastCommit, now) }
+        : null,
+      version: evidence?.latestVersion ?? null,
+      archived: { label: project.repo ? formatArchived(evidence?.archived) : "—", sub: project.repo ? null : "No repository" },
+      live: { main: formatLiveState(live, !!project.url), sub: live ? `checked ${formatDate(live.checkedAt)}` : null },
+      lastAlive: live?.lastAlive ? formatDate(live.lastAlive) : null,
+      freshness: {
+        band: freshness.band,
+        label: freshnessLabel(freshness.band),
+        cls: freshnessBadgeClass(freshness.band),
+        days: freshness.daysSinceActivity,
+      },
+      status: {
+        key: statusKey,
+        label: statusLabel(abandonment),
+        cls: statusClass,
+        signals: abandonment.signals.map((s) => signalLabel(s)),
+      },
+      successors: successorsFor(project, projects).map((s) => ({ name: s.name, slug: s.slug })),
+    };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const groups = CATEGORIES.map((category) => ({
+  category,
+  items: items.filter((item) => item.category === category),
+})).filter((group) => group.items.length > 0);
+
+const named = (name: string) => items.find((item) => item.name.toLowerCase() === name.toLowerCase());
+const defaultA = named("Arc") ?? items[0];
+const defaultB = named("Dia") ?? items.find((item) => item.slug !== defaultA?.slug);
+const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
+---
+
+<Base
+  title="Compare — Abandoned"
+  description="Compare two projects side by side: build facts, evidence, freshness and derived status."
+  current="compare"
+>
+  <section class="hero wrap">
+    <h1>Compare</h1>
+    <p class="lede">
+      Set two projects side by side and read their evidence as one ledger. Every field the site records is here, with a
+      dash where nothing has been recorded.
+    </p>
+  </section>
+
+  <section class="compare wrap" aria-label="Compare two projects">
+    <form class="picker" method="get" action={`${base}compare/`} data-compare-form>
+      <div class="pick">
+        <label for="compare-a">
+          <span class="pick-mark" aria-hidden="true">A</span>
+          Project A
+        </label>
+        <span class="select-wrap">
+          <select id="compare-a" name="a" data-compare-select="a">
+            {
+              groups.map((group) => (
+                <optgroup label={group.category}>
+                  {group.items.map((item) => (
+                    <option value={item.slug}>{item.name}</option>
+                  ))}
+                </optgroup>
+              ))
+            }
+          </select>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+      </div>
+
+      <button type="button" class="swap-btn" data-compare-swap>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M3 5.5h9.5M10 3l2.5 2.5L10 8M13 10.5H3.5M6 8l-2.5 2.5L6 13" />
+        </svg>
+        <span>Swap</span>
+      </button>
+
+      <div class="pick">
+        <label for="compare-b">
+          <span class="pick-mark" aria-hidden="true">B</span>
+          Project B
+        </label>
+        <span class="select-wrap">
+          <select id="compare-b" name="b" data-compare-select="b">
+            {
+              groups.map((group) => (
+                <optgroup label={group.category}>
+                  {group.items.map((item) => (
+                    <option value={item.slug}>{item.name}</option>
+                  ))}
+                </optgroup>
+              ))
+            }
+          </select>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+      </div>
+
+      <noscript>
+        <button type="submit" class="swap-btn">Compare</button>
+      </noscript>
+    </form>
+
+    <p class="compare-summary" role="status" aria-live="polite" data-compare-summary></p>
+
+    <div class="table-wrap">
+      <table class="compare-table">
+        <caption class="visually-hidden" data-compare-caption>
+          Side-by-side comparison
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Field</span></th>
+            <th scope="col" data-compare-head="a"></th>
+            <th scope="col" data-compare-head="b"></th>
+          </tr>
+        </thead>
+        <tbody data-compare-rows></tbody>
+      </table>
+    </div>
+
+    <p class="fine">
+      Derived status uses the default three-month abandonment window. A dot marks a field where the two entries differ;
+      “—” means nothing is recorded. <a href={`${base}method/`}>Read the method</a>.
+    </p>
+  </section>
+
+  <script type="application/json" id="compare-data" set:html={compareData}></script>
+  <script
+    is:inline
+    data-default-a={defaultA?.slug ?? ""}
+    data-default-b={defaultB?.slug ?? ""}
+    data-base={base}
+  >
+    (() => {
+      const dataEl = document.getElementById("compare-data");
+      const tbody = document.querySelector("[data-compare-rows]");
+      const form = document.querySelector("[data-compare-form]");
+      const selectA = document.querySelector('[data-compare-select="a"]');
+      const selectB = document.querySelector('[data-compare-select="b"]');
+      const headA = document.querySelector('[data-compare-head="a"]');
+      const headB = document.querySelector('[data-compare-head="b"]');
+      const summary = document.querySelector("[data-compare-summary]");
+      const caption = document.querySelector("[data-compare-caption]");
+      const swap = document.querySelector("[data-compare-swap]");
+      if (!dataEl || !tbody || !form || !selectA || !selectB || !headA || !headB) return;
+
+      const items = JSON.parse(dataEl.textContent || "[]");
+      const bySlug = new Map(items.map((item) => [item.slug, item]));
+      const script = document.currentScript;
+      const fallbackA = script?.dataset.defaultA || items[0]?.slug || "";
+      const fallbackB = script?.dataset.defaultB || items[1]?.slug || "";
+      const basePath = script?.dataset.base || "/";
+
+      const params = new URLSearchParams(location.search);
+      let slugA = params.get("a");
+      let slugB = params.get("b");
+      if (!bySlug.has(slugA)) slugA = null;
+      if (!bySlug.has(slugB)) slugB = null;
+
+      if (!slugA && !slugB) {
+        slugA = bySlug.has(fallbackA) ? fallbackA : items[0]?.slug || "";
+        slugB = bySlug.has(fallbackB) && fallbackB !== slugA ? fallbackB : items.find((i) => i.slug !== slugA)?.slug || "";
+      } else if (slugA && !slugB) {
+        const first = bySlug.get(slugA);
+        const sibling = items.find((i) => i.slug !== slugA && i.category === first.category);
+        slugB = (sibling || items.find((i) => i.slug !== slugA) || first).slug;
+      } else if (!slugA && slugB) {
+        const first = bySlug.get(slugB);
+        const sibling = items.find((i) => i.slug !== slugB && i.category === first.category);
+        slugA = (sibling || items.find((i) => i.slug !== slugB) || first).slug;
+      }
+
+      const DASH = "—";
+      const text = (value) => (value == null || value === "" ? DASH : String(value));
+      const number = (value) => (value == null ? DASH : Number(value).toLocaleString("en-GB"));
+
+      const cell = (main, sub) => {
+        const fragment = document.createDocumentFragment();
+        const mainEl = document.createElement("span");
+        mainEl.className = "cell-main";
+        if (main instanceof Node) mainEl.appendChild(main);
+        else mainEl.textContent = main;
+        fragment.appendChild(mainEl);
+        if (sub) {
+          const subEl = document.createElement("span");
+          subEl.className = "cell-sub";
+          subEl.textContent = sub;
+          fragment.appendChild(subEl);
+        }
+        return fragment;
+      };
+
+      const badge = (label, cls, title) => {
+        const el = document.createElement("span");
+        el.className = `badge ${cls}`;
+        el.textContent = label;
+        if (title) el.title = title;
+        return el;
+      };
+
+      const successorsCell = (project) => {
+        if (!project.successors || project.successors.length === 0) return DASH;
+        const wrap = document.createElement("span");
+        wrap.className = "successor-list";
+        project.successors.forEach((successor, index) => {
+          if (index > 0) wrap.appendChild(document.createTextNode(", "));
+          if (successor.slug) {
+            const link = document.createElement("a");
+            link.href = `${basePath}projects/${successor.slug}/`;
+            link.textContent = successor.name;
+            wrap.appendChild(link);
+          } else {
+            wrap.appendChild(document.createTextNode(successor.name));
+          }
+        });
+        return wrap;
+      };
+
+      const rawValue = (key, p) => {
+        switch (key) {
+          case "category":
+            return p.category || "";
+          case "maker":
+            return p.maker || "";
+          case "engine":
+            return p.engine || "";
+          case "languages":
+            return p.languages || "";
+          case "platforms":
+            return p.platforms || "";
+          case "arcLike":
+            return p.arcLike == null ? "" : String(p.arcLike);
+          case "release":
+            return p.release?.date || "";
+          case "contributors":
+            return p.contributors == null ? "" : String(p.contributors);
+          case "stars":
+            return p.stars == null ? "" : String(p.stars);
+          case "activity":
+            return p.activity?.date || "";
+          case "lastCommit":
+            return p.lastCommit?.date || "";
+          case "version":
+            return p.version || "";
+          case "archived":
+            return p.archived?.label || "";
+          case "live":
+            return p.live?.main || "";
+          case "lastAlive":
+            return p.lastAlive || "";
+          case "freshness":
+            return p.freshness?.band || "";
+          case "status":
+            return p.status?.key || "";
+          case "successors":
+            return (p.successors || []).map((s) => s.name).join(", ");
+        }
+        return "";
+      };
+
+      const rows = [
+        {
+          key: "category",
+          label: "Category",
+          render: (p) => cell(text(p.category)),
+        },
+        {
+          key: "maker",
+          label: "Maker",
+          render: (p) => cell(text(p.maker)),
+        },
+        {
+          key: "engine",
+          label: "Engine",
+          render: (p) => cell(text(p.engine)),
+        },
+        {
+          key: "languages",
+          label: "Language",
+          render: (p) => cell(text(p.languages)),
+        },
+        {
+          key: "platforms",
+          label: "Platform",
+          render: (p) => cell(text(p.platforms)),
+        },
+        {
+          key: "arcLike",
+          label: "Arc-like",
+          title: "byearc's match score against Arc",
+          render: (p) => cell(p.arcLike == null ? DASH : `${p.arcLike}%`, p.arcLike == null ? null : "match to Arc"),
+        },
+        {
+          key: "release",
+          label: "First release",
+          title: "First release, or the repository creation date",
+          render: (p) => cell(p.release ? p.release.date : DASH, p.release ? `${p.release.age} old` : null),
+        },
+        {
+          key: "contributors",
+          label: "Contributors",
+          render: (p) => cell(number(p.contributors)),
+        },
+        {
+          key: "stars",
+          label: "Stars",
+          render: (p) => cell(number(p.stars)),
+        },
+        {
+          key: "activity",
+          label: "Last push",
+          title: "Latest push, or the source list's last update when there is no repository",
+          render: (p) =>
+            cell(
+              p.activity ? p.activity.date : DASH,
+              p.activity ? (p.hasRepo ? p.activity.ago : `last update · ${p.activity.ago}`) : null,
+            ),
+        },
+        {
+          key: "lastCommit",
+          label: "Last commit",
+          title: "Date of the latest commit on the default branch",
+          render: (p) =>
+            cell(p.lastCommit ? p.lastCommit.date : DASH, p.lastCommit ? p.lastCommit.ago : null),
+        },
+        {
+          key: "version",
+          label: "Latest version",
+          title: "Latest release or tag recorded at the last check",
+          render: (p) => cell(text(p.version)),
+        },
+        {
+          key: "archived",
+          label: "Archived",
+          title: "Whether the repository is archived on GitHub",
+          render: (p) => cell(text(p.archived?.label), p.archived?.sub || null),
+        },
+        {
+          key: "live",
+          label: "Live status",
+          render: (p) => cell(text(p.live?.main), p.live?.sub || null),
+        },
+        {
+          key: "lastAlive",
+          label: "Last alive",
+          title: "The date the project's site last answered",
+          render: (p) => cell(text(p.lastAlive)),
+        },
+        {
+          key: "freshness",
+          label: "Freshness",
+          render: (p) => {
+            const days = p.freshness?.days;
+            const sub =
+              days == null
+                ? null
+                : days === 0
+                  ? "last active today"
+                  : `last active ${days.toLocaleString("en-GB")} days ago`;
+            return cell(badge(p.freshness.label, p.freshness.cls), sub);
+          },
+        },
+        {
+          key: "status",
+          label: "Derived status",
+          title: "Read with the default three-month abandonment window",
+          render: (p) => {
+            const signals = (p.status?.signals || []).join(" · ");
+            return cell(badge(p.status.label, p.status.cls), signals || null);
+          },
+        },
+        {
+          key: "successors",
+          label: "Successors",
+          title: "What took over once the project stopped",
+          render: (p) => cell(successorsCell(p)),
+        },
+      ];
+
+      const renderHead = (el, p) => {
+        el.textContent = "";
+        const link = document.createElement("a");
+        link.href = `${basePath}projects/${p.slug}/`;
+        link.textContent = p.name;
+        el.appendChild(link);
+      };
+
+      const render = () => {
+        const a = bySlug.get(slugA);
+        const b = bySlug.get(slugB);
+        if (!a || !b) return;
+        selectA.value = a.slug;
+        selectB.value = b.slug;
+        renderHead(headA, a);
+        renderHead(headB, b);
+        tbody.textContent = "";
+        for (const row of rows) {
+          const tr = document.createElement("tr");
+          const ra = rawValue(row.key, a);
+          const rb = rawValue(row.key, b);
+          const differs = ra !== rb;
+          tr.className = "compare-row";
+          if (differs) tr.dataset.differs = "true";
+
+          const th = document.createElement("th");
+          th.scope = "row";
+          if (row.title) th.title = row.title;
+          if (differs) {
+            const dot = document.createElement("span");
+            dot.className = "diff-dot";
+            dot.setAttribute("aria-hidden", "true");
+            th.appendChild(dot);
+            const hidden = document.createElement("span");
+            hidden.className = "visually-hidden";
+            hidden.textContent = " (differs)";
+            th.appendChild(hidden);
+          }
+          const label = document.createElement("span");
+          label.textContent = row.label;
+          th.appendChild(label);
+          tr.appendChild(th);
+
+          for (const project of [a, b]) {
+            const td = document.createElement("td");
+            if (differs) td.className = "is-different";
+            td.appendChild(row.render(project));
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        }
+        if (summary) summary.textContent = `${a.name} versus ${b.name} · dots mark fields that differ`;
+        if (caption) caption.textContent = `${a.name} compared with ${b.name}`;
+      };
+
+      const syncUrl = () => {
+        const url = new URL(location.href);
+        url.searchParams.set("a", slugA);
+        url.searchParams.set("b", slugB);
+        history.replaceState(null, "", url);
+      };
+
+      const update = () => {
+        syncUrl();
+        render();
+      };
+
+      selectA.addEventListener("change", () => {
+        slugA = selectA.value;
+        update();
+      });
+      selectB.addEventListener("change", () => {
+        slugB = selectB.value;
+        update();
+      });
+      swap?.addEventListener("click", () => {
+        [slugA, slugB] = [slugB, slugA];
+        update();
+      });
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        slugA = selectA.value;
+        slugB = selectB.value;
+        update();
+      });
+
+      render();
+    })();
+  </script>
+</Base>
+
+<style>
+  .hero {
+    padding: 3.75rem 0 2.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 5vw, 3.3rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0 0 1rem;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  .lede {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 42rem;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .compare {
+    padding-top: 2rem;
+  }
+  .picker {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: end;
+    gap: 0.75rem 1rem;
+  }
+  .pick {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+  .pick label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .pick-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper-raised);
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+  .select-wrap {
+    position: relative;
+    display: block;
+  }
+  .select-wrap select {
+    width: 100%;
+    appearance: none;
+    min-height: 44px;
+    padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    cursor: pointer;
+    text-overflow: ellipsis;
+    transition:
+      color 120ms ease,
+      border-color 120ms ease;
+  }
+  .select-wrap svg {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    color: var(--ink-faint);
+    pointer-events: none;
+  }
+  .swap-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    cursor: pointer;
+    transition:
+      color 120ms ease,
+      border-color 120ms ease,
+      scale 150ms ease-out;
+  }
+  .swap-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .swap-btn:active {
+    color: var(--ink);
+    border-color: var(--ink-faint);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .swap-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink-faint);
+    }
+    .select-wrap select:hover {
+      border-color: var(--ink-faint);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .swap-btn:active {
+      scale: 0.96;
+    }
+  }
+  .compare-summary {
+    margin: 1.25rem 0 0;
+    min-height: 1.2em;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+  }
+  .table-wrap {
+    margin-top: 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper-raised);
+    overflow: hidden;
+  }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .compare-table col {
+    width: 100%;
+  }
+  .compare-table thead th {
+    vertical-align: bottom;
+    padding: 0.85rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+    text-align: left;
+    font-weight: 400;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .compare-table thead th:first-child {
+    width: 23%;
+  }
+  .compare-table thead th a {
+    font-family: var(--serif);
+    font-size: 1.12rem;
+    line-height: 1.2;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .compare-table thead th a:hover {
+      border-bottom-color: var(--ink-faint);
+    }
+  }
+  .compare-table :global(tbody th) {
+    vertical-align: top;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    font-weight: 400;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    overflow-wrap: anywhere;
+  }
+  .compare-table :global(td) {
+    vertical-align: top;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .compare-table :global(tbody tr:last-child th),
+  .compare-table :global(tbody tr:last-child td) {
+    border-bottom: 0;
+  }
+  .compare-table :global(td.is-different) {
+    background: color-mix(in srgb, var(--accent) 3.5%, transparent);
+  }
+  .compare-table :global(.diff-dot) {
+    display: inline-block;
+    width: 0.36rem;
+    height: 0.36rem;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: 0.1em;
+  }
+  :global(.cell-main) {
+    display: block;
+  }
+  :global(.cell-sub) {
+    display: block;
+    margin-top: 0.15rem;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
+  .compare-table :global(.badge) {
+    vertical-align: middle;
+  }
+  :global(.successor-list a) {
+    color: var(--accent);
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    text-underline-offset: 3px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :global(.successor-list a:hover) {
+      text-decoration-color: var(--accent);
+    }
+  }
+  .fine {
+    margin: 1rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 56ch;
+    text-wrap: pretty;
+  }
+  .fine a {
+    color: var(--ink);
+    text-decoration-color: var(--ink-faint);
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 720px) {
+    .compare-table thead th:first-child {
+      width: 26%;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero {
+      padding: 1.75rem 0 1.4rem;
+    }
+    .lede {
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .compare {
+      padding-top: 1.4rem;
+    }
+    .picker {
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+    .swap-btn {
+      width: 100%;
+    }
+    .compare-table {
+      font-size: 0.75rem;
+    }
+    .compare-table thead th {
+      padding: 0.65rem 0.55rem;
+    }
+    .compare-table thead th:first-child {
+      width: 31%;
+    }
+    .compare-table thead th a {
+      font-size: 0.98rem;
+    }
+    .compare-table :global(tbody th),
+    .compare-table :global(td) {
+      padding: 0.6rem 0.5rem;
+    }
+    .compare-table :global(tbody th) {
+      letter-spacing: 0.04em;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+    :global(.cell-sub) {
+      font-size: 0.75rem;
+    }
+    .compare-table :global(.badge) {
+      padding: 0.2rem 0.4rem;
+      letter-spacing: 0.04em;
+      white-space: normal;
+    }
+  }
+</style>

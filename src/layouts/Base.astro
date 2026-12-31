@@ -5,7 +5,7 @@ import { loadReviews } from "../lib/review";
 interface Props {
   title: string;
   description?: string;
-  current?: "collection" | "method" | "leaderboard" | "stats" | "timeline";
+  current?: "collection" | "compare" | "method" | "leaderboard" | "stats" | "timeline";
   ogImage?: string;
   noindex?: boolean;
 }
@@ -742,6 +742,7 @@ const canonical = new URL(Astro.url.pathname, site).toString();
         </button>
         <nav id="site-nav" aria-label="Primary">
           <a href={base} aria-current={current === "collection" ? "page" : undefined}>The collection</a>
+          <a href={`${base}compare/`} aria-current={current === "compare" ? "page" : undefined}>Compare</a>
           <a href={`${base}leaderboard/`} aria-current={current === "leaderboard" ? "page" : undefined}>
             Leaderboard
           </a>
