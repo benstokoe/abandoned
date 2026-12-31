@@ -172,6 +172,38 @@ const reviews = loadReviews();
         <p class="fresh-note">Maker, stack and flags come from the byearc directory.</p>
       </div>
       <div>
+        <h2 id="timeline">Timeline</h2>
+        <dl class="method-terms">
+          <div>
+            <dt>Went quiet</dt>
+            <dd>
+              A project's quiet month is the month of its last activity (last push, or last update without a repository),
+              listed only when it is <strong>Abandoned</strong> under the default 3-month window: repository archived,
+              past the window, or live site down. Projects that are only fresher than the default window are not shown.
+            </dd>
+          </div>
+          <div>
+            <dt>Revived</dt>
+            <dd>
+              The month of the new push that followed a Stale check, read from the daily check history. History starts on
+              28 Dec 2026 and is kept in <code>data/checks.json</code>, so a revival can only be recorded once a stale
+              snapshot is followed by a push.
+            </dd>
+          </div>
+          <div>
+            <dt>Started</dt>
+            <dd>
+              The month of repository creation (or recorded release for repo-less projects), the same date as “Out for”.
+            </dd>
+          </div>
+          <div>
+            <dt>Empty months</dt>
+            <dd>
+              Months with no recorded event are left out rather than drawn empty; the timeline runs from the earliest
+              real event to the latest evidence refresh.
+            </dd>
+          </div>
+        </dl>
         <h2>Successor and replacement</h2>
         <dl class="method-terms">
           <div>
