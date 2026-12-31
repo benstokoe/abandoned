@@ -12,6 +12,10 @@ const apiBase = process.env.GITHUB_API_URL || "https://api.github.com";
 const repository = process.env.GITHUB_REPOSITORY || "benstokoe/abandoned";
 const issueNumber = process.env.ISSUE_NUMBER || "";
 const issueAuthor = process.env.ISSUE_AUTHOR || "";
+const issueLabels = (process.env.ISSUE_LABELS || "")
+  .split(",")
+  .map((label) => label.trim().toLowerCase())
+  .filter(Boolean);
 const siteUrl = (process.env.SITE_URL || "https://benstokoe.github.io/abandoned/").replace(/\/?$/, "/");
 const today = new Date().toISOString().slice(0, 10);
 
@@ -93,6 +97,10 @@ function normalizeUrl(input) {
   }
 }
 
+function checkboxChecked(value) {
+  return /^\s*-\s*\[x\]/im.test(String(value ?? ""));
+}
+
 function parseSubmission(markdown) {
   const fields = parseIssueForm(markdown);
   const read = (...labels) => cleanValue(labels.map((label) => fields[label]).find((v) => v !== undefined));
@@ -102,6 +110,7 @@ function parseSubmission(markdown) {
     rawUrl: read("live url", "url"),
     rawCategory: read("category"),
     note: read("what is it, and what makes it vibe-coded?", "what is it, and what makes it vibe coded?", "note"),
+    upForAdoption: checkboxChecked(fields["adoption (optional)"] ?? fields["adoption"]),
   };
 }
 
@@ -130,7 +139,7 @@ function validate(submission, projects) {
     if (!url) errors.push(`Live URL "${submission.rawUrl}" is not a valid http(s) URL.`);
   }
 
-  return { errors, name, repo, category, note, url };
+  return { errors, name, repo, category, note, url, upForAdoption: submission.upForAdoption };
 }
 
 async function verifyRepo(repo) {
@@ -155,7 +164,7 @@ function projectUrl(project) {
   return `${siteUrl}projects/${slugFor(project.repo ?? slugFor(project.name))}/`;
 }
 
-function entryFor({ name, repo, url, category, note }) {
+function entryFor({ name, repo, url, category, note, upForAdoption }) {
   return {
     name,
     repo,
@@ -163,7 +172,199 @@ function entryFor({ name, repo, url, category, note }) {
     category,
     added: today,
     note,
+    ...(upForAdoption ? { upForAdoption: true } : {}),
   };
+}
+
+function parseCorrection(markdown) {
+  const fields = parseIssueForm(markdown);
+  const read = (...labels) => cleanValue(labels.map((label) => fields[label]).find((v) => v !== undefined));
+  const rawReport = read("what should be updated?", "what should be updated");
+  return {
+    project: read("project"),
+    rawReport,
+    details: read("the correction", "correction", "details"),
+    source: read("source url", "source"),
+    evidence: checkboxChecked(read("evidence check")),
+  };
+}
+
+function reportKind(rawReport) {
+  const value = rawReport.toLowerCase();
+  if (value.includes("adopted")) return "adopted";
+  if (value.includes("looking for a maintainer")) return "looking";
+  if (value.includes("record correction")) return "correction";
+  if (value.includes("still alive")) return "still-alive";
+  return "";
+}
+
+function isStillAliveIssue(markdown) {
+  if (issueLabels.includes("still-alive")) return true;
+  if (issueLabels.includes("submission")) return false;
+  return /^### project\s*$/im.test(markdown);
+}
+
+function findProject(projects, input) {
+  const raw = input.trim();
+  if (!raw) return null;
+  const asRepo = normalizeRepo(raw).toLowerCase();
+  const byRepo = projects.find((p) => p.repo && p.repo.toLowerCase() === asRepo);
+  if (byRepo) return byRepo;
+  const asSlug = slugFor(raw);
+  return (
+    projects.find((p) => slugFor(p.repo ?? "") === asSlug || slugFor(p.name) === asSlug) ??
+    projects.find((p) => p.name.toLowerCase() === raw.toLowerCase()) ??
+    null
+  );
+}
+
+function validateCorrection(correction, projects) {
+  const errors = [];
+  const kind = reportKind(correction.rawReport);
+  if (!correction.project) errors.push("Project is missing.");
+  if (!correction.rawReport) errors.push("What should be updated is missing.");
+  else if (!kind) errors.push(`Report type "${correction.rawReport}" is not one of the form options.`);
+  const project = findProject(projects, correction.project);
+  if (correction.project && !project) {
+    errors.push(`\`${correction.project}\` is not in the collection. Open a submission instead if it is a new project.`);
+  }
+  const details = correction.details.replace(/\r\n/g, "\n").trim();
+  if (!details) errors.push("The correction is missing.");
+  else if (details.length > 600) errors.push("The correction is longer than 600 characters.");
+
+  let source = "";
+  if (correction.source) {
+    source = normalizeUrl(correction.source);
+    if (!source) errors.push(`Source URL "${correction.source}" is not a valid http(s) URL.`);
+  }
+  return { errors, kind, project, details, source };
+}
+
+function applyCorrection(entry, kind, details, source) {
+  entry.adoptionNote = details;
+  if (source) entry.adoptionSource = source;
+  if (kind === "looking") {
+    entry.upForAdoption = true;
+    delete entry.adopted;
+  } else if (kind === "adopted") {
+    entry.adopted = true;
+    delete entry.upForAdoption;
+  }
+}
+
+function handleCorrection(markdown) {
+  const projects = readProjects();
+  const correction = parseCorrection(markdown);
+  const parsed = validateCorrection(correction, projects.projects ?? []);
+
+  if (parsed.errors.length > 0) {
+    return (async () => {
+      const body = [
+        "I could not turn this report into a correction yet:",
+        "",
+        ...parsed.errors.map((error) => `- ${error}`),
+        "",
+        "Edit the issue and use the form fields above; the workflow re-checks it when it is edited.",
+      ].join("\n");
+      await commentIssue(body);
+      await setLabel("needs-info");
+      writeOutput("outcome", "invalid");
+      console.log(`Invalid still-alive report: ${parsed.errors.join(" ")}`);
+    })();
+  }
+
+  const { project, kind, details, source } = parsed;
+  const projectLink = projectUrl(project);
+  if (kind !== "looking" && kind !== "adopted") {
+    return (async () => {
+      const label = kind === "still-alive" ? "Still alive" : "Record correction";
+      if (dryRun) {
+        console.log(`[dry-run] curator note:\n${label} for ${project.name}: ${details}${source ? ` (${source})` : ""}`);
+        writeOutput("outcome", "dry-run");
+        return;
+      }
+      await commentIssue(
+        [
+          `**${label} for ${project.name}** (${projectLink}) — proposed by @${issueAuthor || "a visitor"}.`,
+          "",
+          `> ${details.replace(/\n/g, "\n> ")}`,
+          source ? `\nSource: ${source}` : "",
+          "",
+          "No pull request: this needs the curator to check the evidence and edit the record by hand.",
+        ]
+          .filter((line, index, lines) => line !== "" || lines[index - 1] !== "")
+          .join("\n"),
+      );
+      await setLabel("ready-for-human");
+      writeOutput("outcome", "commented");
+      console.log(`Left a curator note for ${project.name} (${kind})`);
+    })();
+  }
+
+  const flag = kind === "adopted" ? "Adopted" : "Looking for a maintainer";
+  if (dryRun) {
+    const next = structuredClone(project);
+    applyCorrection(next, kind, details, source);
+    console.log(`[dry-run] would update ${project.name}:\n${JSON.stringify(next, null, 2)}`);
+    writeOutput("outcome", "dry-run");
+    return Promise.resolve();
+  }
+
+  return (async () => {
+    const branch = `still-alive/issue-${issueNumber}`;
+    const existing = await existingPullRequest(branch);
+    if (existing) {
+      await commentIssue(`Already proposed for review: ${existing}`);
+      writeOutput("outcome", "existing");
+      console.log(`Open PR already exists: ${existing}`);
+      return;
+    }
+
+    const data = readProjects();
+    const entry = findProject(data.projects ?? [], project.repo ?? project.name);
+    if (!entry) throw new Error(`Project ${project.name} disappeared from data/projects.json`);
+    applyCorrection(entry, kind, details, source);
+    fs.writeFileSync(projectsPath, `${JSON.stringify(data, null, 2)}\n`);
+    run("git", ["checkout", "-b", branch]);
+    run("git", ["add", "data/projects.json"]);
+    const subject = `fix(data): mark ${project.name} ${kind === "adopted" ? "adopted" : "looking for a maintainer"}`.slice(0, 50);
+    const message = [
+      subject,
+      "",
+      `Applies the still-alive report #${issueNumber} for ${project.name}.`,
+      `Reported by @${issueAuthor || "a visitor"}; the curator merges.`,
+    ].join("\n");
+    run("git", ["commit", "-m", message]);
+    run("git", ["push", "-u", "origin", branch]);
+
+    const prTitle = `Mark ${project.name} as ${kind === "adopted" ? "adopted" : "looking for a maintainer"} from still-alive #${issueNumber}`;
+    const prBody = [
+      `Updates **${project.name}** from still-alive report #${issueNumber} by @${issueAuthor || "a visitor"}.`,
+      "",
+      `- Status: ${flag}`,
+      `- Proposed wording: ${details}`,
+      `- Source: ${source || "none"}`,
+      `- Entry: ${projectLink}`,
+      "",
+      `This is a curator gate: the change goes live only when @benstokoe merges this pull request.`,
+    ].join("\n");
+    const created = await github(`/repos/${repository}/pulls`, {
+      method: "POST",
+      body: JSON.stringify({ title: prTitle, head: branch, base: "main", body: prBody }),
+    });
+    if (!created.ok) throw new Error(`Could not open pull request: ${created.status} ${JSON.stringify(created.data)}`);
+    const prUrl = created.data.html_url;
+    await commentIssue(
+      [
+        `Opened a pull request for the curator: ${prUrl}`,
+        "",
+        `It marks **${project.name}** as ${flag.toLowerCase()}. Nothing is live until the curator reviews and merges it.`,
+      ].join("\n"),
+    );
+    writeOutput("outcome", "created");
+    writeOutput("pr", prUrl);
+    console.log(`Opened ${prUrl}`);
+  })();
 }
 
 function addProject(entry) {
@@ -210,6 +411,10 @@ function writeOutput(name, value) {
 }
 
 async function main() {
+  if (isStillAliveIssue(issueBody())) {
+    await handleCorrection(issueBody());
+    return;
+  }
   const projects = readProjects().projects ?? [];
   const submission = parseSubmission(issueBody());
   const parsed = validate(submission, projects);

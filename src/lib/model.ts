@@ -25,6 +25,10 @@ export interface Project {
   bloat?: string;
   bloatItems?: string[];
   successors?: string[];
+  adopted?: boolean;
+  upForAdoption?: boolean;
+  adoptionNote?: string;
+  adoptionSource?: string;
 }
 
 export interface LiveEvidence {
@@ -298,6 +302,14 @@ export function formatLiveState(
   if (state.ok === null) return "—";
   if (state.ok) return `Answering (HTTP ${state.status ?? "—"})`;
   return state.status ? `Down (HTTP ${state.status})` : `Down (${state.error ?? "no response"})`;
+}
+
+export type AdoptionState = "adopted" | "looking" | null;
+
+export function adoptionState(project: Project): AdoptionState {
+  if (project.adopted) return "adopted";
+  if (project.upForAdoption) return "looking";
+  return null;
 }
 
 export interface SuccessorRef {

@@ -1,5 +1,6 @@
 ---
 import {
+  adoptionState,
   contributorsFor,
   deriveAbandonment,
   deriveFreshness,
@@ -53,12 +54,14 @@ const released = firstVersionFor(project, evidence);
 const version = evidence?.latestVersion ?? null;
 const slug = slugFor(key);
 const search = `${project.name} ${project.note ?? ""}`.toLowerCase();
+const adoption = adoptionState(project);
 ---
 
 <article
   class="card"
   data-category={project.category}
   data-status={status}
+  data-adoption={adoption ?? "none"}
   data-freshness={freshness.band}
   data-activity={activityMs ?? ""}
   data-days={freshness.daysSinceActivity ?? ""}
@@ -95,6 +98,16 @@ const search = `${project.name} ${project.note ?? ""}`.toLowerCase();
       >
         {freshnessLabel(freshness.band)}
       </span>
+      {adoption === "looking" && (
+        <span class="badge badge--adopt" title="The owner has said they are done; looking for a maintainer">
+          Adopt me
+        </span>
+      )}
+      {adoption === "adopted" && (
+        <span class="badge badge--adopted" title="A new maintainer has taken this project on">
+          Adopted
+        </span>
+      )}
     </p>
     <button
       type="button"

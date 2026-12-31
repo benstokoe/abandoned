@@ -3090,7 +3090,10 @@
       "updated": "2026-12-18",
       "openSource": "Yes",
       "ai": "No AI",
-      "bloat": "None found"
+      "bloat": "None found",
+      "upForAdoption": true,
+      "adoptionNote": "Arbalete has ended. It is no longer developed: its last release gets no more updates or security fixes.",
+      "adoptionSource": "https://github.com/amenophis/arbalete#readme"
     },
     {
       "name": "T3 Code",
