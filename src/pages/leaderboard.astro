@@ -64,17 +64,25 @@ const rows = projects
 const visibleByDefault = rows.filter((row) => (row.entry.week ?? 0) > 0).length;
 
 const unmeasured = projects
-  .filter((project) => !project.repo)
-  .map((project) => {
+  .flatMap((project) => {
     const key = projectKey(project);
     const evidence = evidenceFor(checks, key);
-    return {
-      project,
-      slug: slugFor(key),
-      freshness: deriveFreshness(evidence, now),
-      contributors: contributorsFor(project, evidence),
-      lastUpdate: evidence?.lastUpdate ?? project.updated ?? null,
-    };
+    const entry = activityFor(activity, key);
+    const repoLess = !project.repo;
+    const unmeasuredRepo =
+      !repoLess && Boolean(entry) && LEADERBOARD_WINDOWS.every((window) => entry[window] == null);
+    if (!repoLess && !unmeasuredRepo) return [];
+    return [
+      {
+        project,
+        slug: slugFor(key),
+        freshness: deriveFreshness(evidence, now),
+        contributors: contributorsFor(project, evidence),
+        stars: evidence?.stars ?? null,
+        lastUpdate: evidence?.lastPush ?? evidence?.lastUpdate ?? project.updated ?? null,
+        reason: repoLess ? "no repository" : "forked history",
+      },
+    ];
   })
   .sort((a, b) => a.project.name.localeCompare(b.project.name));
 ---
@@ -88,7 +96,8 @@ const unmeasured = projects
     <h1>Who's still pushing.</h1>
     <p class="lede">
       Projects ranked by commits on their default branch in a rolling window, with contributors, stars and freshness
-      alongside. Repo-less entries follow the table unranked as not measured: there is no commit history to count.
+      alongside. Repo-less entries and forks whose upstream history cannot be separated follow the table unranked as
+      not measured.
     </p>
     <p class="hero-note">On the evidence · refreshed {formatDate(activity.generatedAt ?? checks.generatedAt)}</p>
   </section>
@@ -181,7 +190,7 @@ const unmeasured = projects
                         <td class="rank" data-label="Rank">—</td>
                         <td class="project" data-label="Project">
                           <a href={`${base}projects/${row.slug}/`}>{row.project.name}</a>
-                          <span class="cat">{row.project.category} · no repository</span>
+                          <span class="cat">{row.project.category} · {row.reason}</span>
                         </td>
                         <td class="num commits" data-label="Commits">Not measured</td>
                         <td data-label="Freshness">
@@ -195,7 +204,9 @@ const unmeasured = projects
                         <td class="num" data-label="Contributors">
                           {row.contributors != null ? row.contributors.toLocaleString("en-GB") : "—"}
                         </td>
-                        <td class="num" data-label="Stars">—</td>
+                        <td class="num" data-label="Stars">
+                          {row.stars != null ? row.stars.toLocaleString("en-GB") : "—"}
+                        </td>
                         <td data-label="Last update">{formatDate(row.lastUpdate)}</td>
                       </tr>
                     ))}
@@ -215,9 +226,9 @@ const unmeasured = projects
           </div>
 
           <p class="board-note">
-            Commits are counted on each repository's default branch in a rolling window: day is the last 24 hours, week
-            7 days, month 30 days, year 365 days. A project with no commits in the chosen window is not shown, and
-            repo-less entries stay at the bottom as not measured.
+            Commits are counted on each repository's default branch from its creation date onward, in a rolling
+            window: day is the last 24 hours, week 7 days, month 30 days, year 365 days. A project with no commits in
+            the chosen window is not shown, and repo-less entries and GitHub forks stay at the bottom as not measured.
           </p>
         </>
       )

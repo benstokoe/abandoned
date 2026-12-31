@@ -106,22 +106,43 @@ async function fetchLastCommit(repo, headers) {
   }
 }
 
-async function fetchActivity(repo, headers, now) {
+function windowFloor(now, days, createdAt) {
+  const created = createdAt ? new Date(createdAt).getTime() : NaN;
+  const floor = Number.isNaN(created) ? -Infinity : created;
+  return new Date(Math.max(now.getTime() - days * 86_400_000, floor)).toISOString();
+}
+
+async function fetchActivity(repo, headers, now, meta = {}) {
+  if (meta.fork) return { day: null, week: null, month: null, year: null };
   const until = now.toISOString();
   const counts = await Promise.all(
     Object.entries(WINDOW_DAYS).map(([windowName, days]) => {
-      const since = new Date(now.getTime() - days * 86_400_000).toISOString();
+      const since = windowFloor(now, days, meta.createdAt);
       return fetchCommitCount(repo, since, until, headers).then((count) => [windowName, count]);
     }),
   );
-  return Object.fromEntries(counts);
+  const entry = Object.fromEntries(counts);
+  return Object.values(entry).every((value) => value == null) ? null : entry;
 }
 
-function mergeActivity(nextActivity, previousActivity, key, entry) {
-  if (entry && Object.values(entry).some((value) => value != null)) {
+function mergeActivity(nextActivity, previousActivity, key, entry, unmeasured = false) {
+  if (unmeasured) {
+    nextActivity[key] = entry;
+  } else if (entry && Object.values(entry).some((value) => value != null)) {
     nextActivity[key] = entry;
   } else if (previousActivity.projects?.[key]) {
     nextActivity[key] = previousActivity.projects[key];
+  }
+}
+
+async function fetchRepoMeta(repo, headers = githubHeaders()) {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}`, { headers });
+    if (!res.ok) return { error: `github ${res.status}` };
+    const data = await res.json();
+    return { fork: Boolean(data.fork), createdAt: data.created_at ?? null };
+  } catch (err) {
+    return { error: err.message };
   }
 }
 
@@ -146,6 +167,7 @@ async function fetchGitHub(repo) {
         lastPush: data.pushed_at ?? null,
         lastCommit,
         archived: Boolean(data.archived),
+        fork: Boolean(data.fork),
         stars: typeof data.stargazers_count === "number" ? data.stargazers_count : null,
         contributors,
         latestVersion,
@@ -332,8 +354,13 @@ if (activityOnly) {
   for (const project of targets) {
     if (!project.repo) continue;
     const key = projectKey(project);
-    const entry = await fetchActivity(project.repo, activityHeaders, activityNow);
-    mergeActivity(nextActivity, previousActivity, key, entry);
+    const meta = await fetchRepoMeta(project.repo, activityHeaders);
+    if (meta.error) {
+      console.warn(`[warn] ${project.repo}: github lookup failed (${meta.error}), keeping previous activity`);
+      continue;
+    }
+    const entry = await fetchActivity(project.repo, activityHeaders, activityNow, meta);
+    mergeActivity(nextActivity, previousActivity, key, entry, meta.fork);
     console.log(`activity ${key}: ${JSON.stringify(entry)}`);
   }
   const activityOut = { generatedAt: new Date().toISOString(), projects: nextActivity };
@@ -360,8 +387,11 @@ for (const project of targets) {
       if (previous.projects?.[key]) nextProjects[key] = previous.projects[key];
       continue;
     }
-    const activity = await fetchActivity(project.repo, activityHeaders, activityNow);
-    mergeActivity(nextActivity, previousActivity, key, activity);
+    const activity = await fetchActivity(project.repo, activityHeaders, activityNow, {
+      fork: gh.fork,
+      createdAt: gh.createdAt,
+    });
+    mergeActivity(nextActivity, previousActivity, key, activity, gh.fork);
   } else {
     gh = {
       lastPush: null,

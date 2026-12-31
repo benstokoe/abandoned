@@ -74,6 +74,7 @@ export interface ReviewYear {
   peakMonth: ReviewMonth | null;
   measuredRepos: number;
   unmeasuredRepos: number;
+  unmeasured: { repo: string; projectName: string; reason: string }[];
   zeroCommitRepos: number;
   repoLess: number;
   totalProjects: number;
@@ -176,6 +177,9 @@ export function buildReview(
   );
 
   const byRepo = new Map(entries.filter((entry) => entry.project.repo).map((entry) => [entry.project.repo as string, entry]));
+  const unmeasuredList = Object.entries(file.unmeasured ?? {})
+    .map(([repo, reason]) => ({ repo, projectName: byRepo.get(repo)?.project.name ?? repo, reason }))
+    .sort((a, b) => a.projectName.localeCompare(b.projectName));
   const busiest: BusyProject[] = Object.entries(file.commits ?? {})
     .filter(([, commit]) => commit.total > 0)
     .sort((a, b) => b[1].total - a[1].total || a[0].localeCompare(b[0]))
@@ -246,6 +250,7 @@ export function buildReview(
     peakMonth,
     measuredRepos,
     unmeasuredRepos,
+    unmeasured: unmeasuredList,
     zeroCommitRepos,
     repoLess,
     totalProjects: entries.length,

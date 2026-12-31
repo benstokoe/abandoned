@@ -77,7 +77,7 @@ A rolling period used by the **Leaderboard**: day (24 hours), week (7 days), mon
 _Avoid_: Period, timescale, timeframe
 
 **Commits**:
-The count of commits on a **Project** repository's default branch within a **Window**. Repo-less projects have no commits and are not ranked.
+The count of own commits on a **Project** repository's default branch within a **Window** or calendar year, counted from the repository's creation date onward. Imported history dated before creation is excluded, and a GitHub fork is not measured because its upstream commits cannot be separated. Repo-less projects have no commits and are not ranked.
 _Avoid_: Pushes, changes
 
 **Last alive**:

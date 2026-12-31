@@ -27,6 +27,17 @@ if (!token) {
 
 const outPath = path.join(root, "data", `review-${year}.json`);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const graphHeaders = {
+  Authorization: `Bearer ${token}`,
+  "Content-Type": "application/json",
+  "User-Agent": "abandoned-year-review",
+};
+const restHeaders = {
+  Authorization: `Bearer ${token}`,
+  Accept: "application/vnd.github+json",
+  "User-Agent": "abandoned-year-review",
+  "X-GitHub-Api-Version": "2022-11-28",
+};
 
 function monthWindows(y) {
   const windows = [];
@@ -35,6 +46,7 @@ function monthWindows(y) {
     const end = new Date(Date.UTC(y, m, 1) - 1000);
     windows.push({
       key: `${y}-${String(m).padStart(2, "0")}`,
+      startMs: start.getTime(),
       since: start.toISOString().replace(".000", ""),
       until: end.toISOString().replace(".000", ""),
     });
@@ -44,33 +56,62 @@ function monthWindows(y) {
 
 const windows = monthWindows(year);
 
-function buildQuery(owner, name) {
+async function fetchMeta(repo) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${repo}`, { headers: restHeaders });
+      if (res.status === 404) return { error: "repository not found" };
+      if (res.status === 401) return { error: "github unauthorized" };
+      if (res.status === 403 || res.status >= 500) {
+        const remaining = res.headers.get("x-ratelimit-remaining");
+        if (res.status === 403 && remaining === "0") {
+          const reset = Number(res.headers.get("x-ratelimit-reset") ?? 0) * 1000;
+          const wait = Math.max(1000, reset - Date.now() + 1000);
+          if (wait > 15 * 60 * 1000) return { error: "github rate limit reset too far" };
+          await sleep(wait);
+          continue;
+        }
+        await sleep(1500 * (attempt + 1));
+        continue;
+      }
+      const data = await res.json();
+      return { fork: Boolean(data.fork), createdAt: data.created_at ?? null };
+    } catch (err) {
+      if (attempt === 3) return { error: err.message };
+      await sleep(1500 * (attempt + 1));
+    }
+  }
+  return { error: "unreachable" };
+}
+
+function buildQuery(owner, name, sinceFor) {
   const fields = windows
-    .map(
-      (w, i) =>
-        `m${String(i + 1).padStart(2, "0")}: defaultBranchRef { target { ... on Commit { history(since: "${w.since}", until: "${w.until}", first: 1) { totalCount } } } }`,
-    )
+    .map((w, i) => {
+      const sinceMs = Math.max(w.startMs, sinceFor);
+      const since = new Date(sinceMs).toISOString().replace(".000", "");
+      const alias = `m${String(i + 1).padStart(2, "0")}`;
+      if (sinceMs > new Date(w.until).getTime()) {
+        return `${alias}: defaultBranchRef { target { ... on Commit { history(since: "${w.until}", until: "${w.until}", first: 1) { totalCount } } } }`;
+      }
+      return `${alias}: defaultBranchRef { target { ... on Commit { history(since: "${since}", until: "${w.until}", first: 1) { totalCount } } } }`;
+    })
     .join("\n    ");
   return `query { repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) { ${fields} } rateLimit { remaining resetAt } }`;
 }
 
-async function queryRepo(repo) {
+async function queryRepo(repo, sinceFor) {
   const [owner, name] = repo.split("/");
   if (!owner || !name) return { error: "invalid repo" };
-  const query = buildQuery(owner, name);
+  const query = buildQuery(owner, name, sinceFor);
   for (let attempt = 0; attempt < 4; attempt++) {
     try {
       const res = await fetch("https://api.github.com/graphql", {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-          "User-Agent": "abandoned-year-review",
-        },
+        headers: graphHeaders,
         body: JSON.stringify({ query }),
       });
-      if (res.status === 401 || res.status === 403) {
-        if (res.status === 401) return { error: "github unauthorized" };
+      if (res.status === 401) return { error: "github unauthorized" };
+      if (res.status === 403) {
         const remaining = res.headers.get("x-ratelimit-remaining");
         if (remaining === "0") {
           const reset = Number(res.headers.get("x-ratelimit-reset") ?? 0) * 1000;
@@ -114,37 +155,69 @@ async function queryRepo(repo) {
   return { error: "unreachable" };
 }
 
+async function runPool(items, concurrency, worker) {
+  const results = new Array(items.length);
+  let cursor = 0;
+  async function run() {
+    while (cursor < items.length) {
+      const index = cursor++;
+      results[index] = await worker(items[index], index);
+    }
+  }
+  await Promise.all(Array.from({ length: concurrency }, run));
+  return results;
+}
+
 const projects = JSON.parse(fs.readFileSync(projectsPath, "utf8")).projects ?? [];
 const repos = [...new Set(projects.filter((p) => typeof p.repo === "string" && p.repo.includes("/")).map((p) => p.repo))].sort();
+
+const metas = await runPool(repos, 6, (repo, index) => {
+  if (index % 20 === 0) console.log(`meta ${index + 1}/${repos.length} ${repo}`);
+  return fetchMeta(repo);
+});
+
 const commits = {};
 const unmeasured = {};
-let cursor = 0;
-const results = new Array(repos.length);
-async function worker() {
-  while (cursor < repos.length) {
-    const index = cursor++;
-    const repo = repos[index];
-    results[index] = await queryRepo(repo);
-    if (index % 20 === 0) console.log(`${index + 1}/${repos.length} ${repo}`);
+const toCount = [];
+repos.forEach((repo, i) => {
+  const meta = metas[i];
+  if (meta.error) unmeasured[repo] = meta.error;
+  else if (meta.fork) unmeasured[repo] = "GitHub fork: upstream history cannot be separated";
+  else toCount.push({ repo, createdAt: meta.createdAt });
+});
+
+const counted = await runPool(toCount, 6, async (item, index) => {
+  if (index % 20 === 0) console.log(`commits ${index + 1}/${toCount.length} ${item.repo}`);
+  const createdMs = item.createdAt ? new Date(item.createdAt).getTime() : 0;
+  const res = await queryRepo(item.repo, Number.isNaN(createdMs) ? 0 : createdMs);
+  return { repo: item.repo, createdAt: item.createdAt, res };
+});
+for (const item of counted) {
+  if (item.res.months) {
+    commits[item.repo] = {
+      total: item.res.months.reduce((a, b) => a + b, 0),
+      months: item.res.months,
+      createdAt: item.createdAt,
+    };
+  } else {
+    unmeasured[item.repo] = item.res.error ?? "unmeasured";
   }
 }
-await Promise.all(Array.from({ length: 6 }, worker));
-repos.forEach((repo, i) => {
-  const r = results[i];
-  if (r.months) commits[repo] = { total: r.months.reduce((a, b) => a + b, 0), months: r.months };
-  else unmeasured[repo] = r.error ?? "unmeasured";
-});
 
 const output = {
   year,
   collectedAt: new Date().toISOString(),
   since: `${year}-01-01T00:00:00Z`,
   until: `${year}-12-31T23:59:59Z`,
-  source: "GitHub GraphQL default-branch commit history, calendar-month windows (UTC)",
+  source:
+    "GitHub GraphQL default-branch commit history, calendar-month windows (UTC), counted from each repository's creation date onward; GitHub forks are not measured",
+  methodology: "own-commits",
   months: windows.map((w) => w.key),
   commits,
   unmeasured,
 };
 fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + "\n");
 const total = Object.values(commits).reduce((sum, c) => sum + c.total, 0);
-console.log(`Wrote ${outPath}: ${Object.keys(commits).length} repos measured, ${Object.keys(unmeasured).length} unmeasured, ${total} commits in ${year}`);
+console.log(
+  `Wrote ${outPath}: ${Object.keys(commits).length} repos measured, ${Object.keys(unmeasured).length} unmeasured, ${total} commits in ${year}`,
+);

@@ -49,7 +49,7 @@ const pushingAtYearEnd = statusAtYearEnd.filter(
     <h1>{year}, counted.</h1>
     <p class="lede">
       The collection at the close of {year}: {review.totalProjects} projects catalogued, {review.started.length} of
-      them started during the year, and {fmt(review.totalCommits)} commits recorded on {review.measuredRepos}
+      them started during the year, and {fmt(review.totalCommits)} own commits recorded on {review.measuredRepos}
       default branches.
     </p>
     <p class="hero-note">
@@ -352,10 +352,12 @@ const pushingAtYearEnd = statusAtYearEnd.filter(
         <div>
           <h3>Commits</h3>
           <p>
-            Default-branch commit counts for calendar months in UTC, queried from GitHub's commit history with
-            per-month since/until bounds. Collected {formatDate(file.collectedAt)} and stored in
-            <code>data/review-{year}.json</code>; the yearly file is fixed after collection and is not touched by the
-            daily evidence refresh.
+            Own commits on each repository's default branch for calendar months in UTC, queried from GitHub's commit
+            history with per-month since/until bounds. Only commits dated from the repository's creation onward are
+            counted, so history imported from an upstream project is excluded; GitHub forks are not measured because
+            their upstream commits cannot be separated reliably. Collected {formatDate(file.collectedAt)} and stored
+            in <code>data/review-{year}.json</code>; the yearly file is fixed after collection and is not touched by
+            the daily evidence refresh.
           </p>
         </div>
         <div>
@@ -364,7 +366,10 @@ const pushingAtYearEnd = statusAtYearEnd.filter(
             {review.repoLess} projects have no GitHub repository and no commit history: they are excluded from commit
             totals and the busiest list, though they still count in the collection total and can appear in started or
             longest silent.
-            {review.unmeasuredRepos > 0 && ` ${review.unmeasuredRepos} repositories could not be measured.`}
+            {review.unmeasuredRepos > 0 &&
+              ` ${review.unmeasuredRepos} ${review.unmeasuredRepos === 1 ? "repository is" : "repositories are"} not measured: ${review.unmeasured
+                .map((item) => `${item.projectName} (${item.reason})`)
+                .join("; ")}.`}
             {review.zeroCommitRepos > 0 &&
               ` ${review.zeroCommitRepos} measured ${review.zeroCommitRepos === 1 ? "repository" : "repositories"} had no commits in ${year}.`}
           </p>
