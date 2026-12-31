@@ -23,6 +23,28 @@ const onlyArg = process.argv.find((a) => a.startsWith("--only="));
 
 const categories = new Set(["Browsers", "Agents", "Games", "Tools", "Sites"]);
 
+const OWN_HISTORY_OVERRIDES = new Set([
+  "PrefectHQ/fastmcp",
+  "Twigpine/openclaude",
+  "Undermove/meridian-browser",
+  "get-bb/bb",
+  "manaflow-ai/cmux",
+  "amadoubaui/orbe",
+  "nook-browser/Nook",
+  "anomalyco/opencode",
+]);
+const IMPORTED_HISTORY_OVERRIDES = new Set([
+  "Dweep4269/sideraven",
+  "amsultan2010/radian-browser",
+  "sleepyturtler/Haven-Browser",
+  "can1357/oh-my-pi",
+  "QwenLM/qwen-code",
+]);
+
+function authorKey(author) {
+  return (author?.user?.login || author?.name || "").trim().toLowerCase();
+}
+
 function slugFor(value) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
@@ -106,18 +128,65 @@ async function fetchLastCommit(repo, headers) {
   }
 }
 
-function windowFloor(now, days, createdAt) {
+async function classifyHistory(repo, meta) {
+  if (meta.fork) return "fork";
+  if (OWN_HISTORY_OVERRIDES.has(repo)) return "own";
+  if (IMPORTED_HISTORY_OVERRIDES.has(repo)) return "imported";
+  const createdMs = meta.createdAt ? new Date(meta.createdAt).getTime() : NaN;
+  if (Number.isNaN(createdMs)) return "own";
+  if (createdMs <= Date.now() - 365 * 86_400_000) return "own";
+  const [owner, name] = repo.split("/");
+  const until = new Date(createdMs - 1000).toISOString();
+  const query = `query { repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) { defaultBranchRef { target { ... on Commit {
+    preCount: history(first: 1, until: ${JSON.stringify(until)}) { totalCount }
+    pre: history(first: 100, until: ${JSON.stringify(until)}) { nodes { author { user { login } name } } }
+    post: history(first: 100, since: ${JSON.stringify(meta.createdAt)}) { nodes { author { user { login } name } } }
+  } } } } }`;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch("https://api.github.com/graphql", {
+        method: "POST",
+        headers: { ...githubHeaders(), "Content-Type": "application/json" },
+        body: JSON.stringify({ query }),
+      });
+      if (!res.ok) {
+        await sleep(1500 * (attempt + 1));
+        continue;
+      }
+      const payload = await res.json().catch(() => null);
+      const target = payload?.data?.repository?.defaultBranchRef?.target;
+      const preCount = target?.preCount?.totalCount ?? 0;
+      if (preCount === 0) return "own";
+      const preNodes = target?.pre?.nodes ?? [];
+      const postNodes = target?.post?.nodes ?? [];
+      if (preNodes.length === 0) return "imported";
+      const own = new Set(postNodes.map((c) => authorKey(c.author)).filter(Boolean));
+      if (meta.owner) own.add(meta.owner.toLowerCase());
+      const ownPre = preNodes.filter((c) => own.has(authorKey(c.author))).length;
+      const share = ownPre / preNodes.length;
+      if (share >= 0.5) return "own";
+      if (share <= 0.05) return "imported";
+      return "ambiguous";
+    } catch {
+      await sleep(1500 * (attempt + 1));
+    }
+  }
+  return "own";
+}
+
+function windowFloor(now, days, createdAt, imported) {
   const created = createdAt ? new Date(createdAt).getTime() : NaN;
-  const floor = Number.isNaN(created) ? -Infinity : created;
+  const floor = imported && !Number.isNaN(created) ? created : -Infinity;
   return new Date(Math.max(now.getTime() - days * 86_400_000, floor)).toISOString();
 }
 
 async function fetchActivity(repo, headers, now, meta = {}) {
-  if (meta.fork) return { day: null, week: null, month: null, year: null };
+  const mode = meta.historyMode ?? (meta.fork ? "fork" : "own");
+  if (mode === "fork" || mode === "ambiguous") return { day: null, week: null, month: null, year: null };
   const until = now.toISOString();
   const counts = await Promise.all(
     Object.entries(WINDOW_DAYS).map(([windowName, days]) => {
-      const since = windowFloor(now, days, meta.createdAt);
+      const since = windowFloor(now, days, meta.createdAt, mode === "imported");
       return fetchCommitCount(repo, since, until, headers).then((count) => [windowName, count]);
     }),
   );
@@ -140,7 +209,11 @@ async function fetchRepoMeta(repo, headers = githubHeaders()) {
     const res = await fetch(`https://api.github.com/repos/${repo}`, { headers });
     if (!res.ok) return { error: `github ${res.status}` };
     const data = await res.json();
-    return { fork: Boolean(data.fork), createdAt: data.created_at ?? null };
+    return {
+      fork: Boolean(data.fork),
+      createdAt: data.created_at ?? null,
+      owner: data.owner?.login ?? null,
+    };
   } catch (err) {
     return { error: err.message };
   }
@@ -168,6 +241,7 @@ async function fetchGitHub(repo) {
         lastCommit,
         archived: Boolean(data.archived),
         fork: Boolean(data.fork),
+        owner: data.owner?.login ?? null,
         stars: typeof data.stargazers_count === "number" ? data.stargazers_count : null,
         contributors,
         latestVersion,
@@ -359,8 +433,9 @@ if (activityOnly) {
       console.warn(`[warn] ${project.repo}: github lookup failed (${meta.error}), keeping previous activity`);
       continue;
     }
-    const entry = await fetchActivity(project.repo, activityHeaders, activityNow, meta);
-    mergeActivity(nextActivity, previousActivity, key, entry, meta.fork);
+    const historyMode = await classifyHistory(project.repo, meta);
+    const entry = await fetchActivity(project.repo, activityHeaders, activityNow, { ...meta, historyMode });
+    mergeActivity(nextActivity, previousActivity, key, entry, historyMode === "fork" || historyMode === "ambiguous");
     console.log(`activity ${key}: ${JSON.stringify(entry)}`);
   }
   const activityOut = { generatedAt: new Date().toISOString(), projects: nextActivity };
@@ -387,11 +462,23 @@ for (const project of targets) {
       if (previous.projects?.[key]) nextProjects[key] = previous.projects[key];
       continue;
     }
+    const historyMode = await classifyHistory(project.repo, {
+      fork: gh.fork,
+      createdAt: gh.createdAt,
+      owner: gh.owner,
+    });
     const activity = await fetchActivity(project.repo, activityHeaders, activityNow, {
       fork: gh.fork,
       createdAt: gh.createdAt,
+      historyMode,
     });
-    mergeActivity(nextActivity, previousActivity, key, activity, gh.fork);
+    mergeActivity(
+      nextActivity,
+      previousActivity,
+      key,
+      activity,
+      historyMode === "fork" || historyMode === "ambiguous",
+    );
   } else {
     gh = {
       lastPush: null,

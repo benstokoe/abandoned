@@ -353,11 +353,12 @@ const pushingAtYearEnd = statusAtYearEnd.filter(
           <h3>Commits</h3>
           <p>
             Own commits on each repository's default branch for calendar months in UTC, queried from GitHub's commit
-            history with per-month since/until bounds. Only commits dated from the repository's creation onward are
-            counted, so history imported from an upstream project is excluded; GitHub forks are not measured because
-            their upstream commits cannot be separated reliably. Collected {formatDate(file.collectedAt)} and stored
-            in <code>data/review-{year}.json</code>; the yearly file is fixed after collection and is not touched by
-            the daily evidence refresh.
+            history with per-month since/until bounds. History dated before the repository was created is kept when
+            its authors are the project's own and excluded when it is imported upstream. GitHub forks, and repos whose
+            pre-creation history mixes own and upstream commits, are not measured. Collected {formatDate(
+              file.collectedAt,
+            )} and stored in <code>data/review-{year}.json</code>; the yearly file is fixed after collection and is not
+            touched by the daily evidence refresh.
           </p>
         </div>
         <div>

@@ -209,15 +209,15 @@ const reviews = loadReviews();
             <dt>Commits</dt>
             <dd>
               Own commits counted on each repository's default branch in a rolling window: day is the last 24 hours,
-              week 7 days, month 30 days, year 365 days. Only commits dated from the repository's creation onward are
-              counted; older imported history is excluded.
+              week 7 days, month 30 days, year 365 days. History predating repository creation is kept when its authors
+              are the project's own and excluded when it is imported upstream.
             </dd>
           </div>
           <div>
             <dt>Own commits</dt>
             <dd>
-              Commits made in the project's own repository. A GitHub fork carries its upstream's commits, which cannot
-              be separated reliably, so forks are not measured rather than guessed.
+              Commits made in the project's own repository. A GitHub fork carries its upstream's commits, and a mixed
+              pre-creation history cannot be separated reliably, so those repos are not measured rather than guessed.
             </dd>
           </div>
           <div>
@@ -230,8 +230,9 @@ const reviews = loadReviews();
           <div>
             <dt>Not measured</dt>
             <dd>
-              Repo-less entries and GitHub forks follow the table unranked: there is no own commit history to count.
-              On a phone the board shows the top 25 with a disclosure for the rest.
+              Repo-less entries, GitHub forks and repos with a mixed pre-creation history follow the table unranked:
+              there is no separable own commit history to count. On a phone the board shows the top 25 with a
+              disclosure for the rest.
             </dd>
           </div>
         </dl>

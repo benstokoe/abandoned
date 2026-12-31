@@ -80,7 +80,7 @@ const unmeasured = projects
         contributors: contributorsFor(project, evidence),
         stars: evidence?.stars ?? null,
         lastUpdate: evidence?.lastPush ?? evidence?.lastUpdate ?? project.updated ?? null,
-        reason: repoLess ? "no repository" : "forked history",
+        reason: repoLess ? "no repository" : "history not separable",
       },
     ];
   })
@@ -96,8 +96,8 @@ const unmeasured = projects
     <h1>Who's still pushing.</h1>
     <p class="lede">
       Projects ranked by commits on their default branch in a rolling window, with contributors, stars and freshness
-      alongside. Repo-less entries and forks whose upstream history cannot be separated follow the table unranked as
-      not measured.
+      alongside. Repo-less entries and repositories whose upstream history cannot be separated follow the table
+      unranked as not measured.
     </p>
     <p class="hero-note">On the evidence · refreshed {formatDate(activity.generatedAt ?? checks.generatedAt)}</p>
   </section>
@@ -226,9 +226,10 @@ const unmeasured = projects
           </div>
 
           <p class="board-note">
-            Commits are counted on each repository's default branch from its creation date onward, in a rolling
-            window: day is the last 24 hours, week 7 days, month 30 days, year 365 days. A project with no commits in
-            the chosen window is not shown, and repo-less entries and GitHub forks stay at the bottom as not measured.
+            Commits are counted on each repository's default branch in a rolling window: day is the last 24 hours,
+            week 7 days, month 30 days, year 365 days. Pre-creation history counts only when it is the project's own;
+            upstream imports are excluded. A project with no commits in the chosen window is not shown, and repo-less
+            entries and unseparable histories stay at the bottom as not measured.
           </p>
         </>
       )

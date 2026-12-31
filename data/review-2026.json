@@ -1,9 +1,9 @@
 {
   "year": 2026,
-  "collectedAt": "2026-12-31T12:43:38.343Z",
+  "collectedAt": "2026-12-31T12:50:04.347Z",
   "since": "2026-01-01T00:00:00Z",
   "until": "2026-12-31T23:59:59Z",
-  "source": "GitHub GraphQL default-branch commit history, calendar-month windows (UTC), counted from each repository's creation date onward; GitHub forks are not measured",
+  "source": "GitHub GraphQL default-branch commit history, calendar-month windows (UTC); pre-creation history is kept when authored by the project's own authors and excluded when imported upstream; GitHub forks and mixed histories are not measured",
   "methodology": "own-commits",
   "months": [
     "2026-01",
@@ -21,9 +21,9 @@
   ],
   "commits": {
     "1jehuang/jcode": {
-      "total": 14785,
+      "total": 14786,
       "months": [
-        321,
+        322,
         633,
         833,
         1109,
@@ -36,10 +36,11 @@
         1352,
         2186
       ],
-      "createdAt": "2026-01-05T09:43:36Z"
+      "createdAt": "2026-01-05T09:43:36Z",
+      "history": "own"
     },
     "3SENN/atelier": {
-      "total": 175,
+      "total": 176,
       "months": [
         0,
         0,
@@ -51,10 +52,11 @@
         0,
         0,
         0,
-        46,
+        47,
         129
       ],
-      "createdAt": "2026-11-17T09:29:22Z"
+      "createdAt": "2026-11-17T09:29:22Z",
+      "history": "own"
     },
     "AFK-surf/zan": {
       "total": 1714,
@@ -72,10 +74,11 @@
         0,
         1714
       ],
-      "createdAt": "2026-12-06T07:57:16Z"
+      "createdAt": "2026-12-06T07:57:16Z",
+      "history": "own"
     },
     "Acira-dev/AciraBrowser": {
-      "total": 29,
+      "total": 33,
       "months": [
         0,
         0,
@@ -87,13 +90,14 @@
         0,
         0,
         0,
-        25,
+        29,
         4
       ],
-      "createdAt": "2026-11-03T00:02:41Z"
+      "createdAt": "2026-11-03T00:02:41Z",
+      "history": "own"
     },
     "AfterColour/lyra-browser": {
-      "total": 260,
+      "total": 304,
       "months": [
         0,
         0,
@@ -105,10 +109,11 @@
         0,
         0,
         0,
-        98,
+        142,
         162
       ],
-      "createdAt": "2026-11-14T12:58:08Z"
+      "createdAt": "2026-11-14T12:58:08Z",
+      "history": "own"
     },
     "Alexays/Lilo": {
       "total": 2402,
@@ -126,7 +131,8 @@
         1649,
         9
       ],
-      "createdAt": "2026-10-24T09:05:52Z"
+      "createdAt": "2026-10-24T09:05:52Z",
+      "history": "own"
     },
     "April-June-August/Crack-Browser": {
       "total": 13,
@@ -144,10 +150,11 @@
         1,
         12
       ],
-      "createdAt": "2026-11-23T05:52:41Z"
+      "createdAt": "2026-11-23T05:52:41Z",
+      "history": "own"
     },
     "Bambeek/solamar": {
-      "total": 12,
+      "total": 13,
       "months": [
         0,
         0,
@@ -158,11 +165,12 @@
         0,
         0,
         0,
-        11,
+        12,
         1,
         0
       ],
-      "createdAt": "2026-10-25T04:13:35Z"
+      "createdAt": "2026-10-25T04:13:35Z",
+      "history": "own"
     },
     "BloopAI/vibe-kanban": {
       "total": 874,
@@ -180,7 +188,8 @@
         21,
         9
       ],
-      "createdAt": "2025-06-14T19:10:21Z"
+      "createdAt": "2025-06-14T19:10:21Z",
+      "history": "own"
     },
     "BytePioneer-AI/codex-host": {
       "total": 10087,
@@ -198,7 +207,8 @@
         2617,
         5388
       ],
-      "createdAt": "2026-07-24T08:06:43Z"
+      "createdAt": "2026-07-24T08:06:43Z",
+      "history": "own"
     },
     "CaptureContext/arx-browser": {
       "total": 899,
@@ -216,7 +226,8 @@
         372,
         527
       ],
-      "createdAt": "2026-11-21T18:28:28Z"
+      "createdAt": "2026-11-21T18:28:28Z",
+      "history": "own"
     },
     "ChromeDevTools/chrome-devtools-mcp": {
       "total": 1520,
@@ -234,10 +245,11 @@
         166,
         181
       ],
-      "createdAt": "2025-09-11T10:39:55Z"
+      "createdAt": "2025-09-11T10:39:55Z",
+      "history": "own"
     },
     "Compass-Browser/Compass": {
-      "total": 1296,
+      "total": 1787,
       "months": [
         0,
         0,
@@ -248,14 +260,15 @@
         0,
         0,
         0,
-        0,
-        829,
+        202,
+        1118,
         467
       ],
-      "createdAt": "2026-11-07T20:11:44Z"
+      "createdAt": "2026-11-07T20:11:44Z",
+      "history": "own"
     },
     "Crescent-Browser/crescent-browser": {
-      "total": 115,
+      "total": 116,
       "months": [
         0,
         0,
@@ -268,9 +281,10 @@
         0,
         0,
         0,
-        115
+        116
       ],
-      "createdAt": "2026-12-15T16:07:21Z"
+      "createdAt": "2026-12-15T16:07:21Z",
+      "history": "own"
     },
     "Donnadieu/notarc": {
       "total": 256,
@@ -288,7 +302,8 @@
         65,
         77
       ],
-      "createdAt": "2026-10-23T04:31:12Z"
+      "createdAt": "2026-10-23T04:31:12Z",
+      "history": "own"
     },
     "Dweep4269/sideraven": {
       "total": 20,
@@ -306,10 +321,11 @@
         6,
         4
       ],
-      "createdAt": "2026-10-11T18:15:55Z"
+      "createdAt": "2026-10-11T18:15:55Z",
+      "history": "imported"
     },
     "JoSanson/velair": {
-      "total": 153,
+      "total": 160,
       "months": [
         0,
         0,
@@ -320,11 +336,12 @@
         0,
         0,
         0,
-        93,
+        100,
         0,
         60
       ],
-      "createdAt": "2026-10-10T11:24:07Z"
+      "createdAt": "2026-10-10T11:24:07Z",
+      "history": "own"
     },
     "Kilo-Org/kilocode": {
       "total": 28479,
@@ -342,7 +359,8 @@
         616,
         748
       ],
-      "createdAt": "2025-03-10T15:34:26Z"
+      "createdAt": "2025-03-10T15:34:26Z",
+      "history": "own"
     },
     "Kjell6/Tara-Browser": {
       "total": 1891,
@@ -360,28 +378,30 @@
         422,
         1324
       ],
-      "createdAt": "2026-09-21T15:32:19Z"
+      "createdAt": "2026-09-21T15:32:19Z",
+      "history": "own"
     },
     "Kuret/Mellow": {
-      "total": 128,
+      "total": 1394,
       "months": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        24,
+        152,
+        147,
+        139,
+        53,
+        107,
+        59,
+        61,
+        51,
+        521,
         86,
         0,
         18
       ],
-      "createdAt": "2026-09-15T15:24:01Z"
+      "createdAt": "2026-09-15T15:24:01Z",
+      "history": "own"
     },
     "MayankJha0333/Kite": {
-      "total": 501,
+      "total": 519,
       "months": [
         0,
         0,
@@ -393,10 +413,11 @@
         0,
         0,
         0,
-        48,
+        66,
         453
       ],
-      "createdAt": "2026-11-04T20:20:35Z"
+      "createdAt": "2026-11-04T20:20:35Z",
+      "history": "own"
     },
     "MorganDavid/describe-browser": {
       "total": 480,
@@ -414,10 +435,11 @@
         0,
         480
       ],
-      "createdAt": "2026-12-13T08:04:08Z"
+      "createdAt": "2026-12-13T08:04:08Z",
+      "history": "own"
     },
     "MultiboxLabs/wren-browser": {
-      "total": 1135,
+      "total": 1170,
       "months": [
         0,
         0,
@@ -428,11 +450,12 @@
         0,
         0,
         0,
-        323,
+        358,
         343,
         469
       ],
-      "createdAt": "2026-10-17T21:43:03Z"
+      "createdAt": "2026-10-17T21:43:03Z",
+      "history": "own"
     },
     "Nerzouille/Koan": {
       "total": 588,
@@ -450,10 +473,11 @@
         314,
         122
       ],
-      "createdAt": "2026-10-12T09:20:56Z"
+      "createdAt": "2026-10-12T09:20:56Z",
+      "history": "own"
     },
     "Nesbesss/Feather": {
-      "total": 0,
+      "total": 1,
       "months": [
         0,
         0,
@@ -464,14 +488,15 @@
         0,
         0,
         0,
-        0,
+        1,
         0,
         0
       ],
-      "createdAt": "2026-10-28T18:33:48Z"
+      "createdAt": "2026-10-28T18:33:48Z",
+      "history": "own"
     },
     "Oblada-Browser/oblada": {
-      "total": 30,
+      "total": 31,
       "months": [
         0,
         0,
@@ -482,11 +507,12 @@
         0,
         0,
         0,
-        28,
+        29,
         2,
         0
       ],
-      "createdAt": "2026-10-20T10:01:24Z"
+      "createdAt": "2026-10-20T10:01:24Z",
+      "history": "own"
     },
     "OpenHands/openhands": {
       "total": 3869,
@@ -504,10 +530,11 @@
         469,
         358
       ],
-      "createdAt": "2024-03-13T03:33:31Z"
+      "createdAt": "2024-03-13T03:33:31Z",
+      "history": "own"
     },
     "OrchestratorInc/agent-orchestrator": {
-      "total": 6686,
+      "total": 6687,
       "months": [
         0,
         131,
@@ -520,9 +547,10 @@
         526,
         661,
         1097,
-        1897
+        1898
       ],
-      "createdAt": "2026-02-13T09:52:36Z"
+      "createdAt": "2026-02-13T09:52:36Z",
+      "history": "own"
     },
     "ParadevAI/Paradev": {
       "total": 6336,
@@ -540,7 +568,8 @@
         710,
         1051
       ],
-      "createdAt": "2025-10-21T09:16:51Z"
+      "createdAt": "2025-10-21T09:16:51Z",
+      "history": "own"
     },
     "PrefectHQ/fastmcp": {
       "total": 2873,
@@ -558,10 +587,11 @@
         425,
         811
       ],
-      "createdAt": "2024-11-30T01:47:40Z"
+      "createdAt": "2024-11-30T01:47:40Z",
+      "history": "own"
     },
     "Quavon-dev/tarn-browser": {
-      "total": 1753,
+      "total": 1755,
       "months": [
         0,
         0,
@@ -574,12 +604,13 @@
         0,
         0,
         466,
-        1287
+        1289
       ],
-      "createdAt": "2026-11-15T20:12:43Z"
+      "createdAt": "2026-11-15T20:12:43Z",
+      "history": "own"
     },
     "QwenLM/qwen-code": {
-      "total": 13603,
+      "total": 13605,
       "months": [
         575,
         490,
@@ -592,12 +623,13 @@
         1181,
         1449,
         1451,
-        3502
+        3504
       ],
-      "createdAt": "2025-06-26T01:37:46Z"
+      "createdAt": "2025-06-26T01:37:46Z",
+      "history": "imported"
     },
     "Rektoooooo/bow": {
-      "total": 312,
+      "total": 313,
       "months": [
         0,
         0,
@@ -608,11 +640,12 @@
         0,
         0,
         0,
-        227,
+        228,
         79,
         6
       ],
-      "createdAt": "2026-10-26T14:19:26Z"
+      "createdAt": "2026-10-26T14:19:26Z",
+      "history": "own"
     },
     "SailfishBrowser/macOS": {
       "total": 440,
@@ -630,10 +663,11 @@
         117,
         31
       ],
-      "createdAt": "2026-10-27T12:40:12Z"
+      "createdAt": "2026-10-27T12:40:12Z",
+      "history": "own"
     },
     "Tequila-sunset671/somnia": {
-      "total": 16,
+      "total": 18,
       "months": [
         0,
         0,
@@ -641,14 +675,15 @@
         0,
         0,
         0,
-        16,
+        18,
         0,
         0,
         0,
         0,
         0
       ],
-      "createdAt": "2026-07-02T12:16:27Z"
+      "createdAt": "2026-07-02T12:16:27Z",
+      "history": "own"
     },
     "The-PR-Agent/pr-agent": {
       "total": 1959,
@@ -666,15 +701,16 @@
         467,
         17
       ],
-      "createdAt": "2023-07-05T21:02:15Z"
+      "createdAt": "2023-07-05T21:02:15Z",
+      "history": "own"
     },
     "Twigpine/openclaude": {
-      "total": 1735,
+      "total": 1747,
       "months": [
         0,
         0,
-        0,
-        515,
+        7,
+        520,
         174,
         262,
         171,
@@ -684,7 +720,8 @@
         61,
         263
       ],
-      "createdAt": "2026-04-01T03:15:49Z"
+      "createdAt": "2026-04-01T03:15:49Z",
+      "history": "own"
     },
     "UndefinedWork/Nous-Browser": {
       "total": 103,
@@ -702,10 +739,11 @@
         60,
         6
       ],
-      "createdAt": "2026-10-25T01:32:38Z"
+      "createdAt": "2026-10-25T01:32:38Z",
+      "history": "own"
     },
     "Undermove/meridian-browser": {
-      "total": 1549,
+      "total": 1584,
       "months": [
         0,
         0,
@@ -716,11 +754,12 @@
         0,
         0,
         0,
-        137,
+        172,
         846,
         566
       ],
-      "createdAt": "2026-10-23T06:56:02Z"
+      "createdAt": "2026-10-23T06:56:02Z",
+      "history": "own"
     },
     "VastSea0/hilal-browser": {
       "total": 1273,
@@ -738,7 +777,8 @@
         235,
         479
       ],
-      "createdAt": "2026-05-12T21:14:31Z"
+      "createdAt": "2026-05-12T21:14:31Z",
+      "history": "own"
     },
     "YSamed/yalqen": {
       "total": 1040,
@@ -756,10 +796,11 @@
         231,
         253
       ],
-      "createdAt": "2026-09-25T13:01:23Z"
+      "createdAt": "2026-09-25T13:01:23Z",
+      "history": "own"
     },
     "ZigaoWang/zigzag": {
-      "total": 9866,
+      "total": 10413,
       "months": [
         0,
         0,
@@ -770,11 +811,12 @@
         0,
         0,
         0,
-        519,
+        1065,
         5307,
-        4040
+        4041
       ],
-      "createdAt": "2026-10-25T12:17:56Z"
+      "createdAt": "2026-10-25T12:17:56Z",
+      "history": "own"
     },
     "aaif-goose/goose": {
       "total": 3219,
@@ -792,7 +834,8 @@
         245,
         107
       ],
-      "createdAt": "2024-08-23T19:03:36Z"
+      "createdAt": "2024-08-23T19:03:36Z",
+      "history": "own"
     },
     "aamancio/talos-browser": {
       "total": 741,
@@ -810,7 +853,8 @@
         0,
         0
       ],
-      "createdAt": "2026-06-07T21:45:55Z"
+      "createdAt": "2026-06-07T21:45:55Z",
+      "history": "own"
     },
     "agent-of-empires/agent-of-empires": {
       "total": 4750,
@@ -828,10 +872,11 @@
         556,
         1171
       ],
-      "createdAt": "2026-01-09T17:23:31Z"
+      "createdAt": "2026-01-09T17:23:31Z",
+      "history": "own"
     },
     "amadoubaui/orbe": {
-      "total": 291,
+      "total": 292,
       "months": [
         0,
         0,
@@ -842,11 +887,12 @@
         0,
         0,
         0,
-        291,
+        292,
         0,
         0
       ],
-      "createdAt": "2026-10-08T00:11:16Z"
+      "createdAt": "2026-10-08T00:11:16Z",
+      "history": "own"
     },
     "amar3ndar/nook-android": {
       "total": 33,
@@ -864,7 +910,8 @@
         0,
         33
       ],
-      "createdAt": "2026-12-18T16:50:15Z"
+      "createdAt": "2026-12-18T16:50:15Z",
+      "history": "own"
     },
     "amenophis/arbalete": {
       "total": 951,
@@ -882,7 +929,8 @@
         606,
         105
       ],
-      "createdAt": "2026-10-23T19:52:53Z"
+      "createdAt": "2026-10-23T19:52:53Z",
+      "history": "own"
     },
     "amsultan2010/radian-browser": {
       "total": 276,
@@ -900,7 +948,8 @@
         2,
         0
       ],
-      "createdAt": "2026-10-22T19:44:37Z"
+      "createdAt": "2026-10-22T19:44:37Z",
+      "history": "imported"
     },
     "anomalyco/opencode": {
       "total": 26336,
@@ -918,10 +967,11 @@
         4697,
         5931
       ],
-      "createdAt": "2025-04-30T20:08:00Z"
+      "createdAt": "2025-04-30T20:08:00Z",
+      "history": "own"
     },
     "ardia-browser/ardia": {
-      "total": 14827,
+      "total": 14830,
       "months": [
         0,
         0,
@@ -934,12 +984,13 @@
         348,
         2295,
         6974,
-        5210
+        5213
       ],
-      "createdAt": "2026-06-19T19:56:08Z"
+      "createdAt": "2026-06-19T19:56:08Z",
+      "history": "own"
     },
     "artemisbrowser/artemis": {
-      "total": 214,
+      "total": 215,
       "months": [
         0,
         0,
@@ -950,14 +1001,15 @@
         0,
         0,
         0,
-        17,
+        18,
         180,
         17
       ],
-      "createdAt": "2026-10-30T10:59:19Z"
+      "createdAt": "2026-10-30T10:59:19Z",
+      "history": "own"
     },
     "baculinivan-web/Point": {
-      "total": 104,
+      "total": 116,
       "months": [
         0,
         0,
@@ -965,14 +1017,15 @@
         0,
         0,
         0,
-        37,
+        49,
         5,
         4,
         12,
         1,
         45
       ],
-      "createdAt": "2026-07-23T13:30:18Z"
+      "createdAt": "2026-07-23T13:30:18Z",
+      "history": "own"
     },
     "bitbonsai/myarc": {
       "total": 1519,
@@ -990,7 +1043,8 @@
         575,
         753
       ],
-      "createdAt": "2026-10-24T03:45:05Z"
+      "createdAt": "2026-10-24T03:45:05Z",
+      "history": "own"
     },
     "bnfy/blanc": {
       "total": 6485,
@@ -1008,28 +1062,11 @@
         1760,
         2198
       ],
-      "createdAt": "2026-07-03T15:06:24Z"
-    },
-    "brow-app/brow": {
-      "total": 75,
-      "months": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        75
-      ],
-      "createdAt": "2026-12-21T22:20:42Z"
+      "createdAt": "2026-07-03T15:06:24Z",
+      "history": "own"
     },
     "cam-browser/cam-browser": {
-      "total": 30,
+      "total": 31,
       "months": [
         0,
         0,
@@ -1042,9 +1079,10 @@
         0,
         0,
         0,
-        30
+        31
       ],
-      "createdAt": "2026-12-15T17:41:32Z"
+      "createdAt": "2026-12-15T17:41:32Z",
+      "history": "own"
     },
     "can1357/oh-my-pi": {
       "total": 51505,
@@ -1062,10 +1100,11 @@
         9922,
         7514
       ],
-      "createdAt": "2025-12-31T14:01:28Z"
+      "createdAt": "2025-12-31T14:01:28Z",
+      "history": "imported"
     },
     "carpaaaaa/oriel": {
-      "total": 523,
+      "total": 524,
       "months": [
         0,
         0,
@@ -1077,10 +1116,11 @@
         0,
         0,
         0,
-        471,
+        472,
         52
       ],
-      "createdAt": "2026-11-23T21:27:01Z"
+      "createdAt": "2026-11-23T21:27:01Z",
+      "history": "own"
     },
     "ccusage/ccusage": {
       "total": 2800,
@@ -1098,7 +1138,8 @@
         531,
         477
       ],
-      "createdAt": "2025-05-29T16:56:50Z"
+      "createdAt": "2025-05-29T16:56:50Z",
+      "history": "own"
     },
     "charmbracelet/crush": {
       "total": 3120,
@@ -1116,7 +1157,8 @@
         498,
         499
       ],
-      "createdAt": "2025-05-21T12:14:57Z"
+      "createdAt": "2025-05-21T12:14:57Z",
+      "history": "own"
     },
     "cline/cline": {
       "total": 3416,
@@ -1134,7 +1176,8 @@
         70,
         22
       ],
-      "createdAt": "2024-07-06T07:28:10Z"
+      "createdAt": "2024-07-06T07:28:10Z",
+      "history": "own"
     },
     "code-yeongyu/oh-my-openagent": {
       "total": 49002,
@@ -1152,7 +1195,8 @@
         13809,
         8082
       ],
-      "createdAt": "2025-12-03T01:40:05Z"
+      "createdAt": "2025-12-03T01:40:05Z",
+      "history": "own"
     },
     "coderamp-labs/gitingest": {
       "total": 0,
@@ -1170,7 +1214,8 @@
         0,
         0
       ],
-      "createdAt": "2024-11-29T08:27:18Z"
+      "createdAt": "2024-11-29T08:27:18Z",
+      "history": "own"
     },
     "codewhale-hq/Codewhale": {
       "total": 17909,
@@ -1188,10 +1233,11 @@
         2344,
         1703
       ],
-      "createdAt": "2026-01-19T18:21:01Z"
+      "createdAt": "2026-01-19T18:21:01Z",
+      "history": "own"
     },
     "colbymchenry/codegraph": {
-      "total": 2271,
+      "total": 2272,
       "months": [
         36,
         84,
@@ -1204,9 +1250,10 @@
         283,
         570,
         233,
-        221
+        222
       ],
-      "createdAt": "2026-01-18T21:45:37Z"
+      "createdAt": "2026-01-18T21:45:37Z",
+      "history": "own"
     },
     "coleam00/Archon": {
       "total": 5842,
@@ -1224,10 +1271,11 @@
         565,
         1210
       ],
-      "createdAt": "2025-02-07T21:04:12Z"
+      "createdAt": "2025-02-07T21:04:12Z",
+      "history": "own"
     },
     "computer-agent-labs/dew": {
-      "total": 1124,
+      "total": 8193,
       "months": [
         0,
         0,
@@ -1237,15 +1285,16 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        1124
+        376,
+        225,
+        5843,
+        1749
       ],
-      "createdAt": "2026-12-07T20:52:26Z"
+      "createdAt": "2026-12-07T20:52:26Z",
+      "history": "own"
     },
     "crabrowser/cra": {
-      "total": 7540,
+      "total": 7543,
       "months": [
         0,
         0,
@@ -1256,14 +1305,15 @@
         0,
         0,
         0,
-        48,
+        49,
         1920,
-        5572
+        5574
       ],
-      "createdAt": "2026-10-24T17:47:26Z"
+      "createdAt": "2026-10-24T17:47:26Z",
+      "history": "own"
     },
     "crest-browser/Crest": {
-      "total": 1280,
+      "total": 1281,
       "months": [
         0,
         0,
@@ -1272,13 +1322,14 @@
         0,
         0,
         0,
-        194,
+        195,
         266,
         183,
         264,
         373
       ],
-      "createdAt": "2026-08-15T21:50:11Z"
+      "createdAt": "2026-08-15T21:50:11Z",
+      "history": "own"
     },
     "crynta/terax-ai": {
       "total": 1273,
@@ -1296,25 +1347,27 @@
         223,
         230
       ],
-      "createdAt": "2026-04-21T18:33:12Z"
+      "createdAt": "2026-04-21T18:33:12Z",
+      "history": "own"
     },
     "d4mr/tangent": {
-      "total": 9,
+      "total": 2099,
       "months": [
+        43,
         0,
         0,
         0,
         0,
         0,
+        253,
+        19,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        9
+        389,
+        85,
+        1310
       ],
-      "createdAt": "2026-12-25T00:27:24Z"
+      "createdAt": "2026-12-25T00:27:24Z",
+      "history": "own"
     },
     "davidjbeveridge/tangent": {
       "total": 15,
@@ -1332,10 +1385,11 @@
         0,
         0
       ],
-      "createdAt": "2026-10-22T18:33:21Z"
+      "createdAt": "2026-10-22T18:33:21Z",
+      "history": "own"
     },
     "debdeepsen2004/arcky": {
-      "total": 6,
+      "total": 20,
       "months": [
         0,
         0,
@@ -1346,14 +1400,15 @@
         0,
         0,
         0,
-        6,
+        20,
         0,
         0
       ],
-      "createdAt": "2026-10-22T19:59:02Z"
+      "createdAt": "2026-10-22T19:59:02Z",
+      "history": "own"
     },
     "doctorspider42/zitter": {
-      "total": 828,
+      "total": 829,
       "months": [
         0,
         0,
@@ -1364,11 +1419,12 @@
         0,
         0,
         0,
-        368,
+        369,
         382,
         78
       ],
-      "createdAt": "2026-10-15T14:57:47Z"
+      "createdAt": "2026-10-15T14:57:47Z",
+      "history": "own"
     },
     "dpfaffenbauer/OpenArch": {
       "total": 324,
@@ -1386,28 +1442,11 @@
         193,
         25
       ],
-      "createdAt": "2026-10-27T12:15:33Z"
-    },
-    "dr-baker/Arcium-macOS": {
-      "total": 1482,
-      "months": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        126,
-        53,
-        642,
-        265,
-        396
-      ],
-      "createdAt": "2026-08-21T05:41:18Z"
+      "createdAt": "2026-10-27T12:15:33Z",
+      "history": "own"
     },
     "driceroland/Search": {
-      "total": 2705,
+      "total": 2706,
       "months": [
         0,
         0,
@@ -1417,12 +1456,13 @@
         0,
         0,
         0,
-        534,
+        535,
         272,
         1040,
         859
       ],
-      "createdAt": "2026-09-20T10:29:47Z"
+      "createdAt": "2026-09-20T10:29:47Z",
+      "history": "own"
     },
     "earendil-works/pi": {
       "total": 14832,
@@ -1440,7 +1480,8 @@
         2236,
         6688
       ],
-      "createdAt": "2025-08-09T14:03:50Z"
+      "createdAt": "2025-08-09T14:03:50Z",
+      "history": "own"
     },
     "earlybrowser/early-browser": {
       "total": 92,
@@ -1458,7 +1499,8 @@
         27,
         0
       ],
-      "createdAt": "2026-10-09T03:04:47Z"
+      "createdAt": "2026-10-09T03:04:47Z",
+      "history": "own"
     },
     "flashrod/orb": {
       "total": 215,
@@ -1476,7 +1518,8 @@
         0,
         0
       ],
-      "createdAt": "2026-10-23T09:18:30Z"
+      "createdAt": "2026-10-23T09:18:30Z",
+      "history": "own"
     },
     "generalaction/emdash": {
       "total": 11881,
@@ -1494,13 +1537,14 @@
         496,
         2484
       ],
-      "createdAt": "2025-08-28T07:19:57Z"
+      "createdAt": "2025-08-28T07:19:57Z",
+      "history": "own"
     },
     "get-bb/bb": {
-      "total": 9040,
+      "total": 9081,
       "months": [
         0,
-        71,
+        112,
         1490,
         835,
         781,
@@ -1512,7 +1556,8 @@
         763,
         965
       ],
-      "createdAt": "2026-02-24T22:32:40Z"
+      "createdAt": "2026-02-24T22:32:40Z",
+      "history": "own"
     },
     "getpaseo/paseo": {
       "total": 8257,
@@ -1530,7 +1575,8 @@
         812,
         1752
       ],
-      "createdAt": "2025-10-13T12:27:02Z"
+      "createdAt": "2025-10-13T12:27:02Z",
+      "history": "own"
     },
     "gitbutlerapp/gitbutler": {
       "total": 17086,
@@ -1548,7 +1594,8 @@
         1819,
         664
       ],
-      "createdAt": "2023-01-31T14:56:22Z"
+      "createdAt": "2023-01-31T14:56:22Z",
+      "history": "own"
     },
     "github/spec-kit": {
       "total": 2125,
@@ -1566,10 +1613,11 @@
         216,
         125
       ],
-      "createdAt": "2025-08-21T22:54:31Z"
+      "createdAt": "2025-08-21T22:54:31Z",
+      "history": "own"
     },
     "haaardikkk/drift-macos": {
-      "total": 12,
+      "total": 13,
       "months": [
         0,
         0,
@@ -1582,9 +1630,10 @@
         0,
         0,
         0,
-        12
+        13
       ],
-      "createdAt": "2026-12-06T05:40:54Z"
+      "createdAt": "2026-12-06T05:40:54Z",
+      "history": "own"
     },
     "hardbeat920/monocode": {
       "total": 1561,
@@ -1602,7 +1651,8 @@
         128,
         3
       ],
-      "createdAt": "2026-08-20T09:16:02Z"
+      "createdAt": "2026-08-20T09:16:02Z",
+      "history": "own"
     },
     "herdrdev/herdr": {
       "total": 1889,
@@ -1620,10 +1670,11 @@
         4,
         5
       ],
-      "createdAt": "2026-03-27T17:54:33Z"
+      "createdAt": "2026-03-27T17:54:33Z",
+      "history": "own"
     },
     "imdewan/zepper-browser": {
-      "total": 259,
+      "total": 261,
       "months": [
         0,
         0,
@@ -1634,11 +1685,12 @@
         0,
         0,
         0,
-        207,
+        209,
         42,
         10
       ],
-      "createdAt": "2026-10-05T04:19:18Z"
+      "createdAt": "2026-10-05T04:19:18Z",
+      "history": "own"
     },
     "insacc/keystone": {
       "total": 234,
@@ -1656,10 +1708,11 @@
         0,
         234
       ],
-      "createdAt": "2026-12-11T14:56:31Z"
+      "createdAt": "2026-12-11T14:56:31Z",
+      "history": "own"
     },
     "ivantacca/swell": {
-      "total": 29,
+      "total": 202,
       "months": [
         0,
         0,
@@ -1670,11 +1723,12 @@
         0,
         0,
         0,
-        21,
+        194,
         8,
         0
       ],
-      "createdAt": "2026-10-26T17:41:24Z"
+      "createdAt": "2026-10-26T17:41:24Z",
+      "history": "own"
     },
     "jmaorr/Browsa": {
       "total": 960,
@@ -1692,7 +1746,8 @@
         759,
         201
       ],
-      "createdAt": "2026-11-01T10:25:11Z"
+      "createdAt": "2026-11-01T10:25:11Z",
+      "history": "own"
     },
     "joinprototype/kaizu": {
       "total": 311,
@@ -1710,10 +1765,11 @@
         307,
         0
       ],
-      "createdAt": "2026-10-30T21:51:20Z"
+      "createdAt": "2026-10-30T21:51:20Z",
+      "history": "own"
     },
     "judioo/darni": {
-      "total": 1955,
+      "total": 2145,
       "months": [
         0,
         0,
@@ -1725,10 +1781,11 @@
         0,
         0,
         0,
-        1237,
+        1427,
         718
       ],
-      "createdAt": "2026-11-06T04:29:38Z"
+      "createdAt": "2026-11-06T04:29:38Z",
+      "history": "own"
     },
     "kageroumado/refrax-browser": {
       "total": 666,
@@ -1746,28 +1803,30 @@
         83,
         23
       ],
-      "createdAt": "2026-05-21T22:27:05Z"
+      "createdAt": "2026-05-21T22:27:05Z",
+      "history": "own"
     },
     "kirodotdev/KiroCrew": {
-      "total": 31064,
+      "total": 31477,
       "months": [
         0,
         0,
         0,
         0,
         0,
-        0,
-        705,
+        331,
+        787,
         3446,
         3713,
         5397,
         9761,
         8042
       ],
-      "createdAt": "2026-07-16T21:21:54Z"
+      "createdAt": "2026-07-16T21:21:54Z",
+      "history": "own"
     },
     "kodolaHQ/Ressac": {
-      "total": 1937,
+      "total": 3293,
       "months": [
         0,
         0,
@@ -1778,14 +1837,15 @@
         0,
         0,
         0,
-        0,
-        1286,
+        396,
+        2246,
         651
       ],
-      "createdAt": "2026-11-14T21:20:22Z"
+      "createdAt": "2026-11-14T21:20:22Z",
+      "history": "own"
     },
     "krishkalaria12/bay": {
-      "total": 5117,
+      "total": 5146,
       "months": [
         0,
         0,
@@ -1795,12 +1855,13 @@
         0,
         0,
         0,
-        263,
+        292,
         935,
         1604,
         2315
       ],
-      "createdAt": "2026-09-23T16:10:17Z"
+      "createdAt": "2026-09-23T16:10:17Z",
+      "history": "own"
     },
     "kudium/web-browser": {
       "total": 322,
@@ -1818,7 +1879,8 @@
         194,
         128
       ],
-      "createdAt": "2026-11-08T00:26:20Z"
+      "createdAt": "2026-11-08T00:26:20Z",
+      "history": "own"
     },
     "langchain-ai/open-swe": {
       "total": 4763,
@@ -1836,7 +1898,8 @@
         1131,
         842
       ],
-      "createdAt": "2025-05-21T21:44:24Z"
+      "createdAt": "2025-05-21T21:44:24Z",
+      "history": "own"
     },
     "levochkaa/OpenArc": {
       "total": 4515,
@@ -1854,7 +1917,8 @@
         878,
         3342
       ],
-      "createdAt": "2026-04-18T19:06:41Z"
+      "createdAt": "2026-04-18T19:06:41Z",
+      "history": "own"
     },
     "liangmiQwQ/Afterglow": {
       "total": 75,
@@ -1872,10 +1936,11 @@
         0,
         75
       ],
-      "createdAt": "2026-12-19T04:49:36Z"
+      "createdAt": "2026-12-19T04:49:36Z",
+      "history": "own"
     },
     "little-browser/little-browser": {
-      "total": 357,
+      "total": 365,
       "months": [
         0,
         0,
@@ -1887,13 +1952,14 @@
         0,
         0,
         0,
-        119,
+        127,
         238
       ],
-      "createdAt": "2026-11-19T02:54:58Z"
+      "createdAt": "2026-11-19T02:54:58Z",
+      "history": "own"
     },
     "lnkiai/m3e-canvas": {
-      "total": 275,
+      "total": 276,
       "months": [
         0,
         0,
@@ -1903,15 +1969,16 @@
         0,
         0,
         0,
-        173,
+        174,
         53,
         49,
         0
       ],
-      "createdAt": "2026-09-02T04:36:34Z"
+      "createdAt": "2026-09-02T04:36:34Z",
+      "history": "own"
     },
     "lucianodiisouza/flecha-browser": {
-      "total": 906,
+      "total": 925,
       "months": [
         0,
         0,
@@ -1922,11 +1989,12 @@
         0,
         0,
         0,
-        450,
+        469,
         142,
         314
       ],
-      "createdAt": "2026-10-22T17:03:15Z"
+      "createdAt": "2026-10-22T17:03:15Z",
+      "history": "own"
     },
     "magnetite-browser/magnetite": {
       "total": 478,
@@ -1944,10 +2012,11 @@
         289,
         189
       ],
-      "createdAt": "2026-11-07T00:55:34Z"
+      "createdAt": "2026-11-07T00:55:34Z",
+      "history": "own"
     },
     "makecindy/cindy": {
-      "total": 33005,
+      "total": 33008,
       "months": [
         0,
         0,
@@ -1960,14 +2029,15 @@
         2320,
         6714,
         11573,
-        8707
+        8710
       ],
-      "createdAt": "2026-07-22T17:49:34Z"
+      "createdAt": "2026-07-22T17:49:34Z",
+      "history": "own"
     },
     "manaflow-ai/cmux": {
-      "total": 22774,
+      "total": 22817,
       "months": [
-        70,
+        113,
         857,
         1004,
         590,
@@ -1980,10 +2050,11 @@
         1038,
         794
       ],
-      "createdAt": "2026-01-28T10:03:24Z"
+      "createdAt": "2026-01-28T10:03:24Z",
+      "history": "own"
     },
     "marvinvr/my-browser": {
-      "total": 126,
+      "total": 127,
       "months": [
         0,
         0,
@@ -1994,11 +2065,12 @@
         0,
         0,
         0,
-        126,
+        127,
         0,
         0
       ],
-      "createdAt": "2026-10-22T18:23:13Z"
+      "createdAt": "2026-10-22T18:23:13Z",
+      "history": "own"
     },
     "microsoft/playwright-mcp": {
       "total": 229,
@@ -2016,7 +2088,8 @@
         31,
         20
       ],
-      "createdAt": "2025-03-21T17:48:36Z"
+      "createdAt": "2025-03-21T17:48:36Z",
+      "history": "own"
     },
     "millionco/react-doctor": {
       "total": 2046,
@@ -2034,7 +2107,8 @@
         42,
         453
       ],
-      "createdAt": "2026-02-13T09:02:13Z"
+      "createdAt": "2026-02-13T09:02:13Z",
+      "history": "own"
     },
     "mufeedvh/code2prompt": {
       "total": 243,
@@ -2052,7 +2126,8 @@
         4,
         126
       ],
-      "createdAt": "2024-03-09T12:42:06Z"
+      "createdAt": "2024-03-09T12:42:06Z",
+      "history": "own"
     },
     "musistudio/claude-code-router": {
       "total": 702,
@@ -2070,7 +2145,8 @@
         40,
         0
       ],
-      "createdAt": "2025-02-25T02:17:18Z"
+      "createdAt": "2025-02-25T02:17:18Z",
+      "history": "own"
     },
     "nook-browser/Nook": {
       "total": 946,
@@ -2088,10 +2164,11 @@
         147,
         80
       ],
-      "createdAt": "2025-08-01T21:25:52Z"
+      "createdAt": "2025-08-01T21:25:52Z",
+      "history": "own"
     },
     "notnaki/vane": {
-      "total": 1112,
+      "total": 1113,
       "months": [
         0,
         0,
@@ -2101,12 +2178,13 @@
         0,
         0,
         0,
-        215,
+        216,
         359,
         248,
         290
       ],
-      "createdAt": "2026-09-01T19:29:15Z"
+      "createdAt": "2026-09-01T19:29:15Z",
+      "history": "own"
     },
     "odybrowser/ody": {
       "total": 1623,
@@ -2124,7 +2202,8 @@
         741,
         882
       ],
-      "createdAt": "2026-11-08T15:59:47Z"
+      "createdAt": "2026-11-08T15:59:47Z",
+      "history": "own"
     },
     "okafrancois/circa": {
       "total": 1233,
@@ -2142,7 +2221,8 @@
         621,
         141
       ],
-      "createdAt": "2026-10-28T09:31:53Z"
+      "createdAt": "2026-10-28T09:31:53Z",
+      "history": "own"
     },
     "olimorris/codecompanion.nvim": {
       "total": 574,
@@ -2160,7 +2240,8 @@
         31,
         29
       ],
-      "createdAt": "2023-12-27T17:32:51Z"
+      "createdAt": "2023-12-27T17:32:51Z",
+      "history": "own"
     },
     "omnigent-ai/omnigent": {
       "total": 10227,
@@ -2178,7 +2259,8 @@
         1457,
         2987
       ],
-      "createdAt": "2026-06-11T12:18:13Z"
+      "createdAt": "2026-06-11T12:18:13Z",
+      "history": "own"
     },
     "onlook-dev/onlook": {
       "total": 275,
@@ -2196,7 +2278,8 @@
         53,
         216
       ],
-      "createdAt": "2024-06-25T19:16:02Z"
+      "createdAt": "2024-06-25T19:16:02Z",
+      "history": "own"
     },
     "openchamber/openchamber": {
       "total": 10298,
@@ -2214,7 +2297,8 @@
         2266,
         2416
       ],
-      "createdAt": "2025-09-11T10:34:59Z"
+      "createdAt": "2025-09-11T10:34:59Z",
+      "history": "own"
     },
     "oraios/serena": {
       "total": 1842,
@@ -2232,7 +2316,8 @@
         42,
         52
       ],
-      "createdAt": "2025-03-23T22:35:24Z"
+      "createdAt": "2025-03-23T22:35:24Z",
+      "history": "own"
     },
     "perpetus/Krypton": {
       "total": 52,
@@ -2250,7 +2335,8 @@
         9,
         43
       ],
-      "createdAt": "2026-08-24T04:59:14Z"
+      "createdAt": "2026-08-24T04:59:14Z",
+      "history": "own"
     },
     "petterblaasmo/lun": {
       "total": 3875,
@@ -2268,7 +2354,8 @@
         868,
         3007
       ],
-      "createdAt": "2026-11-25T11:54:33Z"
+      "createdAt": "2026-11-25T11:54:33Z",
+      "history": "own"
     },
     "phibrowser/phibrowser-mac": {
       "total": 2615,
@@ -2286,13 +2373,14 @@
         363,
         333
       ],
-      "createdAt": "2026-03-30T10:46:48Z"
+      "createdAt": "2026-03-30T10:46:48Z",
+      "history": "own"
     },
     "pingdotgg/t3code": {
-      "total": 25207,
+      "total": 25226,
       "months": [
         0,
-        515,
+        532,
         628,
         228,
         93,
@@ -2302,12 +2390,13 @@
         1595,
         4175,
         6748,
-        9770
+        9772
       ],
-      "createdAt": "2026-02-08T23:46:22Z"
+      "createdAt": "2026-02-08T23:46:22Z",
+      "history": "own"
     },
     "quiddance/aven": {
-      "total": 714,
+      "total": 715,
       "months": [
         0,
         0,
@@ -2319,13 +2408,14 @@
         0,
         0,
         0,
-        344,
+        345,
         370
       ],
-      "createdAt": "2026-11-12T01:02:36Z"
+      "createdAt": "2026-11-12T01:02:36Z",
+      "history": "own"
     },
     "razegrowth/Quo": {
-      "total": 342,
+      "total": 1465,
       "months": [
         0,
         0,
@@ -2335,12 +2425,13 @@
         0,
         0,
         0,
-        0,
-        0,
-        319,
+        535,
+        278,
+        629,
         23
       ],
-      "createdAt": "2026-11-18T21:59:56Z"
+      "createdAt": "2026-11-18T21:59:56Z",
+      "history": "own"
     },
     "red545/airc": {
       "total": 344,
@@ -2358,7 +2449,8 @@
         210,
         134
       ],
-      "createdAt": "2026-11-06T17:43:09Z"
+      "createdAt": "2026-11-06T17:43:09Z",
+      "history": "own"
     },
     "redclayai/millie": {
       "total": 135,
@@ -2376,7 +2468,8 @@
         18,
         40
       ],
-      "createdAt": "2026-06-28T02:40:26Z"
+      "createdAt": "2026-06-28T02:40:26Z",
+      "history": "own"
     },
     "roee-hersh/arcla": {
       "total": 82,
@@ -2394,7 +2487,8 @@
         14,
         68
       ],
-      "createdAt": "2026-11-23T10:06:38Z"
+      "createdAt": "2026-11-23T10:06:38Z",
+      "history": "own"
     },
     "scadavide55/Tacet": {
       "total": 108,
@@ -2412,7 +2506,8 @@
         8,
         0
       ],
-      "createdAt": "2026-10-26T17:35:09Z"
+      "createdAt": "2026-10-26T17:35:09Z",
+      "history": "own"
     },
     "skonester/Shiira": {
       "total": 47,
@@ -2430,10 +2525,11 @@
         13,
         21
       ],
-      "createdAt": "2026-05-18T07:03:46Z"
+      "createdAt": "2026-05-18T07:03:46Z",
+      "history": "own"
     },
     "sleepyturtler/Haven-Browser": {
-      "total": 64,
+      "total": 66,
       "months": [
         0,
         0,
@@ -2446,9 +2542,10 @@
         0,
         0,
         0,
-        64
+        66
       ],
-      "createdAt": "2026-11-30T17:38:54Z"
+      "createdAt": "2026-11-30T17:38:54Z",
+      "history": "imported"
     },
     "sol-browser/sol": {
       "total": 34,
@@ -2466,10 +2563,11 @@
         24,
         10
       ],
-      "createdAt": "2026-11-04T14:03:10Z"
+      "createdAt": "2026-11-04T14:03:10Z",
+      "history": "own"
     },
     "stablyai/orca": {
-      "total": 46813,
+      "total": 46818,
       "months": [
         0,
         0,
@@ -2482,12 +2580,13 @@
         2533,
         6124,
         8409,
-        20055
+        20060
       ],
-      "createdAt": "2026-03-17T03:28:57Z"
+      "createdAt": "2026-03-17T03:28:57Z",
+      "history": "own"
     },
     "steeven-th/flux": {
-      "total": 148,
+      "total": 193,
       "months": [
         0,
         0,
@@ -2498,11 +2597,12 @@
         0,
         0,
         0,
-        10,
+        55,
         137,
         1
       ],
-      "createdAt": "2026-10-30T13:46:56Z"
+      "createdAt": "2026-10-30T13:46:56Z",
+      "history": "own"
     },
     "storytold/craft-anything": {
       "total": 3036,
@@ -2520,10 +2620,11 @@
         2508,
         525
       ],
-      "createdAt": "2026-10-31T14:50:00Z"
+      "createdAt": "2026-10-31T14:50:00Z",
+      "history": "own"
     },
     "swissyai/odebrowser": {
-      "total": 193,
+      "total": 194,
       "months": [
         0,
         0,
@@ -2535,10 +2636,11 @@
         0,
         0,
         0,
-        183,
+        184,
         10
       ],
-      "createdAt": "2026-11-13T23:26:23Z"
+      "createdAt": "2026-11-13T23:26:23Z",
+      "history": "own"
     },
     "tapeo/pola-browser-app": {
       "total": 198,
@@ -2556,7 +2658,8 @@
         0,
         198
       ],
-      "createdAt": "2026-12-17T11:17:22Z"
+      "createdAt": "2026-12-17T11:17:22Z",
+      "history": "own"
     },
     "the-ora/browser": {
       "total": 122,
@@ -2574,10 +2677,11 @@
         0,
         29
       ],
-      "createdAt": "2025-08-09T22:25:31Z"
+      "createdAt": "2025-08-09T22:25:31Z",
+      "history": "own"
     },
     "tielemans-dev/woven": {
-      "total": 8386,
+      "total": 8393,
       "months": [
         0,
         0,
@@ -2588,18 +2692,19 @@
         0,
         0,
         0,
-        1322,
+        1329,
         6533,
         531
       ],
-      "createdAt": "2026-10-24T11:52:00Z"
+      "createdAt": "2026-10-24T11:52:00Z",
+      "history": "own"
     },
     "tienshiao/detour": {
-      "total": 1118,
+      "total": 1130,
       "months": [
         0,
         0,
-        203,
+        215,
         45,
         3,
         0,
@@ -2610,7 +2715,8 @@
         431,
         39
       ],
-      "createdAt": "2026-03-09T09:23:59Z"
+      "createdAt": "2026-03-09T09:23:59Z",
+      "history": "own"
     },
     "tiff75009/arcreborn": {
       "total": 53,
@@ -2628,7 +2734,8 @@
         52,
         1
       ],
-      "createdAt": "2026-11-04T00:15:35Z"
+      "createdAt": "2026-11-04T00:15:35Z",
+      "history": "own"
     },
     "tryatlas/atlas": {
       "total": 2723,
@@ -2646,7 +2753,8 @@
         757,
         14
       ],
-      "createdAt": "2026-05-14T16:48:52Z"
+      "createdAt": "2026-05-14T16:48:52Z",
+      "history": "own"
     },
     "unitybtw/nova-browser": {
       "total": 1135,
@@ -2664,7 +2772,8 @@
         73,
         0
       ],
-      "createdAt": "2026-07-23T13:48:33Z"
+      "createdAt": "2026-07-23T13:48:33Z",
+      "history": "own"
     },
     "upstash/context7": {
       "total": 857,
@@ -2682,10 +2791,11 @@
         177,
         160
       ],
-      "createdAt": "2025-03-26T23:40:39Z"
+      "createdAt": "2025-03-26T23:40:39Z",
+      "history": "own"
     },
     "usezoes/zoes": {
-      "total": 1406,
+      "total": 1430,
       "months": [
         0,
         0,
@@ -2695,12 +2805,13 @@
         0,
         0,
         0,
-        32,
+        56,
         313,
         342,
         719
       ],
-      "createdAt": "2026-09-30T07:35:50Z"
+      "createdAt": "2026-09-30T07:35:50Z",
+      "history": "own"
     },
     "vastsa/PI-Desktop": {
       "total": 8583,
@@ -2718,10 +2829,11 @@
         1240,
         1519
       ],
-      "createdAt": "2023-03-22T14:23:39Z"
+      "createdAt": "2023-03-22T14:23:39Z",
+      "history": "own"
     },
     "visiuun/ark-browser": {
-      "total": 81,
+      "total": 82,
       "months": [
         0,
         0,
@@ -2733,13 +2845,14 @@
         0,
         0,
         0,
-        28,
+        29,
         53
       ],
-      "createdAt": "2026-11-14T16:43:36Z"
+      "createdAt": "2026-11-14T16:43:36Z",
+      "history": "own"
     },
     "yamadashy/repomix": {
-      "total": 3157,
+      "total": 3162,
       "months": [
         160,
         119,
@@ -2752,30 +2865,32 @@
         122,
         138,
         197,
-        941
+        946
       ],
-      "createdAt": "2024-07-13T07:11:32Z"
+      "createdAt": "2024-07-13T07:11:32Z",
+      "history": "own"
     },
     "ybouane/melon": {
-      "total": 1058,
+      "total": 2534,
       "months": [
         0,
         0,
         0,
         0,
         0,
+        387,
         0,
         0,
         0,
-        0,
-        0,
-        10,
+        63,
+        1036,
         1048
       ],
-      "createdAt": "2026-11-30T16:01:52Z"
+      "createdAt": "2026-11-30T16:01:52Z",
+      "history": "own"
     },
     "yenebeb/yarc": {
-      "total": 509,
+      "total": 511,
       "months": [
         0,
         0,
@@ -2787,10 +2902,11 @@
         0,
         0,
         0,
-        276,
+        278,
         233
       ],
-      "createdAt": "2026-11-01T15:30:08Z"
+      "createdAt": "2026-11-01T15:30:08Z",
+      "history": "own"
     },
     "yetanotherbrowser/yab": {
       "total": 215,
@@ -2808,7 +2924,8 @@
         107,
         108
       ],
-      "createdAt": "2026-11-14T23:56:32Z"
+      "createdAt": "2026-11-14T23:56:32Z",
+      "history": "own"
     },
     "ysalitrynskyi/stedding-browser": {
       "total": 1655,
@@ -2826,10 +2943,11 @@
         355,
         642
       ],
-      "createdAt": "2026-08-30T16:09:10Z"
+      "createdAt": "2026-08-30T16:09:10Z",
+      "history": "own"
     },
     "yuvrajangadsingh/camber": {
-      "total": 126,
+      "total": 156,
       "months": [
         0,
         0,
@@ -2840,11 +2958,12 @@
         0,
         0,
         0,
-        53,
+        83,
         70,
         3
       ],
-      "createdAt": "2026-10-26T07:41:20Z"
+      "createdAt": "2026-10-26T07:41:20Z",
+      "history": "own"
     },
     "zed-industries/zed": {
       "total": 7471,
@@ -2862,7 +2981,8 @@
         428,
         257
       ],
-      "createdAt": "2021-02-20T03:01:06Z"
+      "createdAt": "2021-02-20T03:01:06Z",
+      "history": "own"
     },
     "zen-browser/desktop": {
       "total": 1286,
@@ -2880,7 +3000,8 @@
         100,
         134
       ],
-      "createdAt": "2024-03-28T00:05:55Z"
+      "createdAt": "2024-03-28T00:05:55Z",
+      "history": "own"
     },
     "zephium-browser/Zephium": {
       "total": 5698,
@@ -2898,10 +3019,13 @@
         1077,
         350
       ],
-      "createdAt": "2026-06-15T19:55:15Z"
+      "createdAt": "2026-06-15T19:55:15Z",
+      "history": "own"
     }
   },
   "unmeasured": {
-    "by-architect/Dejavu": "GitHub fork: upstream history cannot be separated"
+    "brow-app/brow": "pre-creation history mixes own and upstream commits",
+    "by-architect/Dejavu": "GitHub fork: upstream history cannot be separated",
+    "dr-baker/Arcium-macOS": "pre-creation history mixes own and upstream commits"
   }
 }

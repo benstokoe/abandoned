@@ -39,6 +39,29 @@ const restHeaders = {
   "X-GitHub-Api-Version": "2022-11-28",
 };
 
+// Repos reviewed by hand where the author sample alone misjudges pre-creation history.
+const OWN_HISTORY_OVERRIDES = new Set([
+  "PrefectHQ/fastmcp",
+  "Twigpine/openclaude",
+  "Undermove/meridian-browser",
+  "get-bb/bb",
+  "manaflow-ai/cmux",
+  "amadoubaui/orbe",
+  "nook-browser/Nook",
+  "anomalyco/opencode",
+]);
+const IMPORTED_HISTORY_OVERRIDES = new Set([
+  "Dweep4269/sideraven",
+  "amsultan2010/radian-browser",
+  "sleepyturtler/Haven-Browser",
+  "can1357/oh-my-pi",
+  "QwenLM/qwen-code",
+]);
+
+function authorKey(author) {
+  return (author?.user?.login || author?.name || "").trim().toLowerCase();
+}
+
 function monthWindows(y) {
   const windows = [];
   for (let m = 1; m <= 12; m++) {
@@ -75,13 +98,62 @@ async function fetchMeta(repo) {
         continue;
       }
       const data = await res.json();
-      return { fork: Boolean(data.fork), createdAt: data.created_at ?? null };
+      return { fork: Boolean(data.fork), createdAt: data.created_at ?? null, owner: data.owner?.login ?? null };
     } catch (err) {
       if (attempt === 3) return { error: err.message };
       await sleep(1500 * (attempt + 1));
     }
   }
   return { error: "unreachable" };
+}
+
+async function classifyHistory(repo, meta) {
+  if (meta.fork) return { mode: "fork" };
+  if (OWN_HISTORY_OVERRIDES.has(repo)) return { mode: "own" };
+  if (IMPORTED_HISTORY_OVERRIDES.has(repo)) return { mode: "imported" };
+  const createdMs = meta.createdAt ? new Date(meta.createdAt).getTime() : NaN;
+  if (Number.isNaN(createdMs)) return { mode: "own" };
+  if (createdMs <= Date.UTC(year, 0, 1)) return { mode: "own" };
+  const [owner, name] = repo.split("/");
+  const until = new Date(createdMs - 1000).toISOString();
+  const query = `query { repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) { defaultBranchRef { target { ... on Commit {
+    preCount: history(first: 1, until: ${JSON.stringify(until)}) { totalCount }
+    pre: history(first: 100, until: ${JSON.stringify(until)}) { nodes { author { user { login } name } } }
+    post: history(first: 100, since: ${JSON.stringify(meta.createdAt)}) { nodes { author { user { login } name } } }
+  } } } } }`;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const res = await fetch("https://api.github.com/graphql", {
+        method: "POST",
+        headers: graphHeaders,
+        body: JSON.stringify({ query }),
+      });
+      if (res.status === 401) return { mode: "own", error: "github unauthorized" };
+      if (res.status === 403 || res.status >= 500) {
+        await sleep(1500 * (attempt + 1));
+        continue;
+      }
+      const payload = await res.json().catch(() => null);
+      if (!payload?.data?.repository) return { mode: "own" };
+      const target = payload.data.repository.defaultBranchRef?.target;
+      const preCount = target?.preCount?.totalCount ?? 0;
+      if (preCount === 0) return { mode: "own" };
+      const preNodes = target?.pre?.nodes ?? [];
+      const postNodes = target?.post?.nodes ?? [];
+      if (preNodes.length === 0) return { mode: "imported" };
+      const own = new Set(postNodes.map((c) => authorKey(c.author)).filter(Boolean));
+      if (meta.owner) own.add(meta.owner.toLowerCase());
+      const ownPre = preNodes.filter((c) => own.has(authorKey(c.author))).length;
+      const share = ownPre / preNodes.length;
+      if (share >= 0.5) return { mode: "own", share };
+      if (share <= 0.05) return { mode: "imported", share };
+      return { mode: "ambiguous", share };
+    } catch (err) {
+      if (attempt === 3) return { mode: "own", error: err.message };
+      await sleep(1500 * (attempt + 1));
+    }
+  }
+  return { mode: "own" };
 }
 
 function buildQuery(owner, name, sinceFor) {
@@ -176,21 +248,40 @@ const metas = await runPool(repos, 6, (repo, index) => {
   return fetchMeta(repo);
 });
 
+const classifications = await runPool(repos, 6, async (repo, index) => {
+  const meta = metas[index];
+  if (meta.error || meta.fork) return { mode: meta.error ? "error" : "fork" };
+  if (index % 20 === 0) console.log(`history ${index + 1}/${repos.length} ${repo}`);
+  return classifyHistory(repo, meta);
+});
+
 const commits = {};
 const unmeasured = {};
 const toCount = [];
 repos.forEach((repo, i) => {
   const meta = metas[i];
-  if (meta.error) unmeasured[repo] = meta.error;
-  else if (meta.fork) unmeasured[repo] = "GitHub fork: upstream history cannot be separated";
-  else toCount.push({ repo, createdAt: meta.createdAt });
+  const cls = classifications[i];
+  if (meta.error) {
+    unmeasured[repo] = meta.error;
+  } else if (cls.mode === "fork") {
+    unmeasured[repo] = "GitHub fork: upstream history cannot be separated";
+  } else if (cls.mode === "ambiguous") {
+    unmeasured[repo] = "pre-creation history mixes own and upstream commits";
+  } else {
+    toCount.push({
+      repo,
+      createdAt: meta.createdAt,
+      floor: cls.mode === "imported" ? meta.createdAt : null,
+      history: cls.mode,
+    });
+  }
 });
 
 const counted = await runPool(toCount, 6, async (item, index) => {
   if (index % 20 === 0) console.log(`commits ${index + 1}/${toCount.length} ${item.repo}`);
-  const createdMs = item.createdAt ? new Date(item.createdAt).getTime() : 0;
-  const res = await queryRepo(item.repo, Number.isNaN(createdMs) ? 0 : createdMs);
-  return { repo: item.repo, createdAt: item.createdAt, res };
+  const floorMs = item.floor ? new Date(item.floor).getTime() : 0;
+  const res = await queryRepo(item.repo, Number.isNaN(floorMs) ? 0 : floorMs);
+  return { ...item, res };
 });
 for (const item of counted) {
   if (item.res.months) {
@@ -198,6 +289,7 @@ for (const item of counted) {
       total: item.res.months.reduce((a, b) => a + b, 0),
       months: item.res.months,
       createdAt: item.createdAt,
+      history: item.history,
     };
   } else {
     unmeasured[item.repo] = item.res.error ?? "unmeasured";
@@ -210,7 +302,7 @@ const output = {
   since: `${year}-01-01T00:00:00Z`,
   until: `${year}-12-31T23:59:59Z`,
   source:
-    "GitHub GraphQL default-branch commit history, calendar-month windows (UTC), counted from each repository's creation date onward; GitHub forks are not measured",
+    "GitHub GraphQL default-branch commit history, calendar-month windows (UTC); pre-creation history is kept when authored by the project's own authors and excluded when imported upstream; GitHub forks and mixed histories are not measured",
   methodology: "own-commits",
   months: windows.map((w) => w.key),
   commits,
