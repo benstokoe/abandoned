@@ -133,7 +133,7 @@ const barFill: Record<string, string> = {
     <p class="mt-4 mb-0 font-mono text-[0.75rem] tracking-[0.04em] text-ink-faint">On the evidence · refreshed {formatDate(checks.generatedAt)}</p>
   </section>
 
-  <div class="wrap grid gap-8 pt-8 max-sm:gap-6 max-sm:pt-5">
+  <div class="wrap grid grid-cols-1 gap-8 pt-8 max-sm:gap-6 max-sm:pt-5">
     <section aria-labelledby="freshness-heading">
       <h2 id="freshness-heading" class="m-0 mb-4 font-mono text-[0.75rem] font-normal tracking-[0.14em] text-ink-faint uppercase">Freshness distribution</h2>
       <figure class="m-0">
@@ -163,7 +163,7 @@ const barFill: Record<string, string> = {
       </figure>
     </section>
 
-    <div class="grid grid-cols-[1fr_1fr] items-start gap-x-10 gap-y-8 max-[820px]:grid-cols-1 max-[820px]:gap-6">
+    <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-x-10 gap-y-8 max-[820px]:grid-cols-1 max-[820px]:gap-6">
       <section aria-labelledby="category-heading">
         <h2 id="category-heading" class="m-0 mb-4 font-mono text-[0.75rem] font-normal tracking-[0.14em] text-ink-faint uppercase">By category</h2>
         <div class={tableWrap}>
@@ -231,7 +231,7 @@ const barFill: Record<string, string> = {
       </section>
     </div>
 
-    <div class="grid grid-cols-[1fr_1fr] items-start gap-x-10 gap-y-8 max-[820px]:grid-cols-1 max-[820px]:gap-6">
+    <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-x-10 gap-y-8 max-[820px]:grid-cols-1 max-[820px]:gap-6">
       <section aria-labelledby="starred-heading">
         <h2 id="starred-heading" class="m-0 mb-4 font-mono text-[0.75rem] font-normal tracking-[0.14em] text-ink-faint uppercase">Most starred, abandoned</h2>
         {
