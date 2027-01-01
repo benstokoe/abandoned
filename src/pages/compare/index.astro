@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { badgeClass, freshnessBadgeClass } from "../../lib/ui";
 import {
   CATEGORIES,
   contributorsFor,
@@ -12,7 +13,6 @@ import {
   formatArchived,
   formatDate,
   formatLiveState,
-  freshnessBadgeClass,
   freshnessLabel,
   languagesLabel,
   lastActivityFor,
@@ -42,8 +42,7 @@ const items = projects
     const activityRaw = lastActivityFor(project, evidence);
     const releaseRaw = firstVersionFor(project, evidence);
     const statusKey = !abandonment.observed ? "unobserved" : abandonment.abandoned ? "abandoned" : "pushing";
-    const statusClass =
-      statusKey === "abandoned" ? "badge--abandoned" : statusKey === "pushing" ? "badge--pushing" : "badge--unobserved";
+    const statusClass = badgeClass(statusKey);
     return {
       slug: slugFor(key),
       name: project.name,
@@ -91,6 +90,8 @@ const named = (name: string) => items.find((item) => item.name.toLowerCase() ===
 const defaultA = named("Arc") ?? items[0];
 const defaultB = named("Dia") ?? items.find((item) => item.slug !== defaultA?.slug);
 const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
+const swap =
+  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-rule bg-paper-raised px-3 font-mono text-[0.75rem] tracking-[0.06em] text-ink-soft uppercase transition-[color,border-color,scale] duration-[120ms] hover:border-ink-faint hover:text-ink active:border-ink-faint active:text-ink motion-safe:active:scale-[0.96] max-sm:w-full";
 ---
 
 <Base
@@ -98,23 +99,23 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
   description="Compare two projects side by side: build facts, evidence, freshness and derived status."
   current="compare"
 >
-  <section class="hero wrap">
-    <h1>Compare</h1>
-    <p class="lede">
+  <section class="wrap border-b border-rule pt-16 pb-10 max-sm:pt-7 max-sm:pb-6">
+    <h1 class="m-0 mb-4 max-w-[16ch] font-serif text-[clamp(2.1rem,5vw,3.3rem)] leading-[1.05] font-normal tracking-[-0.015em] text-balance">Compare</h1>
+    <p class="m-0 max-w-[42rem] text-[1.05rem] leading-[1.65] text-ink-soft text-pretty max-sm:text-[1rem] max-sm:leading-[1.55]">
       Set two projects side by side and read their evidence as one ledger. Every field the site records is here, with a
       dash where nothing has been recorded.
     </p>
   </section>
 
-  <section class="compare wrap" aria-label="Compare two projects">
-    <form class="picker" method="get" action={`${base}compare/`} data-compare-form>
-      <div class="pick">
-        <label for="compare-a">
-          <span class="pick-mark" aria-hidden="true">A</span>
+  <section class="wrap pt-8 max-sm:pt-5" aria-label="Compare two projects">
+    <form class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-x-4 gap-y-3 max-sm:grid-cols-1 max-sm:gap-3" method="get" action={`${base}compare/`} data-compare-form>
+      <div class="flex min-w-0 flex-col gap-2">
+        <label class="inline-flex items-center gap-2 font-mono text-[0.75rem] tracking-[0.1em] text-ink-faint uppercase" for="compare-a">
+          <span class="inline-grid size-[1.35rem] place-items-center rounded-full border border-rule bg-paper-raised font-mono text-[0.75rem] tracking-[0] text-ink-soft" aria-hidden="true">A</span>
           Project A
         </label>
-        <span class="select-wrap">
-          <select id="compare-a" name="a" data-compare-select="a">
+        <span class="relative block">
+          <select class="min-h-11 w-full cursor-pointer appearance-none rounded-[3px] border border-rule bg-paper-raised py-2 pr-8 pl-3 font-mono text-[0.88rem] text-ink [text-overflow:ellipsis] transition-colors duration-[120ms] hover:border-ink-faint" id="compare-a" name="a" data-compare-select="a">
             {
               groups.map((group) => (
                 <optgroup label={group.category}>
@@ -125,26 +126,26 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
               ))
             }
           </select>
-          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <svg class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-ink-faint" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
             <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" />
           </svg>
         </span>
       </div>
 
-      <button type="button" class="swap-btn" data-compare-swap>
-        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <button type="button" class={swap} data-compare-swap>
+        <svg class="size-4 fill-none stroke-current stroke-[1.4] [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
           <path d="M3 5.5h9.5M10 3l2.5 2.5L10 8M13 10.5H3.5M6 8l-2.5 2.5L6 13" />
         </svg>
         <span>Swap</span>
       </button>
 
-      <div class="pick">
-        <label for="compare-b">
-          <span class="pick-mark" aria-hidden="true">B</span>
+      <div class="flex min-w-0 flex-col gap-2">
+        <label class="inline-flex items-center gap-2 font-mono text-[0.75rem] tracking-[0.1em] text-ink-faint uppercase" for="compare-b">
+          <span class="inline-grid size-[1.35rem] place-items-center rounded-full border border-rule bg-paper-raised font-mono text-[0.75rem] tracking-[0] text-ink-soft" aria-hidden="true">B</span>
           Project B
         </label>
-        <span class="select-wrap">
-          <select id="compare-b" name="b" data-compare-select="b">
+        <span class="relative block">
+          <select class="min-h-11 w-full cursor-pointer appearance-none rounded-[3px] border border-rule bg-paper-raised py-2 pr-8 pl-3 font-mono text-[0.88rem] text-ink [text-overflow:ellipsis] transition-colors duration-[120ms] hover:border-ink-faint" id="compare-b" name="b" data-compare-select="b">
             {
               groups.map((group) => (
                 <optgroup label={group.category}>
@@ -155,38 +156,38 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
               ))
             }
           </select>
-          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <svg class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-ink-faint" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
             <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" />
           </svg>
         </span>
       </div>
 
       <noscript>
-        <button type="submit" class="swap-btn">Compare</button>
+        <button type="submit" class={swap}>Compare</button>
       </noscript>
     </form>
 
-    <p class="compare-summary" role="status" aria-live="polite" data-compare-summary></p>
+    <p class="mt-5 mb-0 min-h-[1.2em] font-mono text-[0.75rem] tracking-[0.04em] text-ink-faint" role="status" aria-live="polite" data-compare-summary></p>
 
-    <div class="table-wrap">
-      <table class="compare-table">
-        <caption class="visually-hidden" data-compare-caption>
+    <div class="mt-4 overflow-hidden rounded-[4px] border border-rule bg-paper-raised">
+      <table class="w-full table-fixed border-collapse font-mono text-[0.84rem] tabular-nums max-sm:text-[0.75rem]">
+        <caption class="sr-only" data-compare-caption>
           Side-by-side comparison
         </caption>
         <thead>
           <tr>
-            <th scope="col"><span class="visually-hidden">Field</span></th>
-            <th scope="col" data-compare-head="a"></th>
-            <th scope="col" data-compare-head="b"></th>
+            <th class="w-[23%] border-b border-rule bg-paper px-4 py-3 text-left align-bottom text-[0.75rem] font-normal whitespace-normal [overflow-wrap:anywhere] max-[720px]:w-[26%] max-sm:w-[31%] max-sm:px-2" scope="col"><span class="sr-only">Field</span></th>
+            <th class="border-b border-rule bg-paper px-4 py-3 text-left align-bottom text-[0.75rem] font-normal whitespace-normal [overflow-wrap:anywhere] max-sm:px-2" scope="col" data-compare-head="a"></th>
+            <th class="border-b border-rule bg-paper px-4 py-3 text-left align-bottom text-[0.75rem] font-normal whitespace-normal [overflow-wrap:anywhere] max-sm:px-2" scope="col" data-compare-head="b"></th>
           </tr>
         </thead>
         <tbody data-compare-rows></tbody>
       </table>
     </div>
 
-    <p class="fine">
+    <p class="mt-4 mb-0 max-w-[56ch] text-[0.85rem] leading-[1.6] text-ink-soft text-pretty">
       Derived status uses the default three-month abandonment window. A dot marks a field where the two entries differ;
-      “—” means nothing is recorded. <a href={`${base}method/`}>Read the method</a>.
+      “—” means nothing is recorded. <a class="text-ink underline decoration-ink-faint underline-offset-[3px]" href={`${base}method/`}>Read the method</a>.
     </p>
   </section>
 
@@ -243,13 +244,13 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
       const cell = (main, sub) => {
         const fragment = document.createDocumentFragment();
         const mainEl = document.createElement("span");
-        mainEl.className = "cell-main";
+        mainEl.className = "block";
         if (main instanceof Node) mainEl.appendChild(main);
         else mainEl.textContent = main;
         fragment.appendChild(mainEl);
         if (sub) {
           const subEl = document.createElement("span");
-          subEl.className = "cell-sub";
+          subEl.className = "mt-1 block font-sans text-[0.8rem] text-ink-faint max-sm:text-[0.75rem]";
           subEl.textContent = sub;
           fragment.appendChild(subEl);
         }
@@ -258,7 +259,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
 
       const badge = (label, cls, title) => {
         const el = document.createElement("span");
-        el.className = `badge ${cls}`;
+        el.className = `${cls} align-middle max-sm:px-2 max-sm:tracking-[0.04em] max-sm:whitespace-normal`;
         el.textContent = label;
         if (title) el.title = title;
         return el;
@@ -267,12 +268,13 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
       const successorsCell = (project) => {
         if (!project.successors || project.successors.length === 0) return DASH;
         const wrap = document.createElement("span");
-        wrap.className = "successor-list";
+        wrap.className = "";
         project.successors.forEach((successor, index) => {
           if (index > 0) wrap.appendChild(document.createTextNode(", "));
           if (successor.slug) {
             const link = document.createElement("a");
             link.href = `${basePath}projects/${successor.slug}/`;
+            link.className = "text-accent underline [text-decoration-color:color-mix(in_srgb,var(--color-accent)_45%,transparent)] underline-offset-[3px] hover:[text-decoration-color:var(--color-accent)]";
             link.textContent = successor.name;
             wrap.appendChild(link);
           } else {
@@ -447,6 +449,7 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
         el.textContent = "";
         const link = document.createElement("a");
         link.href = `${basePath}projects/${p.slug}/`;
+        link.className = "border-b border-transparent font-serif text-[1.12rem] leading-[1.2] text-ink no-underline hover:border-ink-faint max-sm:text-[0.98rem]";
         link.textContent = p.name;
         el.appendChild(link);
       };
@@ -465,19 +468,20 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
           const ra = rawValue(row.key, a);
           const rb = rawValue(row.key, b);
           const differs = ra !== rb;
-          tr.className = "compare-row";
+          tr.className = "[&:last-child>th]:border-b-0 [&:last-child>td]:border-b-0";
           if (differs) tr.dataset.differs = "true";
 
           const th = document.createElement("th");
+          th.className = "border-b border-rule px-4 py-3 text-left align-top text-[0.75rem] font-normal tracking-[0.08em] text-ink-faint uppercase [overflow-wrap:anywhere] max-sm:px-2 max-sm:tracking-[0.04em] max-sm:[overflow-wrap:normal] max-sm:[word-break:normal]";
           th.scope = "row";
           if (row.title) th.title = row.title;
           if (differs) {
             const dot = document.createElement("span");
-            dot.className = "diff-dot";
+            dot.className = "mr-2 inline-block size-[0.36rem] rounded-full bg-accent align-[0.1em]";
             dot.setAttribute("aria-hidden", "true");
             th.appendChild(dot);
             const hidden = document.createElement("span");
-            hidden.className = "visually-hidden";
+            hidden.className = "sr-only";
             hidden.textContent = " (differs)";
             th.appendChild(hidden);
           }
@@ -488,7 +492,8 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
 
           for (const project of [a, b]) {
             const td = document.createElement("td");
-            if (differs) td.className = "is-different";
+            td.className = "border-b border-l border-rule px-4 py-3 align-top leading-[1.45] [overflow-wrap:anywhere] max-sm:px-2";
+            if (differs) td.classList.add("bg-[color-mix(in_srgb,var(--color-accent)_3.5%,transparent)]");
             td.appendChild(row.render(project));
             tr.appendChild(td);
           }
@@ -534,318 +539,3 @@ const compareData = JSON.stringify(items).replace(/</g, "\\u003c");
   </script>
 </Base>
 
-<style>
-  .hero {
-    padding: var(--space-16) 0 var(--space-10);
-    border-bottom: 1px solid var(--rule);
-  }
-  .hero h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2.1rem, 5vw, 3.3rem);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    margin: 0 0 var(--space-4);
-    max-width: 16ch;
-    text-wrap: balance;
-  }
-  .lede {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    max-width: 42rem;
-    margin: 0;
-    text-wrap: pretty;
-  }
-  .compare {
-    padding-top: var(--space-8);
-  }
-  .picker {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: end;
-    gap: var(--space-3) var(--space-4);
-  }
-  .pick {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    min-width: 0;
-  }
-  .pick label {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .pick-mark {
-    display: inline-grid;
-    place-items: center;
-    width: 1.35rem;
-    height: 1.35rem;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: var(--paper-raised);
-    color: var(--ink-soft);
-    font-size: 0.75rem;
-    letter-spacing: 0;
-  }
-  .select-wrap {
-    position: relative;
-    display: block;
-  }
-  .select-wrap select {
-    width: 100%;
-    appearance: none;
-    min-height: 44px;
-    padding: var(--space-2) var(--space-8) var(--space-2) var(--space-3);
-    font-family: var(--mono);
-    font-size: 0.88rem;
-    color: var(--ink);
-    background: var(--paper-raised);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    cursor: pointer;
-    text-overflow: ellipsis;
-    transition:
-      color 120ms ease,
-      border-color 120ms ease;
-  }
-  .select-wrap svg {
-    position: absolute;
-    top: 50%;
-    right: var(--space-3);
-    transform: translateY(-50%);
-    color: var(--ink-faint);
-    pointer-events: none;
-  }
-  .swap-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2);
-    min-height: 44px;
-    padding: 0 var(--space-3);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    background: var(--paper-raised);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    cursor: pointer;
-    transition:
-      color 120ms ease,
-      border-color 120ms ease,
-      scale 150ms ease-out;
-  }
-  .swap-btn svg {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .swap-btn:active {
-    color: var(--ink);
-    border-color: var(--ink-faint);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .swap-btn:hover {
-      color: var(--ink);
-      border-color: var(--ink-faint);
-    }
-    .select-wrap select:hover {
-      border-color: var(--ink-faint);
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .swap-btn:active {
-      scale: 0.96;
-    }
-  }
-  .compare-summary {
-    margin: var(--space-5) 0 0;
-    min-height: 1.2em;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--ink-faint);
-  }
-  .table-wrap {
-    margin-top: var(--space-4);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--paper-raised);
-    overflow: hidden;
-  }
-  .compare-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-    font-family: var(--mono);
-    font-size: 0.84rem;
-    font-variant-numeric: tabular-nums;
-  }
-  .compare-table col {
-    width: 100%;
-  }
-  .compare-table thead th {
-    vertical-align: bottom;
-    padding: var(--space-3) var(--space-4);
-    border-bottom: 1px solid var(--rule);
-    background: var(--paper);
-    text-align: left;
-    font-weight: 400;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-  .compare-table thead th:first-child {
-    width: 23%;
-  }
-  .compare-table thead th a {
-    font-family: var(--serif);
-    font-size: 1.12rem;
-    line-height: 1.2;
-    color: var(--ink);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .compare-table thead th a:hover {
-      border-bottom-color: var(--ink-faint);
-    }
-  }
-  .compare-table :global(tbody th) {
-    vertical-align: top;
-    padding: var(--space-3) var(--space-4);
-    border-bottom: 1px solid var(--rule);
-    text-align: left;
-    font-weight: 400;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    overflow-wrap: anywhere;
-  }
-  .compare-table :global(td) {
-    vertical-align: top;
-    padding: var(--space-3) var(--space-4);
-    border-bottom: 1px solid var(--rule);
-    border-left: 1px solid var(--rule);
-    line-height: 1.45;
-    overflow-wrap: anywhere;
-  }
-  .compare-table :global(tbody tr:last-child th),
-  .compare-table :global(tbody tr:last-child td) {
-    border-bottom: 0;
-  }
-  .compare-table :global(td.is-different) {
-    background: color-mix(in srgb, var(--accent) 3.5%, transparent);
-  }
-  .compare-table :global(.diff-dot) {
-    display: inline-block;
-    width: 0.36rem;
-    height: 0.36rem;
-    margin-right: var(--space-2);
-    border-radius: 50%;
-    background: var(--accent);
-    vertical-align: 0.1em;
-  }
-  :global(.cell-main) {
-    display: block;
-  }
-  :global(.cell-sub) {
-    display: block;
-    margin-top: var(--space-1);
-    font-family: var(--sans);
-    font-size: 0.8rem;
-    color: var(--ink-faint);
-  }
-  .compare-table :global(.badge) {
-    vertical-align: middle;
-  }
-  :global(.successor-list a) {
-    color: var(--accent);
-    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-    text-underline-offset: 3px;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    :global(.successor-list a:hover) {
-      text-decoration-color: var(--accent);
-    }
-  }
-  .fine {
-    margin: var(--space-4) 0 0;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    max-width: 56ch;
-    text-wrap: pretty;
-  }
-  .fine a {
-    color: var(--ink);
-    text-decoration-color: var(--ink-faint);
-    text-underline-offset: 3px;
-  }
-  @media (max-width: 720px) {
-    .compare-table thead th:first-child {
-      width: 26%;
-    }
-  }
-  @media (max-width: 640px) {
-    .hero {
-      padding: var(--space-7) 0 var(--space-6);
-    }
-    .lede {
-      font-size: 1rem;
-      line-height: 1.55;
-    }
-    .compare {
-      padding-top: var(--space-5);
-    }
-    .picker {
-      grid-template-columns: 1fr;
-      gap: var(--space-3);
-    }
-    .swap-btn {
-      width: 100%;
-    }
-    .compare-table {
-      font-size: 0.75rem;
-    }
-    .compare-table thead th {
-      padding: var(--space-3) var(--space-2);
-    }
-    .compare-table thead th:first-child {
-      width: 31%;
-    }
-    .compare-table thead th a {
-      font-size: 0.98rem;
-    }
-    .compare-table :global(tbody th),
-    .compare-table :global(td) {
-      padding: var(--space-2);
-    }
-    .compare-table :global(tbody th) {
-      letter-spacing: 0.04em;
-      overflow-wrap: normal;
-      word-break: normal;
-    }
-    :global(.cell-sub) {
-      font-size: 0.75rem;
-    }
-    .compare-table :global(.badge) {
-      padding: var(--space-1) var(--space-2);
-      letter-spacing: 0.04em;
-      white-space: normal;
-    }
-  }
-</style>

@@ -7,6 +7,7 @@ import {
   signalLabel,
 } from "../lib/model";
 import { buildTimeline, type TimelineEvent } from "../lib/timeline";
+import { eyebrow } from "../lib/ui";
 
 const base = import.meta.env.BASE_URL;
 const timeline = buildTimeline();
@@ -32,6 +33,9 @@ const kindHeading: Record<string, string> = {
 };
 
 const kindOrder = ["quiet", "revived", "started"] as const;
+const groupTone: Record<string, string> = { quiet: "text-accent", revived: "text-moss", started: "text-ink-soft" };
+const chip =
+  "group inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border border-rule bg-paper-raised px-3 font-mono text-[0.75rem] tracking-[0.06em] text-ink-soft uppercase transition-[color,border-color,background-color,scale] duration-[120ms] hover:border-ink-faint hover:text-ink active:border-ink-faint active:text-ink aria-pressed:border-ink-faint aria-pressed:bg-[color-mix(in_srgb,var(--color-ink)_7%,var(--color-paper-raised))] aria-pressed:text-ink motion-safe:active:scale-[0.96] max-sm:min-h-11";
 ---
 
 <Base
@@ -39,14 +43,14 @@ const kindOrder = ["quiet", "revived", "started"] as const;
   description="Month by month: when projects in the collection went quiet, came back or started, derived from last activity and repository creation."
   current="timeline"
 >
-  <section class="hero wrap">
-    <p class="eyebrow">Timeline</p>
-    <h1>When things went quiet.</h1>
-    <p class="lede">
+  <section class="wrap border-b border-rule pt-16 pb-10 max-sm:pt-7 max-sm:pb-6">
+    <p class={`${eyebrow} m-0 mb-2`}>Timeline</p>
+    <h1 class="m-0 mb-4 max-w-[16ch] font-serif text-[clamp(2.1rem,5vw,3.3rem)] leading-[1.05] font-normal tracking-[-0.015em] text-balance">When things went quiet.</h1>
+    <p class="m-0 max-w-[42rem] text-[1.05rem] leading-[1.65] text-ink-soft text-pretty max-sm:text-[1rem] max-sm:leading-[1.55]">
       Every project that went quiet, came back or started, placed in the month it happened. Read from last activity,
       repository creation and the daily evidence snapshots — no month is invented.
     </p>
-    <p class="hero-note">
+    <p class="mt-4 mb-0 font-mono text-[0.75rem] leading-[1.6] tracking-[0.04em] text-ink-faint">
       {
         quiet === 0 && revived === 0 ? (
           <>No project currently carries a quiet or revived month.</>
@@ -67,98 +71,99 @@ const kindOrder = ["quiet", "revived", "started"] as const;
     </p>
   </section>
 
-  <div class="timeline-wrap wrap">
+  <div class="wrap pt-8 max-sm:pt-5">
     {
       timeline.years.length === 0 ? (
-        <p class="empty">
+        <p class="max-w-[44rem] text-[0.95rem] leading-[1.6] text-ink-soft">
           No dated evidence is recorded yet, so there is no timeline to draw. The collection has {timeline.totalProjects}{" "}
           projects and every event here comes from a recorded date.
         </p>
       ) : (
         <>
-          <div class="controls" role="group" aria-label="Filter timeline by category">
-            <button type="button" class="chip" data-cat-filter="All" aria-pressed="true">
-              All<span class="chip-count">{timeline.events.length}</span>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter timeline by category">
+            <button type="button" class={chip} data-cat-filter="All" aria-pressed="true">
+              All<span class="tabular-nums text-ink-faint group-aria-pressed:text-ink-soft">{timeline.events.length}</span>
             </button>
             {timeline.categories.map((item) => (
-              <button type="button" class="chip" data-cat-filter={item.category} aria-pressed="false">
+              <button type="button" class={chip} data-cat-filter={item.category} aria-pressed="false">
                 {item.category}
-                <span class="chip-count">{item.count}</span>
+                <span class="tabular-nums text-ink-faint group-aria-pressed:text-ink-soft">{item.count}</span>
               </button>
             ))}
           </div>
-          <p class="status" data-timeline-status aria-live="polite">
+          <p class="mt-3 mb-6 font-mono text-[0.75rem] tracking-[0.05em] text-ink-faint tabular-nums" data-timeline-status aria-live="polite">
             Showing {timeline.events.length} of {timeline.events.length} events
           </p>
 
-          <ol class="timeline">
+          <ol class="m-0 list-none p-0">
             {timeline.years.map((year) => (
-              <li class="year-item" data-year={year.year}>
-                <div class="year-rail">
-                  <h2 class="year-label">{year.year}</h2>
-                  <p class="year-counts">
+              <li class="grid grid-cols-[8.5rem_minmax(0,1fr)] pb-10 max-[880px]:grid-cols-1 max-[880px]:gap-y-3 [&[hidden]]:hidden" data-year={year.year}>
+                <div class="sticky top-6 self-start pr-5 max-[880px]:static max-[880px]:flex max-[880px]:flex-wrap max-[880px]:items-baseline max-[880px]:gap-x-3 max-[880px]:gap-y-1 max-[880px]:pr-0">
+                  <h2 class="m-0 font-serif text-[2.1rem] leading-none font-normal tracking-[-0.02em] tabular-nums max-[880px]:text-[1.75rem]">{year.year}</h2>
+                  <p class="mt-2 mb-0 flex flex-col gap-1 font-mono text-[0.75rem] tracking-[0.04em] text-ink-faint tabular-nums max-[880px]:mt-0 max-[880px]:flex-row max-[880px]:flex-wrap max-[880px]:gap-x-3 max-[880px]:gap-y-1">
                     {year.counts.quiet > 0 && (
-                      <span data-year-count="quiet">
+                      <span class="[&[hidden]]:hidden" data-year-count="quiet">
                         {year.counts.quiet} quiet
                       </span>
                     )}
                     {year.counts.revived > 0 && (
-                      <span data-year-count="revived">
+                      <span class="[&[hidden]]:hidden" data-year-count="revived">
                         {year.counts.revived} revived
                       </span>
                     )}
                     <span data-year-count="started">{year.counts.started} started</span>
                   </p>
                 </div>
-                <div class="year-months">
+                <div class="min-w-0 border-l border-rule pl-6 max-[880px]:pl-5">
                   {year.months.map((month) => {
                     const quietInMonth = month.counts.quiet > 0;
                     const revivedInMonth = month.counts.revived > 0;
-                    const marker = quietInMonth ? "marker--quiet" : revivedInMonth ? "marker--revived" : "";
+                    const marker = quietInMonth ? "bg-accent" : revivedInMonth ? "bg-moss" : "bg-ink-faint";
                     return (
-                      <section class="month" data-month={month.key} aria-labelledby={`month-${month.key}`}>
-                        <header class="month-head">
-                          <span class:list={["month-marker", marker]} aria-hidden="true" />
-                          <h3 id={`month-${month.key}`} class="month-name">
+                      <section class="[&+&]:mt-8 [&[hidden]]:hidden" data-month={month.key} aria-labelledby={`month-${month.key}`}>
+                        <header class="sticky top-0 z-2 mb-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-rule bg-paper py-2 max-sm:items-center max-sm:py-3">
+                          <span class={`absolute left-[calc(-1*1.5rem_-_4px)] top-[1.05rem] size-[7px] rounded-full shadow-[0_0_0_3px_var(--color-paper)] max-[880px]:left-[calc(-1*1.25rem_-_4px)] max-sm:top-[1.15rem] ${marker}`} aria-hidden="true" />
+                          <h3 id={`month-${month.key}`} class="m-0 font-serif text-[1.15rem] leading-[1.2] font-normal">
                             {month.label}
                           </h3>
-                          <p class="month-summary">
+                          <p class="m-0 ml-auto flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.75rem] tracking-[0.04em] text-ink-faint tabular-nums max-sm:ml-0 max-sm:basis-full">
                             {kindOrder.map((kind) => (
                               <span
-                                class:list={["month-count", `month-count--${kind}`, month.counts[kind] === 0 && "is-zero"]}
+                                class={`${kind === "quiet" ? "text-accent" : kind === "revived" ? "text-moss" : ""} [&[hidden]]:hidden`}
                                 data-month-count={kind}
+                                hidden={month.counts[kind] === 0}
                               >
                                 {month.counts[kind]} {kind}
                               </span>
                             ))}
                           </p>
                         </header>
-                        <div class="month-body">
+                        <div>
                           {kindOrder.map((kind) => {
                             const list = month.events.filter((event) => event.kind === kind);
                             if (list.length === 0) return null;
                             return (
-                              <div class:list={["group", `group--${kind}`]} data-group={kind}>
-                                <h4 class="group-head">
+                              <div class="[&+&]:mt-3" data-group={kind}>
+                                <h4 class={`m-0 mt-2 mb-1 flex items-center gap-2 font-mono text-[0.75rem] font-normal tracking-[0.1em] uppercase ${groupTone[kind]}`}>
                                   <span>{kindHeading[kind]}</span>
-                                  <span class="group-count" data-group-count>
+                                  <span class="text-ink-faint tabular-nums" data-group-count>
                                     {list.length}
                                   </span>
                                 </h4>
-                                <ul class:list={["events", kind === "started" && "events--started"]}>
+                                <ul class:list={["m-0 list-none p-0", kind === "started" && "grid grid-cols-2 gap-x-7 max-[720px]:grid-cols-1"]}>
                                   {list.map((event) => (
-                                    <li class:list={["event", `event--${kind}`]} data-category={event.project.category}>
-                                      <a class="event-link" href={`${base}projects/${event.slug}/`}>
-                                        <span class="event-name">{event.project.name}</span>
-                                        <span class="event-day">{dayLabel(event.date)}</span>
-                                        <span class="event-meta">
-                                          <span class="event-cat">{event.project.category}</span>
+                                    <li class:list={["border-b border-rule [&[hidden]]:hidden", kind === "started" && "min-w-0"]} data-category={event.project.category} data-event>
+                                      <a class:list={["group text-ink no-underline", kind === "started" ? "flex min-h-9 items-baseline gap-x-2 py-2 max-sm:min-h-11" : "grid min-h-10 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-2 max-sm:min-h-11 max-sm:py-3"]} href={`${base}projects/${event.slug}/`}>
+                                        <span class:list={["font-serif leading-[1.3] group-hover:text-accent", kind === "started" ? "flex-auto text-[0.95rem]" : "col-start-1 row-start-1 text-[1rem]"]}>{event.project.name}</span>
+                                        <span class:list={["whitespace-nowrap font-mono text-[0.75rem] text-ink-faint tabular-nums", kind === "started" ? "order-3 flex-none" : "col-start-2 row-start-1 justify-self-end"]}>{dayLabel(event.date)}</span>
+                                        <span class:list={["font-mono text-[0.75rem] leading-[1.4] tracking-[0.03em] text-ink-faint", kind === "started" ? "order-2 min-w-0 flex-auto" : "col-start-1 col-end-3 row-start-2"]}>
+                                          <span class="tracking-[0.06em] uppercase">{event.project.category}</span>
                                           {metaFor(event) && (
                                             <>
-                                              <span class="event-sep" aria-hidden="true">
+                                              <span class="mx-1" aria-hidden="true">
                                                 ·
                                               </span>
-                                              <span class="event-detail">{metaFor(event)}</span>
+                                              <span class={kind === "quiet" ? "text-ink-soft" : undefined}>{metaFor(event)}</span>
                                             </>
                                           )}
                                         </span>
@@ -178,28 +183,28 @@ const kindOrder = ["quiet", "revived", "started"] as const;
             ))}
           </ol>
 
-          <section class="how" aria-labelledby="how-heading">
-            <h2 id="how-heading">How the months are read</h2>
-            <dl>
-              <div>
-                <dt>Went quiet</dt>
-                <dd>
+          <section class="mt-10 max-w-[50rem] border-t border-rule pt-8" aria-labelledby="how-heading">
+            <h2 id="how-heading" class="m-0 mb-4 font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase">How the months are read</h2>
+            <dl class="m-0">
+              <div class="border-b border-rule py-3 last:border-b-0">
+                <dt class="font-mono text-[0.82rem] text-ink">Went quiet</dt>
+                <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.55] text-ink-soft text-pretty">
                   The month of a project's last activity, shown only when it is abandoned by the default {defaultWindowLabel}{" "}
                   window — repository archived, no push past the window, or live site down. {quiet} of{" "}
                   {timeline.totalProjects} projects currently qualify, so the quiet record is short.
                 </dd>
               </div>
-              <div>
-                <dt>Revived</dt>
-                <dd>
+              <div class="border-b border-rule py-3 last:border-b-0">
+                <dt class="font-mono text-[0.82rem] text-ink">Revived</dt>
+                <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.55] text-ink-soft text-pretty">
                   A project recorded as stale in an earlier check that later received a new push, dated to that push.
                   Daily checks are only kept from {formatDate(timeline.historyStart)}, so revival can only appear once
                   history has a stale snapshot followed by a push.
                 </dd>
               </div>
-              <div>
-                <dt>Started</dt>
-                <dd>
+              <div class="border-b border-rule py-3 last:border-b-0">
+                <dt class="font-mono text-[0.82rem] text-ink">Started</dt>
+                <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.55] text-ink-soft text-pretty">
                   The month the repository was created, or the project first released when it has no repository.
                   {undated > 0 && <> {undated} of {timeline.totalProjects} projects have no recorded start date and are left out.</>}{" "}
                   Months with no recorded events are left out rather than drawn empty; the timeline runs from{" "}
@@ -207,18 +212,18 @@ const kindOrder = ["quiet", "revived", "started"] as const;
                 </dd>
               </div>
             </dl>
-            <p class="how-note">
-              The full definitions are on the <a href={`${base}method/#timeline`}>method page</a>.
+            <p class="mt-3 mb-0 text-[0.85rem] text-ink-soft">
+              The full definitions are on the <a class="text-ink-soft underline decoration-rule underline-offset-2 hover:text-ink" href={`${base}method/#timeline`}>method page</a>.
             </p>
           </section>
 
           <script is:inline>
             (() => {
               const chips = Array.from(document.querySelectorAll("[data-cat-filter]"));
-              const rows = Array.from(document.querySelectorAll(".event"));
-              const groups = Array.from(document.querySelectorAll(".group"));
-              const months = Array.from(document.querySelectorAll(".month"));
-              const years = Array.from(document.querySelectorAll(".year-item"));
+              const rows = Array.from(document.querySelectorAll("[data-event]"));
+              const groups = Array.from(document.querySelectorAll("[data-group]"));
+              const months = Array.from(document.querySelectorAll("[data-month]"));
+              const years = Array.from(document.querySelectorAll("[data-year]"));
               const status = document.querySelector("[data-timeline-status]");
               const kinds = ["quiet", "revived", "started"];
 
@@ -240,7 +245,7 @@ const kindOrder = ["quiet", "revived", "started"] as const;
                   if (show) visible += 1;
                 }
                 for (const group of groups) {
-                  const count = group.querySelectorAll(".event:not([hidden])").length;
+                  const count = group.querySelectorAll("[data-event]:not([hidden])").length;
                   group.hidden = count === 0;
                   const countEl = group.querySelector("[data-group-count]");
                   if (countEl) countEl.textContent = String(count);
@@ -248,19 +253,19 @@ const kindOrder = ["quiet", "revived", "started"] as const;
                 for (const month of months) {
                   let monthVisible = 0;
                   for (const kind of kinds) {
-                    const count = month.querySelectorAll(".group--" + kind + " .event:not([hidden])").length;
+                    const count = month.querySelectorAll('[data-group="' + kind + '"] [data-event]:not([hidden])').length;
                     monthVisible += count;
                     const countEl = month.querySelector('[data-month-count="' + kind + '"]');
                     if (!countEl) continue;
                     countEl.textContent = count + " " + kind;
-                    countEl.classList.toggle("is-zero", count === 0);
+                    countEl.hidden = count === 0;
                   }
                   month.hidden = monthVisible === 0;
                 }
                 for (const year of years) {
                   let yearVisible = 0;
                   for (const kind of kinds) {
-                    const count = year.querySelectorAll(".group--" + kind + " .event:not([hidden])").length;
+                    const count = year.querySelectorAll('[data-group="' + kind + '"] [data-event]:not([hidden])').length;
                     yearVisible += count;
                     const countEl = year.querySelector('[data-year-count="' + kind + '"]');
                     if (countEl) {
@@ -306,443 +311,3 @@ const kindOrder = ["quiet", "revived", "started"] as const;
   </div>
 </Base>
 
-<style>
-  .hero {
-    padding: var(--space-16) 0 var(--space-10);
-    border-bottom: 1px solid var(--rule);
-  }
-  .hero h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2.1rem, 5vw, 3.3rem);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    margin: 0 0 var(--space-4);
-    max-width: 16ch;
-    text-wrap: balance;
-  }
-  .lede {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    max-width: 42rem;
-    margin: 0;
-    text-wrap: pretty;
-  }
-  .hero-note {
-    margin: var(--space-4) 0 0;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--ink-faint);
-    line-height: 1.6;
-  }
-  .timeline-wrap {
-    padding-top: var(--space-8);
-  }
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: 36px;
-    padding: 0 var(--space-3);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    background: var(--paper-raised);
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    cursor: pointer;
-    transition:
-      color 120ms ease,
-      border-color 120ms ease,
-      background-color 120ms ease,
-      scale 150ms ease-out;
-  }
-  .chip[aria-pressed="true"] {
-    color: var(--ink);
-    border-color: var(--ink-faint);
-    background: color-mix(in srgb, var(--ink) 7%, var(--paper-raised));
-  }
-  .chip:active {
-    color: var(--ink);
-    border-color: var(--ink-faint);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .chip:hover {
-      color: var(--ink);
-      border-color: var(--ink-faint);
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .chip:active {
-      scale: 0.96;
-    }
-  }
-  .chip-count {
-    font-variant-numeric: tabular-nums;
-    color: var(--ink-faint);
-  }
-  .chip[aria-pressed="true"] .chip-count {
-    color: var(--ink-soft);
-  }
-  .status {
-    margin: var(--space-3) 0 var(--space-6);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
-  }
-  .empty {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    max-width: 44rem;
-  }
-  .timeline {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .year-item {
-    display: grid;
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-    column-gap: 0;
-    padding-bottom: var(--space-10);
-  }
-  .year-rail {
-    position: sticky;
-    top: 1.5rem;
-    align-self: start;
-    padding-right: var(--space-5);
-  }
-  .year-label {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 2.1rem;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    margin: 0;
-    font-variant-numeric: tabular-nums;
-  }
-  .year-counts {
-    margin: var(--space-2) 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
-  }
-  .year-months {
-    border-left: 1px solid var(--rule);
-    padding-left: var(--space-6);
-    min-width: 0;
-  }
-  .month + .month {
-    margin-top: var(--space-8);
-  }
-  .month-head {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-3);
-    padding: var(--space-2) 0;
-    margin-bottom: var(--space-1);
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule);
-  }
-  .month-marker {
-    position: absolute;
-    left: calc(-1 * var(--space-6) - 4px);
-    top: 1.05rem;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--ink-faint);
-    box-shadow: 0 0 0 3px var(--paper);
-  }
-  .month-marker.marker--quiet {
-    background: var(--accent);
-  }
-  .month-marker.marker--revived {
-    background: var(--moss);
-  }
-  .month-name {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 1.15rem;
-    line-height: 1.2;
-    margin: 0;
-  }
-  .month-summary {
-    margin: 0 0 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-3);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
-  }
-  .month-count--quiet:not(.is-zero) {
-    color: var(--accent);
-  }
-  .month-count--revived:not(.is-zero) {
-    color: var(--moss);
-  }
-  .month-count.is-zero {
-    display: none;
-  }
-  .group + .group {
-    margin-top: var(--space-3);
-  }
-  .group-head {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin: var(--space-2) 0 var(--space-1);
-    font-family: var(--mono);
-    font-weight: 400;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-  .group-count {
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
-  }
-  .group--quiet .group-head {
-    color: var(--accent);
-  }
-  .group--revived .group-head {
-    color: var(--moss);
-  }
-  .events {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .event {
-    border-bottom: 1px solid var(--rule);
-  }
-  .event[hidden] {
-    display: none;
-  }
-  .event-link {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    column-gap: var(--space-4);
-    min-height: 40px;
-    padding: var(--space-2) 0;
-    text-decoration: none;
-    color: var(--ink);
-  }
-  .event-name {
-    grid-column: 1;
-    grid-row: 1;
-    font-family: var(--serif);
-    font-size: 1rem;
-    line-height: 1.3;
-  }
-  .event-meta {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.03em;
-    color: var(--ink-faint);
-    line-height: 1.4;
-  }
-
-  .event-cat {
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-  .event-sep {
-    margin: 0 var(--space-1);
-  }
-  .group--quiet .event-detail {
-    color: var(--ink-soft);
-  }
-  .event-day {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .event--started .event-link {
-    display: flex;
-    align-items: baseline;
-    gap: 0 var(--space-2);
-    min-height: 36px;
-    padding: var(--space-2) 0;
-  }
-  .event--started .event-name {
-    flex: 0 1 auto;
-    font-size: 0.95rem;
-  }
-  .event--started .event-meta {
-    flex: 1 1 auto;
-    min-width: 0;
-    order: 2;
-  }
-  .event--started .event-day {
-    flex: none;
-    order: 3;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .event-link:hover .event-name {
-      color: var(--accent);
-    }
-  }
-  .events--started {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-7);
-  }
-  .events--started .event {
-    min-width: 0;
-  }
-
-  .how {
-    margin-top: var(--space-10);
-    padding-top: var(--space-8);
-    border-top: 1px solid var(--rule);
-    max-width: 50rem;
-  }
-  .how h2 {
-    font-family: var(--mono);
-    font-weight: 400;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink);
-    margin: 0 0 var(--space-4);
-  }
-  .how dl {
-    margin: 0;
-  }
-  .how dl div {
-    padding: var(--space-3) 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .how dl div:last-child {
-    border-bottom: 0;
-  }
-  .how dt {
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    color: var(--ink);
-  }
-  .how dd {
-    margin: var(--space-1) 0 0;
-    font-size: 0.85rem;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    text-wrap: pretty;
-  }
-  .how-note {
-    margin: var(--space-3) 0 0;
-    font-size: 0.85rem;
-    color: var(--ink-soft);
-  }
-  .how-note a {
-    color: var(--ink-soft);
-    text-decoration-color: var(--rule);
-    text-underline-offset: 2px;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .how-note a:hover {
-      color: var(--ink);
-    }
-  }
-  @media (max-width: 880px) {
-    .year-item {
-      grid-template-columns: 1fr;
-      row-gap: var(--space-3);
-    }
-    .year-rail {
-      position: static;
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: var(--space-1) var(--space-3);
-      padding-right: 0;
-    }
-    .year-label {
-      font-size: 1.75rem;
-    }
-    .year-counts {
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: var(--space-1) var(--space-3);
-      margin-top: 0;
-    }
-    .year-months {
-      padding-left: var(--space-5);
-    }
-    .month-marker {
-      left: calc(-1 * var(--space-5) - 4px);
-    }
-    .month-head {
-      top: 0;
-    }
-  }
-  @media (max-width: 720px) {
-    .events--started {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (max-width: 640px) {
-    .hero {
-      padding: var(--space-7) 0 var(--space-6);
-    }
-    .timeline-wrap {
-      padding-top: var(--space-5);
-    }
-    .chip {
-      min-height: 44px;
-      padding: 0 var(--space-3);
-    }
-    .event-link {
-      min-height: 44px;
-      padding: var(--space-3) 0;
-    }
-    .event--started .event-link {
-      min-height: 44px;
-    }
-    .month-head {
-      align-items: center;
-      padding: var(--space-3) 0;
-    }
-    .month-marker {
-      top: 1.15rem;
-    }
-    .month-summary {
-      margin-left: 0;
-      flex-basis: 100%;
-    }
-
-  }
-</style>

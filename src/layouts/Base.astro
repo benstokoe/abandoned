@@ -1,6 +1,8 @@
 ---
 import wordmarkFont from "../assets/fonts/staatliches-wordmark.woff2?url";
 import { loadReviews } from "../lib/review";
+import { eyebrow, saveButton, saveButtonIcon, saveIcon } from "../lib/ui";
+import "../styles/global.css";
 
 interface Props {
   title: string;
@@ -20,6 +22,8 @@ const base = import.meta.env.BASE_URL;
 const reviews = loadReviews();
 const site = Astro.site ?? new URL("https://benstokoe.github.io");
 const canonical = new URL(Astro.url.pathname, site).toString();
+const navLink =
+  "whitespace-nowrap border-b border-transparent pb-px no-underline aria-[current=page]:border-ink-faint aria-[current=page]:text-ink hover:border-ink-faint hover:text-ink max-sm:flex max-sm:min-h-11 max-sm:items-center max-sm:px-4 max-sm:[&+a]:border-t max-sm:[&+a]:border-rule max-sm:aria-[current=page]:border-b-transparent max-sm:aria-[current=page]:bg-[color-mix(in_srgb,var(--color-accent)_7%,transparent)] max-sm:aria-[current=page]:text-accent max-sm:hover:border-b-transparent max-sm:hover:bg-[color-mix(in_srgb,var(--color-ink)_5%,transparent)] max-sm:hover:text-ink";
 ---
 
 <!doctype html>
@@ -181,612 +185,80 @@ const canonical = new URL(Astro.url.pathname, site).toString();
         });
       })();
     </script>
-    <style is:global>
-      @font-face {
-        font-family: "Staatliches Wordmark";
-        src: url("../assets/fonts/staatliches-wordmark.woff2") format("woff2");
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        unicode-range: U+41, U+61-62, U+64-65, U+6e-6f;
-      }
-      :root {
-        color-scheme: light dark;
-        --paper: light-dark(#f4f1e9, #15130f);
-        --paper-raised: light-dark(#fbf9f4, #1e1b16);
-        --ink: light-dark(#1d1c18, #ece7db);
-        --ink-soft: light-dark(#4c483f, #c4bcab);
-        --ink-faint: light-dark(#6b6558, #9c9484);
-        --rule: light-dark(#d8d2c4, #3a3429);
-        --accent: light-dark(#7a2e2e, #e08e80);
-        --accent-soft: light-dark(#9a4a44, #d98272);
-        --moss: light-dark(#3f5a3a, #93b98a);
-        --amber: light-dark(#8a5a1c, #d9a35c);
-        --glow: light-dark(rgba(255, 255, 255, 0.6), rgba(255, 236, 214, 0.05));
-        --shadow: light-dark(0 6px 20px -14px rgba(29, 28, 24, 0.45), 0 8px 24px -12px rgba(0, 0, 0, 0.75));
-        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        --space-1: 0.25rem;
-        --space-2: 0.5rem;
-        --space-3: 0.75rem;
-        --space-4: 1rem;
-        --space-5: 1.25rem;
-        --space-6: 1.5rem;
-        --space-7: 1.75rem;
-        --space-8: 2rem;
-        --space-10: 2.5rem;
-        --space-12: 3rem;
-        --space-16: 4rem;
-      }
-      :root[data-theme="light"] {
-        color-scheme: light;
-      }
-      :root[data-theme="dark"] {
-        color-scheme: dark;
-      }
-      :root.theme-switching *,
-      :root.theme-switching *::before,
-      :root.theme-switching *::after {
-        transition: none !important;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html {
-        background: var(--paper);
-        color: var(--ink);
-        font-family: var(--sans);
-        -webkit-font-smoothing: antialiased;
-        caret-color: var(--accent);
-      }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        background:
-          radial-gradient(1200px 500px at 50% -10%, var(--glow), transparent 70%),
-          var(--paper);
-      }
-      ::selection {
-        background: color-mix(in srgb, var(--accent) 22%, transparent);
-      }
-      a {
-        color: inherit;
-      }
-      :focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-        border-radius: 2px;
-      }
-      .wrap {
-        width: min(1080px, 100% - 3rem);
-        margin-inline: auto;
-      }
-      @media (max-width: 640px) {
-        .wrap {
-          width: min(1080px, 100% - 2rem);
-        }
-      }
-      .skip-link {
-        position: fixed;
-        top: var(--space-3);
-        left: var(--space-3);
-        z-index: 100;
-        padding: var(--space-3) var(--space-4);
-        background: var(--ink);
-        color: var(--paper);
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        text-decoration: none;
-        border-radius: 3px;
-        transform: translateY(-200%);
-      }
-      .skip-link:focus {
-        transform: none;
-      }
-      .eyebrow {
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--ink-faint);
-      }
-      .site-header {
-        border-bottom: 1px solid var(--rule);
-        padding: var(--space-5) 0;
-      }
-      .site-header .wrap {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: var(--space-4);
-      }
-      .save-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--space-2);
-        min-height: 36px;
-        padding: 0 var(--space-3);
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--ink-soft);
-        background: var(--paper-raised);
-        border: 1px solid var(--rule);
-        border-radius: 3px;
-        cursor: pointer;
-        white-space: nowrap;
-        transition:
-          color 120ms ease,
-          border-color 120ms ease,
-          background-color 120ms ease,
-          scale 150ms ease-out;
-      }
-      .save-btn--icon {
-        width: 36px;
-        padding: 0;
-      }
-      .save-btn svg {
-        width: 16px;
-        height: 16px;
-        flex: none;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.5;
-        stroke-linejoin: round;
-        stroke-linecap: round;
-      }
-      .save-btn[aria-pressed="true"] {
-        color: var(--accent);
-        border-color: color-mix(in srgb, var(--accent) 40%, var(--rule));
-        background: color-mix(in srgb, var(--accent) 9%, var(--paper-raised));
-      }
-      .save-btn[aria-pressed="true"] svg {
-        fill: currentColor;
-      }
-      .save-btn:active {
-        color: var(--ink);
-        border-color: var(--ink-faint);
-        background: color-mix(in srgb, var(--ink) 6%, var(--paper-raised));
-      }
-      @media (hover: hover) and (pointer: fine) {
-        .save-btn:hover {
-          color: var(--ink);
-          border-color: var(--ink-faint);
-        }
-        .save-btn[aria-pressed="true"]:hover {
-          color: var(--accent);
-          border-color: var(--accent);
-        }
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        .save-btn:active {
-          scale: 0.96;
-        }
-      }
-      @media (max-width: 640px) {
-        .save-btn {
-          min-height: 44px;
-        }
-        .save-btn--icon {
-          width: 44px;
-          min-width: 44px;
-        }
-      }
-      .nav-saved-count {
-        display: inline-block;
-        margin-left: var(--space-1);
-        font-variant-numeric: tabular-nums;
-        color: var(--accent);
-      }
-      .nav-saved-count[hidden] {
-        display: none;
-      }
-      .wordmark {
-        font-family: "Staatliches Wordmark", var(--serif);
-        font-size: 1.4rem;
-        letter-spacing: 0.04em;
-        text-decoration: none;
-        font-style: normal;
-        font-weight: 400;
-      }
-      .site-header nav {
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--ink-faint);
-        display: flex;
-        gap: var(--space-5);
-      }
-      .site-header nav a {
-        text-decoration: none;
-        border-bottom: 1px solid transparent;
-        padding-bottom: 1px;
-        white-space: nowrap;
-      }
-      .site-header nav a[aria-current="page"] {
-        color: var(--ink);
-        border-bottom-color: var(--ink-faint);
-      }
-      @media (hover: hover) and (pointer: fine) {
-        .site-header nav a:hover {
-          color: var(--ink);
-          border-bottom-color: var(--ink-faint);
-        }
-      }
-      .nav-toggle {
-        display: none;
-      }
-      .theme-control {
-        display: none;
-        margin-left: auto;
-        flex: none;
-      }
-      html.has-js .theme-control {
-        display: inline-flex;
-        align-items: center;
-      }
-      .theme-select {
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        letter-spacing: 0.04em;
-        padding: 0 var(--space-2);
-        min-height: 36px;
-        background: var(--paper-raised);
-        color: var(--ink-soft);
-        border: 1px solid var(--rule);
-        border-radius: 3px;
-        cursor: pointer;
-        transition:
-          color 120ms ease,
-          border-color 120ms ease;
-      }
-      @media (hover: hover) and (pointer: fine) {
-        .theme-select:hover {
-          color: var(--ink);
-          border-color: var(--ink-faint);
-        }
-      }
-      @media (min-width: 641px) and (max-width: 760px) {
-        .site-header nav {
-          flex-wrap: wrap;
-          justify-content: flex-end;
-          row-gap: var(--space-1);
-        }
-      }
-      @media (max-width: 640px) {
-        .site-header {
-          padding: var(--space-2) 0;
-        }
-        .site-header .wrap {
-          flex-wrap: wrap;
-          align-items: center;
-          row-gap: var(--space-2);
-        }
-        .wordmark {
-          flex: 1 1 auto;
-          min-height: 44px;
-          display: inline-flex;
-          align-items: center;
-        }
-        .theme-control {
-          margin-left: 0;
-        }
-        .theme-select {
-          min-height: 44px;
-          padding-inline: var(--space-2);
-        }
-        html.has-js .nav-toggle {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          flex: none;
-          width: 44px;
-          height: 44px;
-          padding: 0;
-          background: var(--paper-raised);
-          color: var(--ink-soft);
-          border: 1px solid var(--rule);
-          border-radius: 3px;
-          cursor: pointer;
-          transition:
-            color 140ms ease,
-            border-color 140ms ease,
-            background-color 140ms ease,
-            scale 150ms ease-out;
-        }
-        html.has-js .nav-toggle[aria-expanded="true"] {
-          color: var(--ink);
-          border-color: var(--ink-faint);
-          background: var(--paper);
-        }
-        html.has-js .nav-toggle:active {
-          color: var(--ink);
-          border-color: var(--ink-faint);
-          background: var(--paper);
-        }
-        @media (hover: hover) and (pointer: fine) {
-          html.has-js .nav-toggle:hover {
-            color: var(--ink);
-            border-color: var(--ink-faint);
-          }
-        }
-        @media (prefers-reduced-motion: no-preference) {
-          html.has-js .nav-toggle:active {
-            scale: 0.96;
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .nav-toggle-icon path {
-            transition: none;
-          }
-        }
-        .nav-toggle-icon {
-          display: block;
-          width: 20px;
-          height: 20px;
-        }
-        .nav-toggle-icon path {
-          fill: none;
-          stroke: currentColor;
-          stroke-width: 1.5;
-          stroke-linecap: round;
-          transform-box: fill-box;
-          transform-origin: center;
-          transition: transform 140ms ease;
-        }
-        .nav-toggle[aria-expanded="true"] .nav-toggle-icon path:first-child {
-          transform: translateY(3.5px) rotate(45deg);
-        }
-        .nav-toggle[aria-expanded="true"] .nav-toggle-icon path:last-child {
-          transform: translateY(-3.5px) rotate(-45deg);
-        }
-        .site-header nav {
-          flex-basis: 100%;
-          width: 100%;
-          flex-direction: column;
-          gap: 0;
-          padding: var(--space-1) 0;
-          background: var(--paper-raised);
-          border: 1px solid var(--rule);
-          border-radius: 3px;
-        }
-        .site-header nav[hidden] {
-          display: none;
-        }
-        .site-header nav a {
-          display: flex;
-          align-items: center;
-          min-height: 44px;
-          padding: 0 var(--space-4);
-        }
-        .site-header nav a + a {
-          border-top: 1px solid var(--rule);
-        }
-        .site-header nav a[aria-current="page"] {
-          color: var(--accent);
-          background: color-mix(in srgb, var(--accent) 7%, transparent);
-          border-bottom-color: transparent;
-        }
-        @media (hover: hover) and (pointer: fine) {
-          .site-header nav a:hover {
-            color: var(--ink);
-            background: color-mix(in srgb, var(--ink) 5%, transparent);
-            border-bottom-color: transparent;
-          }
-        }
-        @media (prefers-reduced-motion: no-preference) {
-          html.has-js .site-header nav:not([hidden]) {
-            animation: nav-panel-in 180ms ease-out;
-            transform-origin: top right;
-          }
-        }
-      }
-      @keyframes nav-panel-in {
-        from {
-          opacity: 0;
-          transform: translateY(-4px) scale(0.98);
-        }
-      }
-      main {
-        flex: 1;
-      }
-      main:focus {
-        outline: none;
-      }
-      .site-footer {
-        border-top: 1px solid var(--rule);
-        margin-top: var(--space-16);
-        padding: var(--space-7) 0 var(--space-10);
-        color: var(--ink-faint);
-        font-size: 0.82rem;
-        line-height: 1.6;
-      }
-      .site-footer .wrap {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: var(--space-3) var(--space-8);
-      }
-      .site-footer p {
-        margin: 0;
-        max-width: 34rem;
-        text-wrap: pretty;
-      }
-      .site-footer a {
-        color: var(--ink-soft);
-        text-decoration-color: var(--rule);
-        text-underline-offset: 3px;
-      }
-      @media (hover: hover) and (pointer: fine) {
-        .site-footer a:hover {
-          color: var(--ink);
-        }
-      }
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-2);
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        padding: var(--space-1) var(--space-2);
-        border: 1px solid var(--rule);
-        border-radius: 999px;
-        color: var(--ink-soft);
-        background: var(--paper-raised);
-        white-space: nowrap;
-      }
-      .badge::before {
-        content: "";
-        width: 0.42rem;
-        height: 0.42rem;
-        border-radius: 50%;
-        background: var(--ink-faint);
-      }
-      .badge--abandoned {
-        color: var(--accent);
-        border-color: color-mix(in srgb, var(--accent) 35%, var(--rule));
-      }
-      .badge--abandoned::before {
-        background: var(--accent);
-      }
-      .badge--pushing {
-        color: var(--moss);
-        border-color: color-mix(in srgb, var(--moss) 35%, var(--rule));
-      }
-      .badge--pushing::before {
-        background: var(--moss);
-      }
-      .badge--revived {
-        color: var(--moss);
-        border-color: color-mix(in srgb, var(--moss) 35%, var(--rule));
-        background: color-mix(in srgb, var(--moss) 8%, var(--paper-raised));
-      }
-      .badge--revived::before {
-        background: var(--moss);
-      }
-      .badge--unobserved {
-        color: var(--amber);
-      }
-      .badge--very-fresh,
-      .badge--fresh {
-        color: var(--moss);
-        border-color: color-mix(in srgb, var(--moss) 35%, var(--rule));
-      }
-      .badge--very-fresh {
-        background: color-mix(in srgb, var(--moss) 8%, var(--paper-raised));
-      }
-      .badge--very-fresh::before,
-      .badge--fresh::before {
-        background: var(--moss);
-      }
-      .badge--getting-on {
-        color: var(--ink-soft);
-        border-color: color-mix(in srgb, var(--ink-soft) 35%, var(--rule));
-      }
-      .badge--getting-on::before {
-        background: var(--ink-soft);
-      }
-      .badge--cooling {
-        color: var(--amber);
-        border-color: color-mix(in srgb, var(--amber) 35%, var(--rule));
-      }
-      .badge--cooling::before {
-        background: var(--amber);
-      }
-      .badge--stale {
-        color: var(--accent);
-        border-color: color-mix(in srgb, var(--accent) 35%, var(--rule));
-      }
-      .badge--stale::before {
-        background: var(--accent);
-      }
-      .badge--adopt {
-        color: var(--amber);
-        border-color: color-mix(in srgb, var(--amber) 35%, var(--rule));
-        background: color-mix(in srgb, var(--amber) 8%, var(--paper-raised));
-      }
-      .badge--adopt::before {
-        background: var(--amber);
-      }
-      .badge--adopted {
-        color: var(--moss);
-        border-color: color-mix(in srgb, var(--moss) 35%, var(--rule));
-        background: color-mix(in srgb, var(--moss) 8%, var(--paper-raised));
-      }
-      .badge--adopted::before {
-        background: var(--moss);
-      }
-      .badge--no-evidence {
-        color: var(--ink-faint);
-      }
-      .badge--no-evidence::before {
-        background: var(--ink-faint);
-      }
-      .visually-hidden {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-      }
-    </style>
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap">
-        <a class="wordmark" href={base}>Abandoned</a>
-        <div class="theme-control">
-          <label class="visually-hidden" for="theme-select">Theme</label>
-          <select id="theme-select" class="theme-select" data-theme-select>
+  <body class="flex min-h-screen flex-col">
+    <a
+      class="fixed top-3 left-3 z-100 -translate-y-[200%] rounded-[3px] bg-ink px-4 py-3 font-mono text-[0.75rem] tracking-[0.08em] text-paper uppercase no-underline focus:translate-y-0"
+      href="#main">Skip to content</a
+    >
+    <header class="border-b border-rule py-5 max-sm:py-2" data-site-header>
+      <div class="wrap flex items-baseline justify-between gap-4 max-sm:flex-wrap max-sm:items-center max-sm:gap-y-2">
+        <a
+          class="font-wordmark text-[1.4rem] font-normal tracking-[0.04em] no-underline max-sm:inline-flex max-sm:min-h-11 max-sm:flex-[1_1_auto] max-sm:items-center"
+          href={base}>Abandoned</a
+        >
+        <div class="ml-auto hidden flex-none items-center [html.has-js_&]:inline-flex max-sm:ml-0">
+          <label class="sr-only" for="theme-select">Theme</label>
+          <select
+            id="theme-select"
+            class="min-h-9 cursor-pointer rounded-[3px] border border-rule bg-paper-raised px-2 font-mono text-[0.75rem] tracking-[0.04em] text-ink-soft transition-colors duration-[120ms] hover:border-ink-faint hover:text-ink max-sm:min-h-11"
+            data-theme-select
+          >
             <option value="system">System</option>
             <option value="light">Light</option>
             <option value="dark">Dark</option>
           </select>
         </div>
         <button
-          class="nav-toggle"
+          class="group hidden size-11 flex-none cursor-pointer items-center justify-center rounded-[3px] border border-rule bg-paper-raised p-0 text-ink-soft transition-[color,border-color,background-color,scale] duration-[140ms] hover:border-ink-faint hover:text-ink aria-expanded:border-ink-faint aria-expanded:bg-paper aria-expanded:text-ink active:border-ink-faint active:bg-paper active:text-ink motion-safe:active:scale-[0.96] max-sm:[html.has-js_&]:inline-flex"
           type="button"
           aria-expanded="false"
           aria-controls="site-nav"
           aria-label="Open menu"
+          data-nav-toggle
         >
-          <svg class="nav-toggle-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-            <path d="M3 6.5h14"></path>
-            <path d="M3 13.5h14"></path>
+          <svg class="block size-5" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path
+              class="fill-none stroke-current stroke-[1.5] transition-transform duration-[140ms] [stroke-linecap:round] [transform-box:fill-box] [transform-origin:center] motion-reduce:transition-none group-aria-expanded:first:translate-y-[3.5px] group-aria-expanded:first:rotate-45 group-aria-expanded:last:-translate-y-[3.5px] group-aria-expanded:last:-rotate-45"
+              d="M3 6.5h14"></path>
+            <path
+              class="fill-none stroke-current stroke-[1.5] transition-transform duration-[140ms] [stroke-linecap:round] [transform-box:fill-box] [transform-origin:center] motion-reduce:transition-none group-aria-expanded:first:translate-y-[3.5px] group-aria-expanded:first:rotate-45 group-aria-expanded:last:-translate-y-[3.5px] group-aria-expanded:last:-rotate-45"
+              d="M3 13.5h14"></path>
           </svg>
         </button>
-        <nav id="site-nav" aria-label="Primary">
-          <a href={base} aria-current={current === "collection" ? "page" : undefined}>The collection</a>
-          <a href={`${base}compare/`} aria-current={current === "compare" ? "page" : undefined}>Compare</a>
-          <a href={`${base}leaderboard/`} aria-current={current === "leaderboard" ? "page" : undefined}>
-            Leaderboard
-          </a>
-          <a href={`${base}stats/`} aria-current={current === "stats" ? "page" : undefined}>Stats</a>
-          <a href={`${base}timeline/`} aria-current={current === "timeline" ? "page" : undefined}>Timeline</a>
-          <a href={`${base}?saved=1#projects`} data-saved-link>
-            Saved<span class="nav-saved-count" data-saved-nav-count hidden></span>
-          </a>
-          <a href={`${base}method/`} aria-current={current === "method" ? "page" : undefined}>Method</a>
+        <nav
+          id="site-nav"
+          aria-label="Primary"
+          class="flex gap-5 font-mono text-[0.75rem] tracking-[0.08em] text-ink-faint uppercase min-[641px]:max-[760px]:flex-wrap min-[641px]:max-[760px]:justify-end min-[641px]:max-[760px]:gap-y-1 max-sm:w-full max-sm:flex-col max-sm:gap-0 max-sm:basis-full max-sm:rounded-[3px] max-sm:border max-sm:border-rule max-sm:bg-paper-raised max-sm:py-1 max-sm:origin-top-right max-sm:motion-safe:animate-[nav-panel-in_180ms_ease-out] max-sm:[&[hidden]]:hidden"
+        >
+          <a class={navLink} href={base} aria-current={current === "collection" ? "page" : undefined}
+            >The collection</a
+          >
+          <a class={navLink} href={`${base}compare/`} aria-current={current === "compare" ? "page" : undefined}
+            >Compare</a
+          >
           <a
-            class="nav-submit"
+            class={navLink}
+            href={`${base}leaderboard/`}
+            aria-current={current === "leaderboard" ? "page" : undefined}>Leaderboard</a
+          >
+          <a class={navLink} href={`${base}stats/`} aria-current={current === "stats" ? "page" : undefined}>Stats</a>
+          <a class={navLink} href={`${base}timeline/`} aria-current={current === "timeline" ? "page" : undefined}
+            >Timeline</a
+          >
+          <a class={navLink} href={`${base}?saved=1#projects`} data-saved-link>
+            Saved<span
+              class="ml-1 inline-block tabular-nums text-accent [&[hidden]]:hidden"
+              data-saved-nav-count
+              hidden></span>
+          </a>
+          <a class={navLink} href={`${base}method/`} aria-current={current === "method" ? "page" : undefined}>Method</a>
+          <a
+            class={navLink}
             href="https://github.com/benstokoe/abandoned/issues/new?template=submit-project.yml"
             rel="noopener"
-            aria-label="Submit a thing"
+            aria-label="Submit a thing">Submit a thing</a
           >
-            Submit a thing
-          </a>
         </nav>
       </div>
     </header>
@@ -806,8 +278,8 @@ const canonical = new URL(Astro.url.pathname, site).toString();
     </script>
     <script is:inline>
       (() => {
-        const header = document.querySelector(".site-header");
-        const toggle = header?.querySelector(".nav-toggle");
+        const header = document.querySelector("[data-site-header]");
+        const toggle = header?.querySelector("[data-nav-toggle]");
         const nav = header?.querySelector("#site-nav");
         if (!header || !toggle || !nav) return;
         const mobile = window.matchMedia("(max-width: 640px)");
@@ -859,16 +331,16 @@ const canonical = new URL(Astro.url.pathname, site).toString();
         });
       })();
     </script>
-    <main id="main" tabindex="-1">
+    <main id="main" tabindex="-1" class="flex-1 outline-none">
       <slot />
     </main>
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>
+    <footer class="mt-16 border-t border-rule pt-7 pb-10 text-[0.82rem] leading-[1.6] text-ink-faint">
+      <div class="wrap flex flex-wrap justify-between gap-x-8 gap-y-3">
+        <p class="m-0 max-w-[34rem] text-pretty">
           Abandoned is derived from evidence, never a verdict. The three signals, the fields and the counting rules are
-          set out in the <a href={`${base}method/`}>method</a>.
+          set out in the <a class="text-ink-soft underline decoration-rule underline-offset-[3px] hover:text-ink" href={`${base}method/`}>method</a>.
         </p>
-        <p class="eyebrow">
+        <p class={`${eyebrow} m-0 max-w-[34rem] text-pretty`}>
           Collected by hand. Refreshed daily by a bot.
           {
             reviews.length > 0 && (
@@ -879,7 +351,7 @@ const canonical = new URL(Astro.url.pathname, site).toString();
                   {reviews.map((review, index) => (
                     <>
                       {index > 0 && " · "}
-                      <a href={`${base}review/${review.year}/`}>{review.year}</a>
+                      <a class="text-ink-soft underline decoration-rule underline-offset-[3px] hover:text-ink" href={`${base}review/${review.year}/`}>{review.year}</a>
                     </>
                   ))}
                 </span>

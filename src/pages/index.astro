@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import { badgeClass, eyebrow, filterButton, filterCount } from "../lib/ui";
 import {
   ABANDONED_WINDOWS,
   ABANDONED_WINDOW_LABELS,
@@ -16,7 +17,6 @@ import {
   firstVersionFor,
   formatAge,
   formatDate,
-  freshnessBadgeClass,
   freshnessHint,
   freshnessLabel,
   languagesLabel,
@@ -125,48 +125,76 @@ const stateChoices = [
     .map(({ key, label, count }) => ({ key: key as string, label, count })),
 ];
 const firstFreshIndex = statusChoiceCount + adoptChoice.length;
+const statusClasses = {
+  abandoned: badgeClass("abandoned"),
+  pushing: badgeClass("pushing"),
+  unobserved: badgeClass("unobserved"),
+};
 ---
 
 <Base title="Abandoned — a museum of vibe-coded things" current="collection">
-  <section class="hero wrap">
-    <h1>A museum of vibe-coded things.</h1>
-    <p class="lede">
+  <section class="wrap border-b border-rule pt-16 pb-10 max-sm:pt-7 max-sm:pb-6">
+    <h1
+      class="m-0 mb-4 max-w-[16ch] font-serif text-[clamp(2.1rem,5vw,3.3rem)] leading-[1.05] font-normal tracking-[-0.015em] text-balance"
+    >
+      A museum of vibe-coded things.
+    </h1>
+    <p class="m-0 max-w-[38rem] text-[1.05rem] leading-[1.65] text-ink-soft text-pretty max-sm:text-[1rem] max-sm:leading-[1.55]">
       Most are still pushing; a few have stopped. Every entry is re-checked daily, and the evidence sits beside its
       status — nothing here is called abandoned by opinion.
     </p>
-    <dl class="tally">
-      <div class="tally-lead">
-        <dt>Abandoned</dt>
-        <dd>
+    <dl class="mt-8 mb-0 flex flex-wrap items-end gap-x-10 gap-y-3 max-sm:mt-5 max-sm:flex-nowrap max-sm:gap-x-5 max-sm:gap-y-2">
+      <div class="flex flex-col-reverse">
+        <dt class="font-mono text-[0.75rem] tracking-[0.1em] text-accent uppercase max-sm:tracking-[0.02em]">Abandoned</dt>
+        <dd class="m-0 font-serif text-[2.7rem] leading-none text-accent tabular-nums max-sm:text-[1.9rem]">
           <button
             type="button"
-            class="tally-link"
+            class="group m-0 inline-flex cursor-pointer items-baseline gap-2 border-0 border-b border-[color-mix(in_srgb,var(--color-accent)_45%,transparent)] bg-transparent p-0 font-[inherit] text-current transition-[border-color,scale] duration-[120ms] hover:border-accent active:border-accent aria-pressed:border-accent focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent motion-safe:active:scale-[0.96] max-sm:min-h-11 max-sm:items-center"
             data-show-abandoned
             aria-pressed="false"
             aria-label={`Show ${counts.abandoned} abandoned projects`}
           >
             <span data-tally="abandoned">{counts.abandoned}</span>
-            <span class="tally-link-action" data-show-abandoned-label aria-hidden="true">Show →</span>
+            <span
+              class="inline-block min-w-[3.5rem] text-left font-mono text-[0.75rem] tracking-[0.08em] text-ink-faint uppercase transition-colors duration-[120ms] group-hover:text-accent group-active:text-accent group-aria-pressed:text-accent"
+              data-show-abandoned-label
+              aria-hidden="true">Show →</span
+            >
           </button>
         </dd>
       </div>
-      <div>
-        <dt>Still pushing</dt>
-        <dd data-tally="pushing">{counts.pushing}</dd>
+      <div class="flex flex-col-reverse">
+        <dt class="font-mono text-[0.75rem] tracking-[0.1em] text-ink-faint uppercase max-sm:tracking-[0.02em]">Still pushing</dt>
+        <dd class="m-0 font-serif text-[1.9rem] leading-[1.1] tabular-nums max-sm:text-[1.4rem]" data-tally="pushing">
+          {counts.pushing}
+        </dd>
       </div>
-      <div>
-        <dt>Catalogued</dt>
-        <dd data-tally="total">{counts.total}</dd>
+      <div class="flex flex-col-reverse">
+        <dt class="font-mono text-[0.75rem] tracking-[0.1em] text-ink-faint uppercase max-sm:tracking-[0.02em]">Catalogued</dt>
+        <dd class="m-0 font-serif text-[1.9rem] leading-[1.1] tabular-nums max-sm:text-[1.4rem]" data-tally="total">
+          {counts.total}
+        </dd>
       </div>
     </dl>
-    <p class="tally-note">On the evidence · refreshed {formatDate(checks.generatedAt)}</p>
-    <p class="hero-collections">
-      <a href={`${base}collections/`}>Collections <span aria-hidden="true">→</span></a>
+    <p class="mt-3 mb-0 font-mono text-[0.75rem] tracking-[0.04em] text-ink-faint max-sm:mt-2">
+      On the evidence · refreshed {formatDate(checks.generatedAt)}
     </p>
-    <div class="threshold">
-      <label class="threshold-label" for="abandoned-window">Abandoned after</label>
-      <span class="threshold-select">
-        <select id="abandoned-window" data-abandoned-window>
+    <p class="mt-3 mb-0">
+      <a
+        class="inline-flex items-center gap-1 border-b border-rule pb-px font-mono text-[0.75rem] tracking-[0.08em] text-ink-soft uppercase no-underline hover:border-ink-faint hover:text-ink max-sm:min-h-11 max-sm:border-b-0"
+        href={`${base}collections/`}>Collections <span aria-hidden="true">→</span></a
+      >
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+      <label class="font-mono text-[0.75rem] tracking-[0.1em] text-ink-faint uppercase" for="abandoned-window"
+        >Abandoned after</label
+      >
+      <span class="relative inline-flex items-center">
+        <select
+          id="abandoned-window"
+          class="h-9 cursor-pointer appearance-none rounded-[3px] border border-rule bg-paper-raised pr-8 pl-3 font-mono text-[0.8rem] tracking-[0.02em] text-ink transition-colors duration-[120ms] hover:border-ink-faint focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent max-sm:h-11 max-sm:pr-8 max-sm:pl-3 max-sm:text-[0.85rem]"
+          data-abandoned-window
+        >
           {
             ABANDONED_WINDOWS.map((w) => (
               <option value={w} selected={w === DEFAULT_ABANDONED_WINDOW}>
@@ -175,146 +203,190 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
             ))
           }
         </select>
-        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+        <svg class="pointer-events-none absolute right-3 text-ink-faint" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
           <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" />
         </svg>
       </span>
     </div>
   </section>
 
-  <section class="collection wrap" aria-label="Projects">
+  <section class="wrap pt-8 max-sm:pt-5" aria-label="Projects">
     {entries.length === 0 ? (
-      <p class="empty">The museum is waiting for its first acquisition.</p>
+      <p class="py-8 font-serif text-ink-faint italic">The museum is waiting for its first acquisition.</p>
     ) : (
       <>
-        <div class="controls">
-          <div class="control-row control-row--search">
-            <label class="control-label" for="search">Search</label>
-            <div class="search">
+        <div class="mb-4 grid gap-3 max-sm:mb-3 max-sm:gap-2">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2 max-sm:items-start max-sm:gap-x-3 max-sm:gap-y-1">
+            <label
+              class="flex-[0_0_5.5rem] font-mono text-[0.75rem] tracking-[0.1em] text-ink-faint uppercase max-sm:basis-full"
+              for="search">Search</label
+            >
+            <div class="flex max-w-[26rem] flex-[1_1_16rem] items-center gap-2 max-sm:max-w-none max-sm:basis-full">
               <input
                 id="search"
+                class="h-9 min-w-0 flex-auto rounded-[3px] border border-rule bg-paper-raised px-3 font-sans text-[0.9rem] text-ink transition-colors duration-[120ms] placeholder:text-ink-faint placeholder:opacity-100 hover:border-ink-faint focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent max-sm:h-11 max-sm:text-[1rem] [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-decoration]:hidden"
                 type="search"
                 placeholder="Name or note…"
                 autocomplete="off"
                 spellcheck="false"
               />
-              <button type="button" class="search-clear" data-clear-search hidden>Clear</button>
+              <button
+                type="button"
+                class="min-h-9 cursor-pointer rounded-full border border-rule bg-transparent px-3 font-mono text-[0.75rem] tracking-[0.08em] text-ink-soft uppercase transition-[background-color,color,border-color,scale] duration-[120ms] hover:border-ink-faint hover:text-ink active:border-ink-faint active:bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] active:text-ink motion-safe:active:scale-[0.96] max-sm:h-11 max-sm:px-4 [&[hidden]]:hidden"
+                data-clear-search
+                hidden>Clear</button
+              >
             </div>
-            <button type="button" class="filter saved-toggle" data-saved-filter aria-pressed="false">
-              Saved <span data-saved-count>0</span>
+            <button type="button" class={filterButton} data-saved-filter aria-pressed="false">
+              Saved <span class={filterCount} data-saved-count>0</span>
             </button>
             <button
               type="button"
-              class="more-toggle"
+              class="group inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border border-rule bg-transparent px-3 font-mono text-[0.75rem] tracking-[0.06em] text-ink-soft uppercase transition-[background-color,color,border-color,scale] duration-[120ms] hover:border-ink-faint hover:text-ink active:border-ink-faint active:bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] active:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent motion-safe:active:scale-[0.96] max-sm:min-h-11"
               data-more-toggle
               aria-expanded="false"
               aria-controls="more-panel"
             >
               <span>Filters</span>
-              <span class="more-count" data-active-count hidden></span>
-              <svg class="more-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <span
+                class="inline-flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded-full bg-ink px-1 text-[0.75rem] tracking-[0] text-paper tabular-nums [&[hidden]]:hidden"
+                data-active-count
+                hidden></span
+              >
+              <svg
+                class="transition-transform duration-[140ms] group-aria-expanded:rotate-180 motion-reduce:transition-none"
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                aria-hidden="true"
+              >
                 <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" />
               </svg>
             </button>
           </div>
-          <div class="more-panel" id="more-panel" data-more-panel hidden>
+          <div
+            class="grid gap-3 rounded-[4px] border border-rule bg-paper-raised p-4 max-sm:origin-top-left max-sm:p-3 [&[hidden]]:hidden motion-safe:[&:not([hidden])]:animate-[nav-panel-in_180ms_ease-out]"
+            id="more-panel"
+            data-more-panel
+            hidden
+          >
             {
               byCategory.length > 1 && (
-                <div class="control-row">
-                  <span class="control-label">Category</span>
-                  <div class="filters" role="group" aria-label="Filter by category">
-                    <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">
-                      All <span>{entries.length}</span>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-2 max-sm:gap-x-3 max-sm:gap-y-1">
+                  <span class="flex-[0_0_5.5rem] font-mono text-[0.75rem] tracking-[0.1em] text-ink-faint uppercase max-sm:basis-full">
+                    Category
+                  </span>
+                  <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+                    <button type="button" class={filterButton} data-filter="all" aria-pressed="true">
+                      All <span class={filterCount}>{entries.length}</span>
                     </button>
                     {byCategory.map(({ category, count }) => (
-                      <button type="button" class="filter" data-filter={category} aria-pressed="false">
-                        {category} <span>{count}</span>
+                      <button type="button" class={filterButton} data-filter={category} aria-pressed="false">
+                        {category} <span class={filterCount}>{count}</span>
                       </button>
                     ))}
                   </div>
                 </div>
               )
             }
-            <div class="control-row">
-              <span class="control-label">Show</span>
-              <div class="filters" role="group" aria-label="Filter by status or freshness">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 max-sm:gap-x-3 max-sm:gap-y-1">
+              <span class="flex-[0_0_5.5rem] font-mono text-[0.75rem] tracking-[0.1em] text-ink-faint uppercase max-sm:basis-full">
+                Show
+              </span>
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by status or freshness">
                 {stateChoices.map(({ key, label, count }, index) => (
                   <button
                     type="button"
                     class:list={[
-                      "filter",
+                      filterButton,
                       {
-                        "is-active": key === "all",
-                        "filter--gap": index === statusChoiceCount || index === firstFreshIndex,
+                        "ml-2 max-sm:ml-0": index === statusChoiceCount || index === firstFreshIndex,
                       },
                     ]}
                     data-state-filter={key}
                     aria-pressed={key === "all" ? "true" : "false"}
                   >
-                    {label} <span>{count}</span>
+                    {label} <span class={filterCount}>{count}</span>
                   </button>
                 ))}
               </div>
             </div>
-            <div class="control-row">
-              <span class="control-label">Sort</span>
-              <div class="filters" role="group" aria-label="Sort projects">
-                <button type="button" class="filter" data-sort="abandoned" aria-pressed="false">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 max-sm:gap-x-3 max-sm:gap-y-1">
+              <span class="flex-[0_0_5.5rem] font-mono text-[0.75rem] tracking-[0.1em] text-ink-faint uppercase max-sm:basis-full">
+                Sort
+              </span>
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Sort projects">
+                <button type="button" class={filterButton} data-sort="abandoned" aria-pressed="false">
                   Abandoned first
                 </button>
-                <button type="button" class="filter is-active" data-sort="newest" aria-pressed="true">Freshest first</button>
-                <button type="button" class="filter" data-sort="oldest" aria-pressed="false">Oldest first</button>
+                <button type="button" class={filterButton} data-sort="newest" aria-pressed="true">Freshest first</button>
+                <button type="button" class={filterButton} data-sort="oldest" aria-pressed="false">Oldest first</button>
               </div>
             </div>
           </div>
         </div>
 
-        <p class="result-count" role="status" aria-live="polite" data-count>
+        <p
+          class="mt-0 mb-4 font-mono text-[0.75rem] tracking-[0.04em] text-ink-faint tabular-nums max-sm:mb-3"
+          role="status"
+          aria-live="polite"
+          data-count
+        >
           Showing {entries.length} of {entries.length} entries
         </p>
 
-        <div class="list">
+        <div class="grid gap-4" data-list>
           {entries.map(({ project }, index) => (
             <ProjectCard project={project} checks={checks} now={now} index={index} />
           ))}
         </div>
 
-        <div class="no-matches" hidden>
-          <p>
+        <div class="rounded-[4px] border border-dashed border-rule p-6 text-ink-soft [&[hidden]]:hidden" data-no-matches hidden>
+          <p class="mt-0 mb-4 text-pretty">
             No matches. Nothing in the collection fits “<span data-query></span>”.
           </p>
-          <button type="button" class="filter" data-clear-all>Clear search</button>
+          <button type="button" class={filterButton} data-clear-all>Clear search</button>
         </div>
 
-        <div class="saved-empty" data-saved-empty hidden>
-          <p class="saved-empty-title">Nothing saved yet.</p>
-          <p>
+        <div
+          class="rounded-[4px] border border-dashed border-rule p-6 text-ink-soft [&[hidden]]:hidden"
+          data-saved-empty
+          hidden
+        >
+          <p class="mb-2 font-serif text-[1.25rem] text-ink">Nothing saved yet.</p>
+          <p class="mt-0 mb-4 max-w-[60ch] text-pretty">
             Tap the bookmark on any project card, or Save on a project page, to keep it here for later. Saved projects
             stay in this browser on this device, with their current evidence beside them.
           </p>
-          <button type="button" class="filter" data-clear-saved>Show the whole collection</button>
+          <button type="button" class={filterButton} data-clear-saved>Show the whole collection</button>
         </div>
 
-        <div class="saved-missing" data-saved-missing hidden>
-          <p class="saved-missing-title">Saved projects no longer in the collection</p>
-          <p>These stay in your saved list so you can remove them; their evidence is no longer recorded here.</p>
-          <ul data-saved-missing-list></ul>
+        <div
+          class="mt-6 rounded-[4px] border border-dashed border-rule p-6 text-ink-soft [&[hidden]]:hidden"
+          data-saved-missing
+          hidden
+        >
+          <p class="mb-2 font-serif text-[1.25rem] text-ink">Saved projects no longer in the collection</p>
+          <p class="mt-0 mb-4 max-w-[60ch] text-pretty">
+            These stay in your saved list so you can remove them; their evidence is no longer recorded here.
+          </p>
+          <ul class="mt-4 mb-0 grid list-none gap-2 p-0" data-saved-missing-list></ul>
         </div>
       </>
     )}
   </section>
 
-  <script is:inline>
+  <script is:inline define:vars={{ statusClasses, filterButton }}>
     (() => {
       const categoryButtons = Array.from(document.querySelectorAll("[data-filter]"));
       const stateButtons = Array.from(document.querySelectorAll("[data-state-filter]"));
       const sortButtons = Array.from(document.querySelectorAll("[data-sort]"));
-      const list = document.querySelector(".list");
-      const cards = Array.from(document.querySelectorAll(".card"));
+      const list = document.querySelector("[data-list]");
+      const cards = Array.from(document.querySelectorAll("article[data-slug]"));
       if (!list || cards.length === 0) return;
 
       const countEl = document.querySelector("[data-count]");
-      const noMatches = document.querySelector(".no-matches");
+      const noMatches = document.querySelector("[data-no-matches]");
       const noMatchesQuery = document.querySelector("[data-query]");
       const searchInput = document.querySelector("#search");
       const clearSearch = document.querySelector("[data-clear-search]");
@@ -350,7 +422,6 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
       const rank = { abandoned: 0, unobserved: 1, pushing: 2 };
       const statusKeys = ["abandoned", "pushing", "unobserved"];
       const statusLabels = { abandoned: "Abandoned", pushing: "Still pushing", unobserved: "Unobserved" };
-      const statusClasses = { abandoned: "badge--abandoned", pushing: "badge--pushing", unobserved: "badge--unobserved" };
       const stateKeys = stateButtons.map((b) => b.dataset.stateFilter);
       const kindOf = (key) => (key === "adopt" ? "adoption" : statusKeys.includes(key) ? "status" : "freshness");
       const values = (buttons, attr) => buttons.map((b) => b.dataset[attr]);
@@ -374,9 +445,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
 
       const activate = (buttons, attr, value) => {
         for (const b of buttons) {
-          const active = b.dataset[attr] === value;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
+          b.setAttribute("aria-pressed", String(b.dataset[attr] === value));
         }
       };
 
@@ -430,8 +499,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
           const badge = card.querySelector("[data-badge-status]");
           if (badge) {
             badge.textContent = statusLabels[status];
-            badge.classList.remove(statusClasses.abandoned, statusClasses.pushing, statusClasses.unobserved);
-            badge.classList.add(statusClasses[status]);
+            badge.className = statusClasses[status];
           }
           const signalsEl = card.querySelector("[data-signals]");
           if (signalsEl) {
@@ -486,7 +554,6 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
         if (!showAbandoned) return;
         const active = state.state === "abandoned";
         const count = showAbandoned.querySelector("[data-tally]")?.textContent ?? "";
-        showAbandoned.classList.toggle("is-active", active);
         showAbandoned.setAttribute("aria-pressed", String(active));
         showAbandoned.setAttribute(
           "aria-label",
@@ -503,7 +570,8 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
           activeCount.textContent = String(active);
         }
         if (moreToggle) {
-          moreToggle.classList.toggle("has-active", active > 0);
+          moreToggle.classList.toggle("text-ink", active > 0);
+          moreToggle.classList.toggle("border-ink-faint", active > 0);
           moreToggle.setAttribute(
             "aria-label",
             active === 0 ? "Filters" : `Filters, ${active} active`,
@@ -518,14 +586,14 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
         for (const entry of missing) {
           const li = document.createElement("li");
           const name = document.createElement("span");
-          name.className = "saved-missing-name";
+          name.className = "text-ink";
           name.textContent = entry.name;
           const note = document.createElement("span");
-          note.className = "saved-missing-note";
+          note.className = "font-mono text-[0.75rem] tracking-[0.06em] text-ink-faint uppercase";
           note.textContent = "No longer in the collection";
           const remove = document.createElement("button");
           remove.type = "button";
-          remove.className = "filter";
+          remove.className = filterButton + " ml-auto";
           remove.dataset.removeSaved = entry.slug;
           remove.textContent = "Remove";
           remove.setAttribute("aria-label", `Remove ${entry.name} from saved`);
@@ -565,7 +633,7 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
           card.hidden = !show;
           if (show) {
             visible += 1;
-            const num = card.querySelector(".card-num");
+            const num = card.querySelector("[data-card-num]");
             if (num) num.textContent = String(visible).padStart(2, "0");
           }
         }
@@ -585,7 +653,6 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
         if (noMatchesQuery) noMatchesQuery.textContent = state.query.trim();
         if (clearSearch) clearSearch.hidden = state.query.trim().length === 0;
         if (savedFilter) {
-          savedFilter.classList.toggle("is-active", state.saved);
           savedFilter.setAttribute("aria-pressed", String(state.saved));
         }
       };
@@ -699,627 +766,3 @@ const firstFreshIndex = statusChoiceCount + adoptChoice.length;
   </script>
 </Base>
 
-<style>
-  .hero {
-    padding: var(--space-16) 0 var(--space-10);
-    border-bottom: 1px solid var(--rule);
-  }
-  .hero h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2.1rem, 5vw, 3.3rem);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    margin: 0 0 var(--space-4);
-    max-width: 16ch;
-    text-wrap: balance;
-  }
-  .lede {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    max-width: 38rem;
-    margin: 0;
-    text-wrap: pretty;
-  }
-  .tally {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: var(--space-3) var(--space-10);
-    margin: var(--space-8) 0 0;
-  }
-  .tally div {
-    display: flex;
-    flex-direction: column-reverse;
-  }
-  .tally dt {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .tally dd {
-    margin: 0;
-    font-family: var(--serif);
-    font-size: 1.9rem;
-    line-height: 1.1;
-    font-variant-numeric: tabular-nums;
-  }
-  .tally-lead dd {
-    font-size: 2.7rem;
-    line-height: 1;
-    color: var(--accent);
-  }
-  .tally-lead dt {
-    color: var(--accent);
-  }
-  .tally-link {
-    display: inline-flex;
-    align-items: baseline;
-    gap: var(--space-2);
-    padding: 0;
-    margin: 0;
-    font: inherit;
-    color: inherit;
-    background: none;
-    border: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-    cursor: pointer;
-    transition:
-      border-color 120ms ease,
-      scale 150ms ease-out;
-  }
-  .tally-link.is-active,
-  .tally-link:active {
-    border-bottom-color: var(--accent);
-  }
-  .tally-link:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-  .tally-link-action {
-    display: inline-block;
-    min-width: 3.5rem;
-    text-align: left;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    transition: color 120ms ease;
-  }
-  .tally-link.is-active .tally-link-action,
-  .tally-link:active .tally-link-action {
-    color: var(--accent);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .tally-link:hover {
-      border-bottom-color: var(--accent);
-    }
-    .tally-link:hover .tally-link-action {
-      color: var(--accent);
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .tally-link:active {
-      scale: 0.96;
-    }
-  }
-  .tally-note {
-    margin: var(--space-3) 0 0;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--ink-faint);
-  }
-  .hero-collections {
-    margin: var(--space-3) 0 0;
-  }
-  .hero-collections a {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    text-decoration: none;
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 1px;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .hero-collections a:hover {
-      color: var(--ink);
-      border-bottom-color: var(--ink-faint);
-    }
-  }
-  @media (max-width: 640px) {
-    .hero-collections a {
-      min-height: 44px;
-      border-bottom: 0;
-    }
-  }
-  .threshold {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-3);
-    margin-top: var(--space-4);
-  }
-  .threshold-label {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .threshold-select {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-  }
-  .threshold-select select {
-    appearance: none;
-    -webkit-appearance: none;
-    height: 2.25rem;
-    padding: 0 var(--space-8) 0 var(--space-3);
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-    background: var(--paper-raised);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    cursor: pointer;
-    transition: border-color 120ms ease;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .threshold-select select:hover {
-      border-color: var(--ink-faint);
-    }
-  }
-  .threshold-select select:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-    border-color: var(--accent);
-  }
-  .threshold-select svg {
-    position: absolute;
-    right: var(--space-3);
-    pointer-events: none;
-    color: var(--ink-faint);
-  }
-  .collection {
-    padding-top: var(--space-8);
-  }
-  .controls {
-    display: grid;
-    gap: var(--space-3);
-    margin-bottom: var(--space-4);
-  }
-  .more-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: 2.25rem;
-    padding: 0 var(--space-3);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    background: transparent;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    cursor: pointer;
-    transition:
-      background-color 120ms ease,
-      color 120ms ease,
-      border-color 120ms ease,
-      scale 150ms ease-out;
-  }
-  .more-toggle.has-active,
-  .more-toggle:active {
-    color: var(--ink);
-    border-color: var(--ink-faint);
-  }
-  .more-toggle:active {
-    background-color: color-mix(in srgb, var(--ink) 6%, transparent);
-  }
-  .more-toggle:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-  }
-  .more-icon {
-    transition: transform 140ms ease;
-  }
-  .more-toggle[aria-expanded="true"] .more-icon {
-    transform: rotate(180deg);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .more-toggle:hover {
-      border-color: var(--ink-faint);
-      color: var(--ink);
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .more-toggle:active {
-      scale: 0.96;
-    }
-    .more-panel:not([hidden]) {
-      animation: panel-in 180ms ease-out;
-      transform-origin: top left;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .more-icon {
-      transition: none;
-    }
-  }
-  @keyframes panel-in {
-    from {
-      opacity: 0;
-      transform: translateY(-4px) scale(0.98);
-    }
-  }
-  .more-count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 1.15rem;
-    height: 1.15rem;
-    padding: 0 var(--space-1);
-    font-size: 0.75rem;
-    letter-spacing: 0;
-    color: var(--paper);
-    background: var(--ink);
-    border-radius: 999px;
-    font-variant-numeric: tabular-nums;
-  }
-  .more-count[hidden] {
-    display: none;
-  }
-  .more-panel {
-    display: grid;
-    gap: var(--space-3);
-    padding: var(--space-4);
-    background: var(--paper-raised);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-  }
-  .more-panel[hidden] {
-    display: none;
-  }
-  .control-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-3);
-  }
-  .control-label {
-    flex: 0 0 5.5rem;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .search {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    flex: 1 1 16rem;
-    max-width: 26rem;
-  }
-  .search input {
-    flex: 1 1 auto;
-    min-width: 0;
-    height: 2.25rem;
-    padding: 0 var(--space-3);
-    font-family: var(--sans);
-    font-size: 0.9rem;
-    color: var(--ink);
-    background: var(--paper-raised);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    transition: border-color 120ms ease;
-  }
-  .search input::-webkit-search-cancel-button {
-    display: none;
-    -webkit-appearance: none;
-    appearance: none;
-  }
-  .search input::-webkit-search-decoration {
-    display: none;
-    -webkit-appearance: none;
-    appearance: none;
-  }
-  .search input::-ms-clear {
-    display: none;
-  }
-  .search input::placeholder {
-    color: var(--ink-faint);
-    opacity: 1;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .search input:hover {
-      border-color: var(--ink-faint);
-    }
-  }
-  .search input:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-    border-color: var(--accent);
-  }
-  .search-clear {
-    min-height: 2.25rem;
-    padding: 0 var(--space-3);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    background: transparent;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    cursor: pointer;
-    transition:
-      background-color 120ms ease,
-      color 120ms ease,
-      border-color 120ms ease,
-      scale 150ms ease-out;
-  }
-  .search-clear:active {
-    color: var(--ink);
-    border-color: var(--ink-faint);
-    background-color: color-mix(in srgb, var(--ink) 6%, transparent);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .search-clear:hover {
-      color: var(--ink);
-      border-color: var(--ink-faint);
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .search-clear:active {
-      scale: 0.96;
-    }
-  }
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-  .filter {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.25rem;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    font-variant-numeric: tabular-nums;
-    background: transparent;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    padding: var(--space-1) var(--space-3);
-    color: var(--ink-soft);
-    cursor: pointer;
-    transition:
-      background-color 120ms ease,
-      color 120ms ease,
-      border-color 120ms ease,
-      scale 150ms ease-out;
-  }
-  .filter span {
-    color: var(--ink-faint);
-    margin-left: var(--space-1);
-  }
-  .filter:active:not(:disabled):not(.is-active) {
-    border-color: var(--ink-faint);
-    color: var(--ink);
-    background-color: color-mix(in srgb, var(--ink) 6%, transparent);
-  }
-  .filter.is-active {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--paper);
-  }
-  .filter.is-active:active {
-    background: color-mix(in srgb, var(--ink) 88%, var(--paper));
-  }
-  .filter.is-active span {
-    color: color-mix(in srgb, var(--paper) 70%, transparent);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .filter:hover:not(:disabled):not(.is-active) {
-      border-color: var(--ink-faint);
-      color: var(--ink);
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .filter:active:not(:disabled) {
-      scale: 0.96;
-    }
-  }
-  .filter--gap {
-    margin-left: var(--space-2);
-  }
-  .filter:disabled {
-    opacity: 0.4;
-    cursor: default;
-  }
-  .result-count {
-    margin: 0 0 var(--space-4);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    font-variant-numeric: tabular-nums;
-    color: var(--ink-faint);
-  }
-  .list {
-    display: grid;
-    gap: var(--space-4);
-  }
-  .empty {
-    font-family: var(--serif);
-    font-style: italic;
-    color: var(--ink-faint);
-    padding: var(--space-8) 0;
-  }
-  .no-matches {
-    border: 1px dashed var(--rule);
-    border-radius: 4px;
-    padding: var(--space-6);
-    color: var(--ink-soft);
-  }
-  .no-matches p {
-    margin: 0 0 var(--space-4);
-    text-wrap: pretty;
-  }
-  .no-matches[hidden] {
-    display: none;
-  }
-  .saved-empty,
-  .saved-missing {
-    border: 1px dashed var(--rule);
-    border-radius: 4px;
-    padding: var(--space-6);
-    color: var(--ink-soft);
-  }
-  .saved-empty[hidden],
-  .saved-missing[hidden] {
-    display: none;
-  }
-  .saved-empty p,
-  .saved-missing p {
-    margin: 0 0 var(--space-4);
-    max-width: 60ch;
-    text-wrap: pretty;
-  }
-  .saved-empty .saved-empty-title,
-  .saved-missing .saved-missing-title {
-    margin-bottom: var(--space-2);
-    font-family: var(--serif);
-    font-size: 1.25rem;
-    color: var(--ink);
-  }
-  .saved-missing {
-    margin-top: var(--space-6);
-  }
-  .saved-missing ul {
-    list-style: none;
-    margin: var(--space-4) 0 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-2);
-  }
-  .saved-missing li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-1) var(--space-3);
-    padding-top: var(--space-2);
-    border-top: 1px dashed var(--rule);
-  }
-  .saved-missing-name {
-    color: var(--ink);
-  }
-  .saved-missing-note {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .saved-missing li .filter {
-    margin-left: auto;
-  }
-  @media (max-width: 640px) {
-    .hero {
-      padding: var(--space-7) 0 var(--space-6);
-    }
-    .lede {
-      font-size: 1rem;
-      line-height: 1.55;
-    }
-    .tally {
-      flex-wrap: nowrap;
-      gap: var(--space-2) var(--space-5);
-      margin-top: var(--space-5);
-    }
-    .tally dt {
-      letter-spacing: 0.02em;
-    }
-    .tally-lead dd {
-      font-size: 1.9rem;
-    }
-    .tally-link {
-      min-height: 44px;
-      align-items: center;
-    }
-    .tally dd {
-      font-size: 1.4rem;
-    }
-    .tally-note {
-      margin-top: var(--space-2);
-    }
-    .collection {
-      padding-top: var(--space-5);
-    }
-    .controls {
-      gap: var(--space-2);
-      margin-bottom: var(--space-3);
-    }
-    .result-count {
-      margin-bottom: var(--space-3);
-    }
-    .control-row {
-      gap: var(--space-1) var(--space-3);
-    }
-    .control-label {
-      flex-basis: 100%;
-    }
-    .control-row--search {
-      align-items: flex-start;
-    }
-    .search {
-      flex-basis: 100%;
-      max-width: none;
-    }
-    .search input {
-      height: 2.75rem;
-      font-size: 1rem;
-    }
-    .search-clear {
-      height: 2.75rem;
-      padding-inline: var(--space-4);
-    }
-    .more-toggle {
-      min-height: 2.75rem;
-    }
-    .filter--gap {
-      margin-left: 0;
-    }
-    .more-panel {
-      padding: var(--space-3);
-    }
-    .threshold-select select {
-      height: 2.75rem;
-      padding-inline: var(--space-3) var(--space-8);
-      font-size: 0.85rem;
-    }
-    .filters {
-      gap: var(--space-2);
-    }
-    .filter {
-      min-height: 2.75rem;
-      display: inline-flex;
-      align-items: center;
-      padding: var(--space-1) var(--space-3);
-    }
-  }
-</style>

@@ -1,5 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { badgeClass, eyebrow, freshnessBadgeClass, saveButton, saveIcon, statusBadgeClass } from "../../lib/ui";
+import { table, tableWrap, tbody, td, th, thead, tr } from "../../lib/ui";
 import {
   adoptionState,
   bloatItemsFor,
@@ -13,7 +15,6 @@ import {
   formatArchived,
   formatDate,
   formatLiveState,
-  freshnessBadgeClass,
   freshnessHint,
   freshnessLabel,
   languagesLabel,
@@ -86,11 +87,7 @@ const hasBuild = [
   build.bloat,
 ].some((value) => value !== null && value !== "");
 
-const statusClass = abandonment.abandoned
-  ? "badge--abandoned"
-  : abandonment.observed
-    ? "badge--pushing"
-    : "badge--unobserved";
+const statusClass = statusBadgeClass(abandonment);
 
 const slug = slugFor(key);
 const siteUrl = (Astro.site ?? new URL("https://benstokoe.github.io")).toString().replace(/\/$/, "");
@@ -98,6 +95,19 @@ const ogImage = `${siteUrl}${base}og/${slug}.png`;
 const badgeUrl = `${siteUrl}${base}badge/${slug}.svg`;
 const pageUrl = `${siteUrl}${base}projects/${slug}/`;
 const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
+const h2 = "m-0 mb-4 font-mono text-[0.75rem] font-normal tracking-[0.14em] text-ink-faint uppercase";
+const sub = "mt-1 block font-sans text-[0.82rem] text-ink-faint";
+const subAgo = "font-semibold text-ink-soft";
+const factRow = "border-b border-rule py-4 pr-4 max-sm:pr-3";
+const dt = "font-mono text-[0.75rem] tracking-[0.08em] text-ink-faint uppercase";
+const dd = "mt-1 mb-0 font-mono text-[0.88rem] leading-[1.45] tabular-nums";
+const facts = "m-0 grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] border-t border-rule";
+const linkClass = "text-ink-soft underline decoration-rule underline-offset-[3px] [overflow-wrap:anywhere] hover:text-ink hover:decoration-ink-faint max-sm:inline-flex max-sm:min-h-11 max-sm:items-center";
+const accentLink = "text-accent underline [text-decoration-color:color-mix(in_srgb,var(--color-accent)_45%,transparent)] underline-offset-[3px] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center";
+const successionList = "[&_a]:text-accent [&_a]:underline [&_a]:[text-decoration-color:color-mix(in_srgb,var(--color-accent)_45%,transparent)] [&_a]:underline-offset-[3px] [&_a]:hover:[text-decoration-color:var(--color-accent)] max-sm:[&_a]:inline-flex max-sm:[&_a]:min-h-11 max-sm:[&_a]:items-center";
+const fine = "mt-4 mb-0 max-w-[52ch] text-[0.85rem] leading-[1.6] text-ink-soft text-pretty [&_a]:text-ink [&_a]:underline [&_a]:decoration-ink-faint [&_a]:underline-offset-[3px]";
+const copyBtn = "inline-grid min-h-10 flex-none cursor-pointer place-items-center rounded-[3px] border border-rule bg-paper px-3 py-2 font-mono text-[0.75rem] tracking-[0.06em] text-ink-soft uppercase transition-[color,border-color,background-color,scale] duration-[120ms] hover:border-ink-faint hover:text-ink active:border-ink-faint active:bg-[color-mix(in_srgb,var(--color-ink)_6%,var(--color-paper))] active:text-ink motion-safe:active:scale-[0.96] max-sm:min-h-11";
+const copySpan = "col-start-1 row-start-1 invisible whitespace-nowrap";
 ---
 
 <Base
@@ -105,92 +115,89 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
   description={project.note ?? `Evidence for ${project.name} (${key}).`}
   ogImage={ogImage}
 >
-  <article class="detail wrap">
-    <a class="back" href={base} data-back>← The collection</a>
+  <article class="wrap pt-8 max-sm:pt-5">
+    <a class="inline-flex items-center font-mono text-[0.75rem] tracking-[0.06em] text-ink-faint uppercase no-underline hover:text-ink hover:underline hover:underline-offset-3 max-sm:min-h-11" href={base} data-back>← The collection</a>
 
-    <header class="head">
-      <p class="eyebrow">{project.category} · Added {formatDate(project.added)}</p>
-      <div class="title-row">
-        <h1>{project.name}</h1>
-        <span class="title-badges">
-          <span class:list={["badge", statusClass]}>{statusLabel(abandonment)}</span>
+    <header class="border-b border-rule pt-6 pb-8 max-sm:pt-4 max-sm:pb-6">
+      <p class={`${eyebrow} m-0`}>{project.category} · Added {formatDate(project.added)}</p>
+      <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <h1 class="m-0 font-serif text-[clamp(2rem,4.5vw,3rem)] leading-[1.05] font-normal tracking-[-0.015em] text-balance [overflow-wrap:break-word]">{project.name}</h1>
+        <span class="inline-flex flex-wrap gap-2">
+          <span class={statusClass}>{statusLabel(abandonment)}</span>
           {
             (abandonment.observed || freshness.band !== "unobserved") && (
-              <span
-                class:list={["badge", freshnessBadgeClass(freshness.band)]}
-                title={freshnessHint(freshness.band)}
-              >
+              <span class={freshnessBadgeClass(freshness.band)} title={freshnessHint(freshness.band)}>
                 {freshnessLabel(freshness.band)}
               </span>
             )
           }
           {
             revival.revived && (
-              <span class="badge badge--revived" title={`A new push landed ${formatDate(revival.revivedAt)} after going stale`}>
+              <span class={badgeClass("revived")} title={`A new push landed ${formatDate(revival.revivedAt)} after going stale`}>
                 Revived
               </span>
             )
           }
           {adoption === "looking" && (
-            <span class="badge badge--adopt" title="The owner has said they are done; looking for a maintainer">
+            <span class={badgeClass("adopt")} title="The owner has said they are done; looking for a maintainer">
               Looking for a maintainer
             </span>
           )}
           {adoption === "adopted" && (
-            <span class="badge badge--adopted" title="A new maintainer has taken this project on">
+            <span class={badgeClass("adopted")} title="A new maintainer has taken this project on">
               Adopted
             </span>
           )}
         </span>
       </div>
-      {project.note && <p class="note">{project.note}</p>}
-      <p class="links">
+      {project.note && <p class="mt-3 mb-0 max-w-[56ch] text-[1.02rem] leading-[1.6] text-ink-soft text-pretty">{project.note}</p>}
+      <p class="mt-4 mb-0 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[0.82rem]">
         {
           project.repo && (
-            <a href={`https://github.com/${project.repo}`} rel="noopener">github.com/{project.repo} ↗</a>
+            <a class={linkClass} href={`https://github.com/${project.repo}`} rel="noopener">github.com/{project.repo} ↗</a>
           )
         }
         {
           project.url && (
-            <a href={project.url} rel="noopener">
+            <a class={linkClass} href={project.url} rel="noopener">
               {project.url.replace(/^https?:\/\//, "")} ↗
             </a>
           )
         }
       </p>
-      <div class="save-row">
+      <div class="mt-4 mb-0 flex flex-wrap items-center gap-x-3 gap-y-2">
         <button
           type="button"
-          class="save-btn"
+          class={saveButton}
           data-save-project={slug}
           data-save-name={project.name}
           aria-pressed="false"
           aria-label={`Save ${project.name}`}
         >
-          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <svg class={saveIcon} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <path d="M4 2.5h8v11L8 10.6 4 13.5z"></path>
           </svg>
           <span data-save-label>Save</span>
         </button>
-        <span class="save-hint">Saved in this browser only</span>
+        <span class="font-mono text-[0.75rem] tracking-[0.04em] text-ink-faint">Saved in this browser only</span>
         <a
-          class="compare-link"
+          class="inline-flex min-h-9 items-center justify-center border-b border-rule p-0 font-mono text-[0.75rem] tracking-[0.06em] text-ink-soft uppercase no-underline hover:border-ink-faint hover:text-ink max-sm:min-h-11"
           href={`${base}compare/?a=${slug}${siblings[0] ? `&b=${siblings[0].slug}` : ""}`}
         >
           Compare with…
         </a>
-        <a class="update-link" href={reportUrl} rel="noopener" target="_blank">Still alive — update this ↗</a>
+        <a class="inline-flex min-h-9 items-center font-mono text-[0.75rem] tracking-[0.06em] text-ink-faint uppercase underline decoration-rule underline-offset-[3px] hover:text-ink max-sm:min-h-11" href={reportUrl} rel="noopener" target="_blank">Still alive — update this ↗</a>
       </div>
       {
         adoption && (project.adoptionNote || project.adoptionSource) && (
-          <p class="adoption-note">
-            <span class="succession-label">{adoption === "adopted" ? "Adoption note" : "Owner's note"}</span>
+          <p class="mt-3 mb-0 flex max-w-[62ch] flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-[0.8rem] leading-[1.55] text-ink-soft">
+            <span class="text-[0.75rem] tracking-[0.1em] text-ink-faint uppercase">{adoption === "adopted" ? "Adoption note" : "Owner's note"}</span>
             <span>
               {project.adoptionNote}
               {project.adoptionSource && (
                 <>
                   {" "}
-                  <a href={project.adoptionSource} rel="noopener">source ↗</a>
+                  <a class={accentLink} href={project.adoptionSource} rel="noopener">source ↗</a>
                 </>
               )}
             </span>
@@ -199,10 +206,10 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
       }
       {
         successors.length > 0 && (
-          <p class="succession">
-            <span class="succession-label">Replaced by</span>
-            <span class="succession-arrow" aria-hidden="true">→</span>
-            <span class="succession-list">
+          <p class="mt-3 mb-0 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-[0.85rem] leading-[1.5]">
+            <span class="text-[0.75rem] tracking-[0.1em] text-ink-faint uppercase">Replaced by</span>
+            <span class="text-accent" aria-hidden="true">→</span>
+            <span class={successionList}>
               {successors.map((s, i) => (
                 <>
                   {i > 0 && ", "}
@@ -215,21 +222,21 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
       }
     </header>
 
-    <section class="block" aria-labelledby="verdict">
-      <h2 id="verdict">Derived status</h2>
+    <section class="pt-8" aria-labelledby="verdict">
+      <h2 id="verdict" class={h2}>Derived status</h2>
       {
         revival.revived && (
-          <p class="revived-note">
+          <p class="mt-0 mb-3 font-mono text-[0.75rem] tracking-[0.04em] text-moss">
             Revived: a new push landed {formatDate(revival.revivedAt)} after it had gone stale.
           </p>
         )
       }
       {
         !abandonment.observed ? (
-          <p class="verdict verdict--unobserved">Not checked yet. The next refresh will record evidence for this entry.</p>
+          <p class="m-0 font-serif text-[1.15rem] leading-[1.5] text-amber">Not checked yet. The next refresh will record evidence for this entry.</p>
         ) : abandonment.abandoned ? (
-          <div class="verdict verdict--abandoned">
-            <p class="verdict-line">Abandoned, on the evidence:</p>
+          <div class="m-0 font-serif text-[1.15rem] leading-[1.5] text-accent [&_p]:m-0 [&_ul]:mt-2 [&_ul]:pl-5 [&_ul]:font-sans [&_ul]:text-[0.95rem]">
+            <p class="m-0">Abandoned, on the evidence:</p>
             <ul>
               {abandonment.signals.map((s) => (
                 <li>{signalLabel(s)}</li>
@@ -237,10 +244,10 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
             </ul>
           </div>
         ) : (
-          <p class="verdict verdict--pushing">Still pushing: none of the abandonment signals are present.</p>
+          <p class="m-0 font-serif text-[1.15rem] leading-[1.5] text-moss">Still pushing: none of the abandonment signals are present.</p>
         )
       }
-      <p class="fine">
+      <p class={fine}>
         Abandoned means any of: repository archived, latest push more than the abandonment window ago (three months, 90
         days, by default), or live URL not answering. The collection lets visitors choose the window. It is a reading
         of the evidence, not a judgment about the work.
@@ -250,104 +257,101 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
 
     {
       hasBuild && (
-        <section class="block" aria-labelledby="build">
-          <h2 id="build">Maker &amp; build</h2>
-          <dl class="facts">
+        <section class="pt-8" aria-labelledby="build">
+          <h2 id="build" class={h2}>Maker &amp; build</h2>
+          <dl class={facts}>
             {build.maker && (
-              <div>
-                <dt>Maker</dt>
-                <dd>
+              <div class={factRow}>
+                <dt class={dt}>Maker</dt>
+                <dd class={dd}>
                   {build.maker}
                   {build.contributors != null && (
-                    <span class="sub">{build.contributors.toLocaleString("en-GB")} contributors</span>
+                    <span class={sub}> {build.contributors.toLocaleString("en-GB")} contributors</span>
                   )}
                 </dd>
               </div>
             )}
             {build.engine && (
-              <div>
-                <dt>Engine</dt>
-                <dd>{build.engine}</dd>
+              <div class={factRow}>
+                <dt class={dt}>Engine</dt>
+                <dd class={dd}>{build.engine}</dd>
               </div>
             )}
             {build.languages && (
-              <div>
-                <dt>Language</dt>
-                <dd>{build.languages}</dd>
+              <div class={factRow}>
+                <dt class={dt}>Language</dt>
+                <dd class={dd}>{build.languages}</dd>
               </div>
             )}
             {build.platforms && (
-              <div>
-                <dt>Platform</dt>
-                <dd>{build.platforms}</dd>
+              <div class={factRow}>
+                <dt class={dt}>Platform</dt>
+                <dd class={dd}>{build.platforms}</dd>
               </div>
             )}
             {build.released && (
-              <div>
-                <dt>First release</dt>
-                <dd>
+              <div class={factRow}>
+                <dt class={dt}>First release</dt>
+                <dd class={dd}>
                   {formatDate(build.released)}
-                  <span class="sub">{formatAge(build.released, now)} old</span>
+                  <span class={sub}> {formatAge(build.released, now)} old</span>
                 </dd>
               </div>
             )}
             {build.arcLike != null && (
-              <div>
-                <dt title="byearc's match score against Arc">Arc-like</dt>
-                <dd>
+              <div class={factRow}>
+                <dt class={dt} title="byearc's match score against Arc">Arc-like</dt>
+                <dd class={dd}>
                   {build.arcLike}%
-                  <span class="sub">match to Arc, per byearc</span>
+                  <span class={sub}>match to Arc, per byearc</span>
                 </dd>
               </div>
             )}
             {build.openSource && (
-              <div>
-                <dt>Open source</dt>
-                <dd>{build.openSource}</dd>
+              <div class={factRow}>
+                <dt class={dt}>Open source</dt>
+                <dd class={dd}>{build.openSource}</dd>
               </div>
             )}
             {build.ai && (
-              <div>
-                <dt>AI</dt>
-                <dd>{build.ai}</dd>
+              <div class={factRow}>
+                <dt class={dt}>AI</dt>
+                <dd class={dd}>{build.ai}</dd>
               </div>
             )}
             {build.telemetry && (
-              <div>
-                <dt>Telemetry</dt>
-                <dd>{build.telemetry}</dd>
+              <div class={factRow}>
+                <dt class={dt}>Telemetry</dt>
+                <dd class={dd}>{build.telemetry}</dd>
               </div>
             )}
             {build.bloat && (
-              <div>
-                <dt>Bloat</dt>
-                <dd>
+              <div class={factRow}>
+                <dt class={dt}>Bloat</dt>
+                <dd class={dd}>
                   {build.bloat}
-                  {build.bloatItems.length > 0 && <span class="sub">{build.bloatItems.join(" · ")}</span>}
+                  {build.bloatItems.length > 0 && <span class={sub}>{build.bloatItems.join(" · ")}</span>}
                 </dd>
               </div>
             )}
           </dl>
-          <p class="fine">Maker, stack and flags from the byearc directory.</p>
+          <p class={fine}>Maker, stack and flags from the byearc directory.</p>
         </section>
       )
     }
 
-    <section class="block" aria-labelledby="evidence">
-      <h2 id="evidence">Evidence</h2>
-      <dl class="facts">
-        <div>
-          <dt>Freshness</dt>
-          <dd>
-            <span
-              class:list={["badge", freshnessBadgeClass(freshness.band)]}
-              title={freshnessHint(freshness.band)}
-            >
+    <section class="pt-8" aria-labelledby="evidence">
+      <h2 id="evidence" class={h2}>Evidence</h2>
+      <dl class={facts}>
+        <div class={factRow}>
+          <dt class={dt}>Freshness</dt>
+          <dd class={dd}>
+            <span class={freshnessBadgeClass(freshness.band)} title={freshnessHint(freshness.band)}>
               {freshnessLabel(freshness.band)}
             </span>
             {
               freshness.daysSinceActivity !== null && (
-                <span class="sub">
+                <span class={sub}>
                   {freshness.daysSinceActivity === 0
                     ? "last active today"
                     : `last active ${freshness.daysSinceActivity.toLocaleString("en-GB")} days ago`}
@@ -356,15 +360,15 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
             }
           </dd>
         </div>
-        <div>
-          <dt title="Date of the latest push, or the source list's last update">
+        <div class={factRow}>
+          <dt class={dt} title="Date of the latest push, or the source list's last update">
             {project.repo ? "Last push" : "Last update"}
           </dt>
-          <dd>
+          <dd class={dd}>
             {formatDate(evidence?.lastPush ?? evidence?.lastUpdate)}
             {
               (evidence?.lastPush ?? evidence?.lastUpdate) && (
-                <span class="sub sub--ago">
+                <span class={`${sub} ${subAgo}`}>
                   {timeAgo(evidence?.lastPush ?? evidence?.lastUpdate, now)}
                 </span>
               )
@@ -373,57 +377,57 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
         </div>
         {
           evidence?.lastCommit && (
-            <div>
-              <dt title="Date of the latest commit on the default branch">Last commit</dt>
-              <dd>
+            <div class={factRow}>
+              <dt class={dt} title="Date of the latest commit on the default branch">Last commit</dt>
+              <dd class={dd}>
                 {formatDate(evidence.lastCommit)}
-                <span class="sub sub--ago">{timeAgo(evidence.lastCommit, now)}</span>
+                <span class={`${sub} ${subAgo}`}>{timeAgo(evidence.lastCommit, now)}</span>
               </dd>
             </div>
           )
         }
-        <div>
-          <dt>Repository archived</dt>
-          <dd>{project.repo ? formatArchived(evidence?.archived) : "No repository on record"}</dd>
+        <div class={factRow}>
+          <dt class={dt}>Repository archived</dt>
+          <dd class={dd}>{project.repo ? formatArchived(evidence?.archived) : "No repository on record"}</dd>
         </div>
-        <div>
-          <dt>Stars</dt>
-          <dd>{project.repo ? (evidence?.stars != null ? evidence.stars.toLocaleString("en-GB") : "—") : "—"}</dd>
+        <div class={factRow}>
+          <dt class={dt}>Stars</dt>
+          <dd class={dd}>{project.repo ? (evidence?.stars != null ? evidence.stars.toLocaleString("en-GB") : "—") : "—"}</dd>
         </div>
-        <div>
-          <dt>Contributors</dt>
-          <dd>
+        <div class={factRow}>
+          <dt class={dt}>Contributors</dt>
+          <dd class={dd}>
             {contributorsFor(project, evidence) != null
               ? contributorsFor(project, evidence).toLocaleString("en-GB")
               : "—"}
           </dd>
         </div>
-        <div>
-          <dt title="Age since the repository was created, or the project first released">Out for</dt>
-          <dd>
+        <div class={factRow}>
+          <dt class={dt} title="Age since the repository was created, or the project first released">Out for</dt>
+          <dd class={dd}>
             {formatAge(firstVersionFor(project, evidence), now)}
             {firstVersionFor(project, evidence) && (
-              <span class="sub">
+              <span class={sub}>
                 {project.repo ? "repo created" : "first released"} {formatDate(firstVersionFor(project, evidence))}
               </span>
             )}
           </dd>
         </div>
-        <div>
-          <dt>Last version</dt>
-          <dd>
+        <div class={factRow}>
+          <dt class={dt}>Last version</dt>
+          <dd class={dd}>
             {evidence?.latestVersion ?? "—"}
-            {evidence?.latestVersion && <span class="sub">latest release or tag</span>}
+            {evidence?.latestVersion && <span class={sub}>latest release or tag</span>}
           </dd>
         </div>
-        <div>
-          <dt>Live URL</dt>
-          <dd>
+        <div class={factRow}>
+          <dt class={dt}>Live URL</dt>
+          <dd class={dd}>
             {
               live ? (
                 <>
                   {formatLiveState(live, !!project.url)}
-                  <span class="sub">checked {formatDate(live.checkedAt)}</span>
+                  <span class={sub}>checked {formatDate(live.checkedAt)}</span>
                 </>
               ) : (
                 formatLiveState(null, !!project.url)
@@ -431,35 +435,35 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
             }
           </dd>
         </div>
-        <div>
-          <dt>TLS certificate expires</dt>
-          <dd>{formatDate(live?.tlsExpiresAt)}</dd>
+        <div class={factRow}>
+          <dt class={dt}>TLS certificate expires</dt>
+          <dd class={dd}>{formatDate(live?.tlsExpiresAt)}</dd>
         </div>
-        <div>
-          <dt title="The date the project's site last answered">Last alive</dt>
-          <dd>
+        <div class={factRow}>
+          <dt class={dt} title="The date the project's site last answered">Last alive</dt>
+          <dd class={dd}>
             {formatDate(live?.lastAlive)}
-            {live?.lastAlive && <span class="sub">last time the URL answered</span>}
+            {live?.lastAlive && <span class={sub}>last time the URL answered</span>}
           </dd>
         </div>
         {
           live?.firstArchived && (
-            <div>
-              <dt title="Earliest Wayback Machine capture of the live URL">First seen alive</dt>
-              <dd>
+            <div class={factRow}>
+              <dt class={dt} title="Earliest Wayback Machine capture of the live URL">First seen alive</dt>
+              <dd class={dd}>
                 {formatDate(live.firstArchived)}
-                <span class="sub">Wayback Machine capture</span>
+                <span class={sub}>Wayback Machine capture</span>
               </dd>
             </div>
           )
         }
         {
           live?.lastArchived && (
-            <div>
-              <dt title="Latest Wayback Machine capture of the live URL">Last seen alive by Wayback</dt>
-              <dd>
+            <div class={factRow}>
+              <dt class={dt} title="Latest Wayback Machine capture of the live URL">Last seen alive by Wayback</dt>
+              <dd class={dd}>
                 {formatDate(live.lastArchived)}
-                <span class="sub">Wayback Machine capture</span>
+                <span class={sub}>Wayback Machine capture</span>
               </dd>
             </div>
           )
@@ -467,54 +471,55 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
       </dl>
     </section>
 
-    <section class="block" aria-labelledby="badge">
-      <h2 id="badge">Badge</h2>
-      <div class="badge-box">
+    <section class="pt-8" aria-labelledby="badge">
+      <h2 id="badge" class={h2}>Badge</h2>
+      <div class="rounded-[4px] border border-rule bg-paper-raised p-6 max-sm:p-5">
         <img
+          class="block h-auto max-w-full"
           src={`${base}badge/${slug}.svg`}
           width="204"
           height="36"
           alt={`Listed on Abandoned badge for ${project.name}`}
           loading="lazy"
         />
-        <p class="badge-copy">Add this badge to your README:</p>
-        <div class="snippet">
-          <pre><code id="badge-snippet">{badgeSnippet}</code></pre>
-          <button type="button" class="copy-btn" data-copy-badge>
-            <span class="is-shown" data-copy-idle>Copy README snippet</span>
-            <span data-copy-done aria-hidden="true">Copied</span>
-            <span data-copy-fail aria-hidden="true">Press Ctrl+C or ⌘C</span>
+        <p class="mt-4 mb-0 text-[0.9rem] text-ink-soft">Add this badge to your README:</p>
+        <div class="mt-3 flex items-stretch gap-2 max-sm:flex-col">
+          <pre class="m-0 min-w-0 flex-auto overflow-x-auto rounded-[3px] border border-rule bg-paper p-3 font-mono text-[0.78rem] leading-[1.5] whitespace-pre-wrap text-ink-soft [overflow-wrap:anywhere]"><code class="[font-family:monospace]" id="badge-snippet">{badgeSnippet}</code></pre>
+          <button type="button" class={copyBtn} data-copy-badge>
+            <span class={copySpan} data-copy-idle>Copy README snippet</span>
+            <span class={copySpan} data-copy-done aria-hidden="true">Copied</span>
+            <span class={copySpan} data-copy-fail aria-hidden="true">Press Ctrl+C or ⌘C</span>
           </button>
         </div>
-        <p class="copy-status" role="status" aria-live="polite" data-copy-status></p>
+        <p class="mt-2 mb-0 min-h-[1.2em] text-[0.82rem] text-ink-faint" role="status" aria-live="polite" data-copy-status></p>
       </div>
     </section>
 
     {
       history.length > 0 && (
-        <section class="block" aria-labelledby="history">
-          <h2 id="history">History</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
+        <section class="pt-8" aria-labelledby="history">
+          <h2 id="history" class={h2}>History</h2>
+          <div class={tableWrap}>
+            <table class={table}>
+              <thead class={thead}>
                 <tr>
-                  <th scope="col">Date</th>
-                  <th scope="col">{project.repo ? "Last push" : "Last update"}</th>
-                  <th scope="col">Archived</th>
-                  <th scope="col">Stars</th>
-                  <th scope="col">Live URL</th>
+                  <th scope="col" class={th}>Date</th>
+                  <th scope="col" class={th}>{project.repo ? "Last push" : "Last update"}</th>
+                  <th scope="col" class={th}>Archived</th>
+                  <th scope="col" class={th}>Stars</th>
+                  <th scope="col" class={th}>Live URL</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody class={tbody}>
                 {history.map((row) => (
-                  <tr>
-                    <td data-label="Date">{formatDate(row.date)}</td>
-                    <td data-label={project.repo ? "Last push" : "Last update"}>
+                  <tr class={tr}>
+                    <td class={td} data-label="Date">{formatDate(row.date)}</td>
+                    <td class={td} data-label={project.repo ? "Last push" : "Last update"}>
                       {formatDate(row.lastPush ?? row.lastUpdate)}
                     </td>
-                    <td data-label="Archived">{formatArchived(row.archived)}</td>
-                    <td data-label="Stars">{row.stars != null ? row.stars.toLocaleString("en-GB") : "—"}</td>
-                    <td data-label="Live URL">
+                    <td class={td} data-label="Archived">{formatArchived(row.archived)}</td>
+                    <td class={td} data-label="Stars">{row.stars != null ? row.stars.toLocaleString("en-GB") : "—"}</td>
+                    <td class={td} data-label="Live URL">
                       {formatLiveState({ ok: row.urlOk, status: row.urlStatus }, !!project.url)}
                     </td>
                   </tr>
@@ -527,23 +532,20 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
     }
     {
       siblings.length > 0 && (
-        <section class="block" aria-labelledby="siblings">
-          <h2 id="siblings">Also see</h2>
-          <ul class="siblings">
+        <section class="pt-8" aria-labelledby="siblings">
+          <h2 id="siblings" class={h2}>Also see</h2>
+          <ul class="m-0 list-none border-t border-rule p-0">
             {siblings.map((s) => (
-              <li>
-                <div class="sibling-head">
-                  <a class="sibling-name" href={`${base}projects/${s.slug}/`}>
+              <li class="border-b border-rule py-4">
+                <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                  <a class="border-b border-transparent font-serif text-[1.15rem] text-ink no-underline hover:border-ink-faint max-sm:inline-flex max-sm:min-h-11 max-sm:items-center" href={`${base}projects/${s.slug}/`}>
                     {s.project.name}
                   </a>
-                  <span
-                    class:list={["badge", freshnessBadgeClass(s.freshness.band)]}
-                    title={freshnessHint(s.freshness.band)}
-                  >
+                  <span class={freshnessBadgeClass(s.freshness.band)} title={freshnessHint(s.freshness.band)}>
                     {freshnessLabel(s.freshness.band)}
                   </span>
                 </div>
-                {s.project.note && <p class="sibling-note">{s.project.note}</p>}
+                {s.project.note && <p class="mt-2 mb-0 max-w-[62ch] text-[0.92rem] leading-[1.55] text-ink-soft text-pretty">{s.project.note}</p>}
               </li>
             ))}
           </ul>
@@ -584,7 +586,7 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
         for (const [key, el] of Object.entries(labels)) {
           if (!el) continue;
           const shown = key === state;
-          el.classList.toggle("is-shown", shown);
+          el.style.visibility = shown ? "visible" : "hidden";
           el.setAttribute("aria-hidden", String(!shown));
         }
       };
@@ -620,524 +622,3 @@ const badgeSnippet = `[![Listed on Abandoned](${badgeUrl})](${pageUrl})`;
   </script>
 </Base>
 
-<style>
-  .detail {
-    padding: var(--space-8) 0 0;
-  }
-  .back {
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--ink-faint);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .back:hover {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-  }
-  .head {
-    padding: var(--space-6) 0 var(--space-8);
-    border-bottom: 1px solid var(--rule);
-  }
-  .head .eyebrow {
-    margin: 0;
-  }
-  .title-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3) var(--space-5);
-    margin: var(--space-3) 0 0;
-  }
-  .title-badges {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-  .head h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2rem, 4.5vw, 3rem);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    margin: 0;
-    text-wrap: balance;
-    overflow-wrap: break-word;
-  }
-  .note {
-    margin: var(--space-3) 0 0;
-    color: var(--ink-soft);
-    font-size: 1.02rem;
-    line-height: 1.6;
-    max-width: 56ch;
-    text-wrap: pretty;
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-6);
-    margin: var(--space-4) 0 0;
-    font-family: var(--mono);
-    font-size: 0.82rem;
-  }
-  .links a {
-    color: var(--ink-soft);
-    text-decoration-color: var(--rule);
-    text-underline-offset: 3px;
-  }
-  .links a {
-    overflow-wrap: anywhere;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .links a:hover {
-      color: var(--ink);
-      text-decoration-color: var(--ink-faint);
-    }
-  }
-  .save-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-3);
-    margin: var(--space-4) 0 0;
-  }
-  .save-hint {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--ink-faint);
-  }
-  .compare-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 36px;
-    padding: 0;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    text-decoration: none;
-    border-bottom: 1px solid var(--rule);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .compare-link:hover {
-      color: var(--ink);
-      border-bottom-color: var(--ink-faint);
-    }
-  }
-  @media (max-width: 640px) {
-    .compare-link {
-      min-height: 44px;
-    }
-  }
-  .update-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    text-decoration-color: var(--rule);
-    text-underline-offset: 3px;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .update-link:hover {
-      color: var(--ink);
-    }
-  }
-  .adoption-note {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-1) var(--space-2);
-    margin: var(--space-3) 0 0;
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    max-width: 62ch;
-  }
-  .adoption-note a {
-    color: var(--accent);
-    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-    text-underline-offset: 3px;
-  }
-  .succession {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-1) var(--space-2);
-    margin: var(--space-3) 0 0;
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    line-height: 1.5;
-  }
-  .succession-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .succession-arrow {
-    color: var(--accent);
-  }
-  .succession-list a {
-    color: var(--accent);
-    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-    text-underline-offset: 3px;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .succession-list a:hover {
-      text-decoration-color: var(--accent);
-    }
-  }
-  .siblings {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--rule);
-  }
-  .siblings li {
-    padding: var(--space-4) 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .sibling-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-4);
-  }
-  .sibling-name {
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    text-decoration: none;
-    color: var(--ink);
-    border-bottom: 1px solid transparent;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .sibling-name:hover {
-      border-bottom-color: var(--ink-faint);
-    }
-  }
-  .sibling-note {
-    margin: var(--space-2) 0 0;
-    font-size: 0.92rem;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    max-width: 62ch;
-    text-wrap: pretty;
-  }
-  .block {
-    padding: var(--space-8) 0 0;
-  }
-  .block h2 {
-    font-family: var(--mono);
-    font-weight: 400;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin: 0 0 var(--space-4);
-  }
-  .verdict {
-    margin: 0;
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    line-height: 1.5;
-  }
-  .verdict--abandoned {
-    color: var(--accent);
-  }
-  .verdict--abandoned .verdict-line {
-    margin: 0;
-  }
-  .verdict--abandoned ul {
-    margin: var(--space-2) 0 0;
-    padding-left: var(--space-5);
-    font-family: var(--sans);
-    font-size: 0.95rem;
-  }
-  .verdict--pushing {
-    color: var(--moss);
-  }
-  .verdict--unobserved {
-    color: var(--amber);
-  }
-  .fine {
-    margin: var(--space-4) 0 0;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    max-width: 52ch;
-    text-wrap: pretty;
-  }
-  .fine a {
-    color: var(--ink);
-    text-decoration-color: var(--ink-faint);
-    text-underline-offset: 3px;
-  }
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: 0;
-    margin: 0;
-    border-top: 1px solid var(--rule);
-  }
-  .facts > div {
-    padding: var(--space-4) var(--space-4) var(--space-4) 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .facts dt {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .facts dd {
-    margin: var(--space-1) 0 0;
-    font-family: var(--mono);
-    font-size: 0.88rem;
-    line-height: 1.45;
-    font-variant-numeric: tabular-nums;
-  }
-  .facts .sub {
-    display: block;
-    font-family: var(--sans);
-    font-size: 0.82rem;
-    color: var(--ink-faint);
-    margin-top: var(--space-1);
-  }
-  .badge-box {
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--paper-raised);
-    padding: var(--space-6);
-  }
-  .badge-box img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-  }
-  .badge-copy {
-    margin: var(--space-4) 0 0;
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-  }
-  .snippet {
-    display: flex;
-    align-items: stretch;
-    gap: var(--space-2);
-    margin-top: var(--space-3);
-  }
-  .snippet pre {
-    flex: 1 1 auto;
-    min-width: 0;
-    margin: 0;
-    padding: var(--space-3);
-    overflow-x: auto;
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    background: var(--paper);
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    line-height: 1.5;
-    color: var(--ink-soft);
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-  .copy-btn {
-    display: inline-grid;
-    place-items: center;
-    flex: none;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: var(--space-2) var(--space-3);
-    min-height: 40px;
-    background: var(--paper);
-    color: var(--ink-soft);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    cursor: pointer;
-    transition:
-      color 120ms ease,
-      border-color 120ms ease,
-      background-color 120ms ease,
-      scale 150ms ease-out;
-  }
-  .copy-btn > span {
-    grid-area: 1 / 1;
-    visibility: hidden;
-    white-space: nowrap;
-  }
-  .copy-btn > span.is-shown {
-    visibility: visible;
-  }
-  .copy-btn:active {
-    color: var(--ink);
-    border-color: var(--ink-faint);
-    background-color: color-mix(in srgb, var(--ink) 6%, var(--paper));
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .copy-btn:hover {
-      color: var(--ink);
-      border-color: var(--ink-faint);
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .copy-btn:active {
-      scale: 0.96;
-    }
-  }
-  .copy-status {
-    margin: var(--space-2) 0 0;
-    min-height: 1.2em;
-    font-size: 0.82rem;
-    color: var(--ink-faint);
-  }
-  @media (max-width: 640px) {
-    .snippet {
-      flex-direction: column;
-    }
-    .copy-btn {
-      min-height: 44px;
-    }
-  }
-  .facts .sub--ago {
-    font-weight: 600;
-    color: var(--ink-soft);
-  }
-  .revived-note {
-    margin: 0 0 var(--space-3);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--moss);
-  }
-  .table-wrap {
-    overflow-x: auto;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--paper-raised);
-  }
-  table {
-    border-collapse: collapse;
-    width: 100%;
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    font-variant-numeric: tabular-nums;
-  }
-  th,
-  td {
-    text-align: left;
-    padding: var(--space-3) var(--space-4);
-    border-bottom: 1px solid var(--rule);
-    white-space: nowrap;
-  }
-  th {
-    font-weight: 400;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    background: var(--paper);
-  }
-  tbody tr:last-child td {
-    border-bottom: 0;
-  }
-  @media (max-width: 640px) {
-    .detail {
-      padding-top: var(--space-5);
-    }
-    .back {
-      min-height: 44px;
-    }
-    .head {
-      padding: var(--space-4) 0 var(--space-6);
-    }
-    .links a,
-    .update-link,
-    .adoption-note a,
-    .succession-list a,
-    .sibling-name {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-    }
-    .facts > div {
-      padding-right: var(--space-3);
-    }
-    .badge-box {
-      padding: var(--space-5);
-    }
-  }
-  @media (max-width: 639px) {
-    .table-wrap {
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      overflow: visible;
-    }
-    table,
-    tbody,
-    tr,
-    td {
-      display: block;
-      width: 100%;
-    }
-    thead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
-    tr {
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      background: var(--paper-raised);
-      padding: var(--space-3) var(--space-4);
-      margin-bottom: var(--space-3);
-    }
-    tbody tr:last-child {
-      margin-bottom: 0;
-    }
-    td {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-4);
-      border: 0;
-      padding: var(--space-1) 0;
-      white-space: normal;
-      text-align: right;
-    }
-    td::before {
-      content: attr(data-label);
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-      text-align: left;
-      flex: 0 0 auto;
-    }
-    tbody tr:last-child td {
-      border-bottom: 0;
-    }
-  }
-</style>
