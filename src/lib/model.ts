@@ -222,10 +222,6 @@ export function freshnessLabel(band: FreshnessBand): string {
   }
 }
 
-export function freshnessBadgeClass(band: FreshnessBand): string {
-  return band === "unobserved" ? "badge--no-evidence" : `badge--${band}`;
-}
-
 export function freshnessHint(band: FreshnessBand): string {
   switch (band) {
     case "very-fresh":

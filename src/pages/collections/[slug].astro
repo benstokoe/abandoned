@@ -35,11 +35,11 @@ const countLabel = `${collection.total} project${collection.total === 1 ? "" : "
   description={definition.description}
   ogImage={ogImage}
 >
-  <section class="hero wrap">
-    <a class="back" href={`${base}collections/`}>← All collections</a>
-    <h1>{definition.title}</h1>
-    <p class="lede">{definition.description}</p>
-    <p class="hero-note">
+  <section class="wrap border-b border-rule pt-6 pb-8 max-sm:pt-5 max-sm:pb-6">
+    <a class="mb-3 inline-flex min-h-8 items-center border-b border-transparent font-mono text-[0.75rem] tracking-[0.08em] text-ink-faint uppercase no-underline hover:border-ink-faint hover:text-ink max-sm:mb-2 max-sm:min-h-11" href={`${base}collections/`}>← All collections</a>
+    <h1 class="m-0 mb-4 max-w-[18ch] font-serif text-[clamp(2.1rem,5vw,3.3rem)] leading-[1.05] font-normal tracking-[-0.015em] text-balance">{definition.title}</h1>
+    <p class="m-0 max-w-[44rem] text-[1.05rem] leading-[1.65] text-ink-soft text-pretty max-sm:text-[1rem] max-sm:leading-[1.55]">{definition.description}</p>
+    <p class="mt-4 mb-0 font-mono text-[0.75rem] leading-[1.6] tracking-[0.04em] text-ink-faint text-pretty">
       {countLabel}
       {
         collection.entries.length < collection.total && (
@@ -48,27 +48,27 @@ const countLabel = `${collection.total} project${collection.total === 1 ? "" : "
           </>
         )
       }
-      <span class="sep" aria-hidden="true">·</span> {rule}
-      <span class="sep" aria-hidden="true">·</span> refreshed {formatDate(checks.generatedAt)}
+      <span class="mx-1" aria-hidden="true">·</span> {rule}
+      <span class="mx-1" aria-hidden="true">·</span> refreshed {formatDate(checks.generatedAt)}
     </p>
   </section>
 
-  <section class="collection wrap" aria-label={definition.title}>
+  <section class="wrap pt-8 max-sm:pt-5" aria-label={definition.title}>
     {
       collection.entries.length === 0 ? (
-        <div class="empty-state">
-          <p class="empty-title">Nothing in the museum fits this collection yet.</p>
-          <p>
+        <div class="max-w-[46rem] rounded-[4px] border border-dashed border-rule bg-paper-raised p-6 leading-[1.6] text-ink-soft">
+          <p class="mb-2 font-serif text-[1.35rem] text-ink text-balance">Nothing in the museum fits this collection yet.</p>
+          <p class="m-0 text-pretty">
             Membership is re-derived with each check, so a project appears here as soon as the evidence does. Every
-            project in the museum is still on the <a href={`${base}#projects`}>full collection</a>.
+            project in the museum is still on the <a class="text-ink underline decoration-rule underline-offset-2" href={`${base}#projects`}>full collection</a>.
           </p>
         </div>
       ) : (
         <>
-          <p class="result-count" role="status">
+          <p class="mt-0 mb-4 font-mono text-[0.75rem] tracking-[0.04em] text-ink-faint tabular-nums" role="status">
             Showing {collection.entries.length} of {collection.total} entries · {order}
           </p>
-          <div class="list">
+          <div class="grid gap-4">
             {collection.entries.map((entry, index) => (
               <ProjectCard project={entry.project} checks={checks} now={now} index={index} />
             ))}
@@ -79,14 +79,14 @@ const countLabel = `${collection.total} project${collection.total === 1 ? "" : "
 
     {
       others.length > 0 && (
-        <nav class="more" aria-labelledby="more-heading">
-          <h2 id="more-heading">Other collections</h2>
-          <ul>
+        <nav class="mt-12 border-t border-rule pt-6" aria-labelledby="more-heading">
+          <h2 id="more-heading" class="m-0 mb-4 font-mono text-[0.75rem] font-normal tracking-[0.14em] text-ink-faint uppercase">Other collections</h2>
+          <ul class="m-0 grid list-none gap-2 p-0 [&>li:last-child>a]:border-b-0">
             {others.map((item) => (
               <li>
-                <a href={`${base}collections/${item.slug}/`}>
-                  <span class="more-title">{item.title}</span>
-                  <span class="more-count">
+                <a class="group flex items-baseline justify-between gap-4 border-b border-rule py-2 no-underline max-sm:min-h-11 max-sm:items-center" href={`${base}collections/${item.slug}/`}>
+                  <span class="font-serif text-[1.15rem] text-ink group-hover:underline group-hover:decoration-[1px] group-hover:underline-offset-4">{item.title}</span>
+                  <span class="whitespace-nowrap font-mono text-[0.75rem] tracking-[0.04em] text-ink-faint tabular-nums">
                     {item.count} project{item.count === 1 ? "" : "s"}
                   </span>
                 </a>
@@ -99,171 +99,3 @@ const countLabel = `${collection.total} project${collection.total === 1 ? "" : "
   </section>
 </Base>
 
-<style>
-  .hero {
-    padding: var(--space-6) 0 var(--space-8);
-    border-bottom: 1px solid var(--rule);
-  }
-  .back {
-    display: inline-flex;
-    align-items: center;
-    min-height: 32px;
-    margin-bottom: var(--space-3);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .back:hover {
-      color: var(--ink);
-      border-bottom-color: var(--ink-faint);
-    }
-  }
-  .hero h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2.1rem, 5vw, 3.3rem);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    margin: 0 0 var(--space-4);
-    max-width: 18ch;
-    text-wrap: balance;
-  }
-  .lede {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    max-width: 44rem;
-    margin: 0;
-    text-wrap: pretty;
-  }
-  .hero-note {
-    margin: var(--space-4) 0 0;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    line-height: 1.6;
-    letter-spacing: 0.04em;
-    color: var(--ink-faint);
-    text-wrap: pretty;
-  }
-  .sep {
-    margin-inline: var(--space-1);
-  }
-  .collection {
-    padding-top: var(--space-8);
-  }
-  .result-count {
-    margin: 0 0 var(--space-4);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    font-variant-numeric: tabular-nums;
-    color: var(--ink-faint);
-  }
-  .list {
-    display: grid;
-    gap: var(--space-4);
-  }
-  .empty-state {
-    border: 1px dashed var(--rule);
-    border-radius: 4px;
-    padding: var(--space-6);
-    background: var(--paper-raised);
-    color: var(--ink-soft);
-    line-height: 1.6;
-    max-width: 46rem;
-  }
-  .empty-state p {
-    margin: 0;
-    text-wrap: pretty;
-  }
-  .empty-title {
-    font-family: var(--serif);
-    font-size: 1.35rem;
-    color: var(--ink);
-    margin-bottom: var(--space-2);
-    text-wrap: balance;
-  }
-  .empty-state a {
-    color: var(--ink);
-    text-decoration-color: var(--rule);
-    text-underline-offset: 2px;
-  }
-  .more {
-    margin-top: var(--space-12);
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--rule);
-  }
-  .more h2 {
-    font-family: var(--mono);
-    font-weight: 400;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin: 0 0 var(--space-4);
-  }
-  .more ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-2);
-  }
-  .more a {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding: var(--space-2) 0;
-    text-decoration: none;
-    border-bottom: 1px solid var(--rule);
-  }
-  .more li:last-child a {
-    border-bottom: 0;
-  }
-  .more-title {
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    color: var(--ink);
-  }
-  .more-count {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    font-variant-numeric: tabular-nums;
-    color: var(--ink-faint);
-    white-space: nowrap;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .more a:hover .more-title {
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
-    }
-  }
-  @media (max-width: 640px) {
-    .hero {
-      padding: var(--space-5) 0 var(--space-6);
-    }
-    .back {
-      min-height: 44px;
-      margin-bottom: var(--space-2);
-    }
-    .lede {
-      font-size: 1rem;
-      line-height: 1.55;
-    }
-    .collection {
-      padding-top: var(--space-5);
-    }
-    .more a {
-      min-height: 44px;
-      align-items: center;
-    }
-  }
-</style>

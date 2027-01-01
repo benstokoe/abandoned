@@ -1,11 +1,12 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { badgeClass, eyebrow, freshnessBadgeClass } from "../../lib/ui";
+import { table, tableWrap, tbody, td, tdNum, th, thead, tr } from "../../lib/ui";
 import {
   ABANDONED_WINDOW_LABELS,
   DEFAULT_ABANDONED_WINDOW,
   deriveAbandonment,
   formatDate,
-  freshnessBadgeClass,
   freshnessHint,
   freshnessLabel,
   loadChecks,
@@ -37,6 +38,8 @@ const statusAtYearEnd = review.entries.map((entry) => ({
 }));
 const abandonedAtYearEnd = statusAtYearEnd.filter((item) => item.abandonment.abandoned).length;
 const unobservedAtYearEnd = statusAtYearEnd.filter((item) => !item.abandonment.observed).length;
+const h2 = "m-0 mb-4 font-mono text-[0.75rem] font-normal tracking-[0.14em] text-ink-faint uppercase";
+const note = "mt-3 mb-0 max-w-[62ch] text-[0.85rem] leading-[1.6] text-ink-soft text-pretty";
 const pushingAtYearEnd = statusAtYearEnd.filter(
   (item) => item.abandonment.observed && !item.abandonment.abandoned,
 ).length;
@@ -47,155 +50,155 @@ const pushingAtYearEnd = statusAtYearEnd.filter(
   description={`${year} across the Abandoned collection: ${fmt(review.totalCommits)} commits, ${review.started.length} projects started and ${review.quiet.length} gone quiet.`}
   ogImage={ogImage}
 >
-  <section class="hero wrap">
-    <p class="eyebrow">Year in review · {year}</p>
-    <h1>{year}, counted.</h1>
-    <p class="lede">
+  <section class="wrap border-b border-rule pt-16 pb-10 max-sm:pt-7 max-sm:pb-6">
+    <p class={`${eyebrow} m-0 mb-3`}>Year in review · {year}</p>
+    <h1 class="m-0 mb-4 max-w-[16ch] font-serif text-[clamp(2.1rem,5vw,3.3rem)] leading-[1.05] font-normal tracking-[-0.015em] text-balance">{year}, counted.</h1>
+    <p class="m-0 max-w-[44rem] text-[1.05rem] leading-[1.65] text-ink-soft text-pretty max-sm:text-[1rem] max-sm:leading-[1.55]">
       The collection at the close of {year}: {review.totalProjects} projects catalogued, {review.started.length} of
       them started during the year, and {fmt(review.totalCommits)} own commits recorded on {review.measuredRepos}
       default branches.
     </p>
-    <p class="hero-note">
+    <p class="mt-4 mb-0 font-mono text-[0.75rem] tracking-[0.04em] text-ink-faint">
       Commits collected {formatDate(file.collectedAt)} and fixed for {year} · evidence refreshed {formatDate(
         checks.generatedAt,
       )}
     </p>
     {
       otherYears.length > 0 && (
-        <p class="year-links">
+        <p class="mt-4 mb-0 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.75rem] tracking-[0.04em] text-ink-faint">
           <span>Other years:</span>
           {otherYears.map((item) => (
-            <a href={`${base}review/${item.year}/`}>{item.year}</a>
+            <a class="text-ink-soft underline underline-offset-[3px] hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center" href={`${base}review/${item.year}/`}>{item.year}</a>
           ))}
         </p>
       )
     }
   </section>
 
-  <div class="review wrap">
+  <div class="wrap grid gap-8 pt-8 max-sm:gap-6 max-sm:pt-5">
     <section class="totals" aria-label="Headline totals">
-      <dl class="totals-grid">
-        <div class="total">
-          <dt>Projects in the collection</dt>
-          <dd>{fmt(review.totalProjects)}</dd>
-          <p>{review.repoLess} have no GitHub repository.</p>
+      <dl class="m-0 grid grid-cols-4 overflow-hidden rounded-[4px] border border-rule bg-paper-raised max-[900px]:grid-cols-2">
+        <div class="border-r border-rule p-6 last:border-r-0 max-sm:p-5 max-[900px]:nth-2:border-r-0 max-[900px]:nth-[-n+2]:border-b max-[900px]:nth-[-n+2]:border-rule">
+          <dt class="font-mono text-[0.75rem] tracking-[0.12em] text-ink-faint uppercase">Projects in the collection</dt>
+          <dd class="my-1 font-serif text-[clamp(1.7rem,3vw,2.3rem)] leading-[1.05] text-ink tabular-nums">{fmt(review.totalProjects)}</dd>
+          <p class="m-0 text-[0.82rem] leading-[1.5] text-ink-soft text-pretty">{review.repoLess} have no GitHub repository.</p>
         </div>
-        <div class="total">
-          <dt>Started in {year}</dt>
-          <dd>{fmt(review.started.length)}</dd>
-          <p>By repository creation date, or recorded release.</p>
+        <div class="border-r border-rule p-6 last:border-r-0 max-sm:p-5 max-[900px]:nth-2:border-r-0 max-[900px]:nth-[-n+2]:border-b max-[900px]:nth-[-n+2]:border-rule">
+          <dt class="font-mono text-[0.75rem] tracking-[0.12em] text-ink-faint uppercase">Started in {year}</dt>
+          <dd class="my-1 font-serif text-[clamp(1.7rem,3vw,2.3rem)] leading-[1.05] text-ink tabular-nums">{fmt(review.started.length)}</dd>
+          <p class="m-0 text-[0.82rem] leading-[1.5] text-ink-soft text-pretty">By repository creation date, or recorded release.</p>
         </div>
-        <div class="total">
-          <dt>Commits in {year}</dt>
-          <dd>{fmt(review.totalCommits)}</dd>
-          <p>Across {review.measuredRepos} repositories with a commit history.</p>
+        <div class="border-r border-rule p-6 last:border-r-0 max-sm:p-5 max-[900px]:nth-2:border-r-0 max-[900px]:nth-[-n+2]:border-b max-[900px]:nth-[-n+2]:border-rule">
+          <dt class="font-mono text-[0.75rem] tracking-[0.12em] text-ink-faint uppercase">Commits in {year}</dt>
+          <dd class="my-1 font-serif text-[clamp(1.7rem,3vw,2.3rem)] leading-[1.05] text-ink tabular-nums">{fmt(review.totalCommits)}</dd>
+          <p class="m-0 text-[0.82rem] leading-[1.5] text-ink-soft text-pretty">Across {review.measuredRepos} repositories with a commit history.</p>
         </div>
-        <div class="total">
-          <dt>Went quiet in {year}</dt>
-          <dd>{fmt(review.quiet.length)}</dd>
-          <p>Pushed in {year}, then archived or past {defaultWindowLabel} silent.</p>
+        <div class="border-r border-rule p-6 last:border-r-0 max-sm:p-5 max-[900px]:nth-2:border-r-0 max-[900px]:nth-[-n+2]:border-b max-[900px]:nth-[-n+2]:border-rule">
+          <dt class="font-mono text-[0.75rem] tracking-[0.12em] text-ink-faint uppercase">Went quiet in {year}</dt>
+          <dd class="my-1 font-serif text-[clamp(1.7rem,3vw,2.3rem)] leading-[1.05] text-ink tabular-nums">{fmt(review.quiet.length)}</dd>
+          <p class="m-0 text-[0.82rem] leading-[1.5] text-ink-soft text-pretty">Pushed in {year}, then archived or past {defaultWindowLabel} silent.</p>
         </div>
       </dl>
     </section>
 
-    <section class="panel panel--wide" aria-labelledby="commits-heading">
-      <h2 id="commits-heading">Commits by month</h2>
-      <figure class="chart">
-        <div class="bars">
+    <section aria-labelledby="commits-heading">
+      <h2 id="commits-heading" class={h2}>Commits by month</h2>
+      <figure class="m-0">
+        <div class="grid grid-cols-[max-content_minmax(0,1fr)_max-content] gap-x-4 gap-y-2 rounded-[4px] border border-rule bg-paper-raised p-6 max-sm:gap-x-3 max-sm:gap-y-2 max-sm:p-5">
           {
             review.months.map((month) => (
-              <div class="bar-row">
-                <span class="bar-label">{month.label}</span>
-                <span class="bar-track" aria-hidden="true">
+              <div class="contents">
+                <span class="font-mono text-[0.75rem] tracking-[0.06em] whitespace-nowrap text-ink-soft">{month.label}</span>
+                <span class="relative block h-[0.7rem] overflow-hidden rounded-[2px] bg-[color-mix(in_srgb,var(--color-rule)_55%,var(--color-paper-raised))]" aria-hidden="true">
                   <span
-                    class:list={["bar-fill", month.key === peakMonth?.key && "bar-fill--peak"]}
+                    class={`block h-full rounded-[2px] ${month.key === peakMonth?.key ? "bg-ink" : "bg-ink-soft"}`}
                     style={`width: ${Math.round((month.count / monthMax) * 100)}%`}
                   />
                 </span>
-                <span class="bar-count">{fmt(month.count)}</span>
+                <span class="text-right font-mono text-[0.82rem] tabular-nums text-ink-soft">{fmt(month.count)}</span>
               </div>
             ))
           }
         </div>
-        <figcaption>
+        <figcaption class={note}>
           Default-branch commits per calendar month (UTC) across the {review.measuredRepos} measured repositories.
           {peakMonth && ` ${peakMonth.label} was the busiest month, with ${fmt(peakMonth.count)} commits.`}
         </figcaption>
       </figure>
     </section>
 
-    <div class="duo">
-      <section class="panel" aria-labelledby="busiest-heading">
-        <h2 id="busiest-heading">Busiest projects</h2>
-        <div class="table-wrap">
-          <table class="stack">
-            <thead>
+    <div class="grid grid-cols-2 items-start gap-x-10 gap-y-8 max-[820px]:grid-cols-1 max-[820px]:gap-6">
+      <section class="min-w-0" aria-labelledby="busiest-heading">
+        <h2 id="busiest-heading" class={h2}>Busiest projects</h2>
+        <div class={tableWrap}>
+          <table class={table}>
+            <thead class={thead}>
               <tr>
-                <th scope="col">#</th>
-                <th scope="col">Project</th>
-                <th scope="col" class="num">Commits</th>
-                <th scope="col">Last push</th>
+                <th scope="col" class={th}>#</th>
+                <th scope="col" class={th}>Project</th>
+                <th scope="col" class={`${th} ${tdNum}`}>Commits</th>
+                <th scope="col" class={th}>Last push</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody class={tbody}>
               {
                 review.busiest.map((item, index) => (
-                  <tr>
-                    <td class="rank" data-label="Rank">{String(index + 1).padStart(2, "0")}</td>
-                    <td class="project" data-label="Project">
-                      <a href={`${base}projects/${item.entry.slug}/`}>{item.entry.project.name}</a>
-                      <span class="cat">{item.entry.project.category}</span>
+                  <tr class={tr}>
+                    <td class={`${td} w-12 text-ink-faint max-sm:w-auto`} data-label="Rank">{String(index + 1).padStart(2, "0")}</td>
+                    <td class={`${td} max-sm:flex-wrap max-sm:gap-x-4 max-sm:gap-y-1 max-sm:pt-1 max-sm:[&::before]:basis-full`} data-label="Project">
+                      <a class="font-serif text-[1.02rem] no-underline hover:underline hover:underline-offset-3 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center" href={`${base}projects/${item.entry.slug}/`}>{item.entry.project.name}</a>
+                      <span class="mt-1 block text-[0.75rem] tracking-[0.08em] text-ink-faint uppercase max-sm:m-0">{item.entry.project.category}</span>
                     </td>
-                    <td class="num" data-label="Commits">
-                      <span class="count-cell">
-                        <span class="mini-track" aria-hidden="true">
+                    <td class={`${td} ${tdNum}`} data-label="Commits">
+                      <span class="inline-flex items-center justify-end gap-3">
+                        <span class="inline-block h-[0.45rem] w-[4.5rem] overflow-hidden rounded-[2px] bg-[color-mix(in_srgb,var(--color-rule)_55%,var(--color-paper-raised))]" aria-hidden="true">
                           <span
-                            class="mini-fill"
+                            class="block h-full rounded-[2px] bg-ink-soft"
                             style={`width: ${Math.round((item.commits / busiestMax) * 100)}%`}
                           />
                         </span>
                         {fmt(item.commits)}
                       </span>
                     </td>
-                    <td data-label="Last push">{formatDate(item.entry.lastActivity)}</td>
+                    <td class={td} data-label="Last push">{formatDate(item.entry.lastActivity)}</td>
                   </tr>
                 ))
               }
             </tbody>
           </table>
         </div>
-        <p class="panel-note">
+        <p class={note}>
           Default-branch commits during {year}, top 10 of {review.measuredRepos} measured repositories.
           {review.repoLess} projects without a GitHub repository are not counted.
         </p>
       </section>
 
-      <section class="panel" aria-labelledby="newcomers-heading">
-        <h2 id="newcomers-heading">Most starred newcomers</h2>
+      <section class="min-w-0" aria-labelledby="newcomers-heading">
+        <h2 id="newcomers-heading" class={h2}>Most starred newcomers</h2>
         {
           review.newcomers.length === 0 ? (
-            <p class="empty">No projects started in {year} have a star count yet.</p>
+            <p class="m-0 font-serif text-ink-faint italic">No projects started in {year} have a star count yet.</p>
           ) : (
-            <div class="table-wrap">
-              <table class="stack">
-                <thead>
-                  <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">Project</th>
-                    <th scope="col" class="num">Stars</th>
-                    <th scope="col">Started</th>
+            <div class={tableWrap}>
+              <table class={table}>
+                <thead class={thead}>
+                  <tr class={tr}>
+                    <th scope="col" class={th}>#</th>
+                    <th scope="col" class={th}>Project</th>
+                    <th scope="col" class={`${th} ${tdNum}`}>Stars</th>
+                    <th scope="col" class={th}>Started</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody class={tbody}>
                   {review.newcomers.map((entry, index) => (
-                    <tr>
-                      <td class="rank" data-label="Rank">{String(index + 1).padStart(2, "0")}</td>
-                      <td class="project" data-label="Project">
-                        <a href={`${base}projects/${entry.slug}/`}>{entry.project.name}</a>
-                        <span class="cat">{entry.project.category}</span>
+                    <tr class={tr}>
+                      <td class={`${td} w-12 text-ink-faint max-sm:w-auto`} data-label="Rank">{String(index + 1).padStart(2, "0")}</td>
+                      <td class={`${td} max-sm:flex-wrap max-sm:gap-x-4 max-sm:gap-y-1 max-sm:pt-1 max-sm:[&::before]:basis-full`} data-label="Project">
+                        <a class="font-serif text-[1.02rem] no-underline hover:underline hover:underline-offset-3 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center" href={`${base}projects/${entry.slug}/`}>{entry.project.name}</a>
+                        <span class="mt-1 block text-[0.75rem] tracking-[0.08em] text-ink-faint uppercase max-sm:m-0">{entry.project.category}</span>
                       </td>
-                      <td class="num" data-label="Stars">{fmt(entry.stars ?? 0)}</td>
-                      <td data-label="Started">{formatDate(entry.startedAt)}</td>
+                      <td class={`${td} ${tdNum}`} data-label="Stars">{fmt(entry.stars ?? 0)}</td>
+                      <td class={td} data-label="Started">{formatDate(entry.startedAt)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -203,88 +206,85 @@ const pushingAtYearEnd = statusAtYearEnd.filter(
             </div>
           )
         }
-        <p class="panel-note">
+        <p class={note}>
           Star counts are totals recorded at the latest evidence check, not growth during {year}; stars from before
           {year} are not separated from stars gained in it.
         </p>
       </section>
     </div>
 
-    <div class="duo">
-      <section class="panel" aria-labelledby="started-heading">
-        <h2 id="started-heading">Started in {year}</h2>
-        <p class="panel-lede">{fmt(review.started.length)} of {fmt(review.totalProjects)} catalogued projects began during the year.</p>
-        <div class="table-wrap">
-          <table class="stack">
-            <thead>
+    <div class="grid grid-cols-2 items-start gap-x-10 gap-y-8 max-[820px]:grid-cols-1 max-[820px]:gap-6">
+      <section class="min-w-0" aria-labelledby="started-heading">
+        <h2 id="started-heading" class={h2}>Started in {year}</h2>
+        <p class="m-0 mb-4 max-w-[60ch] text-[0.92rem] leading-[1.6] text-ink-soft">{fmt(review.started.length)} of {fmt(review.totalProjects)} catalogued projects began during the year.</p>
+        <div class={tableWrap}>
+          <table class={table}>
+            <thead class={thead}>
               <tr>
-                <th scope="col">Category</th>
-                <th scope="col" class="num">Projects</th>
+                <th scope="col" class={th}>Category</th>
+                <th scope="col" class={`${th} ${tdNum}`}>Projects</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody class={tbody}>
               {
                 review.startedByCategory.map((row) => (
-                  <tr>
-                    <td data-label="Category"><span class="row-name">{row.category}</span></td>
-                    <td class="num" data-label="Projects">{fmt(row.count)}</td>
+                  <tr class={tr}>
+                    <td class={td} data-label="Category"><span class="font-sans text-[0.92rem] text-ink">{row.category}</span></td>
+                    <td class={`${td} ${tdNum}`} data-label="Projects">{fmt(row.count)}</td>
                   </tr>
                 ))
               }
             </tbody>
           </table>
         </div>
-        <details class="all-started">
-          <summary>All {review.started.length} projects that started in {year}</summary>
-          <ul>
+        <details class="mt-4 border-t border-rule pt-3">
+          <summary class="flex min-h-8 cursor-pointer items-center font-mono text-[0.75rem] tracking-[0.08em] text-ink-soft uppercase">All {review.started.length} projects that started in {year}</summary>
+          <ul class="mt-4 mb-0 grid list-none grid-cols-2 gap-x-5 gap-y-1 p-0 max-sm:grid-cols-1">
             {
               review.started.map((entry) => (
-                <li>
-                  <a href={`${base}projects/${entry.slug}/`}>{entry.project.name}</a>
-                  <span>{formatDate(entry.startedAt)}</span>
+                <li class="flex min-w-0 items-baseline justify-between gap-3 border-b border-[color-mix(in_srgb,var(--color-rule)_55%,transparent)] py-1 max-sm:min-h-11 max-sm:items-center">
+                  <a class="overflow-hidden text-ellipsis whitespace-nowrap font-serif text-[0.95rem] no-underline hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center" href={`${base}projects/${entry.slug}/`}>{entry.project.name}</a>
+                  <span class="whitespace-nowrap font-mono text-[0.75rem] text-ink-faint">{formatDate(entry.startedAt)}</span>
                 </li>
               ))
             }
           </ul>
         </details>
-        <p class="panel-note">
+        <p class={note}>
           Start dates come from GitHub's repository creation date, or the recorded release date for projects without a
           repository.
         </p>
       </section>
 
-      <section class="panel" aria-labelledby="quiet-heading">
-        <h2 id="quiet-heading">Went quiet in {year}</h2>
+      <section class="min-w-0" aria-labelledby="quiet-heading">
+        <h2 id="quiet-heading" class={h2}>Went quiet in {year}</h2>
         {
           review.quiet.length === 0 ? (
-            <p class="empty">No project with a {year} push was archived or past the {defaultWindowLabel} line by 31 Dec {year}.</p>
+            <p class="m-0 font-serif text-ink-faint italic">No project with a {year} push was archived or past the {defaultWindowLabel} line by 31 Dec {year}.</p>
           ) : (
-            <div class="table-wrap">
-              <table class="stack">
-                <thead>
-                  <tr>
-                    <th scope="col">Project</th>
-                    <th scope="col">Last activity</th>
-                    <th scope="col">Status</th>
+            <div class={tableWrap}>
+              <table class={table}>
+                <thead class={thead}>
+                  <tr class={tr}>
+                    <th scope="col" class={th}>Project</th>
+                    <th scope="col" class={th}>Last activity</th>
+                    <th scope="col" class={th}>Status</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody class={tbody}>
                   {review.quiet.map((entry) => (
-                    <tr>
-                      <td class="project" data-label="Project">
-                        <a href={`${base}projects/${entry.slug}/`}>{entry.project.name}</a>
-                        <span class="cat">{entry.project.category}</span>
+                    <tr class={tr}>
+                      <td class={`${td} max-sm:flex-wrap max-sm:gap-x-4 max-sm:gap-y-1 max-sm:pt-1 max-sm:[&::before]:basis-full`} data-label="Project">
+                        <a class="font-serif text-[1.02rem] no-underline hover:underline hover:underline-offset-3 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center" href={`${base}projects/${entry.slug}/`}>{entry.project.name}</a>
+                        <span class="mt-1 block text-[0.75rem] tracking-[0.08em] text-ink-faint uppercase max-sm:m-0">{entry.project.category}</span>
                       </td>
-                      <td data-label="Last activity">{formatDate(entry.lastActivity)}</td>
-                      <td data-label="Status">
-                        <span class="badges">
-                          <span class:list={["badge", entry.abandonment.abandoned ? "badge--abandoned" : "badge--pushing"]}>
+                      <td class={td} data-label="Last activity">{formatDate(entry.lastActivity)}</td>
+                      <td class={td} data-label="Status">
+                        <span class="inline-flex flex-wrap gap-2 max-sm:justify-end">
+                          <span class={badgeClass(entry.abandonment.abandoned ? "abandoned" : "pushing")}>
                             {statusLabel(entry.abandonment)}
                           </span>
-                          <span
-                            class:list={["badge", freshnessBadgeClass(entry.freshness.band)]}
-                            title={freshnessHint(entry.freshness.band)}
-                          >
+                          <span class={freshnessBadgeClass(entry.freshness.band)} title={freshnessHint(entry.freshness.band)}>
                             {freshnessLabel(entry.freshness.band)}
                           </span>
                         </span>
@@ -296,7 +296,7 @@ const pushingAtYearEnd = statusAtYearEnd.filter(
             </div>
           )
         }
-        <p class="panel-note">
+        <p class={note}>
           A project that had activity in {year}, then became archived or passed the default {defaultWindowLabel} silence threshold
           by 31 Dec {year}. Read from the evidence snapshot, not a stored status history. At year end: {
             fmt(abandonedAtYearEnd)
@@ -305,35 +305,32 @@ const pushingAtYearEnd = statusAtYearEnd.filter(
       </section>
     </div>
 
-    <section class="panel panel--wide" aria-labelledby="silent-heading">
-      <h2 id="silent-heading">Longest silent</h2>
-      <div class="table-wrap">
-        <table class="stack">
-          <thead>
+    <section aria-labelledby="silent-heading">
+      <h2 id="silent-heading" class={h2}>Longest silent</h2>
+      <div class={tableWrap}>
+        <table class={table}>
+          <thead class={thead}>
             <tr>
-              <th scope="col">#</th>
-              <th scope="col">Project</th>
-              <th scope="col">Last activity</th>
-              <th scope="col" class="num">Days silent</th>
-              <th scope="col">Freshness</th>
+              <th scope="col" class={th}>#</th>
+              <th scope="col" class={th}>Project</th>
+              <th scope="col" class={th}>Last activity</th>
+              <th scope="col" class={`${th} ${tdNum}`}>Days silent</th>
+              <th scope="col" class={th}>Freshness</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody class={tbody}>
             {
               review.silent.map((item, index) => (
-                <tr>
-                  <td class="rank" data-label="Rank">{String(index + 1).padStart(2, "0")}</td>
-                  <td class="project" data-label="Project">
-                    <a href={`${base}projects/${item.entry.slug}/`}>{item.entry.project.name}</a>
-                    <span class="cat">{item.entry.project.category}</span>
+                <tr class={tr}>
+                  <td class={`${td} w-12 text-ink-faint max-sm:w-auto`} data-label="Rank">{String(index + 1).padStart(2, "0")}</td>
+                  <td class={`${td} max-sm:flex-wrap max-sm:gap-x-4 max-sm:gap-y-1 max-sm:pt-1 max-sm:[&::before]:basis-full`} data-label="Project">
+                    <a class="font-serif text-[1.02rem] no-underline hover:underline hover:underline-offset-3 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center" href={`${base}projects/${item.entry.slug}/`}>{item.entry.project.name}</a>
+                    <span class="mt-1 block text-[0.75rem] tracking-[0.08em] text-ink-faint uppercase max-sm:m-0">{item.entry.project.category}</span>
                   </td>
-                  <td data-label="Last activity">{formatDate(item.entry.lastActivity)}</td>
-                  <td class="num" data-label="Days silent">{fmt(item.days)}</td>
-                  <td data-label="Freshness">
-                    <span
-                      class:list={["badge", freshnessBadgeClass(item.entry.freshness.band)]}
-                      title={freshnessHint(item.entry.freshness.band)}
-                    >
+                  <td class={td} data-label="Last activity">{formatDate(item.entry.lastActivity)}</td>
+                  <td class={`${td} ${tdNum}`} data-label="Days silent">{fmt(item.days)}</td>
+                  <td class={td} data-label="Freshness">
+                    <span class={freshnessBadgeClass(item.entry.freshness.band)} title={freshnessHint(item.entry.freshness.band)}>
                       {freshnessLabel(item.entry.freshness.band)}
                     </span>
                   </td>
@@ -343,18 +340,18 @@ const pushingAtYearEnd = statusAtYearEnd.filter(
           </tbody>
         </table>
       </div>
-      <p class="panel-note">
+      <p class={note}>
         Most days without a push or update as of 31 Dec {year}. Repo-less projects are measured from their recorded
         last update.
       </p>
     </section>
 
-    <section class="panel counted" aria-labelledby="counted-heading">
-      <h2 id="counted-heading">What is counted</h2>
-      <div class="counted-grid">
+    <section class="border-t border-rule pt-6" aria-labelledby="counted-heading">
+      <h2 id="counted-heading" class={h2}>What is counted</h2>
+      <div class="grid grid-cols-3 gap-x-8 gap-y-6 max-[900px]:grid-cols-1">
         <div>
-          <h3>Commits</h3>
-          <p>
+          <h3 class="m-0 mb-2 font-serif text-[1.05rem] font-normal">Commits</h3>
+          <p class="m-0 text-[0.9rem] leading-[1.6] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink">
             Own commits on each repository's default branch for calendar months in UTC, queried from GitHub's commit
             history with per-month since/until bounds. History dated before the repository was created is kept when
             its authors are the project's own and excluded when it is imported upstream. GitHub forks, and repos whose
@@ -365,8 +362,8 @@ const pushingAtYearEnd = statusAtYearEnd.filter(
           </p>
         </div>
         <div>
-          <h3>Not measured</h3>
-          <p>
+          <h3 class="m-0 mb-2 font-serif text-[1.05rem] font-normal">Not measured</h3>
+          <p class="m-0 text-[0.9rem] leading-[1.6] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink">
             {review.repoLess} projects have no GitHub repository and no commit history: they are excluded from commit
             totals and the busiest list, though they still count in the collection total and can appear in started or
             longest silent.
@@ -379,508 +376,18 @@ const pushingAtYearEnd = statusAtYearEnd.filter(
           </p>
         </div>
         <div>
-          <h3>Stars and status</h3>
-          <p>
+          <h3 class="m-0 mb-2 font-serif text-[1.05rem] font-normal">Stars and status</h3>
+          <p class="m-0 text-[0.9rem] leading-[1.6] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink">
             Stars are the latest recorded totals, not gains during {year}. No in-year star growth or status history
             exists in the record: the year-end statuses read the latest evidence snapshot against 31 Dec {year}, and
             nothing is implied about changes during the year.
           </p>
         </div>
       </div>
-      <p class="counted-link">
-        The signals and vocabulary behind every figure are set out in the <a href={`${base}method/`}>method</a>.
+      <p class="mt-5 mb-0 text-[0.88rem] text-ink-soft">
+        The signals and vocabulary behind every figure are set out in the <a class="text-ink underline decoration-ink-faint underline-offset-[3px] hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center" href={`${base}method/`}>method</a>.
       </p>
     </section>
   </div>
 </Base>
 
-<style>
-  .hero {
-    padding: var(--space-16) 0 var(--space-10);
-    border-bottom: 1px solid var(--rule);
-  }
-  .hero .eyebrow {
-    margin: 0 0 var(--space-3);
-  }
-  .hero h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2.1rem, 5vw, 3.3rem);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    margin: 0 0 var(--space-4);
-    max-width: 16ch;
-    text-wrap: balance;
-  }
-  .lede {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    max-width: 44rem;
-    margin: 0;
-    text-wrap: pretty;
-  }
-  .hero-note {
-    margin: var(--space-4) 0 0;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--ink-faint);
-  }
-  .year-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-1) var(--space-3);
-    margin: var(--space-4) 0 0;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--ink-faint);
-  }
-  .year-links a {
-    color: var(--ink-soft);
-    text-underline-offset: 3px;
-  }
-  .review {
-    padding-top: var(--space-8);
-    display: grid;
-    gap: var(--space-8);
-  }
-  .totals-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-    margin: 0;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--paper-raised);
-    overflow: hidden;
-  }
-  .total {
-    padding: var(--space-6);
-    border-right: 1px solid var(--rule);
-  }
-  .total:last-child {
-    border-right: 0;
-  }
-  .total dt {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .total dd {
-    margin: var(--space-1) 0;
-    font-family: var(--serif);
-    font-size: clamp(1.7rem, 3vw, 2.3rem);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.05;
-    color: var(--ink);
-  }
-  .total p {
-    margin: 0;
-    font-size: 0.82rem;
-    line-height: 1.5;
-    color: var(--ink-soft);
-    text-wrap: pretty;
-  }
-  .panel h2 {
-    font-family: var(--mono);
-    font-weight: 400;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin: 0 0 var(--space-4);
-  }
-  .panel-lede {
-    margin: 0 0 var(--space-4);
-    font-size: 0.92rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    max-width: 60ch;
-  }
-  .duo {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-8) var(--space-10);
-    align-items: start;
-  }
-  .panel {
-    min-width: 0;
-  }
-  .chart {
-    margin: 0;
-  }
-  .bars {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr) max-content;
-    gap: var(--space-2) var(--space-4);
-    padding: var(--space-6);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--paper-raised);
-  }
-  .bar-row {
-    display: contents;
-  }
-  .bar-label {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-    color: var(--ink-soft);
-  }
-  .bar-track {
-    position: relative;
-    height: 0.7rem;
-    background: color-mix(in srgb, var(--rule) 55%, var(--paper-raised));
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .bar-fill {
-    display: block;
-    height: 100%;
-    border-radius: 2px;
-    background: var(--ink-soft);
-  }
-  .bar-fill--peak {
-    background: var(--ink);
-  }
-  .bar-count {
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-    color: var(--ink-soft);
-  }
-  .chart figcaption,
-  .panel-note {
-    margin: var(--space-3) 0 0;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    max-width: 62ch;
-    text-wrap: pretty;
-  }
-  .table-wrap {
-    overflow-x: auto;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--paper-raised);
-  }
-  table {
-    border-collapse: collapse;
-    width: 100%;
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    font-variant-numeric: tabular-nums;
-  }
-  th,
-  td {
-    text-align: left;
-    padding: var(--space-3) var(--space-4);
-    border-bottom: 1px solid var(--rule);
-    white-space: nowrap;
-  }
-  th {
-    font-weight: 400;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    background: var(--paper);
-  }
-  th.num,
-  td.num {
-    text-align: right;
-  }
-  tbody tr:last-child td {
-    border-bottom: 0;
-  }
-  td.rank {
-    color: var(--ink-faint);
-    width: 3rem;
-  }
-  .row-name {
-    font-family: var(--sans);
-    font-size: 0.92rem;
-    color: var(--ink);
-  }
-  td.project a {
-    font-family: var(--serif);
-    font-size: 1.02rem;
-    text-decoration: none;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    td.project a:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-  }
-  td.project .cat {
-    display: block;
-    margin-top: var(--space-1);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .badges {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-  .count-cell {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    justify-content: flex-end;
-  }
-  .mini-track {
-    display: inline-block;
-    width: 4.5rem;
-    height: 0.45rem;
-    border-radius: 2px;
-    background: color-mix(in srgb, var(--rule) 55%, var(--paper-raised));
-    overflow: hidden;
-  }
-  .mini-fill {
-    display: block;
-    height: 100%;
-    background: var(--ink-soft);
-    border-radius: 2px;
-  }
-  .empty {
-    font-family: var(--serif);
-    font-style: italic;
-    color: var(--ink-faint);
-    margin: 0;
-  }
-  .all-started {
-    margin-top: var(--space-4);
-    border-top: 1px solid var(--rule);
-    padding-top: var(--space-3);
-  }
-  .all-started summary {
-    cursor: pointer;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    min-height: 32px;
-    display: flex;
-    align-items: center;
-  }
-  .all-started ul {
-    list-style: none;
-    margin: var(--space-4) 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-1) var(--space-5);
-  }
-  .all-started li {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-3);
-    padding: var(--space-1) 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
-    min-width: 0;
-  }
-  .all-started a {
-    font-family: var(--serif);
-    font-size: 0.95rem;
-    text-decoration: none;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .all-started li span {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--ink-faint);
-    white-space: nowrap;
-  }
-  .counted {
-    border-top: 1px solid var(--rule);
-    padding-top: var(--space-6);
-  }
-  .counted-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-6) var(--space-8);
-  }
-  .counted-grid h3 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 1.05rem;
-    margin: 0 0 var(--space-2);
-  }
-  .counted-grid p {
-    margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    text-wrap: pretty;
-  }
-  .counted-grid code {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    color: var(--ink);
-  }
-  .counted-link {
-    margin: var(--space-5) 0 0;
-    font-size: 0.88rem;
-    color: var(--ink-soft);
-  }
-  .counted-link a {
-    color: var(--ink);
-    text-decoration-color: var(--ink-faint);
-    text-underline-offset: 3px;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .counted-link a:hover,
-    .year-links a:hover,
-    .all-started a:hover {
-      color: var(--accent);
-    }
-  }
-  @media (max-width: 900px) {
-    .totals-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .total:nth-child(2) {
-      border-right: 0;
-    }
-    .total:nth-child(-n + 2) {
-      border-bottom: 1px solid var(--rule);
-    }
-    .counted-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (max-width: 820px) {
-    .duo {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-6);
-    }
-  }
-  @media (max-width: 640px) {
-    .hero {
-      padding: var(--space-7) 0 var(--space-6);
-    }
-    .lede {
-      font-size: 1rem;
-      line-height: 1.55;
-    }
-    .review {
-      padding-top: var(--space-5);
-      gap: var(--space-6);
-    }
-    .total {
-      padding: var(--space-5);
-    }
-    .bars {
-      padding: var(--space-5);
-      gap: var(--space-2) var(--space-3);
-    }
-    .all-started ul {
-      grid-template-columns: 1fr;
-    }
-    .all-started li {
-      min-height: 44px;
-      align-items: center;
-    }
-    .year-links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-    }
-    .counted-link a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-    }
-    .table-wrap {
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      overflow: visible;
-    }
-    table,
-    tbody,
-    tr,
-    td {
-      display: block;
-      width: 100%;
-    }
-    thead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
-    tbody tr {
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      background: var(--paper-raised);
-      padding: var(--space-3) var(--space-4);
-      margin-bottom: var(--space-3);
-    }
-    tbody tr:last-child {
-      margin-bottom: 0;
-    }
-    td {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-4);
-      border: 0;
-      padding: var(--space-1) 0;
-      white-space: normal;
-      text-align: right;
-    }
-    td::before {
-      content: attr(data-label);
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-      text-align: left;
-      flex: 0 0 auto;
-    }
-    td.project {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-1) var(--space-4);
-      padding-top: var(--space-1);
-    }
-    td.project::before {
-      flex-basis: 100%;
-    }
-    td.project a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-    }
-    td.project .cat {
-      margin: 0;
-    }
-    td.rank {
-      width: auto;
-    }
-    .badges {
-      justify-content: flex-end;
-    }
-  }
-</style>

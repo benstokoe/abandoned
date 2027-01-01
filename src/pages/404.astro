@@ -2,6 +2,10 @@
 import Base from "../layouts/Base.astro";
 
 const base = import.meta.env.BASE_URL;
+const action =
+  "inline-flex min-h-10 items-center rounded-full border border-ink bg-ink px-4 py-2 font-mono text-[0.75rem] tracking-[0.06em] text-paper uppercase no-underline transition-[background-color,color,border-color,scale] duration-[120ms] hover:bg-[color-mix(in_srgb,var(--color-ink)_86%,var(--color-paper))] active:bg-[color-mix(in_srgb,var(--color-ink)_86%,var(--color-paper))] motion-safe:active:scale-[0.96] max-sm:min-h-11";
+const actionQuiet =
+  "inline-flex min-h-10 items-center rounded-full border border-rule bg-transparent px-4 py-2 font-mono text-[0.75rem] tracking-[0.06em] text-ink-soft uppercase no-underline transition-[background-color,color,border-color,scale] duration-[120ms] hover:border-ink-faint hover:text-ink active:border-ink-faint active:bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] active:text-ink motion-safe:active:scale-[0.96] max-sm:min-h-11";
 ---
 
 <Base
@@ -9,105 +13,19 @@ const base = import.meta.env.BASE_URL;
   description="That address is not a project or a page on Abandoned."
   noindex
 >
-  <section class="hero wrap">
-    <h1>Not in the collection.</h1>
-    <p class="lede">
+  <section class="wrap pt-16 pb-10 max-sm:pt-7 max-sm:pb-6">
+    <h1
+      class="m-0 mb-4 max-w-[16ch] font-serif text-[clamp(2.1rem,5vw,3.3rem)] leading-[1.05] font-normal tracking-[-0.015em] text-balance"
+    >
+      Not in the collection.
+    </h1>
+    <p class="m-0 max-w-[42rem] text-[1.05rem] leading-[1.65] text-ink-soft text-pretty max-sm:text-[1rem] max-sm:leading-[1.55]">
       That address is not a project or a page on Abandoned. It may have been mistyped, or the thing was never
       catalogued.
     </p>
-    <p class="actions">
-      <a class="action" href={base}>← Back to the collection</a>
-      <a class="action action--quiet" href={`${base}method/`}>Read the method</a>
+    <p class="mt-7 mb-0 flex flex-wrap gap-x-4 gap-y-3">
+      <a class={action} href={base}>← Back to the collection</a>
+      <a class={actionQuiet} href={`${base}method/`}>Read the method</a>
     </p>
   </section>
 </Base>
-
-<style>
-  .hero {
-    padding: var(--space-16) 0 var(--space-10);
-  }
-  .hero h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2.1rem, 5vw, 3.3rem);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    margin: 0 0 var(--space-4);
-    max-width: 16ch;
-    text-wrap: balance;
-  }
-  .lede {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    max-width: 42rem;
-    margin: 0;
-    text-wrap: pretty;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-4);
-    margin: var(--space-7) 0 0;
-  }
-  .action {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-    padding: var(--space-2) var(--space-4);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--paper);
-    background: var(--ink);
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    transition:
-      background-color 120ms ease,
-      color 120ms ease,
-      border-color 120ms ease,
-      scale 150ms ease-out;
-  }
-  .action:active {
-    background: color-mix(in srgb, var(--ink) 86%, var(--paper));
-  }
-  .action--quiet {
-    color: var(--ink-soft);
-    background: transparent;
-    border-color: var(--rule);
-  }
-  .action--quiet:active {
-    color: var(--ink);
-    border-color: var(--ink-faint);
-    background: color-mix(in srgb, var(--ink) 6%, transparent);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .action:hover {
-      background: color-mix(in srgb, var(--ink) 86%, var(--paper));
-    }
-    .action--quiet:hover {
-      color: var(--ink);
-      border-color: var(--ink-faint);
-      background: transparent;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .action:active {
-      scale: 0.96;
-    }
-  }
-  @media (max-width: 640px) {
-    .hero {
-      padding: var(--space-7) 0 var(--space-6);
-    }
-    .lede {
-      font-size: 1rem;
-      line-height: 1.55;
-    }
-    .action {
-      min-height: 44px;
-    }
-  }
-</style>

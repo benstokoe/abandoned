@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import { FRESH_BANDS, freshnessBadgeClass, freshnessHint, freshnessLabel } from "../lib/model";
+import { FRESH_BANDS, freshnessHint, freshnessLabel } from "../lib/model";
+import { freshnessBadgeClass } from "../lib/ui";
 import { loadReviews } from "../lib/review";
 
 const base = import.meta.env.BASE_URL;
@@ -13,22 +14,22 @@ const reviews = loadReviews();
   description="The three abandonment signals, the evidence fields, the statuses, the freshness bands and the counting rules behind Abandoned."
   current="method"
 >
-  <section class="hero wrap">
-    <h1>Method</h1>
-    <p class="lede">
+  <section class="wrap border-b border-rule pt-16 pb-10 max-sm:pt-7 max-sm:pb-6">
+    <h1 class="m-0 mb-4 max-w-[16ch] font-serif text-[clamp(2.1rem,5vw,3.3rem)] leading-[1.05] font-normal tracking-[-0.015em] text-balance">Method</h1>
+    <p class="m-0 max-w-[42rem] text-[1.05rem] leading-[1.65] text-ink-soft text-pretty max-sm:text-[1rem] max-sm:leading-[1.55]">
       Abandoned is derived from evidence, never a verdict. Every project is re-checked daily, and its status is read
       from three signals.
     </p>
   </section>
 
-  <section class="method wrap" aria-label="How status is derived">
-    <ol class="method-signals">
+  <section class="wrap pt-8 max-sm:pt-5" aria-label="How status is derived">
+    <ol class="m-0 grid list-none grid-cols-3 gap-6 border-b border-rule px-0 py-6 max-[720px]:grid-cols-1 max-[720px]:gap-4">
       <li>
-        <h2>Repository archived</h2>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">Repository archived</h2>
         <p>The owner archived the repository on GitHub.</p>
       </li>
       <li>
-        <h2>No push in the chosen window</h2>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">No push in the chosen window</h2>
         <p>
           The last push, or the source list's last update when there is no repository, is older than the abandonment
           window. Choose 1 week, 2 weeks, 1 month, 3 months (the default), 6 months, or 1 year on the collection; the
@@ -37,252 +38,252 @@ const reviews = loadReviews();
         </p>
       </li>
       <li>
-        <h2>Live site down</h2>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">Live site down</h2>
         <p>The project's live URL did not answer on the latest check.</p>
       </li>
     </ol>
-    <div class="method-grid">
+    <div class="grid grid-cols-2 gap-x-12 gap-y-6 pt-8 max-[720px]:grid-cols-1 max-[720px]:gap-5">
       <div>
-        <h2>What the evidence fields mean</h2>
-        <dl class="method-terms">
-          <div>
-            <dt>Last push</dt>
-            <dd>Date of the latest push to the repository, or the source list's last update when there is no repository.</dd>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">What the evidence fields mean</h2>
+        <dl class="m-0">
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Last push</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">Date of the latest push to the repository, or the source list's last update when there is no repository.</dd>
           </div>
-          <div>
-            <dt>Last commit</dt>
-            <dd>Date of the latest commit on the repository's default branch.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Last commit</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">Date of the latest commit on the repository's default branch.</dd>
           </div>
-          <div>
-            <dt>Out for</dt>
-            <dd>Age since the repository was created, or the project first released.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Out for</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">Age since the repository was created, or the project first released.</dd>
           </div>
-          <div>
-            <dt>Last version</dt>
-            <dd>Latest release or tag recorded at the last check.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Last version</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">Latest release or tag recorded at the last check.</dd>
           </div>
-          <div>
-            <dt>Live URL · Last alive</dt>
-            <dd>Whether the project's site answered on the last check, and the date it last answered.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Live URL · Last alive</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">Whether the project's site answered on the last check, and the date it last answered.</dd>
           </div>
-          <div>
-            <dt>First seen alive · Last seen alive by Wayback</dt>
-            <dd>Earliest and latest Wayback Machine captures of the project's live URL.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">First seen alive · Last seen alive by Wayback</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">Earliest and latest Wayback Machine captures of the project's live URL.</dd>
           </div>
-          <div>
-            <dt>History</dt>
-            <dd>One row per daily check, kept so a status can be traced over time.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">History</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">One row per daily check, kept so a status can be traced over time.</dd>
           </div>
         </dl>
       </div>
       <div>
-        <h2>What the statuses mean</h2>
-        <dl class="method-terms">
-          <div>
-            <dt>Abandoned</dt>
-            <dd>At least one of the three signals is present.</dd>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">What the statuses mean</h2>
+        <dl class="m-0">
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Abandoned</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">At least one of the three signals is present.</dd>
           </div>
-          <div>
-            <dt>Still pushing</dt>
-            <dd>Evidence exists and none of the signals are present. Not a judgment about the work.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Still pushing</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">Evidence exists and none of the signals are present. Not a judgment about the work.</dd>
           </div>
-          <div>
-            <dt>Unobserved</dt>
-            <dd>No evidence recorded yet, so no status is derived.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Unobserved</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">No evidence recorded yet, so no status is derived.</dd>
           </div>
-          <div>
-            <dt>Vibe-coded</dt>
-            <dd>A curator's call on whether a project was vibe-coded — never an automated verdict.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Vibe-coded</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">A curator's call on whether a project was vibe-coded — never an automated verdict.</dd>
           </div>
-          <div>
-            <dt>Revived</dt>
-            <dd>A project that was Stale in an earlier check and later received a new push, dated to that push.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Revived</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">A project that was Stale in an earlier check and later received a new push, dated to that push.</dd>
           </div>
-          <div>
-            <dt>Adopt me · Looking for a maintainer</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Adopt me · Looking for a maintainer</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               The owner has publicly said they are done and the project is looking for a maintainer. Recorded by the
               curator from the owner's own words, with the wording and a source link on the project page; never
               derived from evidence. The collection's Show facet filters to these projects.
             </dd>
           </div>
-          <div>
-            <dt>Adopted</dt>
-            <dd>A new maintainer has taken the project on, recorded from the owner's or maintainer's own words.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Adopted</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">A new maintainer has taken the project on, recorded from the owner's or maintainer's own words.</dd>
           </div>
         </dl>
       </div>
     </div>
-    <div class="method-fresh">
-      <h2>What the freshness bands mean</h2>
-      <dl class="method-terms method-terms--fresh">
+    <div class="mt-8 border-t border-rule pt-6">
+      <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">What the freshness bands mean</h2>
+      <dl class="m-0 grid grid-cols-2 gap-x-8 max-[720px]:grid-cols-1">
         {
           freshOrder.map((band) => (
             <div>
-              <dt>
-                <span class:list={["badge", freshnessBadgeClass(band)]}>{freshnessLabel(band)}</span>
+              <dt class="flex">
+                <span class={freshnessBadgeClass(band)}>{freshnessLabel(band)}</span>
               </dt>
-              <dd>{freshnessHint(band)}.</dd>
+              <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">{freshnessHint(band)}.</dd>
             </div>
           ))
         }
       </dl>
-      <p class="fresh-note">
+      <p class="mt-4 mb-0 max-w-[56ch] text-[0.85rem] leading-[1.6] text-ink-soft text-pretty">
         Freshness is read from the last activity date: the latest push, or the source list's last update when there is
         no repository. Freshness bands are fixed; the three-month default abandonment window falls inside Cooling, and the
         collection's setting can move the stale signal earlier or later without changing the bands. A project can also
         be abandoned while fresher, if its repository is archived or its live URL is down.
       </p>
     </div>
-    <div class="method-grid method-more">
+    <div class="grid grid-cols-2 gap-x-12 gap-y-6 border-t border-rule pt-6 mt-8 max-[720px]:grid-cols-1 max-[720px]:gap-5">
       <div>
-        <h2>Maker &amp; build fields</h2>
-        <dl class="method-terms">
-          <div>
-            <dt>Maker</dt>
-            <dd>The person or team credited on the project, with contributors counted from the repository.</dd>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">Maker &amp; build fields</h2>
+        <dl class="m-0">
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Maker</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">The person or team credited on the project, with contributors counted from the repository.</dd>
           </div>
-          <div>
-            <dt>Engine</dt>
-            <dd>The build engine or framework recorded for the project.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Engine</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">The build engine or framework recorded for the project.</dd>
           </div>
-          <div>
-            <dt>Language</dt>
-            <dd>Programming languages read from the repository.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Language</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">Programming languages read from the repository.</dd>
           </div>
-          <div>
-            <dt>Platform</dt>
-            <dd>Platforms the project ships on.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Platform</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">Platforms the project ships on.</dd>
           </div>
-          <div>
-            <dt>First release</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">First release</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               The date the project first released, or the repository was created. “Out for” is the age since then.
             </dd>
           </div>
-          <div>
-            <dt>Arc-like</dt>
-            <dd>byearc's percentage match against Arc — a directory score, not a judgment made here.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Arc-like</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">byearc's percentage match against Arc — a directory score, not a judgment made here.</dd>
           </div>
-          <div>
-            <dt>Open source</dt>
-            <dd>Whether the source is open, as recorded in the directory.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Open source</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">Whether the source is open, as recorded in the directory.</dd>
           </div>
-          <div>
-            <dt>AI</dt>
-            <dd>Whether the project uses AI, and how.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">AI</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">Whether the project uses AI, and how.</dd>
           </div>
-          <div>
-            <dt>Telemetry</dt>
-            <dd>Whether the project reports telemetry.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Telemetry</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">Whether the project reports telemetry.</dd>
           </div>
-          <div>
-            <dt>Bloat</dt>
-            <dd>The bloat rating, with the items counted toward it.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Bloat</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">The bloat rating, with the items counted toward it.</dd>
           </div>
         </dl>
-        <p class="fresh-note">Maker, stack and flags come from the byearc directory.</p>
+        <p class="mt-4 mb-0 max-w-[56ch] text-[0.85rem] leading-[1.6] text-ink-soft text-pretty">Maker, stack and flags come from the byearc directory.</p>
       </div>
       <div>
-        <h2 id="timeline">Timeline</h2>
-        <dl class="method-terms">
-          <div>
-            <dt>Went quiet</dt>
-            <dd>
+        <h2 id="timeline" class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">Timeline</h2>
+        <dl class="m-0">
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Went quiet</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               A project's quiet month is the month of its last activity (last push, or last update without a repository),
               listed only when it is <strong>Abandoned</strong> under the default 3-month window: repository archived,
               past the window, or live site down. Projects that are only fresher than the default window are not shown.
             </dd>
           </div>
-          <div>
-            <dt>Revived</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Revived</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               The month of the new push that followed a Stale check, read from the daily check history. History starts on
               28 Dec 2026 and is kept in <code>data/checks.json</code>, so a revival can only be recorded once a stale
               snapshot is followed by a push.
             </dd>
           </div>
-          <div>
-            <dt>Started</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Started</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               The month of repository creation (or recorded release for repo-less projects), the same date as “Out for”.
             </dd>
           </div>
-          <div>
-            <dt>Empty months</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Empty months</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Months with no recorded event are left out rather than drawn empty; the timeline runs from the earliest
               real event to the latest evidence refresh.
             </dd>
           </div>
         </dl>
-        <h2>Successor and replacement</h2>
-        <dl class="method-terms">
-          <div>
-            <dt>Replaced by</dt>
-            <dd>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">Successor and replacement</h2>
+        <dl class="m-0">
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Replaced by</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               A successor project recorded by hand on the entry — what took over once this one stopped. It is linked
               when the successor is also in the collection, and named otherwise.
             </dd>
           </div>
         </dl>
-        <h2>Still alive — update this</h2>
-        <dl class="method-terms">
-          <div>
-            <dt>Reporting a correction</dt>
-            <dd>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">Still alive — update this</h2>
+        <dl class="m-0">
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Reporting a correction</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Every project page links to a GitHub issue form prefilled with the project. Report it is still alive, up
               for adoption, adopted, or that a detail is wrong; the intake workflow checks the project is in the
               collection and opens a pull request or leaves the proposed correction on the issue for the curator.
               Nothing changes until the curator approves it.
             </dd>
           </div>
-          <div>
-            <dt>Evidence</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Evidence</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               A report is a claim, not evidence. Quote or link the owner's own words where they exist; the curator
               checks them before merging.
             </dd>
           </div>
         </dl>
-        <h2>Feeds and badge</h2>
-        <dl class="method-terms">
-          <div>
-            <dt>RSS and JSON feeds</dt>
-            <dd>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">Feeds and badge</h2>
+        <dl class="m-0">
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">RSS and JSON feeds</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Newly added and newly abandoned or changed projects, newest first. Linked from the
               <a href={`${base}stats/`}>stats page</a> and advertised in every page head.
             </dd>
           </div>
-          <div>
-            <dt>README badge</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">README badge</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Each entry has an SVG badge at <code>/badge/&lt;slug&gt;.svg</code> and a copyable README snippet on its
               page.
             </dd>
           </div>
         </dl>
-        <h2>Saving projects</h2>
-        <dl class="method-terms">
-          <div>
-            <dt>Saved list</dt>
-            <dd>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">Saving projects</h2>
+        <dl class="m-0">
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Saved list</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               The bookmark on a project card, or Save on a project page, keeps it in the Saved view at
               <a href={`${base}?saved=1#projects`}>Saved</a>. The list is stored only in this browser on this device
               under <code>localStorage</code>; nothing is sent to a server and there is no account.
             </dd>
           </div>
-          <div>
-            <dt>Live evidence</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Live evidence</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Saved projects are shown with the same cards and current evidence as the collection, taken from the last
               built snapshot of the page data. The status re-derives from the chosen abandonment window just as it does
               in the collection.
             </dd>
           </div>
-          <div>
-            <dt>Projects that leave</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Projects that leave</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               A saved project that is no longer in the collection stays in the Saved view under “no longer in the
               collection” with a Remove button; no evidence is invented for it.
             </dd>
@@ -290,35 +291,35 @@ const reviews = loadReviews();
         </dl>
       </div>
     </div>
-    <div class="method-grid method-more">
+    <div class="grid grid-cols-2 gap-x-12 gap-y-6 border-t border-rule pt-6 mt-8 max-[720px]:grid-cols-1 max-[720px]:gap-5">
       <div>
-        <h2>Leaderboard counting</h2>
-        <dl class="method-terms">
-          <div>
-            <dt>Commits</dt>
-            <dd>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">Leaderboard counting</h2>
+        <dl class="m-0">
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Commits</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Own commits counted on each repository's default branch in a rolling window: day is the last 24 hours,
               week 7 days, month 30 days, year 365 days. History predating repository creation is kept when its authors
               are the project's own and excluded when it is imported upstream.
             </dd>
           </div>
-          <div>
-            <dt>Own commits</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Own commits</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Commits made in the project's own repository. A GitHub fork carries its upstream's commits, and a mixed
               pre-creation history cannot be separated reliably, so those repos are not measured rather than guessed.
             </dd>
           </div>
-          <div>
-            <dt>Ranking</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Ranking</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Ordered by commits in the chosen window, then by stars, then by name. A project with no commits in the
               window is not shown.
             </dd>
           </div>
-          <div>
-            <dt>Not measured</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Not measured</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Repo-less entries, GitHub forks and repos with a mixed pre-creation history follow the table unranked:
               there is no separable own commit history to count. On a phone the board shows the top 25 with a
               disclosure for the rest.
@@ -327,23 +328,23 @@ const reviews = loadReviews();
         </dl>
       </div>
       <div>
-        <h2>Stats counts</h2>
-        <dl class="method-terms">
-          <div>
-            <dt>Derived, not estimated</dt>
-            <dd>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">Stats counts</h2>
+        <dl class="m-0">
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Derived, not estimated</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Every figure on the <a href={`${base}stats/`}>stats page</a> uses the same evidence and abandonment window
               as the collection: freshness distribution, category and age breakdowns, most starred abandoned and
               longest abandoned.
             </dd>
           </div>
-          <div>
-            <dt>Age buckets</dt>
-            <dd>Counted from “Out for”: the first release, or the repository creation date.</dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Age buckets</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">Counted from “Out for”: the first release, or the repository creation date.</dd>
           </div>
-          <div>
-            <dt>Year in review</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Year in review</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Calendar-year commit totals use the same own-commit rule, collected once into a fixed yearly file and not
               refreshed daily. Repo-less entries and forks are not measured there either.
               {
@@ -357,26 +358,26 @@ const reviews = loadReviews();
             </dd>
           </div>
         </dl>
-        <h2>Comparing two projects</h2>
-        <dl class="method-terms">
-          <div>
-            <dt>Pair</dt>
-            <dd>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">Comparing two projects</h2>
+        <dl class="m-0">
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Pair</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Pick two entries on the <a href={`${base}compare/`}>compare page</a>. The pair lives in the URL as
               <code>a</code> and <code>b</code>, so a comparison can be linked or reloaded as it was.
             </dd>
           </div>
-          <div>
-            <dt>Fields</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Fields</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Every metadata and evidence field the site records: category, maker, engine, language, platform, Arc-like,
               first release and age, contributors, stars, last push, last commit, latest version, archived, live
               status, last alive, freshness, derived status and successors.
             </dd>
           </div>
-          <div>
-            <dt>Dashes and differences</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Dashes and differences</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               “—” means nothing is recorded for that field. A dot beside the field name and a faint tint mark rows
               where the two entries differ; these differences are not warnings, just places to look. Derived status
               uses the default three-month abandonment window, as on detail pages.
@@ -385,28 +386,28 @@ const reviews = loadReviews();
         </dl>
       </div>
     </div>
-    <div class="method-grid method-more">
+    <div class="grid grid-cols-2 gap-x-12 gap-y-6 border-t border-rule pt-6 mt-8 max-[720px]:grid-cols-1 max-[720px]:gap-5">
       <div>
-        <h2>Collections</h2>
-        <dl class="method-terms">
-          <div>
-            <dt>Curated lists</dt>
-            <dd>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">Collections</h2>
+        <dl class="m-0">
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Curated lists</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Named lists at <a href={`${base}collections/`}>/collections/</a>, each with its own page, count, canonical
               URL and OG card. The index lists every collection with its rule and a preview of its entries.
             </dd>
           </div>
-          <div>
-            <dt>Derived membership</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Derived membership</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               A collection is a filter over the same evidence — category, derived status, freshness band, AI flag, star
               floor, archived flag or revival — evaluated at build time. Entries move in and out as the checks change;
               no list is hand-maintained.
             </dd>
           </div>
-          <div>
-            <dt>One file</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">One file</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Definitions live in <code>data/collections.json</code>. Adding a collection is a new entry there and
               nothing else.
             </dd>
@@ -414,25 +415,25 @@ const reviews = loadReviews();
         </dl>
       </div>
       <div>
-        <h2>Reading a collection</h2>
-        <dl class="method-terms">
-          <div>
-            <dt>Live evidence</dt>
-            <dd>
+        <h2 class="font-mono text-[0.75rem] font-normal tracking-[0.1em] text-ink uppercase m-0 mb-4 [&:not(:first-child)]:mt-6">Reading a collection</h2>
+        <dl class="m-0">
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Live evidence</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               Every card shows the same four-fact evidence strip as the collection, re-derived against the default
               three-month abandonment window. The rule and sort order are printed above and below the list.
             </dd>
           </div>
-          <div>
-            <dt>Counts and limits</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Counts and limits</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               A collection's count is every project that matches its rule. When a collection caps its page length it
               says how many entries it is showing and sorts the rest the same way.
             </dd>
           </div>
-          <div>
-            <dt>Empty collections</dt>
-            <dd>
+          <div class="border-b border-rule py-3 last:border-b-0">
+            <dt class="font-mono text-[0.82rem] text-ink">Empty collections</dt>
+            <dd class="mt-1 mb-0 text-[0.85rem] leading-[1.5] text-ink-soft text-pretty [&_code]:font-mono [&_code]:text-[0.78rem] [&_code]:text-ink [&_a]:text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-2 [&_a]:hover:text-ink">
               A collection with no matching projects still has a page and shows an empty state; nothing is invented to
               fill it.
             </dd>
@@ -443,154 +444,3 @@ const reviews = loadReviews();
   </section>
 </Base>
 
-<style>
-  .hero {
-    padding: var(--space-16) 0 var(--space-10);
-    border-bottom: 1px solid var(--rule);
-  }
-  .hero h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2.1rem, 5vw, 3.3rem);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    margin: 0 0 var(--space-4);
-    max-width: 16ch;
-    text-wrap: balance;
-  }
-  .lede {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    max-width: 42rem;
-    margin: 0;
-    text-wrap: pretty;
-  }
-  .method {
-    padding-top: var(--space-8);
-  }
-  .method-signals {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-6);
-    padding: var(--space-6) 0;
-    margin: 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .method-signals h2,
-  .method-grid h2,
-  .method-fresh h2,
-  .method-more h2 {
-    font-family: var(--mono);
-    font-weight: 400;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink);
-    margin: 0 0 var(--space-4);
-  }
-  .method-signals p {
-    margin: 0;
-    color: var(--ink-soft);
-    font-size: 0.9rem;
-    line-height: 1.55;
-    text-wrap: pretty;
-  }
-  .method-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6) var(--space-12);
-    padding-top: var(--space-8);
-  }
-  .method-fresh,
-  .method-more {
-    margin-top: var(--space-8);
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--rule);
-  }
-  .method-grid.method-more {
-    padding-top: var(--space-6);
-  }
-  .method-more h2:not(:first-child) {
-    margin-top: var(--space-6);
-  }
-  .method-terms dd code {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    color: var(--ink);
-  }
-  .method-terms a {
-    color: var(--ink-soft);
-    text-decoration-color: var(--rule);
-    text-underline-offset: 2px;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .method-terms a:hover {
-      color: var(--ink);
-    }
-  }
-  .method-terms--fresh {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 var(--space-8);
-  }
-  .method-terms--fresh dt {
-    display: flex;
-  }
-  .fresh-note {
-    margin: var(--space-4) 0 0;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    max-width: 56ch;
-    text-wrap: pretty;
-  }
-  .method-terms {
-    margin: 0;
-  }
-  .method-terms div {
-    padding: var(--space-3) 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .method-terms div:last-child {
-    border-bottom: 0;
-  }
-  .method-terms dt {
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    color: var(--ink);
-  }
-  .method-terms dd {
-    margin: var(--space-1) 0 0;
-    font-size: 0.85rem;
-    line-height: 1.5;
-    color: var(--ink-soft);
-    text-wrap: pretty;
-  }
-  @media (max-width: 720px) {
-    .method-signals {
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
-    }
-    .method-grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-5);
-    }
-    .method-terms--fresh {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (max-width: 640px) {
-    .hero {
-      padding: var(--space-7) 0 var(--space-6);
-    }
-    .lede {
-      font-size: 1rem;
-      line-height: 1.55;
-    }
-    .method {
-      padding-top: var(--space-5);
-    }
-  }
-</style>

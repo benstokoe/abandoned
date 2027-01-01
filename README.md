@@ -11,6 +11,10 @@ npm run build
 npm run preview
 ```
 
+## Styles
+
+Tailwind CSS v4 via `@tailwindcss/vite` (`astro.config.mjs`). All tokens (colours, fonts, spacing, card shadow) live in the `@theme` block of `src/styles/global.css`; pages and components are styled with utilities, with shared class strings in `src/lib/ui.ts`. `DESIGN.md` documents the tokens and rules.
+
 ## Data
 
 - `data/projects.json` — the curated list: `name`, `repo` (optional; GitHub `owner/name`), `url` (optional), `category` (`Browsers`, `Agents`, `Games`, `Tools`, `Sites`), `added`, `note`, plus optional source metadata (`maker`, `contributors`, `engine`, `languages`, `platforms`, `status`, `arcLike`, `released`, `updated`, `openSource`, `ai`, `bloat`, `bloatItems`). Entries without a GitHub repo are keyed by the slug of their name.

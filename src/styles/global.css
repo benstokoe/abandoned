@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Staatliches Wordmark";
+  src: url("../assets/fonts/staatliches-wordmark.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+41, U+61-62, U+64-65, U+6e-6f;
+}
+
+@theme {
+  --color-paper: light-dark(#f4f1e9, #15130f);
+  --color-paper-raised: light-dark(#fbf9f4, #1e1b16);
+  --color-ink: light-dark(#1d1c18, #ece7db);
+  --color-ink-soft: light-dark(#4c483f, #c4bcab);
+  --color-ink-faint: light-dark(#6b6558, #9c9484);
+  --color-rule: light-dark(#d8d2c4, #3a3429);
+  --color-accent: light-dark(#7a2e2e, #e08e80);
+  --color-accent-soft: light-dark(#9a4a44, #d98272);
+  --color-moss: light-dark(#3f5a3a, #93b98a);
+  --color-amber: light-dark(#8a5a1c, #d9a35c);
+  --color-glow: light-dark(rgba(255, 255, 255, 0.6), rgba(255, 236, 214, 0.05));
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-wordmark: "Staatliches Wordmark", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    Georgia, serif;
+
+  --spacing: 0.25rem;
+
+  --shadow-lift: light-dark(0 6px 20px -14px rgba(29, 28, 24, 0.45), 0 8px 24px -12px rgba(0, 0, 0, 0.75));
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  :root.theme-switching *,
+  :root.theme-switching *::before,
+  :root.theme-switching *::after {
+    transition: none !important;
+  }
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: normal;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--color-accent);
+  }
+  body {
+    background:
+      radial-gradient(1200px 500px at 50% -10%, var(--color-glow), transparent 70%),
+      var(--color-paper);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  @keyframes nav-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+}
+
+@utility wrap {
+  width: min(1080px, 100% - 3rem);
+  margin-inline: auto;
+  @media (max-width: 640px) {
+    width: min(1080px, 100% - 2rem);
+  }
+}

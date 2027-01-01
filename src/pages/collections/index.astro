@@ -22,38 +22,38 @@ const collections = loadCollections().map((definition) => {
   title="Collections — Abandoned"
   description="Curated lists drawn from the Abandoned collection: dead browsers, big and gone, AI-first, still pushing and revived."
 >
-  <section class="hero wrap">
-    <h1>Collections</h1>
-    <p class="lede">
+  <section class="wrap border-b border-rule pt-16 pb-10 max-sm:pt-7 max-sm:pb-6">
+    <h1 class="m-0 mb-4 max-w-[16ch] font-serif text-[clamp(2.1rem,5vw,3.3rem)] leading-[1.05] font-normal tracking-[-0.015em] text-balance">Collections</h1>
+    <p class="m-0 max-w-[44rem] text-[1.05rem] leading-[1.65] text-ink-soft text-pretty max-sm:text-[1rem] max-sm:leading-[1.55]">
       Curated lists drawn from the same evidence as the collection. Each one keeps its own page and rules, so projects
       move in and out as the checks change. {collections.length} collections, {projects.length} projects to draw from.
     </p>
-    <p class="hero-note">On the evidence · refreshed {formatDate(checks.generatedAt)}</p>
+    <p class="mt-4 mb-0 font-mono text-[0.75rem] tracking-[0.04em] text-ink-faint">On the evidence · refreshed {formatDate(checks.generatedAt)}</p>
   </section>
 
-  <section class="collections wrap" aria-label="Collections">
+  <section class="wrap pt-8 max-sm:pt-5" aria-label="Collections">
     {
       collections.length === 0 ? (
-        <p class="empty">No collections defined yet.</p>
+        <p class="py-8 font-serif text-ink-faint italic">No collections defined yet.</p>
       ) : (
-        <ol class="collection-list">
+        <ol class="m-0 grid list-none gap-4 p-0">
           {collections.map((collection, index) => (
-            <li class="collection-row">
-              <p class="collection-head">
-                <span class="collection-num">{String(index + 1).padStart(2, "0")}</span>
-                <span class="collection-count">
+            <li class="group relative rounded-[4px] border border-rule bg-paper-raised p-6 transition-[border-color,transform,box-shadow] duration-[140ms] ease-out hover:-translate-y-px hover:border-[color-mix(in_srgb,var(--color-ink-faint)_70%,var(--color-rule))] hover:shadow-lift has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent max-sm:p-5">
+              <p class="mt-0 mb-2 flex items-baseline gap-3 font-mono text-[0.75rem] tracking-[0.14em] text-ink-faint uppercase">
+                <span class="tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                <span class="ml-auto tabular-nums">
                   {collection.total} project{collection.total === 1 ? "" : "s"}
                 </span>
               </p>
-              <h2 class="collection-title">
-                <a href={`${base}collections/${collection.slug}/`}>{collection.title}</a>
+              <h2 class="m-0 font-serif text-[1.7rem] leading-[1.15] font-normal text-balance">
+                <a class="no-underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-hover:underline group-hover:decoration-[1px] group-hover:underline-offset-4" href={`${base}collections/${collection.slug}/`}>{collection.title}</a>
               </h2>
-              <p class="collection-desc">{collection.description}</p>
+              <p class="mt-2 mb-0 max-w-[60ch] text-pretty leading-[1.55] text-ink-soft">{collection.description}</p>
               {collection.preview.length > 0 && (
-                <p class="collection-preview">{collection.preview.join(" · ")}</p>
+                <p class="mt-3 mb-0 font-serif text-[0.95rem] leading-[1.5] text-ink text-pretty">{collection.preview.join(" · ")}</p>
               )}
-              <p class="collection-rule">{collection.rule}</p>
-              <span class="collection-open" aria-hidden="true">
+              <p class="mt-2 mb-0 font-mono text-[0.75rem] tracking-[0.01em] text-ink-faint text-pretty">{collection.rule}</p>
+              <span class="mt-4 inline-block font-mono text-[0.75rem] tracking-[0.06em] text-ink-faint uppercase group-hover:text-ink max-sm:mt-3 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center" aria-hidden="true">
                 Open collection →
               </span>
             </li>
@@ -64,170 +64,3 @@ const collections = loadCollections().map((definition) => {
   </section>
 </Base>
 
-<style>
-  .hero {
-    padding: var(--space-16) 0 var(--space-10);
-    border-bottom: 1px solid var(--rule);
-  }
-  .hero h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2.1rem, 5vw, 3.3rem);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    margin: 0 0 var(--space-4);
-    max-width: 16ch;
-    text-wrap: balance;
-  }
-  .lede {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    max-width: 44rem;
-    margin: 0;
-    text-wrap: pretty;
-  }
-  .hero-note {
-    margin: var(--space-4) 0 0;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--ink-faint);
-  }
-  .collections {
-    padding-top: var(--space-8);
-  }
-  .empty {
-    font-family: var(--serif);
-    font-style: italic;
-    color: var(--ink-faint);
-    padding: var(--space-8) 0;
-  }
-  .collection-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-4);
-  }
-  .collection-row {
-    position: relative;
-    background: var(--paper-raised);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: var(--space-6);
-    transition:
-      border-color 140ms ease,
-      transform 140ms ease,
-      box-shadow 140ms ease;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .collection-row:hover {
-      border-color: color-mix(in srgb, var(--ink-faint) 70%, var(--rule));
-      transform: translateY(-1px);
-      box-shadow: var(--shadow);
-    }
-    .collection-row:hover .collection-title a {
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
-    }
-    .collection-row:hover .collection-open {
-      color: var(--ink);
-    }
-  }
-  .collection-row:has(.collection-title a:focus-visible) {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  .collection-head {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-3);
-    margin: 0 0 var(--space-2);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .collection-num {
-    font-variant-numeric: tabular-nums;
-  }
-  .collection-count {
-    margin-left: auto;
-    font-variant-numeric: tabular-nums;
-  }
-  .collection-title {
-    margin: 0;
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 1.7rem;
-    line-height: 1.15;
-    text-wrap: balance;
-  }
-  .collection-title a {
-    text-decoration: none;
-  }
-  .collection-title a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-  .collection-title a:focus-visible {
-    outline: none;
-  }
-  .collection-desc {
-    margin: var(--space-2) 0 0;
-    color: var(--ink-soft);
-    line-height: 1.55;
-    max-width: 60ch;
-    text-wrap: pretty;
-  }
-  .collection-preview {
-    margin: var(--space-3) 0 0;
-    font-family: var(--serif);
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: var(--ink);
-    text-wrap: pretty;
-  }
-  .collection-rule {
-    margin: var(--space-2) 0 0;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.01em;
-    color: var(--ink-faint);
-    text-wrap: pretty;
-  }
-  .collection-open {
-    display: inline-block;
-    margin-top: var(--space-4);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  @media (max-width: 640px) {
-    .hero {
-      padding: var(--space-7) 0 var(--space-6);
-    }
-    .lede {
-      font-size: 1rem;
-      line-height: 1.55;
-    }
-    .collection-row {
-      padding: var(--space-5);
-    }
-    .collections {
-      padding-top: var(--space-5);
-    }
-    .collection-open {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      margin-top: var(--space-3);
-    }
-  }
-</style>
