@@ -192,10 +192,10 @@ const navLink =
       href="#main">Skip to content</a
     >
     <header class="border-b border-rule py-5 max-sm:py-2" data-site-header>
-      <div class="wrap flex items-baseline justify-between gap-4 max-sm:flex-wrap max-sm:items-center max-sm:gap-y-2">
+      <div class="wrap flex flex-wrap items-center gap-x-4 gap-y-3 max-sm:gap-y-2">
         <a
           class="font-wordmark text-[1.4rem] font-normal tracking-[0.04em] no-underline max-sm:inline-flex max-sm:min-h-11 max-sm:flex-[1_1_auto] max-sm:items-center"
-          href={base}>Abandoned</a
+          href={base}>Abandoned?</a
         >
         <div class="ml-auto hidden flex-none items-center [html.has-js_&]:inline-flex max-sm:ml-0">
           <label class="sr-only" for="theme-select">Theme</label>
@@ -229,7 +229,7 @@ const navLink =
         <nav
           id="site-nav"
           aria-label="Primary"
-          class="flex gap-5 font-mono text-[0.75rem] tracking-[0.08em] text-ink-faint uppercase min-[641px]:max-[760px]:flex-wrap min-[641px]:max-[760px]:justify-end min-[641px]:max-[760px]:gap-y-1 max-sm:w-full max-sm:flex-col max-sm:gap-0 max-sm:basis-full max-sm:rounded-[3px] max-sm:border max-sm:border-rule max-sm:bg-paper-raised max-sm:py-1 max-sm:origin-top-right max-sm:motion-safe:animate-[nav-panel-in_180ms_ease-out] max-sm:[&[hidden]]:hidden"
+          class="flex basis-full flex-wrap gap-x-5 gap-y-2 font-mono text-[0.75rem] tracking-[0.08em] text-ink-faint uppercase max-[1023.98px]:justify-between min-[641px]:max-[760.98px]:grid min-[641px]:max-[760.98px]:grid-cols-4 min-[641px]:max-[760.98px]:justify-items-start min-[641px]:max-[760.98px]:gap-x-4 min-[641px]:max-[1023.98px]:gap-x-4 min-[1024px]:basis-auto max-sm:w-full max-sm:flex-col max-sm:gap-0 max-sm:basis-full max-sm:rounded-[3px] max-sm:border max-sm:border-rule max-sm:bg-paper-raised max-sm:py-1 max-sm:origin-top-right max-sm:motion-safe:animate-[nav-panel-in_180ms_ease-out] max-sm:[&[hidden]]:hidden"
         >
           <a class={navLink} href={base} aria-current={current === "collection" ? "page" : undefined}
             >The collection</a
